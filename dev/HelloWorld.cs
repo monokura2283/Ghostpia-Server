@@ -18,13 +18,13 @@ namespace Uholumin.Ghostmon
     {
         [FunctionName("HelloWorld")]
         public static async Task<dynamic> Run(
-            [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = null)]
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
             HttpRequest req,
             ILogger log)
         {
-            FunctionExecutionContext<dynamic> context =
+            var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-            dynamic args = context.FunctionArgument;
+            var args = context.FunctionArgument;
 
             var message = $"Hello {context.CallerEntityProfile.Lineage.MasterPlayerAccountId}!";
             log.LogInformation(message);

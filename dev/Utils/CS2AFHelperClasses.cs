@@ -1,7 +1,9 @@
-﻿namespace Uholumin.Ghostmon.Utils
+﻿using System;
+using System.Collections.Generic;
+
+namespace Uholumin.Ghostmon.Utils
 {
-    using System;
-    using System.Collections.Generic;
+//https://learn.microsoft.com/en-us/gaming/playfab/features/automation/cloudscript-af/cloudscript-af-context
 
 // Shared models
     public class TitleAuthenticationContext
