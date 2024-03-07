@@ -12,7 +12,10 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon
 {
-    public class AuthorizationModule
+    /// <summary>
+    ///  Authorization Module 
+    /// </summary>
+    public static class AuthorizationModule
     {
         [FunctionName(AFunctions.PostAuthMethod)]
         public static async Task<dynamic> Run(
@@ -22,18 +25,26 @@ namespace Uholumin.Ghostmon
         {
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-            var args = context.FunctionArgument;
+            var request = context.Get<AzFPostLoginRequest>();
+
+            // basic info
+            var profileId = request.ProfileID;
+            var avatarId = string.Empty;
+
+            if (request.NewlyCreated)
+            {
+                // grant registration reward
+            }
+
+            var result = new AzFPostLoginResult()
+            {
+                ProfileID = profileId,
+                DisplayName = $"Test User {profileId}",
+            };
+
 
             var message = $"Auth {context.CallerEntityProfile.Lineage.MasterPlayerAccountId}!";
             log.LogInformation(message);
-
-            dynamic inputValue = null;
-            if (args != null && args["inputValue"] != null)
-            {
-                inputValue = args["inputValue"];
-            }
-
-            log.LogDebug($"HelloWorld: {new { input = inputValue }}");
 
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.

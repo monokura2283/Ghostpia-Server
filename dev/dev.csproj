@@ -6,6 +6,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="4.2.0" />
     <PackageReference Include="PlayFabAllSDK" Version="1.176.240301" />
+    <Compile Include="../../GhostMonster-Project/Ghostpia/Assets/Codes/Network/Core/Shared/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
@@ -15,8 +16,5 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Shared\Models\" />
   </ItemGroup>
 </Project>
