@@ -42,6 +42,8 @@ namespace Uholumin.Ghostmon
                 DisplayName = $"Test User {profileId}",
             };
 
+            return result;
+
 
             var message = $"Auth {context.CallerEntityProfile.Lineage.MasterPlayerAccountId}!";
             log.LogInformation(message);
