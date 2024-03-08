@@ -36,18 +36,7 @@ namespace Uholumin.Ghostmon
                 // grant registration reward
             }
 
-            var result = new AzFPostLoginResult()
-            {
-                ProfileID = profileId,
-                DisplayName = $"Test User {profileId}",
-            };
-
-            return result;
-
-
-            var message = $"Auth {context.CallerEntityProfile.Lineage.MasterPlayerAccountId}!";
-            log.LogInformation(message);
-
+           
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.
             var entityProfile = context.CallerEntityProfile;
@@ -64,29 +53,37 @@ namespace Uholumin.Ghostmon
             );
 
 
-            var apiResult = await api.SetObjectsAsync(
-                new SetObjectsRequest
-                {
-                    Entity = new EntityKey
-                    {
-                        Id = entityProfile.Entity.Id,
-                        Type = entityProfile.Entity.Type
-                    },
-                    Objects = new List<SetObject>
-                    {
-                        new SetObject
-                        {
-                            ObjectName = "obj1",
-                            DataObject = new
-                            {
-                                foo = "some server computed value",
-                                prop1 = "bar"
-                            }
-                        }
-                    }
-                });
+            // var apiResult = await api.SetObjectsAsync(
+            //     new SetObjectsRequest
+            //     {
+            //         Entity = new EntityKey
+            //         {
+            //             Id = entityProfile.Entity.Id,
+            //             Type = entityProfile.Entity.Type
+            //         },
+            //         Objects = new List<SetObject>
+            //         {
+            //             new SetObject
+            //             {
+            //                 ObjectName = "obj1",
+            //                 DataObject = new
+            //                 {
+            //                     foo = "some server computed value",
+            //                     prop1 = "bar"
+            //                 }
+            //             }
+            //         }
+            //     });
 
-            return new { messageValue = message };
+
+             var result = new AzFPostLoginResult()
+            {
+                ProfileID = profileId,
+                DisplayName = $"Test User {entityProfile.DisplayName}, {entityProfile.Entity.Type}",
+            };
+
+
+            return result;
         }
     }
 }
