@@ -8,7 +8,7 @@ using GetUserDataResult = PlayFab.ServerModels.GetUserDataResult;
 
 namespace Uholumin.Ghostmon;
 
-public partial class ProfileModule
+public partial class ProfileModule : BaseFunctionModule
 {
     public static async Task<AzFExecuteResult<GetUserDataResult>> GetProfileDataAsync(string profileId, string[] keys)
     {
@@ -17,7 +17,7 @@ public partial class ProfileModule
             PlayFabId = profileId,
             Keys = keys.ToList()
         };
-        var getResult = await InternalTitleServer.PFabServerApi.GetUserDataAsync(request);
+        var getResult = await PFabServerApi.GetUserDataAsync(request);
         if (getResult.Error != null)
         {
             return ErrorHandler.ThrowError<GetUserDataResult>(getResult.Error);
@@ -39,7 +39,7 @@ public partial class ProfileModule
             PlayFabId = profileId
         };
 
-        var adminApi = await InternalTitleServer.PFabAdminAPIAsync();
+        var adminApi = await PFabAdminAPIAsync();
         var result = await adminApi.UpdateUserTitleDisplayNameAsync(request);
 
         if (result.Error != null)
@@ -52,4 +52,6 @@ public partial class ProfileModule
             Result = result.Result
         };
     }
+    
+    
 }

@@ -1,5 +1,3 @@
-using System;
-using System.Net.Http;
 using System.Threading.Tasks;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
@@ -7,8 +5,6 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using PlayFab;
-using PlayFab.Plugins.CloudScript;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Utils;
@@ -19,10 +15,10 @@ namespace Uholumin.Ghostmon
     /// <summary>
     ///  Authorization Module 
     /// </summary>
-    public static class AuthorizationModule
+    public class AuthorizationModule : BaseFunctionModule
     {
         [FunctionName(AFunctions.PostAuthMethod)]
-        public static async Task<dynamic> Run(
+        public static async Task<dynamic> PostLoginInitialize(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
             HttpRequest req,
             ILogger log)
@@ -35,17 +31,6 @@ namespace Uholumin.Ghostmon
     
             var displayName = string.Empty;
 
-
-            var apiSettings = new PlayFabApiSettings
-            {
-                TitleId =
-                    Environment.GetEnvironmentVariable("PLAYFAB_TITLE_ID",
-                        EnvironmentVariableTarget.Process),
-                DeveloperSecretKey =
-                    Environment.GetEnvironmentVariable("PLAYFAB_DEV_SECRET_KEY", EnvironmentVariableTarget.Process),
-            };
-
-            var serverApi = new PlayFabServerInstanceAPI(apiSettings);
 
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.
@@ -73,7 +58,7 @@ namespace Uholumin.Ghostmon
                 PlayFabId = request.ProfileID
             };
             var getAccountInfoResult =
-                await serverApi.GetUserAccountInfoAsync(accountRequest);
+                await PFabServerApi.GetUserAccountInfoAsync(accountRequest);
             if (getAccountInfoResult.Error == null)
             {
                 var titleInfo = getAccountInfoResult.Result.UserInfo.TitleInfo;
@@ -84,14 +69,16 @@ namespace Uholumin.Ghostmon
             if (displayName.IsNullOrEmpty())
             {
                 var randomNick = ProfileNameHelper.GenerateNickname();
-                var nameResult =
-                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileID, $"Test-{randomNick}");
+                var nameResult = await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileID, $"dev-t-{randomNick}");
+                // 
                 if (nameResult.Error != null)
                 {
                     return ErrorHandler.ThrowError(nameResult.Error);
                 }
                 displayName = nameResult.Result.DisplayName;
             }
+            
+            
 
             // var apiResult = await api.SetObjectsAsync(
             //     new SetObjectsRequest
