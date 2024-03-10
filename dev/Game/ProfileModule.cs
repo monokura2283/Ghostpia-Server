@@ -38,7 +38,9 @@ public partial class ProfileModule
             DisplayName = displayName,
             PlayFabId = profileId
         };
-        var result = await PlayFabAdminAPI.UpdateUserTitleDisplayNameAsync(request);
+
+        var adminApi = await InternalTitleServer.PFabAdminAPIAsync();
+        var result = await adminApi.UpdateUserTitleDisplayNameAsync(request);
 
         if (result.Error != null)
         {

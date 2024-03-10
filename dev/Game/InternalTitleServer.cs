@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Utils;
 using PlayFab;
+using PlayFab.AuthenticationModels;
 using PlayFab.ServerModels;
 using Uholumin.Models;
 
@@ -10,11 +11,6 @@ namespace Uholumin.Ghostmon
 {
     public static class InternalTitleServer
     {
-        static InternalTitleServer()
-        {
-            PlayFabSettings.staticSettings.TitleId = TitleId;
-            PlayFabSettings.staticSettings.DeveloperSecretKey = SecretKey;
-        }
 
         #region Environment Settings
 
@@ -42,6 +38,36 @@ namespace Uholumin.Ghostmon
 
         public static PlayFabServerInstanceAPI PFabServerApi =>
             _fabServerApi ??= new PlayFabServerInstanceAPI(FabSettingApi);
+
+        private static PlayFabAdminInstanceAPI _fabAdminAPI;
+
+        public static async Task<PlayFabAdminInstanceAPI> PFabAdminAPIAsync()
+        {
+            if (_fabAdminAPI == null)
+            {
+                var auth = await GetServerAuthContextAsync();
+                _fabAdminAPI = new PlayFabAdminInstanceAPI(FabSettingApi, auth);
+            }
+            return _fabAdminAPI;
+        }
+
+        #endregion
+
+        #region internal context
+
+        private static async Task<PlayFabAuthenticationContext> GetServerAuthContextAsync()
+        {
+            var entityTokenRequest = new GetEntityTokenRequest();
+            var authApi = new PlayFabAuthenticationInstanceAPI(FabSettingApi);
+            var entityTokenResult = await authApi.GetEntityTokenAsync(entityTokenRequest);
+            var authContext = new PlayFabAuthenticationContext
+            {
+                EntityId = entityTokenResult.Result.Entity.Id,
+                EntityType = entityTokenResult.Result.Entity.Type,
+                EntityToken = entityTokenResult.Result.EntityToken
+            };
+            return authContext;
+        }
 
         #endregion
 

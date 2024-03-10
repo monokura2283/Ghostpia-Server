@@ -1,13 +1,14 @@
-using System.Collections.Generic;
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 using dev.Utils;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab;
-using PlayFab.DataModels;
+using PlayFab.Plugins.CloudScript;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Utils;
@@ -27,58 +28,70 @@ namespace Uholumin.Ghostmon
             ILogger log)
         {
             var context =
-                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                    await req.ReadAsStringAsync());
             var request = context.Get<AzFPostLoginRequest>();
 
-            // basic info
-            var profileId = request.ProfileID; // profile id
-            var avatarId = string.Empty;
+    
             var displayName = string.Empty;
 
-            if (request.NewlyCreated)
+
+            var apiSettings = new PlayFabApiSettings
             {
-                var accountRequest = new GetUserAccountInfoRequest
-                {
-                    PlayFabId = profileId
-                };
-                var getAccountInfoResult = await PlayFabServerAPI.GetUserAccountInfoAsync(accountRequest);
-                if (getAccountInfoResult.Error == null)
-                {
-                    var titleInfo = getAccountInfoResult.Result.UserInfo.TitleInfo;
-                    displayName = titleInfo.DisplayName;
-                }
+                TitleId =
+                    Environment.GetEnvironmentVariable("PLAYFAB_TITLE_ID",
+                        EnvironmentVariableTarget.Process),
+                DeveloperSecretKey =
+                    Environment.GetEnvironmentVariable("PLAYFAB_DEV_SECRET_KEY", EnvironmentVariableTarget.Process),
+            };
 
-                // if display name is empty, set a random name
-                if (displayName.IsNullOrEmpty())
-                {
-                    var randomNick = ProfileNameHelper.GenerateNickname();
-                    var nameResult =
-                        await ProfileModule.UpdateUserTitleDisplayNameAsync(profileId, $"Test-{randomNick}");
-                    if (nameResult.Error != null)
-                    {
-                        return ErrorHandler.ThrowError(nameResult.Error);
-                    }
-
-                    displayName = nameResult.Result.DisplayName;
-                }
-            }
-
+            var serverApi = new PlayFabServerInstanceAPI(apiSettings);
 
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.
             var entityProfile = context.CallerEntityProfile;
 
-            var api = new PlayFabDataInstanceAPI(
-                new PlayFabApiSettings
-                {
-                    TitleId = context.TitleAuthenticationContext.Id
-                },
-                new PlayFabAuthenticationContext
-                {
-                    EntityToken = context.TitleAuthenticationContext.EntityToken
-                }
-            );
+            // var api = new PlayFabDataInstanceAPI(
+            //     new PlayFabApiSettings
+            //     {
+            //         TitleId = context.TitleAuthenticationContext.Id
+            //     },
+            //     new PlayFabAuthenticationContext
+            //     {
+            //         EntityToken = context.TitleAuthenticationContext.EntityToken
+            //     }
+            // );
+            //
+            //
+            //
+            //
+            //
+            //
+            
+            var accountRequest = new GetUserAccountInfoRequest
+            {
+                PlayFabId = request.ProfileID
+            };
+            var getAccountInfoResult =
+                await serverApi.GetUserAccountInfoAsync(accountRequest);
+            if (getAccountInfoResult.Error == null)
+            {
+                var titleInfo = getAccountInfoResult.Result.UserInfo.TitleInfo;
+                displayName = titleInfo.DisplayName;
+            }
 
+            // if display name is empty, set a random name
+            if (displayName.IsNullOrEmpty())
+            {
+                var randomNick = ProfileNameHelper.GenerateNickname();
+                var nameResult =
+                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileID, $"Test-{randomNick}");
+                if (nameResult.Error != null)
+                {
+                    return ErrorHandler.ThrowError(nameResult.Error);
+                }
+                displayName = nameResult.Result.DisplayName;
+            }
 
             // var apiResult = await api.SetObjectsAsync(
             //     new SetObjectsRequest
@@ -105,7 +118,7 @@ namespace Uholumin.Ghostmon
 
             var result = new AzFPostLoginResult()
             {
-                ProfileID = profileId,
+                ProfileID = request.ProfileID,
                 DisplayName = displayName,
             };
 
