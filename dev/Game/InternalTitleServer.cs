@@ -10,6 +10,12 @@ namespace Uholumin.Ghostmon
 {
     public static class InternalTitleServer
     {
+        static InternalTitleServer()
+        {
+            PlayFabSettings.staticSettings.TitleId = TitleId;
+            PlayFabSettings.staticSettings.DeveloperSecretKey = SecretKey;
+        }
+
         #region Environment Settings
 
         public static string TitleId =>

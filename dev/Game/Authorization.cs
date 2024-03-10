@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
+using PlayFab.ServerModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -28,15 +29,20 @@ namespace Uholumin.Ghostmon
             var request = context.Get<AzFPostLoginRequest>();
 
             // basic info
-            var profileId = request.ProfileID;
+            var profileId = request.ProfileID; // profile id
             var avatarId = string.Empty;
 
             if (request.NewlyCreated)
             {
-                // grant registration reward
+                var accountRequest = new GetUserAccountInfoRequest
+                {
+                    PlayFabId = profileId
+                };
+                
+                var getAccountInfoResult = await PlayFabServerAPI.GetUserAccountInfoAsync(accountRequest);
             }
 
-           
+
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.
             var entityProfile = context.CallerEntityProfile;
@@ -76,7 +82,7 @@ namespace Uholumin.Ghostmon
             //     });
 
 
-             var result = new AzFPostLoginResult()
+            var result = new AzFPostLoginResult()
             {
                 ProfileID = profileId,
                 DisplayName = $"Test User {entityProfile.DisplayName}, {entityProfile.Entity.Type}",
