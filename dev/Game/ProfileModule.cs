@@ -30,13 +30,24 @@ public partial class ProfileModule
     }
 
 
-    public static async void UpdateUserTitleDisplayNameAsync(string profileId, string displayName)
+    public static async Task<AzFExecuteResult<UpdateUserTitleDisplayNameResult>> UpdateUserTitleDisplayNameAsync(
+        string profileId, string displayName)
     {
         var request = new UpdateUserTitleDisplayNameRequest
         {
             DisplayName = displayName,
             PlayFabId = profileId
         };
-        await PlayFabAdminAPI.UpdateUserTitleDisplayNameAsync(request);
+        var result = await PlayFabAdminAPI.UpdateUserTitleDisplayNameAsync(request);
+
+        if (result.Error != null)
+        {
+            return ErrorHandler.ThrowError<UpdateUserTitleDisplayNameResult>(result.Error);
+        }
+
+        return new AzFExecuteResult<UpdateUserTitleDisplayNameResult>()
+        {
+            Result = result.Result
+        };
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using dev.Utils;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.AspNetCore.Http;
@@ -8,6 +9,7 @@ using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
 using PlayFab.ServerModels;
+using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -31,6 +33,7 @@ namespace Uholumin.Ghostmon
             // basic info
             var profileId = request.ProfileID; // profile id
             var avatarId = string.Empty;
+            var displayName = string.Empty;
 
             if (request.NewlyCreated)
             {
@@ -38,8 +41,26 @@ namespace Uholumin.Ghostmon
                 {
                     PlayFabId = profileId
                 };
-                
                 var getAccountInfoResult = await PlayFabServerAPI.GetUserAccountInfoAsync(accountRequest);
+                if (getAccountInfoResult.Error == null)
+                {
+                    var titleInfo = getAccountInfoResult.Result.UserInfo.TitleInfo;
+                    displayName = titleInfo.DisplayName;
+                }
+
+                // if display name is empty, set a random name
+                if (displayName.IsNullOrEmpty())
+                {
+                    var randomNick = ProfileNameHelper.GenerateNickname();
+                    var nameResult =
+                        await ProfileModule.UpdateUserTitleDisplayNameAsync(profileId, $"Test-{randomNick}");
+                    if (nameResult.Error != null)
+                    {
+                        return ErrorHandler.ThrowError(nameResult.Error);
+                    }
+
+                    displayName = nameResult.Result.DisplayName;
+                }
             }
 
 
@@ -85,9 +106,8 @@ namespace Uholumin.Ghostmon
             var result = new AzFPostLoginResult()
             {
                 ProfileID = profileId,
-                DisplayName = $"Test User {entityProfile.DisplayName}, {entityProfile.Entity.Type}",
+                DisplayName = displayName,
             };
-
 
             return result;
         }

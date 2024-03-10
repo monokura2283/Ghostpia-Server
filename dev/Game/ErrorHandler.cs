@@ -25,4 +25,12 @@ public static class ErrorHandler
             Error = GameNetworkError.FromPlayFab(error)
         };
     }
+
+    public static AzFErrorResult ThrowError(GameNetworkError error)
+    {
+        return new AzFErrorResult
+        {
+            Error = error
+        };
+    }
 }
