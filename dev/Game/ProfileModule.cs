@@ -52,6 +52,4 @@ public partial class ProfileModule : BaseFunctionModule
             Result = result.Result
         };
     }
-    
-    
 }

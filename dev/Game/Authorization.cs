@@ -27,85 +27,105 @@ namespace Uholumin.Ghostmon
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
             var request = context.Get<AzFPostLoginRequest>();
-
-    
             var displayName = string.Empty;
 
 
             // The profile of the entity specified in the 'ExecuteEntityCloudScript' request.
             // Defaults to the authenticated entity in the X-EntityToken header.
             var entityProfile = context.CallerEntityProfile;
+            var entityToken = context.TitleAuthenticationContext.EntityToken;
+            var entityKey = entityProfile.Entity;
+            var titleId = context.TitleAuthenticationContext.Id;
 
-            // var api = new PlayFabDataInstanceAPI(
-            //     new PlayFabApiSettings
-            //     {
-            //         TitleId = context.TitleAuthenticationContext.Id
-            //     },
-            //     new PlayFabAuthenticationContext
-            //     {
-            //         EntityToken = context.TitleAuthenticationContext.EntityToken
-            //     }
-            // );
-            //
-            //
-            //
-            //
-            //
-            //
-            
-            var accountRequest = new GetUserAccountInfoRequest
+            var accountInfo = await PFabServerApi.GetUserAccountInfoAsync(new GetUserAccountInfoRequest
             {
-                PlayFabId = request.ProfileID
-            };
-            var getAccountInfoResult =
-                await PFabServerApi.GetUserAccountInfoAsync(accountRequest);
-            if (getAccountInfoResult.Error == null)
+                PlayFabId = request.ProfileId
+            });
+            // if the account info is not null, get the display name
+            if (accountInfo.Error == null)
             {
-                var titleInfo = getAccountInfoResult.Result.UserInfo.TitleInfo;
+                var titleInfo = accountInfo.Result.UserInfo.TitleInfo;
                 displayName = titleInfo.DisplayName;
             }
-
             // if display name is empty, set a random name
             if (displayName.IsNullOrEmpty())
             {
                 var randomNick = ProfileNameHelper.GenerateNickname();
-                var nameResult = await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileID, $"dev-t-{randomNick}");
-                // 
+                var nameResult =
+                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"dev-t-{randomNick}");
                 if (nameResult.Error != null)
                 {
                     return ErrorHandler.ThrowError(nameResult.Error);
                 }
                 displayName = nameResult.Result.DisplayName;
             }
+
             
             
+            
+            var result = new AzFPostLoginResult()
+            {
+                ProfileID = request.ProfileId,
+                DisplayName = displayName,
+            };
 
-            // var apiResult = await api.SetObjectsAsync(
-            //     new SetObjectsRequest
-            //     {
-            //         Entity = new EntityKey
-            //         {
-            //             Id = entityProfile.Entity.Id,
-            //             Type = entityProfile.Entity.Type
-            //         },
-            //         Objects = new List<SetObject>
-            //         {
-            //             new SetObject
-            //             {
-            //                 ObjectName = "obj1",
-            //                 DataObject = new
-            //                 {
-            //                     foo = "some server computed value",
-            //                     prop1 = "bar"
-            //                 }
-            //             }
-            //         }
-            //     });
+            return result;
+        }
 
+
+        [FunctionName(AFunctions.LoginAuthMethod)]
+        public static async Task<dynamic> LoginWithDevice(
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+            HttpRequest req,
+            ILogger log)
+        {
+            var context =
+                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                    await req.ReadAsStringAsync());
+            var request = context.Get<AzFLoginWithDeviceRequest>();
+
+            var loginResult = await PFabServerApi.LoginWithServerCustomIdAsync(new LoginWithServerCustomIdRequest()
+            {
+                CreateAccount = request.CreateAccount,
+                ServerCustomId = request.CustomId,
+                InfoRequestParameters = new GetPlayerCombinedInfoRequestParams()
+                {
+                    GetPlayerProfile = true,
+                    GetCharacterInventories = true,
+                    GetUserInventory = true
+                }
+            });
+
+            if (loginResult.Error != null)
+            {
+                return ErrorHandler.ThrowError<AzFErrorResult>(loginResult.Error);
+            }
+
+            // The EntityKey is used to make any kind of calls to the API and is what links every request and response to the user logged in.
+            var entityKey = loginResult.Result.EntityToken.Entity;
+            string displayName;
+            // a new created account
+            if (loginResult.Result.NewlyCreated || loginResult.Result.InfoResultPayload.PlayerProfile == null)
+            {
+                var generatedName = ProfileNameHelper.GenerateNickname();
+                var nameResult =
+                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"dev-t-{generatedName}");
+
+                if (nameResult.Error != null)
+                {
+                    return ErrorHandler.ThrowError(nameResult.Error);
+                }
+
+                displayName = nameResult.Result.DisplayName;
+            }
+            else
+            {
+                displayName = loginResult.Result.InfoResultPayload.PlayerProfile.DisplayName;
+            }
 
             var result = new AzFPostLoginResult()
             {
-                ProfileID = request.ProfileID,
+                ProfileID = request.ProfileId,
                 DisplayName = displayName,
             };
 

@@ -14,12 +14,12 @@ public class BaseFunctionModule
     #region Environment Settings
 
     public static string TitleId =>
-        Environment.GetEnvironmentVariable(Constants.PLAYFAB_TITLE_ID, 
-                                           EnvironmentVariableTarget.Process);
+        Environment.GetEnvironmentVariable(Constants.PLAYFAB_TITLE_ID,
+            EnvironmentVariableTarget.Process);
 
     public static string SecretKey =>
         Environment.GetEnvironmentVariable(Constants.PLAYFAB_DEV_SECRET_KEY,
-                                           EnvironmentVariableTarget.Process);
+            EnvironmentVariableTarget.Process);
 
     /// <summary>
     /// PlayFab settings based on Azure environment variables·
@@ -31,27 +31,39 @@ public class BaseFunctionModule
     };
 
     #endregion
-    
-    #region playfab apis
-   
+
+    #region Playfab Apis
+
     private static PlayFabServerInstanceAPI _fabServerApi;
 
     public static PlayFabServerInstanceAPI PFabServerApi =>
         _fabServerApi ??= new PlayFabServerInstanceAPI(FabSettingApi);
-    
-   
+
+
     private static PlayFabAdminInstanceAPI _fabAdminAPI;
 
     public static async Task<PlayFabAdminInstanceAPI> PFabAdminAPIAsync()
     {
-        if (_fabAdminAPI == null)
-        {
-            var auth = await GetServerAuthContextAsync();
-            _fabAdminAPI = new PlayFabAdminInstanceAPI(FabSettingApi, auth);
-        }
+        if (_fabAdminAPI != null) return _fabAdminAPI;
+        var auth = await GetServerAuthContextAsync();
+        _fabAdminAPI = new PlayFabAdminInstanceAPI(FabSettingApi, auth);
+
         return _fabAdminAPI;
     }
-    
+
+
+    private static PlayFabEconomyInstanceAPI _economyInstanceApi;
+
+    public static async Task<PlayFabEconomyInstanceAPI> PFabEconomyInstanceApi()
+    {
+        if (_economyInstanceApi != null) return _economyInstanceApi;
+        var auth = await GetServerAuthContextAsync();
+        _economyInstanceApi = new PlayFabEconomyInstanceAPI(FabSettingApi, auth);
+
+        return _economyInstanceApi;
+    }
+
+
     private static async Task<PlayFabAuthenticationContext> GetServerAuthContextAsync()
     {
         var entityTokenRequest = new GetEntityTokenRequest();
@@ -65,8 +77,7 @@ public class BaseFunctionModule
         };
         return authContext;
     }
-    
-    
+
     public static async Task<AzFExecuteResult<string>> GetRawInternalTitleDataAsync(string titleKey)
     {
         var request = new GetTitleDataRequest
@@ -87,6 +98,5 @@ public class BaseFunctionModule
         };
     }
 
-    
     #endregion
 }
