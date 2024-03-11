@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
+using Uholumin.Ghostmon.Economic;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -41,32 +42,43 @@ namespace Uholumin.Ghostmon
             {
                 PlayFabId = request.ProfileId
             });
+
             // if the account info is not null, get the display name
             if (accountInfo.Error == null)
             {
                 var titleInfo = accountInfo.Result.UserInfo.TitleInfo;
                 displayName = titleInfo.DisplayName;
             }
+
             // if display name is empty, set a random name
             if (displayName.IsNullOrEmpty())
             {
                 var randomNick = ProfileNameHelper.GenerateNickname();
                 var nameResult =
-                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"dev-t-{randomNick}");
+                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"device-{randomNick}");
                 if (nameResult.Error != null)
                 {
                     return ErrorHandler.ThrowError(nameResult.Error);
                 }
+
                 displayName = nameResult.Result.DisplayName;
             }
 
-            
-            
-            
+            // get currency of the user
+
+            var currencyResult = await EconomicHandler.GetCurrencyAsync(entityKey);
+
+            if (currencyResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(currencyResult.Error);
+            }
+
             var result = new AzFPostLoginResult()
             {
                 ProfileID = request.ProfileId,
                 DisplayName = displayName,
+                SpiritualPower = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_SPOWER].Amount,
+                GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount
             };
 
             return result;
