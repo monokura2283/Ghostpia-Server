@@ -34,6 +34,20 @@ public class BaseFunctionModule
 
     #region Playfab Apis
 
+    private static PlayFabDataInstanceAPI _fabDataApi;
+
+    public static async Task<PlayFabDataInstanceAPI> GetFabDataAPIAsync()
+    {
+        if (_fabDataApi == null)
+        {
+            var auth = await GetServerAuthContextAsync();
+            _fabDataApi = new PlayFabDataInstanceAPI(FabSettingApi, auth);
+        }
+
+        return _fabDataApi;
+    }
+
+
     private static PlayFabServerInstanceAPI _fabServerApi;
 
     public static PlayFabServerInstanceAPI PFabServerApi =>

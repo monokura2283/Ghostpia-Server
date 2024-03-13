@@ -14,6 +14,12 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzFInventoryOperationsResult.cs">
       <Link>Models\Result\AzFInventoryOperationsResult.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzFCharacterListResult.cs">
+      <Link>Models\Result\AzFCharacterListResult.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzfPetEntityResult.cs">
+      <Link>Models\Result\AzfPetEntityResult.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
