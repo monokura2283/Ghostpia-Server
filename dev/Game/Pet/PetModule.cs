@@ -16,8 +16,6 @@ namespace Uholumin.Ghostmon.Pet;
 
 public class PetModule : BaseFunctionModule
 {
-    private static readonly string ProfileEntityKey = "ProfileEntityKey";
-
     [FunctionName(AFunctions.GetAllUsersPets)]
     public static async Task<dynamic> PostLoginInitialize(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -29,77 +27,25 @@ public class PetModule : BaseFunctionModule
                 await req.ReadAsStringAsync());
         var request = context.Get<AzFuncRequest>();
 
-
         var entityProfile = context.CallerEntityProfile;
         var entityToken = context.TitleAuthenticationContext.EntityToken;
         var entityKey = entityProfile.Entity;
         var titleId = context.TitleAuthenticationContext.Id;
 
-        var api = await GetFabDataAPIAsync();
-        var getRequest = new GetObjectsRequest { Entity = new EntityKey { Id = entityKey.Id, Type = entityKey.Type } };
-        var objects = await api.GetObjectsAsync(getRequest);
+        // log.LogInformation($"objResult Data Object is null: {objResult.DataObject == null}");
+        // log.LogInformation($"objResult Data string is null: {objResult.EscapedDataObject}");
+        // log.LogInformation($"profileEntity Data string is null: {profileEntity == null}");
 
-        if (objects.Error != null)
+        var executeResult = await GetAllPetsFromUser(entityProfile.Entity, log);
+
+        if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(objects.Error);
+            return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
         }
 
-        var dataObjects = objects.Result.Objects;
-        ObjectResult objResult = null;
-        dataObjects.TryGetValue(ProfileEntityKey, out objResult);
-        log.LogInformation($"objResult is null: {objResult == null}");
-        if (objResult == null)
-        {
-            var apiResult = await api.SetObjectsAsync(
-                new SetObjectsRequest
-                {
-                    Entity = new EntityKey
-                    {
-                        Id = entityProfile.Entity.Id,
-                        Type = entityProfile.Entity.Type
-                    },
-                    Objects = new List<SetObject>
-                    {
-                        new SetObject
-                        {
-                            ObjectName = ProfileEntityKey,
-                            DataObject = new ProfileEntity()
-                            {
-                                Pets = new List<PetEntity>()
-                                {
-                                    new PetEntity
-                                    {
-                                        PetGameId = "1",
-                                        PetTableId = "PET10001",
-                                        CurrentStamina = 100,
-                                        Abilities = new List<string> { "1", "2" },
-                                        WalletAddress = "0x123",
-                                        MaxStamina = 100
-                                    },
-                                    new PetEntity()
-                                    {
-                                        PetGameId = "2",
-                                        PetTableId = "PET10002",
-                                        CurrentStamina = 100,
-                                        Abilities = new List<string> { "1", "2" },
-                                        WalletAddress = "0x123",
-                                        MaxStamina = 100
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-
-            objects = await api.GetObjectsAsync(getRequest);
-            objects.Result.Objects.TryGetValue(ProfileEntityKey, out objResult);
-        }
-
-        log.LogInformation($"objResult Data Object is null: {objResult.DataObject == null}");
-        log.LogInformation($"objResult Data string is null: {objResult.EscapedDataObject}");
-        var profileEntity = JsonConvert.DeserializeObject<ProfileEntity>(objResult.DataObject.ToString());
-        log.LogInformation($"profileEntity Data string is null: {profileEntity == null}");
-        var entityResults = profileEntity.Pets.ConvertAll(a => new AzfPetEntityResult()
+        var pets = executeResult.Result;
+        var entityResults = pets.ConvertAll(a => new AzFPetEntityResult()
         {
             PetGameId = a.PetGameId,
             PetTableId = a.PetTableId,
@@ -107,29 +53,29 @@ public class PetModule : BaseFunctionModule
             Abilities = a.Abilities
         }).ToList();
 
-        var result = new AzfAllUserPetsResult()
+        var result = new AzFAllUserPetsResult()
         {
+            ProfileID = request.ProfileId,
             Pets = entityResults
         };
         return result;
     }
 
+    public static async Task<AzFExecuteResult<List<PetEntity>>> GetAllPetsFromUser(
+        PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+    {
+        var executeResult = await ProfileModule.GetProfileEntity(entityKey);
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
 
-// public static async Task<PetEntity> GetPetsFromUser(string profileId)
-// {
-//     var entity = await Task.FromResult(new AzFExecuteResult<PetEntity>
-//     {
-//         Result = new PetEntity
-//         {
-//             PetGameId = "1",
-//             PetTableId = "PET10001",
-//             CurrentStamina = 100,
-//             Abilities = new List<string> { "1", "2" },
-//             WalletAddress = "0x123",
-//             MaxStamina = 100
-//         }
-//     });
-//
-//     return entity;
-// }
+        var profileEntity = executeResult.Result;
+
+        return new AzFExecuteResult<List<PetEntity>>()
+        {
+            Result = profileEntity.Pets
+        };
+    }
 }
