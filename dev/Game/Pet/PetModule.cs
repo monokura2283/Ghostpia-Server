@@ -17,7 +17,7 @@ namespace Uholumin.Ghostmon.Pet;
 public class PetModule : BaseFunctionModule
 {
     [FunctionName(AFunctions.GetAllUsersPets)]
-    public static async Task<dynamic> PostLoginInitialize(
+    public static async Task<dynamic> GetAllUsersPetsTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -55,7 +55,7 @@ public class PetModule : BaseFunctionModule
 
         var result = new AzFAllUserPetsResult()
         {
-            ProfileID = request.ProfileId,
+            ProfileId = request.ProfileId,
             Pets = entityResults
         };
         return result;

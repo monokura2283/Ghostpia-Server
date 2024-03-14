@@ -3,7 +3,7 @@ using dev.Entity;
 
 namespace Uholumin.Ghostmon;
 
-public class ProfileEntity
+public class PetEntityData
 {
     public List<PetEntity> Pets;
 }

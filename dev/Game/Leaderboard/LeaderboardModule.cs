@@ -1,0 +1,109 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Azure.WebJobs.Extensions.Http;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using PlayFab.ServerModels;
+using Uholumin.Ghostmon.Utils;
+using Uholumin.Models;
+
+namespace Uholumin.Ghostmon.Leaderboard;
+
+public class LeaderboardModule : BaseFunctionModule
+{
+    [FunctionName(AFunctions.GetLeaderboardMethod)]
+    public static async Task<dynamic> GetLeaderboardTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req, ILogger log)
+    {
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        var request = context.Get<AzFGetLeaderboardRequest>();
+        var getResult = await GetLeaderboardAsync(request);
+        if (getResult.Error != null)
+        {
+            return ErrorHandler.ThrowError(getResult.Error);
+        }
+
+        return getResult.Result;
+    }
+
+    /// <summary>
+    /// Get Leaderboard
+    /// </summary>
+    /// <param name="request"></param>
+    /// <returns></returns>
+    private static async Task<AzFExecuteResult<AzFGetLeaderboardResult>> GetLeaderboardAsync(
+        AzFGetLeaderboardRequest request)
+    {
+        var profileId = request.ProfileId;
+        var statisticName = request.StatisticName;
+        var maxPlayers = request.MaxCount;
+        var version = request.Version;
+        var options = request.Options;
+        var startPosition = request.StartPosition;
+
+        var leaderboardRequest = new GetLeaderboardRequest
+        {
+            StartPosition = startPosition,
+            StatisticName = statisticName,
+            MaxResultsCount = maxPlayers,
+            ProfileConstraints = new PlayerProfileViewConstraints()
+            {
+                ShowAvatarUrl = true,
+                ShowDisplayName = true,
+            }
+        };
+
+        // call fab server api - GetLeaderboardAsync
+        var leaderboardResult = await PFabServerApi.GetLeaderboardAsync(leaderboardRequest);
+        if (leaderboardResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzFExecuteResult<AzFGetLeaderboardRequest>>(leaderboardResult.Error);
+        }
+
+        var leaderboard = leaderboardResult.Result;
+        var profileEntries = leaderboard.Leaderboard ?? new List<PlayerLeaderboardEntry>();
+        var nextReset = leaderboard.NextReset;
+        var versionResult = leaderboard.Version;
+        //todo query the SPP points by profileIDs
+        var profileIDs = profileEntries.Select(x => x.PlayFabId).ToArray();
+
+        // response data
+        var profileLeaderboard = new List<ProfileLeaderboardEntry>();
+        for (int i = 0; i < profileEntries.Count; i++)
+        {
+            var fabEntry = profileEntries[i];
+            var entryId = fabEntry.PlayFabId;
+            //todo query datatable
+            var profileInfo = new ProfileEntity()
+            {
+                ProfileId = entryId, DisplayName = fabEntry.DisplayName,
+                OnlineStatus = new OnlineStatus()
+            };
+            var entryPosition = fabEntry.Position;
+            var entryValue = fabEntry.StatValue;
+            var playerLeaderboardEntry =
+                ProfileLeaderboardEntry.FromProfileEntity(profileInfo, entryPosition, entryValue);
+            profileLeaderboard.Add(playerLeaderboardEntry);
+        }
+
+        //todo set self leaderboard entry data
+
+
+        // return the result
+        var result = new AzFGetLeaderboardResult()
+        {
+            Leaderboard = profileLeaderboard,
+            NextReset = nextReset,
+            Version = versionResult
+        };
+
+        return new AzFExecuteResult<AzFGetLeaderboardResult>
+        {
+            Result = result
+        };
+    }
+}

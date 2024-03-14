@@ -26,6 +26,15 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Common\OnlineStatus.cs">
       <Link>Models\Common\OnlineStatus.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Request\ProfileOptions.cs">
+      <Link>Models\Request\ProfileOptions.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Common\ProfileOptions.cs">
+      <Link>Models\Common\ProfileOptions.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Request\AzFGetLeaderboardRequest.cs">
+      <Link>Models\Request\AzFGetLeaderboardRequest.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">

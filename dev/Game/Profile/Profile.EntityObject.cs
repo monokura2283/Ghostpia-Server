@@ -14,21 +14,21 @@ namespace Uholumin.Ghostmon;
 /// </summary>
 public partial class ProfileModule
 {
-    public static async Task<AzFExecuteResult<ProfileEntity>> GetProfileEntity(EntityKey entityKey)
+    public static async Task<AzFExecuteResult<PetEntityData>> GetProfileEntity(EntityKey entityKey)
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
         if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<ProfileEntity>(executeResult.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<PetEntityData>(executeResult.Error.NetworkErrorCode,
                 executeResult.Error.Message);
         }
 
         // process data
         var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<ProfileEntity>();
+        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<PetEntityData>();
         var json = objResult.DataObject.ToString();
-        var profileEntity = JsonConvert.DeserializeObject<ProfileEntity>(json);
-        return new AzFExecuteResult<ProfileEntity>
+        var profileEntity = JsonConvert.DeserializeObject<PetEntityData>(json);
+        return new AzFExecuteResult<PetEntityData>
         {
             Result = profileEntity
         };

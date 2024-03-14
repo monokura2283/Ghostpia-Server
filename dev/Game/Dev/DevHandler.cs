@@ -12,7 +12,7 @@ public class DevHandler
     public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey)
     {
-        var dataObject = new ProfileEntity()
+        var dataObject = new PetEntityData()
         {
             Pets = new List<PetEntity>()
             {

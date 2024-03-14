@@ -84,7 +84,7 @@ namespace Uholumin.Ghostmon
 
             var result = new AzFPostLoginResult()
             {
-                ProfileID = request.ProfileId,
+                ProfileId = request.ProfileId,
                 DisplayName = displayName,
                 SpiritualPower = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_SPOWER].Amount,
                 GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount
