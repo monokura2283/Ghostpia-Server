@@ -1,4 +1,4 @@
-﻿namespace dev.ServerModel;
+﻿namespace dev.Entity;
 
 public class TravelTeamModel
 {

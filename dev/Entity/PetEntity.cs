@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace dev.ServerModel;
+namespace dev.Entity;
 
 public class PetEntity
 {

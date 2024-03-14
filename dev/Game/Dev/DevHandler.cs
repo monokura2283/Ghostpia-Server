@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
-using dev.ServerModel;
+using dev.Entity;
 using PlayFab;
 using PlayFab.DataModels;
 using Uholumin.Models;

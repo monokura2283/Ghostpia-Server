@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using dev.ServerModel;
+using dev.Entity;
 
 namespace Uholumin.Ghostmon;
 

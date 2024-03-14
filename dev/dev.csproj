@@ -20,6 +20,12 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzfPetEntityResult.cs">
       <Link>Models\Result\AzfPetEntityResult.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\ProfileEntityModel.cs">
+      <Link>Models\Entity\ProfileEntityModel.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Common\OnlineStatus.cs">
+      <Link>Models\Common\OnlineStatus.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
