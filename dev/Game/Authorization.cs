@@ -64,7 +64,7 @@ namespace Uholumin.Ghostmon
 
                 displayName = nameResult.Result.DisplayName;
 
-                // grant the user PETS
+                //TODO grant the user PETS
                 var petResult = await DevHandler.FakeSetPetDataAsync(entityKey);
 
                 if (petResult.Error != null)
@@ -74,8 +74,7 @@ namespace Uholumin.Ghostmon
             }
 
             // get currency of the user
-
-            var currencyResult = await EconomicHandler.GetCurrencyAsync(entityKey);
+            var currencyResult = await CurrencyHandler.GetCurrencyAsync(entityKey);
 
             if (currencyResult.Error != null)
             {

@@ -28,17 +28,22 @@ public static class ErrorHandler
     /// <summary>
     ///  throw error from playfab error
     /// </summary>
-    /// <param name="error"></param>
-    /// <typeparam name="T"></typeparam>
+    /// <param name="pFabError"></param>
+    /// <typeparam name="TWrapResult"></typeparam>
     /// <returns></returns>
-    public static dynamic ThrowError<T>(PlayFabError error) where T : class
+    public static dynamic ThrowError<TWrapResult>(PlayFabError pFabError) where TWrapResult : class
     {
-        return new AzFExecuteResult<T>
+        return new AzFExecuteResult<TWrapResult>
         {
-            Error = GameNetworkError.FromPlayFab(error)
+            Error = GameNetworkError.FromPlayFab(pFabError)
         };
     }
 
+    /// <summary>
+    ///  throw error from game network error
+    /// </summary>
+    /// <param name="error"></param>
+    /// <returns></returns>
     public static AzFErrorResult ThrowError(GameNetworkError error)
     {
         return new AzFErrorResult

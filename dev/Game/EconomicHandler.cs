@@ -1,16 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.EconomyModels;
-using Uholumin.Ghostmon.Economic;
-using Uholumin.Ghostmon.Handlers;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -18,8 +14,10 @@ namespace Uholumin.Ghostmon;
 
 public class EconomicHandler : BaseFunctionModule
 {
-    [FunctionName(AFunctions.GrantItem)]
-    public static async Task<dynamic> GrantItem(
+    #region admin level
+
+    [FunctionName(AFunctions.OperateInventoryMethod)]
+    public static async Task<dynamic> OperateInventoryTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -29,99 +27,136 @@ public class EconomicHandler : BaseFunctionModule
                 await req.ReadAsStringAsync());
 
         var azfRequest = context.Get<AzFGrantItemsRequest>();
-
-        var amount = Math.Clamp(azfRequest.Amount, 0, 1000);
-
+        var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
         var entityProfile = context.CallerEntityProfile;
         var entityKey = entityProfile.Entity;
-        var request = new ExecuteInventoryOperationsRequest
-        {
-            Entity = new EntityKey { Id = entityKey.Id, Type = entityKey.Type },
-            Operations = new List<InventoryOperation>
-            {
-                new InventoryOperation
+
+
+        var operationResponse = await OperateInventoryItem(new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            GenerateInventoryOperation(OperationType.Add,
+                new InventoryItemReference()
                 {
-                    Add = new AddInventoryItemsOperation()
-                    {
-                        Item = new InventoryItemReference
-                            { AlternateId = new AlternateId { Type = "FriendlyId", Value = azfRequest.ItemId } },
-                        Amount = amount,
-                    }
-                },
-            }
-        };
+                    AlternateId = new AlternateId() { Type = "FriendlyId", Value = azfRequest.ItemId }
+                }, amount));
 
-        var api = await PFabEconomyInstanceApi();
-        var opResult = await api.ExecuteInventoryOperationsAsync(request);
 
-        if (opResult.Error != null)
+        if (operationResponse.Error != null)
         {
-            return ErrorHandler.ThrowError<AzFErrorResult>(opResult.Error);
+            return ErrorHandler.ThrowError<ExecuteInventoryOperationsResponse>(operationResponse.Error
+                .NetworkErrorCode);
         }
 
-        var result = new AzFInventoryOperationsResult()
+        var result = new AzFExecuteResult<ExecuteInventoryOperationsResponse>()
         {
-            ETag = opResult.Result.ETag,
-            IdempotencyId = opResult.Result.IdempotencyId,
-            TransactionIds = opResult.Result.TransactionIds
+            Result = operationResponse.Result
         };
 
         return result;
     }
 
+    #endregion
 
-    public static async Task<AzFExecuteResult<Dictionary<string, CurrencyPack>>> GetCurrencyAsync(
-        PlayFab.ProfilesModels.EntityKey entityKey)
+
+    #region economic inventory
+
+    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetInventoryItem(EntityKey entityKey)
     {
-        // initialize the result
-        var result = new Dictionary<string, CurrencyPack>();
-        result[InventoryConstants.CURRENCY_TYPE_GOLD] = new CurrencyPack()
-        {
-            CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_GOLD),
-            Amount = 0
-        };
-        result[InventoryConstants.CURRENCY_TYPE_SPOWER] = new CurrencyPack()
-        {
-            CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_SPOWER),
-            Amount = 0
-        };
-
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new EntityKey { Id = entityKey.Id, Type = entityKey.Type }
+            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type }
         };
 
         var api = await PFabEconomyInstanceApi();
         var inventoryItemsResponse = await api.GetInventoryItemsAsync(request);
         if (inventoryItemsResponse.Error != null)
         {
-            return ErrorHandler.ThrowError<Dictionary<string, CurrencyPack>>(inventoryItemsResponse.Error);
+            return ErrorHandler.ThrowError<AzFInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
 
-        foreach (var item in inventoryItemsResponse.Result.Items)
+        return new AzFExecuteResult<GetInventoryItemsResponse>()
         {
-            switch (item.Id)
-            {
-                case InventoryConstants.CURRENCY_TYPE_GOLD:
-                    result[InventoryConstants.CURRENCY_TYPE_GOLD] = new CurrencyPack()
-                    {
-                        CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_GOLD),
-                        Amount = item.Amount ?? 0
-                    };
-                    break;
-                case InventoryConstants.CURRENCY_TYPE_SPOWER:
-                    result[InventoryConstants.CURRENCY_TYPE_SPOWER] = new CurrencyPack()
-                    {
-                        CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_SPOWER),
-                        Amount = item.Amount ?? 0
-                    };
-                    break;
-            }
-        }
-
-        return new AzFExecuteResult<Dictionary<string, CurrencyPack>>()
-        {
-            Result = result
+            Result = inventoryItemsResponse.Result
         };
     }
+
+
+    /// <summary>
+    ///  operate inventory item
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <param name="operation"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItem(
+        EntityKey entityKey, InventoryOperation operation)
+    {
+        var request = new ExecuteInventoryOperationsRequest()
+        {
+            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            Operations = new List<InventoryOperation> { operation }
+        };
+
+        var api = await PFabEconomyInstanceApi();
+        var inventoryOperationResponse = await api.ExecuteInventoryOperationsAsync(request);
+        if (inventoryOperationResponse.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzFInventoryOperationsResult>(inventoryOperationResponse.Error);
+        }
+
+        return new AzFExecuteResult<ExecuteInventoryOperationsResponse>()
+        {
+            Result = inventoryOperationResponse.Result
+        };
+    }
+
+    #endregion
+
+    #region inventory operations
+
+    public enum OperationType
+    {
+        Add,
+        Subtract,
+        Purchase,
+        Transfer,
+        Update,
+        // Add more operation types as needed
+    }
+
+    public static InventoryOperation GenerateInventoryOperation(OperationType operationType,
+        InventoryItemReference itemReference, int amount = 0)
+    {
+        var inventoryOperation = new InventoryOperation();
+
+        switch (operationType)
+        {
+            case OperationType.Add:
+                inventoryOperation.Add = new AddInventoryItemsOperation()
+                {
+                    Item = itemReference,
+                    Amount = amount
+                };
+                break;
+            case OperationType.Subtract:
+                inventoryOperation.Subtract = new SubtractInventoryItemsOperation()
+                {
+                    Item = itemReference,
+                    Amount = amount
+                };
+                break;
+            case OperationType.Purchase:
+                inventoryOperation.Purchase = new PurchaseInventoryItemsOperation()
+                {
+                    Item = itemReference,
+                    Amount = amount
+                };
+                break;
+            case OperationType.Transfer:
+            case OperationType.Update:
+                return null;
+        }
+
+        return inventoryOperation;
+    }
+
+    #endregion
 }

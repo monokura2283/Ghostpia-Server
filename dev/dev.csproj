@@ -35,6 +35,21 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Request\AzFGetLeaderboardRequest.cs">
       <Link>Models\Request\AzFGetLeaderboardRequest.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzfEmptyResult.cs">
+      <Link>Models\Result\AzfEmptyResult.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Result\AzfUpdateStatisticResult.cs">
+      <Link>Models\Result\AzfUpdateStatisticResult.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Common\ProfileStatisticType.cs">
+      <Link>Models\Common\ProfileStatisticType.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Request\AzfUpdateStatisticRequest.cs">
+      <Link>Models\Request\AzfUpdateStatisticRequest.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\PhotoEntity.cs">
+      <Link>Models\Entity\PhotoEntity.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
