@@ -50,6 +50,15 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\PhotoEntity.cs">
       <Link>Models\Entity\PhotoEntity.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\TeamTravelStatus.cs">
+      <Link>Models\Entity\TeamStatus.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Enums\TeamTravelStatus.cs">
+      <Link>Models\Entity\Enums\TeamTravelStatus.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Travel\TravelTeamEntity.cs">
+      <Link>Models\Entity\Travel\TravelTeamEntity.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">

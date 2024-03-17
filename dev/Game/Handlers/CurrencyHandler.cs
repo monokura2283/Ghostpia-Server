@@ -78,7 +78,7 @@ namespace Uholumin.Ghostmon
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
                     new InventoryItemReference()
                         { Id = InventoryConstants.GetCurrencyItemId(currencyType) }, amount));
-            return await StatisticModule.UpdateProfileStatisticValueAsync(profileId,
+            return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 ProfileConstants.GetStatisticName(currencyType),
                 amount);
         }
@@ -93,7 +93,7 @@ namespace Uholumin.Ghostmon
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
                     new InventoryItemReference()
                         { Id = InventoryConstants.GetCurrencyItemId(currencyType) }, amount));
-            return await StatisticModule.UpdateProfileStatisticValueAsync(profileId,
+            return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 ProfileConstants.GetStatisticName(currencyType),
                 -amount);
         }
@@ -112,7 +112,7 @@ namespace Uholumin.Ghostmon
         {
             if (currencyType == ECurrencyType.SpiritualPower)
             {
-                return await StatisticModule.UpdateProfileStatisticValueAsync(profileId,
+                return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                     ProfileConstants.GetStatisticName(currencyType),
                     amount);
             }
