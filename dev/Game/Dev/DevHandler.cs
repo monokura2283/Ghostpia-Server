@@ -33,8 +33,7 @@ public class DevHandler
             }
         };
 
-        var executeRes = await Profile.SetEntityObjectData(entityKey,
-            ProfileConstants.EntityDataType.PetEntityDataKey,
+        var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
             dataObject);
         return executeRes;
     }

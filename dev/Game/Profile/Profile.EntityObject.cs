@@ -23,7 +23,7 @@ public partial class Profile
     /// <typeparam name="TEntityData"></typeparam>
     /// <returns></returns>
     public static async Task<AzFExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
-        ProfileConstants.EntityDataType eDataType)
+        EntityDataType eDataType)
         where TEntityData : SeverEntityData
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(eDataType));
@@ -100,7 +100,7 @@ public partial class Profile
 
     public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
         EntityKey entityKey,
-        ProfileConstants.EntityDataType entityDataType, object data)
+        EntityDataType entityDataType, object data)
     {
         return await SetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(entityDataType), data);
     }

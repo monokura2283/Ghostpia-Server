@@ -25,8 +25,9 @@ namespace Uholumin.Ghostmon.House
                     await req.ReadAsStringAsync());
             var request = context.Get<AzfuncRequest>();
             var entityProfile = context.CallerEntityProfile;
-            var profileEntityData = await Profile.GetProfileEntityData<ProfileServerEntityData>(entityProfile.Entity,
-                ProfileConstants.EntityDataType.ProfileEntityDataKey);
+            var profileEntityData =
+                await Profile.GetProfileEntityData<ProfileServerEntityData>(entityProfile.Entity,
+                    EntityDataType.ProfileEntityDataKey);
             if (profileEntityData.Error != null)
             {
                 return ErrorHandler.ThrowError<AzfAllUserPetsResult>(profileEntityData.Error.NetworkErrorCode,
@@ -44,6 +45,46 @@ namespace Uholumin.Ghostmon.House
                     Floors = houseData?.Floors
                 }
             };
+
+            return result;
+        }
+
+
+        [FunctionName(AFunctions.UpdateHouseDataMethod)]
+        public static async Task<dynamic> UpdateHouseDataTrigger(
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+            HttpRequest req,
+            ILogger log)
+        {
+            var context =
+                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                    await req.ReadAsStringAsync());
+            var request = context.Get<AzfUpdateHouseDataRequest>();
+            var newHouseData = request.NewHouseEntity;
+            var entityProfile = context.CallerEntityProfile;
+
+            var profileEntityData =
+                await Profile.GetProfileEntityData<ProfileServerEntityData>(entityProfile.Entity,
+                    EntityDataType.ProfileEntityDataKey);
+
+            if (profileEntityData.Error != null)
+            {
+                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(profileEntityData.Error.NetworkErrorCode,
+                    profileEntityData.Error.Message);
+            }
+
+            profileEntityData.Result.House = new HouseServerEntity()
+            {
+                Floors = newHouseData.Floors
+            };
+            var result = await Profile.SetEntityObjectData(entityProfile.Entity,
+                EntityDataType.ProfileEntityDataKey, profileEntityData);
+
+            if (result.Error != null)
+            {
+                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(result.Error.NetworkErrorCode,
+                    result.Error.Message);
+            }
 
             return result;
         }

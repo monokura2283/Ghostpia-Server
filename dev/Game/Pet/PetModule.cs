@@ -62,8 +62,7 @@ public class PetModule : BaseFunctionModule
         PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         var executeResult =
-            await Profile.GetProfileEntityData<PetEntityData>(entityKey,
-                ProfileConstants.EntityDataType.PetEntityDataKey);
+            await Profile.GetProfileEntityData<PetEntityData>(entityKey, EntityDataType.PetEntityDataKey);
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,

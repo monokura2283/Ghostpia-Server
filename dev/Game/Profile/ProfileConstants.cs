@@ -15,12 +15,7 @@ public class ProfileConstants
 
     public const string DailyLoginRewardStatisticName = "ST_DailyLoginReward";
 
-    public enum EntityDataType
-    {
-        PetEntityDataKey,
-        ProfileEntityDataKey
-    }
-
+   
 
     public static string GetStatisticName(CurrencyHandler.ECurrencyType currencyType)
     {
