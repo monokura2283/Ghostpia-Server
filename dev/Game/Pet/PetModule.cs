@@ -25,7 +25,7 @@ public class PetModule : BaseFunctionModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzFuncRequest>();
+        var request = context.Get<AzfuncRequest>();
 
         var entityProfile = context.CallerEntityProfile;
         var entityToken = context.TitleAuthenticationContext.EntityToken;
@@ -45,7 +45,7 @@ public class PetModule : BaseFunctionModule
         }
 
         var pets = executeResult.Result;
-        var entityResults = pets.ConvertAll(a => new AzFPetEntityResult()
+        var entityResults = pets.ConvertAll(a => new AzfPetEntityResult()
         {
             PetGameId = a.PetGameId,
             PetTableId = a.PetTableId,
@@ -64,7 +64,7 @@ public class PetModule : BaseFunctionModule
     public static async Task<AzFExecuteResult<List<PetEntity>>> GetAllPetsFromUser(
         PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
-        var executeResult = await ProfileModule.GetProfileEntity(entityKey);
+        var executeResult = await Profile.GetProfileEntity(entityKey);
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,

@@ -28,7 +28,7 @@ namespace Uholumin.Ghostmon
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
-            var request = context.Get<AzFPostLoginRequest>();
+            var request = context.Get<AzfPostLoginRequest>();
             var displayName = string.Empty;
 
 
@@ -56,7 +56,7 @@ namespace Uholumin.Ghostmon
             {
                 var randomNick = ProfileNameHelper.GenerateNickname();
                 var nameResult =
-                    await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"device-{randomNick}");
+                    await Profile.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"device-{randomNick}");
                 if (nameResult.Error != null)
                 {
                     return ErrorHandler.ThrowError(nameResult.Error);
@@ -81,7 +81,7 @@ namespace Uholumin.Ghostmon
                 return ErrorHandler.ThrowError(currencyResult.Error);
             }
 
-            var result = new AzFPostLoginResult()
+            var result = new AzfPostLoginResult()
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,

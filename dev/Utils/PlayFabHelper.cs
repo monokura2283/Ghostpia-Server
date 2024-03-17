@@ -9,7 +9,7 @@ namespace Uholumin.Ghostmon;
 public static class PlayFabHelper
 {
     public static TAzFuncRequest Get<TAzFuncRequest>(this FunctionExecutionContext<dynamic> context)
-        where TAzFuncRequest : AzFuncRequest
+        where TAzFuncRequest : AzfuncRequest
     {
         var args = context.FunctionArgument;
         var rawData = args == null ? JsonConvert.SerializeObject(new object { }) : JsonConvert.SerializeObject(args);

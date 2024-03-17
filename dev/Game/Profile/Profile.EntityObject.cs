@@ -12,7 +12,7 @@ namespace Uholumin.Ghostmon;
 /// <summary>
 ///  Profile Module for Entity Object
 /// </summary>
-public partial class ProfileModule
+public partial class Profile
 {
     public static async Task<AzFExecuteResult<PetEntityData>> GetProfileEntity(EntityKey entityKey)
     {

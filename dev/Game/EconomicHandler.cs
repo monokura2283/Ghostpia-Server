@@ -26,7 +26,7 @@ public class EconomicHandler : BaseFunctionModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
-        var azfRequest = context.Get<AzFGrantItemsRequest>();
+        var azfRequest = context.Get<AzfGrantItemsRequest>();
         var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
         var entityProfile = context.CallerEntityProfile;
         var entityKey = entityProfile.Entity;
@@ -70,7 +70,7 @@ public class EconomicHandler : BaseFunctionModule
         var inventoryItemsResponse = await api.GetInventoryItemsAsync(request);
         if (inventoryItemsResponse.Error != null)
         {
-            return ErrorHandler.ThrowError<AzFInventoryOperationsResult>(inventoryItemsResponse.Error);
+            return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
 
         return new AzFExecuteResult<GetInventoryItemsResponse>()
@@ -99,7 +99,7 @@ public class EconomicHandler : BaseFunctionModule
         var inventoryOperationResponse = await api.ExecuteInventoryOperationsAsync(request);
         if (inventoryOperationResponse.Error != null)
         {
-            return ErrorHandler.ThrowError<AzFInventoryOperationsResult>(inventoryOperationResponse.Error);
+            return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryOperationResponse.Error);
         }
 
         return new AzFExecuteResult<ExecuteInventoryOperationsResponse>()

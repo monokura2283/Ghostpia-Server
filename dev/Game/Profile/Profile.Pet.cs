@@ -15,7 +15,7 @@ using ListUsersCharactersRequest = PlayFab.ServerModels.ListUsersCharactersReque
 
 namespace Uholumin.Ghostmon;
 
-public partial class ProfileModule
+public partial class Profile
 {
     [FunctionName(AFunctions.GetCharacterList)]
     public static async Task<dynamic> Run(
@@ -26,7 +26,7 @@ public partial class ProfileModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzFuncRequest>();
+        var request = context.Get<AzfuncRequest>();
 
 
         // Call PlayFab API to get the list of characters for the player
@@ -36,14 +36,14 @@ public partial class ProfileModule
         if (result.Error != null)
         {
             // If there's an error, return the error message
-            return ErrorHandler.ThrowError<AzFCharacterListResult>(result.Error);
+            return ErrorHandler.ThrowError<AzfCharacterListResult>(result.Error);
         }
         else
         {
             log.LogInformation(
                 $"GetCharacterList: {result.Result.Characters.Count} characters found for {request.ProfileId}");
 
-            var response = new AzFCharacterListResult()
+            var response = new AzfCharacterListResult()
             {
                 Characters = result.Result.Characters.ToModels<PlayFab.ServerModels.CharacterResult, CharacterResult>()
             };

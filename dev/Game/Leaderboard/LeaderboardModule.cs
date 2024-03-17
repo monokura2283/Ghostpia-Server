@@ -20,7 +20,7 @@ public class LeaderboardModule : BaseFunctionModule
         HttpRequest req, ILogger log)
     {
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-        var request = context.Get<AzFGetLeaderboardRequest>();
+        var request = context.Get<AzfGetLeaderboardRequest>();
         var getResult = await GetLeaderboardAsync(request);
         if (getResult.Error != null)
         {
@@ -35,8 +35,8 @@ public class LeaderboardModule : BaseFunctionModule
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    private static async Task<AzFExecuteResult<AzFGetLeaderboardResult>> GetLeaderboardAsync(
-        AzFGetLeaderboardRequest request)
+    private static async Task<AzFExecuteResult<AzfGetLeaderboardResult>> GetLeaderboardAsync(
+        AzfGetLeaderboardRequest request)
     {
         var profileId = request.ProfileId;
         var statisticName = request.StatisticName;
@@ -61,7 +61,7 @@ public class LeaderboardModule : BaseFunctionModule
         var leaderboardResult = await PFabServerApi.GetLeaderboardAsync(leaderboardRequest);
         if (leaderboardResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzFExecuteResult<AzFGetLeaderboardRequest>>(leaderboardResult.Error);
+            return ErrorHandler.ThrowError<AzFExecuteResult<AzfGetLeaderboardRequest>>(leaderboardResult.Error);
         }
 
         var leaderboard = leaderboardResult.Result;
@@ -94,14 +94,14 @@ public class LeaderboardModule : BaseFunctionModule
 
 
         // return the result
-        var result = new AzFGetLeaderboardResult()
+        var result = new AzfGetLeaderboardResult()
         {
             Leaderboard = profileLeaderboard,
             NextReset = nextReset,
             Version = versionResult
         };
 
-        return new AzFExecuteResult<AzFGetLeaderboardResult>
+        return new AzFExecuteResult<AzfGetLeaderboardResult>
         {
             Result = result
         };

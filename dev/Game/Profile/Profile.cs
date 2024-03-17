@@ -1,6 +1,5 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
-using PlayFab;
 using PlayFab.AdminModels;
 using Uholumin.Models;
 using GetUserDataRequest = PlayFab.ServerModels.GetUserDataRequest;
@@ -8,7 +7,7 @@ using GetUserDataResult = PlayFab.ServerModels.GetUserDataResult;
 
 namespace Uholumin.Ghostmon;
 
-public partial class ProfileModule : BaseFunctionModule
+public partial class Profile : BaseFunctionModule
 {
     public static async Task<AzFExecuteResult<GetUserDataResult>> GetProfileDataAsync(string profileId, string[] keys)
     {
@@ -28,7 +27,6 @@ public partial class ProfileModule : BaseFunctionModule
             Result = getResult.Result
         };
     }
-
 
     public static async Task<AzFExecuteResult<UpdateUserTitleDisplayNameResult>> UpdateUserTitleDisplayNameAsync(
         string profileId, string displayName)
