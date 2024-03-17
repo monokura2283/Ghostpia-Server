@@ -38,7 +38,7 @@ public class PetModule : BaseFunctionModule
 
         if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error.NetworkErrorCode,
                 executeResult.Error.Message);
         }
 
@@ -50,7 +50,7 @@ public class PetModule : BaseFunctionModule
             Abilities = a.Abilities
         }).ToList();
 
-        var result = new AzFAllUserPetsResult()
+        var result = new AzfAllUserPetsResult()
         {
             ProfileId = request.ProfileId,
             Pets = entityResults
