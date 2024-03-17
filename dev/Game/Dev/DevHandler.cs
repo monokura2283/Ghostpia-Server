@@ -14,25 +14,21 @@ public class DevHandler
     {
         var dataObject = new PetEntityData()
         {
-            Pets = new List<PetEntity>()
+            Pets = new List<PetServerEntity>()
             {
                 new()
                 {
                     PetGameId = "1",
                     PetTableId = "PET10001",
-                    CurrentStamina = 100,
                     Abilities = new List<string> { "1", "2" },
                     WalletAddress = "0x123",
-                    MaxStamina = 100
                 },
                 new()
                 {
                     PetGameId = "2",
                     PetTableId = "PET10002",
-                    CurrentStamina = 100,
                     Abilities = new List<string> { "1", "2" },
                     WalletAddress = "0x123",
-                    MaxStamina = 100
                 }
             }
         };

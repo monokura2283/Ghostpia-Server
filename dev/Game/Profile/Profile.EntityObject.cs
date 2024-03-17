@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using dev.Entity;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
@@ -14,7 +15,38 @@ namespace Uholumin.Ghostmon;
 /// </summary>
 public partial class Profile
 {
-    public static async Task<AzFExecuteResult<PetEntityData>> GetProfileEntity(EntityKey entityKey)
+    /// <summary>
+    ///  Get Profile Entity Data by EntityKey
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <param name="eDataType"></param>
+    /// <typeparam name="TEntityData"></typeparam>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
+        ProfileConstants.EntityDataType eDataType)
+        where TEntityData : SeverEntityData
+    {
+        var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(eDataType));
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<TEntityData>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
+
+        // process data
+        var objResult = executeResult.Result;
+        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<TEntityData>();
+        var json = objResult.DataObject.ToString();
+        var severEntityData = JsonConvert.DeserializeObject<TEntityData>(json);
+        return new AzFExecuteResult<TEntityData>
+        {
+            Result = severEntityData
+        };
+    }
+
+
+    public static async Task<AzFExecuteResult<PetEntityData>> GetPetEntity(EntityKey entityKey)
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
         if (executeResult.Error != null)
@@ -34,7 +66,8 @@ public partial class Profile
         };
     }
 
-    public static async Task<AzFExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
+
+    private static async Task<AzFExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
         string objectDataKey)
     {
         var api = await GetFabDataAPIAsync();
@@ -69,13 +102,7 @@ public partial class Profile
         EntityKey entityKey,
         ProfileConstants.EntityDataType entityDataType, object data)
     {
-        switch (entityDataType)
-        {
-            case ProfileConstants.EntityDataType.PetEntityDataKey:
-                return await SetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey, data);
-        }
-
-        return new AzFExecuteResult<PlayFabResult<SetObjectsResponse>>();
+        return await SetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(entityDataType), data);
     }
 
 

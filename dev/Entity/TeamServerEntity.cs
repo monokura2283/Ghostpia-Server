@@ -4,7 +4,7 @@ using Uholumin.Models;
 
 namespace dev.Entity;
 
-public class TeamServerEntity
+public class TeamServerEntity 
 {
     public string TeamId { get; set; }
     public int TeamActionPoint { get; set; } = 0;

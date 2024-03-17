@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 
 namespace Uholumin.Ghostmon;
 
@@ -7,6 +6,7 @@ public class ProfileConstants
 {
     // Profile Entity Data
     public const string PetEntityDataKey = "PetEntityData";
+    public const string ProfileEntityDataKey = "ProfileEntityData";
 
     // Profile Statistic Names
     public const string GoldStatisticName = "ST_GoldCoin";
@@ -17,7 +17,8 @@ public class ProfileConstants
 
     public enum EntityDataType
     {
-        PetEntityDataKey
+        PetEntityDataKey,
+        ProfileEntityDataKey
     }
 
 
@@ -34,5 +35,15 @@ public class ProfileConstants
             default:
                 throw new ArgumentOutOfRangeException(nameof(currencyType), currencyType, null);
         }
+    }
+
+    public static string GetEntityDataKey(EntityDataType entityDataType)
+    {
+        return entityDataType switch
+        {
+            EntityDataType.PetEntityDataKey => PetEntityDataKey,
+            EntityDataType.ProfileEntityDataKey => ProfileEntityDataKey,
+            _ => throw new ArgumentOutOfRangeException(nameof(entityDataType), entityDataType, null)
+        };
     }
 }

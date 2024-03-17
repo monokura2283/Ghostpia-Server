@@ -1,13 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using PlayFab;
 using PlayFab.DataModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -49,7 +47,6 @@ public class PetModule : BaseFunctionModule
         {
             PetGameId = a.PetGameId,
             PetTableId = a.PetTableId,
-            CurrentStamina = a.CurrentStamina,
             Abilities = a.Abilities
         }).ToList();
 
@@ -61,10 +58,12 @@ public class PetModule : BaseFunctionModule
         return result;
     }
 
-    public static async Task<AzFExecuteResult<List<PetEntity>>> GetAllPetsFromUser(
+    public static async Task<AzFExecuteResult<List<PetServerEntity>>> GetAllPetsFromUser(
         PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
-        var executeResult = await Profile.GetProfileEntity(entityKey);
+        var executeResult =
+            await Profile.GetProfileEntityData<PetEntityData>(entityKey,
+                ProfileConstants.EntityDataType.PetEntityDataKey);
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
@@ -73,7 +72,7 @@ public class PetModule : BaseFunctionModule
 
         var profileEntity = executeResult.Result;
 
-        return new AzFExecuteResult<List<PetEntity>>()
+        return new AzFExecuteResult<List<PetServerEntity>>()
         {
             Result = profileEntity.Pets
         };
