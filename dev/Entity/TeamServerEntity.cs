@@ -4,13 +4,12 @@ using Uholumin.Models;
 
 namespace dev.Entity;
 
-public class TeamServerEntity 
+public class TeamServerEntity
 {
-    public string TeamId { get; set; }
     public int TeamActionPoint { get; set; } = 0;
     public ETeamTravelStatus ETeamTravelStatus { get; set; } = ETeamTravelStatus.None;
     public List<TeamPlayerServerEntity> TeamPlayers { get; set; }
-    public DateTime LastBeginTravelTime { get; set; }
+    public DateTime LastBeginTravelTime { get; set; } = DateTime.MinValue;
 }
 
 public class TeamPlayerServerEntity
