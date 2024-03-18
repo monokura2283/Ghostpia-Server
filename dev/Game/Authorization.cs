@@ -10,7 +10,9 @@ using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Dev;
 using Uholumin.Ghostmon.Economic;
+using Uholumin.Ghostmon.House;
 using Uholumin.Ghostmon.Pet;
+using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -86,7 +88,31 @@ namespace Uholumin.Ghostmon
             }
 
             #endregion
-          
+
+            #region house
+
+            // house data
+            var houseResult = await HouseModule.GetHouseClientDataAsync(entityProfile.Entity);
+
+            if (houseResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(houseResult.Error);
+            }
+
+            #endregion
+
+
+            #region team
+
+            // team data
+            var teamResult = await TravelTeamModule.GetTeamClientDataAsync(entityProfile.Entity);
+
+            if (teamResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(teamResult.Error);
+            }
+
+            #endregion
 
             var result = new AzfPostLoginResult()
             {
@@ -94,7 +120,9 @@ namespace Uholumin.Ghostmon
                 DisplayName = displayName,
                 SpiritualPower = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_SPOWER].Amount,
                 GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount,
-                Pets = petResult.Result
+                Pets = petResult.Result,
+                HouseData = houseResult.Result,
+                TravelTeamEntity = teamResult.Result
             };
 
             return result;

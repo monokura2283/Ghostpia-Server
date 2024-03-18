@@ -15,7 +15,7 @@ public class TravelTeamModule : BaseFunctionModule
     #region trigger
 
     [FunctionName(AFunctions.GetTravelTeamDataMethod)]
-    public static async Task<dynamic> GetHouseDataTrigger(
+    public static async Task<dynamic> GetTeamDataTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -25,27 +25,25 @@ public class TravelTeamModule : BaseFunctionModule
                 await req.ReadAsStringAsync());
         var request = context.Get<AzfuncRequest>();
         var entityProfile = context.CallerEntityProfile;
-        var profileEntityData =
-            await Profile.GetProfileEntityData<ProfileServerEntityData>(entityProfile.Entity,
-                EntityDataType.ProfileEntityDataKey);
-        if (profileEntityData.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(profileEntityData.Error.NetworkErrorCode,
-                profileEntityData.Error.Message);
-        }
 
-        var travelTeam = profileEntityData.Result.Team;
+        var executeResult = await GetTeamClientDataAsync(entityProfile.Entity);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
 
         var result = new AzfGetTravelTeamResult()
         {
             ProfileId = request.ProfileId,
-            TravelTeam = travelTeam
+            TravelTeam = executeResult.Result
         };
 
         return result;
     }
 
-
+    [FunctionName(AFunctions.UpdateTravelTeamDataMethod)]
     public static async Task<dynamic> UpdateTravelDataTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
@@ -54,8 +52,7 @@ public class TravelTeamModule : BaseFunctionModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfUpdateHouseDataRequest>();
-        var newHouseData = request.NewHouseEntity;
+        var request = context.Get<AzfUpdateTeamDataRequest>();
         var entityProfile = context.CallerEntityProfile;
 
         var profileEntityData =
@@ -64,20 +61,20 @@ public class TravelTeamModule : BaseFunctionModule
 
         if (profileEntityData.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfGetHouseDataResult>(profileEntityData.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<AzfUpdateTeamDataRequest>(profileEntityData.Error.NetworkErrorCode,
                 profileEntityData.Error.Message);
         }
 
-        profileEntityData.Result.House = new HouseServerEntity()
-        {
-            Floors = newHouseData.Floors
-        };
+        profileEntityData.Result ??= new ProfileServerEntityData();
+        // create team new data
+        profileEntityData.Result.Team = request.TeamEntityObject;
+        
         var result = await Profile.SetEntityObjectData(entityProfile.Entity,
-            EntityDataType.ProfileEntityDataKey, profileEntityData);
+            EntityDataType.ProfileEntityDataKey, profileEntityData.Result);
 
         if (result.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfGetHouseDataResult>(result.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<AzfUpdateTeamDataRequest>(result.Error.NetworkErrorCode,
                 result.Error.Message);
         }
 
@@ -85,4 +82,24 @@ public class TravelTeamModule : BaseFunctionModule
     }
 
     #endregion
+
+    public static async Task<AzFExecuteResult<TravelTeamEntity>> GetTeamClientDataAsync(
+        PlayFab.ProfilesModels.EntityKey entityKey)
+    {
+        var profileEntityData =
+            await Profile.GetProfileEntityData<ProfileServerEntityData>(entityKey,
+                EntityDataType.ProfileEntityDataKey);
+        if (profileEntityData.Error != null)
+        {
+            return ErrorHandler.ThrowError<HouseEntity>(profileEntityData.Error.NetworkErrorCode,
+                profileEntityData.Error.Message);
+        }
+
+        var teamData = profileEntityData.Result?.Team ?? new TravelTeamEntity();
+
+        return new AzFExecuteResult<TravelTeamEntity>()
+        {
+            Result = teamData
+        };
+    }
 }

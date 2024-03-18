@@ -25,25 +25,19 @@ namespace Uholumin.Ghostmon.House
                     await req.ReadAsStringAsync());
             var request = context.Get<AzfuncRequest>();
             var entityProfile = context.CallerEntityProfile;
-            var profileEntityData =
-                await Profile.GetProfileEntityData<ProfileServerEntityData>(entityProfile.Entity,
-                    EntityDataType.ProfileEntityDataKey);
-            if (profileEntityData.Error != null)
+
+            var executeResult = await GetHouseClientDataAsync(entityProfile.Entity);
+
+            if (executeResult.Error != null)
             {
-                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(profileEntityData.Error.NetworkErrorCode,
-                    profileEntityData.Error.Message);
+                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(executeResult.Error.NetworkErrorCode,
+                    executeResult.Error.Message);
             }
-
-            var houseData = profileEntityData.Result.House;
-
 
             var result = new AzfGetHouseDataResult()
             {
                 ProfileId = request.ProfileId,
-                House = new HouseEntity()
-                {
-                    Floors = houseData?.Floors
-                }
+                House = executeResult.Result
             };
 
             return result;
@@ -73,12 +67,15 @@ namespace Uholumin.Ghostmon.House
                     profileEntityData.Error.Message);
             }
 
+
+            profileEntityData.Result ??= new ProfileServerEntityData();
+
             profileEntityData.Result.House = new HouseServerEntity()
             {
                 Floors = newHouseData.Floors
             };
             var result = await Profile.SetEntityObjectData(entityProfile.Entity,
-                EntityDataType.ProfileEntityDataKey, profileEntityData);
+                EntityDataType.ProfileEntityDataKey, profileEntityData.Result);
 
             if (result.Error != null)
             {
@@ -90,5 +87,39 @@ namespace Uholumin.Ghostmon.House
         }
 
         #endregion
+
+
+        /// <summary>
+        ///   Get House Data - client entity object
+        /// </summary>
+        /// <param name="entityKey"></param>
+        /// <returns></returns>
+        public static async Task<AzFExecuteResult<HouseEntity>> GetHouseClientDataAsync(
+            PlayFab.ProfilesModels.EntityKey entityKey)
+        {
+            var profileEntityData =
+                await Profile.GetProfileEntityData<ProfileServerEntityData>(entityKey,
+                    EntityDataType.ProfileEntityDataKey);
+            if (profileEntityData.Error != null)
+            {
+                return ErrorHandler.ThrowError<HouseEntity>(profileEntityData.Error.NetworkErrorCode,
+                    profileEntityData.Error.Message);
+            }
+
+            HouseEntity houseEntityObject = null;
+            var houseData = profileEntityData.Result?.House;
+            if (houseData is { Floors: not null })
+            {
+                houseEntityObject = new HouseEntity()
+                {
+                    Floors = houseData.Floors
+                };
+            }
+
+            return new AzFExecuteResult<HouseEntity>()
+            {
+                Result = houseEntityObject
+            };
+        }
     }
 }

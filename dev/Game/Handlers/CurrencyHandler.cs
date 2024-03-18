@@ -94,8 +94,7 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference()
                         { Id = InventoryConstants.GetCurrencyItemId(currencyType) }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                ProfileConstants.GetStatisticName(currencyType),
-                -amount);
+                ProfileConstants.GetStatisticName(currencyType), amount);
         }
 
 
