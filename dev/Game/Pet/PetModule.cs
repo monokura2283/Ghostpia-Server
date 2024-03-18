@@ -66,11 +66,9 @@ public class PetModule : BaseFunctionModule
                 executeResult.Error.Message);
         }
 
-        var profileEntity = executeResult.Result;
-
         return new AzFExecuteResult<List<PetServerEntity>>()
         {
-            Result = profileEntity.Pets
+            Result = executeResult.Result?.Pets
         };
     }
 
@@ -87,14 +85,14 @@ public class PetModule : BaseFunctionModule
 
         if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<List<PetEntityObject>>(executeResult.Error.NetworkErrorCode,
                 executeResult.Error.Message);
         }
 
         var pets = executeResult.Result;
         var petEntityObjects = new List<PetEntityObject>();
 
-        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
+         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
 
         return new AzFExecuteResult<List<PetEntityObject>>()
         {
