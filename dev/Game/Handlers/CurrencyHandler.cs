@@ -35,7 +35,7 @@ namespace Uholumin.Ghostmon
 
             // get the inventory items
             var inventoryItemsResponse =
-                await EconomicHandler.GetInventoryItem(new PlayFab.EconomyModels.EntityKey()
+                await EconomicHandler.GetInventoryItemAsync(new PlayFab.EconomyModels.EntityKey()
                 {
                     Id = entityKey.Id, Type = entityKey.Type
                 });

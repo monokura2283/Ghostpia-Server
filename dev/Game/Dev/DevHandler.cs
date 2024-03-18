@@ -1,38 +1,55 @@
-﻿using System.Collections.Generic;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using dev.Entity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Azure.WebJobs.Extensions.Http;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
+using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Dev;
 
 public class DevHandler
 {
-    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
-        PlayFab.ProfilesModels.EntityKey entityKey)
+    #region dev triggers
+
+    [FunctionName(AFunctions.GmGrantPetMethod)]
+    public static async Task<dynamic> SetPetDataTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
     {
-        var dataObject = new PetEntityData()
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.Get<AzfGmSetPetDataRequest>();
+        var entityProfile = context.CallerEntityProfile;
+        if (request.PetEntityObjects == null)
         {
-            Pets = new List<PetServerEntity>()
-            {
-                new()
-                {
-                    PetGameId = "1",
-                    PetTableId = "PET10001",
-                    Abilities = new List<string> { "1", "2" },
-                    WalletAddress = "0x123",
-                },
-                new()
-                {
-                    PetGameId = "2",
-                    PetTableId = "PET10002",
-                    Abilities = new List<string> { "1", "2" },
-                    WalletAddress = "0x123",
-                }
-            }
+            return ErrorHandler.ThrowError<GameNetworkError>(NetworkErrorCode.RequestDataInValid);
+        }
+
+        var serverEntities = request.PetEntityObjects.ConvertAll(a => a.ToServerEntity());
+        var petEntityData = new PetEntityData()
+        {
+            Pets = serverEntities
         };
 
+        await FakeSetPetDataAsync(entityProfile.Entity, petEntityData);
+        return new AzfEmptyResult();
+    }
+    
+    
+    
+
+    #endregion
+
+    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
+        PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
+    {
         var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
             dataObject);
         return executeRes;

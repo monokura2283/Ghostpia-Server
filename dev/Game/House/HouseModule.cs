@@ -30,7 +30,7 @@ namespace Uholumin.Ghostmon.House
                     EntityDataType.ProfileEntityDataKey);
             if (profileEntityData.Error != null)
             {
-                return ErrorHandler.ThrowError<AzfAllUserPetsResult>(profileEntityData.Error.NetworkErrorCode,
+                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(profileEntityData.Error.NetworkErrorCode,
                     profileEntityData.Error.Message);
             }
 

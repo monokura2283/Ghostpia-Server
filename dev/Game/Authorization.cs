@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
@@ -9,6 +10,7 @@ using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Dev;
 using Uholumin.Ghostmon.Economic;
+using Uholumin.Ghostmon.Pet;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -63,14 +65,6 @@ namespace Uholumin.Ghostmon
                 }
 
                 displayName = nameResult.Result.DisplayName;
-
-                //TODO grant the user PETS
-                var petResult = await DevHandler.FakeSetPetDataAsync(entityKey);
-
-                if (petResult.Error != null)
-                {
-                    return ErrorHandler.ThrowError(petResult.Error);
-                }
             }
 
             // get currency of the user
@@ -81,12 +75,26 @@ namespace Uholumin.Ghostmon
                 return ErrorHandler.ThrowError(currencyResult.Error);
             }
 
+            #region pet
+
+            // pet data
+            var petResult = await PetModule.GetAllPetsEntityObjectsAsync(entityProfile.Entity, log);
+
+            if (petResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(petResult.Error);
+            }
+
+            #endregion
+          
+
             var result = new AzfPostLoginResult()
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
                 SpiritualPower = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_SPOWER].Amount,
-                GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount
+                GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount,
+                Pets = petResult.Result
             };
 
             return result;

@@ -16,8 +16,8 @@ public class EconomicHandler : BaseFunctionModule
 {
     #region admin level
 
-    [FunctionName(AFunctions.OperateInventoryMethod)]
-    public static async Task<dynamic> OperateInventoryTrigger(
+    [FunctionName(AFunctions.GmOperateInventoryMethod)]
+    public static async Task<dynamic> AdminOperateInventoryTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -26,20 +26,21 @@ public class EconomicHandler : BaseFunctionModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
-        var azfRequest = context.Get<AzfGrantItemsRequest>();
-        var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
+        var azfRequest = context.Get<AzfInventoryItemRequest>();
         var entityProfile = context.CallerEntityProfile;
-        var entityKey = entityProfile.Entity;
+        var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
 
-
-        var operationResponse = await OperateInventoryItem(new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
-            GenerateInventoryOperation(OperationType.Add,
+        // convert to server enum
+        var operateType = (OperationType)azfRequest.OperationType;
+        var operationResponse = await OperateInventoryItem(new EntityKey()
+                { Id = entityProfile.Entity.Id, Type = entityProfile.Entity.Type },
+            GenerateInventoryOperation(operateType,
                 new InventoryItemReference()
                 {
-                    AlternateId = new AlternateId() { Type = "FriendlyId", Value = azfRequest.ItemId }
+                    AlternateId = new AlternateId() { Type = "FriendlyId", Value = azfRequest.ItemFriendId }
                 }, amount));
-
-
+    
+        // get operation result
         if (operationResponse.Error != null)
         {
             return ErrorHandler.ThrowError<ExecuteInventoryOperationsResponse>(operationResponse.Error
@@ -59,7 +60,7 @@ public class EconomicHandler : BaseFunctionModule
 
     #region economic inventory
 
-    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetInventoryItem(EntityKey entityKey)
+    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetInventoryItemAsync(EntityKey entityKey)
     {
         var request = new GetInventoryItemsRequest()
         {
@@ -114,11 +115,12 @@ public class EconomicHandler : BaseFunctionModule
 
     public enum OperationType
     {
-        Add,
-        Subtract,
-        Purchase,
-        Transfer,
-        Update,
+        Add = 0,
+        Subtract = 1,
+        Purchase = 2,
+        Transfer = 3,
+
+        Update = 4
         // Add more operation types as needed
     }
 

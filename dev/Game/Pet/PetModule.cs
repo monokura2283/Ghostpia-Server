@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -43,17 +43,14 @@ public class PetModule : BaseFunctionModule
         }
 
         var pets = executeResult.Result;
-        var entityResults = pets.ConvertAll(a => new AzfPetEntityResult()
-        {
-            PetGameId = a.PetGameId,
-            PetTableId = a.PetTableId,
-            Abilities = a.Abilities
-        }).ToList();
+        var petEntityObjects = new List<PetEntityObject>();
+
+        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
 
         var result = new AzfAllUserPetsResult()
         {
             ProfileId = request.ProfileId,
-            Pets = entityResults
+            Pets = petEntityObjects
         };
         return result;
     }
@@ -74,6 +71,34 @@ public class PetModule : BaseFunctionModule
         return new AzFExecuteResult<List<PetServerEntity>>()
         {
             Result = profileEntity.Pets
+        };
+    }
+
+    /// <summary>
+    ///   Get all pets entity objects for client
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <param name="log"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<List<PetEntityObject>>> GetAllPetsEntityObjectsAsync(
+        PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+    {
+        var executeResult = await GetAllPetsFromUser(entityKey, log);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
+
+        var pets = executeResult.Result;
+        var petEntityObjects = new List<PetEntityObject>();
+
+        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
+
+        return new AzFExecuteResult<List<PetEntityObject>>()
+        {
+            Result = petEntityObjects
         };
     }
 }

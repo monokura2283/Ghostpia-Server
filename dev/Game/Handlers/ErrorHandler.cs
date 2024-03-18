@@ -1,4 +1,5 @@
 ﻿using PlayFab;
+using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
@@ -14,6 +15,8 @@ public static class ErrorHandler
     /// <returns></returns>
     public static dynamic ThrowError<T>(NetworkErrorCode code, string message = "") where T : class
     {
+        if (message.IsNullOrEmpty()) message = code.ToString();
+
         return new AzFExecuteResult<T>
         {
             Error = new GameNetworkError()
