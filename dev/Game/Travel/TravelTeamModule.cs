@@ -74,7 +74,7 @@ public class TravelTeamModule : BaseFunctionModule
 
         // create team new data
         profileEntityData.Result ??= new ProfileServerEntityData();
-        profileEntityData.Result.Team ??= new TravelTeamEntity();
+        profileEntityData.Result.Team ??= new TravelTeamEntityObject();
         profileEntityData.Result.Team.TeamPlayers = request.TeamPlayers;
         // write data
         var result = await Profile.SetEntityObjectData(entityProfile.Entity,
@@ -103,7 +103,7 @@ public class TravelTeamModule : BaseFunctionModule
 
     #endregion
 
-    public static async Task<AzFExecuteResult<TravelTeamEntity>> GetTeamClientDataAsync(
+    public static async Task<AzFExecuteResult<TravelTeamEntityObject>> GetTeamClientDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey)
     {
         var profileEntityData =
@@ -115,9 +115,9 @@ public class TravelTeamModule : BaseFunctionModule
                 profileEntityData.Error.Message);
         }
 
-        var teamData = profileEntityData.Result?.Team ?? new TravelTeamEntity();
+        var teamData = profileEntityData.Result?.Team ?? new TravelTeamEntityObject();
 
-        return new AzFExecuteResult<TravelTeamEntity>()
+        return new AzFExecuteResult<TravelTeamEntityObject>()
         {
             Result = teamData
         };

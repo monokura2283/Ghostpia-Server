@@ -122,7 +122,7 @@ namespace Uholumin.Ghostmon
                 GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount,
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
-                TravelTeamEntity = teamResult.Result
+                TravelTeamEntityObject = teamResult.Result
             };
 
             return result;

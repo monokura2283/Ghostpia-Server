@@ -5,7 +5,8 @@ namespace dev.Entity
 {
     public class ProfileServerEntityData : SeverEntityData
     {
-        public TravelTeamEntity Team { get; set; }
+        public int TeamActionPoint = 0;
+        public TravelTeamEntityObject Team { get; set; }
         public HouseServerEntity House { get; set; }
     }
 
