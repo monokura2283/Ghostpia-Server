@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Reflection;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -24,6 +25,10 @@ public class TestHandler
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
+
+        var tables = new cfg.Tables(ConfigHandler.LoadJson);
+
+        log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
         // read json data file from [ConfigTable/item_tbItem.json]
         // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
         // log.LogInformation($"Path - {path}");
@@ -33,7 +38,7 @@ public class TestHandler
         // log.LogInformation($"{strData.Result}");
         // var data = await File.ReadAllTextAsync(path);
         // log.LogInformation($"{data}");
-        return new AzfEmptyResult();
+        return $"Tables Item Data- {tables.TbItem[1].Name}";
     }
 
 
