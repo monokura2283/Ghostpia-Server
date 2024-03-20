@@ -42,8 +42,6 @@ public class DevHandler
         return new AzfEmptyResult();
     }
     
-    
-    
 
     #endregion
 

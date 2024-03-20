@@ -1,0 +1,56 @@
+﻿using System;
+using System.IO;
+using System.Reflection;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Azure.WebJobs.Extensions.Http;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using Uholumin.Ghostmon.Utils;
+using Uholumin.Models;
+
+namespace Uholumin.Ghostmon.Dev;
+
+public class TestHandler
+{
+    [FunctionName("TestTable")]
+    public static async Task<dynamic> TestTableTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log, ExecutionContext executionContext)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+
+        // read json data file from [ConfigTable/item_tbItem.json]
+        // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
+        // log.LogInformation($"Path - {path}");
+        // // var itemData = await File.ReadAllTextAsync("ConfigTable/item_tbItem.json");
+        // var strData = ReadAndDisplayFilesAsync(path, executionContext);
+        //
+        // log.LogInformation($"{strData.Result}");
+        // var data = await File.ReadAllTextAsync(path);
+        // log.LogInformation($"{data}");
+        return new AzfEmptyResult();
+    }
+
+
+    public static async Task<dynamic> ReadAndDisplayFilesAsync(string fileName,
+        Microsoft.Azure.WebJobs.ExecutionContext context)
+    {
+        char[] buffer;
+
+        using (var sr = new StreamReader(fileName))
+        {
+            buffer = new Char[(int)sr.BaseStream.Length];
+            await sr.ReadAsync(buffer, 0, (int)sr.BaseStream.Length);
+        }
+
+        var bufferAsString = new string(buffer);
+        return bufferAsString;
+        // dynamic bufferAsStringJson = JsonConvert.DeserializeObject(bufferAsString);
+        // return bufferAsStringJson;
+    }
+}
