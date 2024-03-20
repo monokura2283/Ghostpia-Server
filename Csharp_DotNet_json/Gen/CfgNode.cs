@@ -17,6 +17,7 @@ public sealed partial class CfgNode : Luban.BeanBase
 {
     public CfgNode(JsonElement _buf) 
     {
+        NodeId = _buf.GetProperty("NodeId").GetString();
         NodeType = _buf.GetProperty("NodeType").GetInt32();
         { var __json0 = _buf.GetProperty("RewardTravelEventIdList"); RewardTravelEventIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RewardTravelEventIdList.Add(__v0); }   }
     }
@@ -26,6 +27,10 @@ public sealed partial class CfgNode : Luban.BeanBase
         return new CfgNode(_buf);
     }
 
+    /// <summary>
+    /// 路线节点Id
+    /// </summary>
+    public readonly string NodeId;
     /// <summary>
     /// 节点类型
     /// </summary>
@@ -42,11 +47,13 @@ public sealed partial class CfgNode : Luban.BeanBase
     {
         
         
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "NodeId:" + NodeId + ","
         + "NodeType:" + NodeType + ","
         + "RewardTravelEventIdList:" + Luban.StringUtil.CollectionToString(RewardTravelEventIdList) + ","
         + "}";

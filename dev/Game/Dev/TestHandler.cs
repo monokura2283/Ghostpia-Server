@@ -28,7 +28,7 @@ public class TestHandler
 
         var tables = new cfg.Tables(ConfigHandler.LoadJson);
 
-        log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
+        // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
         // read json data file from [ConfigTable/item_tbItem.json]
         // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
         // log.LogInformation($"Path - {path}");
@@ -38,7 +38,8 @@ public class TestHandler
         // log.LogInformation($"{strData.Result}");
         // var data = await File.ReadAllTextAsync(path);
         // log.LogInformation($"{data}");
-        return $"Tables Item Data- {tables.TbItem[1].Name}";
+        // return $"Tables Item Data- {tables.TbItem[1].Name}";
+        return "Good";
     }
 
 

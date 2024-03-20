@@ -17,6 +17,19 @@ public sealed partial class CfgTravelReward : Luban.BeanBase
 {
     public CfgTravelReward(JsonElement _buf) 
     {
+        RewardTravelEventId = _buf.GetProperty("RewardTravelEventId").GetString();
+        TravelItemId = _buf.GetProperty("TravelItemId").GetString();
+        TravelItemRequestId = _buf.GetProperty("TravelItemRequestId").GetString();
+        TravelItemPercentage = _buf.GetProperty("TravelItemPercentage").GetSingle();
+        HomeItemId = _buf.GetProperty("HomeItemId").GetString();
+        HomeItemRequestId = _buf.GetProperty("HomeItemRequestId").GetString();
+        HomeItemPercentage = _buf.GetProperty("HomeItemPercentage").GetSingle();
+        FurnitureId = _buf.GetProperty("FurnitureId").GetString();
+        FurnitureRequestId = _buf.GetProperty("FurnitureRequestId").GetString();
+        FurniturePercentage = _buf.GetProperty("FurniturePercentage").GetSingle();
+        PetId = _buf.GetProperty("PetId").GetString();
+        PetRequestId = _buf.GetProperty("PetRequestId").GetString();
+        PetPercentage = _buf.GetProperty("PetPercentage").GetSingle();
     }
 
     public static CfgTravelReward DeserializeCfgTravelReward(JsonElement _buf)
@@ -24,17 +37,95 @@ public sealed partial class CfgTravelReward : Luban.BeanBase
         return new CfgTravelReward(_buf);
     }
 
+    /// <summary>
+    /// 路线奖励Id
+    /// </summary>
+    public readonly string RewardTravelEventId;
+    /// <summary>
+    /// 旅行用物品Id
+    /// </summary>
+    public readonly string TravelItemId;
+    /// <summary>
+    /// 所需的物品Id
+    /// </summary>
+    public readonly string TravelItemRequestId;
+    /// <summary>
+    /// 获得概率
+    /// </summary>
+    public readonly float TravelItemPercentage;
+    /// <summary>
+    /// 家用物品Id
+    /// </summary>
+    public readonly string HomeItemId;
+    /// <summary>
+    /// 所需的物品Id
+    /// </summary>
+    public readonly string HomeItemRequestId;
+    /// <summary>
+    /// 获得概率
+    /// </summary>
+    public readonly float HomeItemPercentage;
+    /// <summary>
+    /// 家具物品Id
+    /// </summary>
+    public readonly string FurnitureId;
+    /// <summary>
+    /// 所需的物品Id
+    /// </summary>
+    public readonly string FurnitureRequestId;
+    /// <summary>
+    /// 获得概率
+    /// </summary>
+    public readonly float FurniturePercentage;
+    /// <summary>
+    /// 旅行用物品Id
+    /// </summary>
+    public readonly string PetId;
+    /// <summary>
+    /// 所需的物品Id
+    /// </summary>
+    public readonly string PetRequestId;
+    /// <summary>
+    /// 获得概率
+    /// </summary>
+    public readonly float PetPercentage;
    
     public const int __ID__ = 330274125;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "RewardTravelEventId:" + RewardTravelEventId + ","
+        + "TravelItemId:" + TravelItemId + ","
+        + "TravelItemRequestId:" + TravelItemRequestId + ","
+        + "TravelItemPercentage:" + TravelItemPercentage + ","
+        + "HomeItemId:" + HomeItemId + ","
+        + "HomeItemRequestId:" + HomeItemRequestId + ","
+        + "HomeItemPercentage:" + HomeItemPercentage + ","
+        + "FurnitureId:" + FurnitureId + ","
+        + "FurnitureRequestId:" + FurnitureRequestId + ","
+        + "FurniturePercentage:" + FurniturePercentage + ","
+        + "PetId:" + PetId + ","
+        + "PetRequestId:" + PetRequestId + ","
+        + "PetPercentage:" + PetPercentage + ","
         + "}";
     }
 }

@@ -17,6 +17,10 @@ public sealed partial class CfgPetItem : Luban.BeanBase
 {
     public CfgPetItem(JsonElement _buf) 
     {
+        PetItemId = _buf.GetProperty("PetItemId").GetString();
+        ItemName = _buf.GetProperty("ItemName").GetString();
+        Description = _buf.GetProperty("Description").GetString();
+        Price = _buf.GetProperty("Price").GetInt32();
     }
 
     public static CfgPetItem DeserializeCfgPetItem(JsonElement _buf)
@@ -24,17 +28,41 @@ public sealed partial class CfgPetItem : Luban.BeanBase
         return new CfgPetItem(_buf);
     }
 
+    /// <summary>
+    /// 物品id
+    /// </summary>
+    public readonly string PetItemId;
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public readonly string ItemName;
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public readonly string Description;
+    /// <summary>
+    /// 价格
+    /// </summary>
+    public readonly int Price;
    
     public const int __ID__ = 149386222;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "PetItemId:" + PetItemId + ","
+        + "ItemName:" + ItemName + ","
+        + "Description:" + Description + ","
+        + "Price:" + Price + ","
         + "}";
     }
 }

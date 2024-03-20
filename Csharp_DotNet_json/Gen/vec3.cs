@@ -13,30 +13,27 @@ using System.Text.Json;
 
 namespace cfg
 {
-public partial struct Vector4
+public partial struct vec3
 {
-    public Vector4(JsonElement _buf) 
+    public vec3(JsonElement _buf) 
     {
         X = _buf.GetProperty("x").GetSingle();
         Y = _buf.GetProperty("y").GetSingle();
         Z = _buf.GetProperty("z").GetSingle();
-        W = _buf.GetProperty("w").GetSingle();
     }
 
-    public static Vector4 DeserializeVector4(JsonElement _buf)
+    public static vec3 Deserializevec3(JsonElement _buf)
     {
-        return new Vector4(_buf);
+        return new vec3(_buf);
     }
 
     public readonly float X;
     public readonly float Y;
     public readonly float Z;
-    public readonly float W;
    
 
     public  void ResolveRef(Tables tables)
     {
-        
         
         
         
@@ -48,7 +45,6 @@ public partial struct Vector4
         + "x:" + X + ","
         + "y:" + Y + ","
         + "z:" + Z + ","
-        + "w:" + W + ","
         + "}";
     }
 }

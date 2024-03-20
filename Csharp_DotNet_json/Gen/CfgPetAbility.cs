@@ -17,6 +17,16 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
 {
     public CfgPetAbility(JsonElement _buf) 
     {
+        AbilityId = _buf.GetProperty("AbilityId").GetString();
+        AbilityName = _buf.GetProperty("AbilityName").GetString();
+        ReturnProbabilityModifier = _buf.GetProperty("ReturnProbabilityModifier").GetSingle();
+        OutsideBondModifier = _buf.GetProperty("OutsideBondModifier").GetSingle();
+        InsideBondModifier = _buf.GetProperty("InsideBondModifier").GetSingle();
+        PostcardProbabilityC = _buf.GetProperty("PostcardProbabilityC").GetSingle();
+        PostcardProbabilityR = _buf.GetProperty("PostcardProbabilityR").GetSingle();
+        PostcardProbabilitySR = _buf.GetProperty("PostcardProbabilitySR").GetSingle();
+        CoinProbabilityModifier = _buf.GetProperty("CoinProbabilityModifier").GetSingle();
+        ItemProbabilityModifier = _buf.GetProperty("ItemProbabilityModifier").GetSingle();
     }
 
     public static CfgPetAbility DeserializeCfgPetAbility(JsonElement _buf)
@@ -24,17 +34,65 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
         return new CfgPetAbility(_buf);
     }
 
+    /// <summary>
+    /// 属性Id
+    /// </summary>
+    public readonly string AbilityId;
+    /// <summary>
+    /// 属性名
+    /// </summary>
+    public readonly string AbilityName;
+    /// <summary>
+    /// 提前返回的概率
+    /// </summary>
+    public readonly float ReturnProbabilityModifier;
+    /// <summary>
+    /// 外出羁绊影响
+    /// </summary>
+    public readonly float OutsideBondModifier;
+    /// <summary>
+    /// 在家羁绊影响
+    /// </summary>
+    public readonly float InsideBondModifier;
+    /// <summary>
+    /// PostcardProbabilityModifier
+    /// </summary>
+    public readonly float PostcardProbabilityC;
+    public readonly float PostcardProbabilityR;
+    public readonly float PostcardProbabilitySR;
+    public readonly float CoinProbabilityModifier;
+    public readonly float ItemProbabilityModifier;
    
     public const int __ID__ = 1757170287;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "AbilityId:" + AbilityId + ","
+        + "AbilityName:" + AbilityName + ","
+        + "ReturnProbabilityModifier:" + ReturnProbabilityModifier + ","
+        + "OutsideBondModifier:" + OutsideBondModifier + ","
+        + "InsideBondModifier:" + InsideBondModifier + ","
+        + "PostcardProbabilityC:" + PostcardProbabilityC + ","
+        + "PostcardProbabilityR:" + PostcardProbabilityR + ","
+        + "PostcardProbabilitySR:" + PostcardProbabilitySR + ","
+        + "CoinProbabilityModifier:" + CoinProbabilityModifier + ","
+        + "ItemProbabilityModifier:" + ItemProbabilityModifier + ","
         + "}";
     }
 }

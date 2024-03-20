@@ -17,6 +17,22 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
 {
     public CfgTravelItem(JsonElement _buf) 
     {
+        TravelItemId = _buf.GetProperty("TravelItemId").GetString();
+        TravelItemName = _buf.GetProperty("TravelItemName").GetString();
+        Description = _buf.GetProperty("Description").GetString();
+        Price = _buf.GetProperty("Price").GetInt32();
+        StaminaModifier = _buf.GetProperty("StaminaModifier").GetInt32();
+        DestinationId = _buf.GetProperty("DestinationId").GetInt32();
+        Plain = _buf.GetProperty("Plain").GetSingle();
+        Lake = _buf.GetProperty("Lake").GetSingle();
+        Mountain = _buf.GetProperty("Mountain").GetSingle();
+        Cave = _buf.GetProperty("Cave").GetSingle();
+        Forest = _buf.GetProperty("Forest").GetSingle();
+        Desert = _buf.GetProperty("Desert").GetSingle();
+        City = _buf.GetProperty("City").GetSingle();
+        Ruin = _buf.GetProperty("Ruin").GetSingle();
+        Snowfield = _buf.GetProperty("Snowfield").GetSingle();
+        BusLane = _buf.GetProperty("BusLane").GetSingle();
     }
 
     public static CfgTravelItem DeserializeCfgTravelItem(JsonElement _buf)
@@ -24,17 +40,83 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
         return new CfgTravelItem(_buf);
     }
 
+    /// <summary>
+    /// 旅行物品id
+    /// </summary>
+    public readonly string TravelItemId;
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public readonly string TravelItemName;
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public readonly string Description;
+    /// <summary>
+    /// 价格
+    /// </summary>
+    public readonly int Price;
+    /// <summary>
+    /// 体力影响
+    /// </summary>
+    public readonly int StaminaModifier;
+    /// <summary>
+    /// 目的地Id
+    /// </summary>
+    public readonly int DestinationId;
+    public readonly float Plain;
+    public readonly float Lake;
+    public readonly float Mountain;
+    public readonly float Cave;
+    public readonly float Forest;
+    public readonly float Desert;
+    public readonly float City;
+    public readonly float Ruin;
+    public readonly float Snowfield;
+    public readonly float BusLane;
    
     public const int __ID__ = 76066993;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "TravelItemId:" + TravelItemId + ","
+        + "TravelItemName:" + TravelItemName + ","
+        + "Description:" + Description + ","
+        + "Price:" + Price + ","
+        + "StaminaModifier:" + StaminaModifier + ","
+        + "DestinationId:" + DestinationId + ","
+        + "Plain:" + Plain + ","
+        + "Lake:" + Lake + ","
+        + "Mountain:" + Mountain + ","
+        + "Cave:" + Cave + ","
+        + "Forest:" + Forest + ","
+        + "Desert:" + Desert + ","
+        + "City:" + City + ","
+        + "Ruin:" + Ruin + ","
+        + "Snowfield:" + Snowfield + ","
+        + "BusLane:" + BusLane + ","
         + "}";
     }
 }

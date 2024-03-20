@@ -17,6 +17,11 @@ public sealed partial class CfgPet : Luban.BeanBase
 {
     public CfgPet(JsonElement _buf) 
     {
+        PetId = _buf.GetProperty("PetId").GetString();
+        PetName = _buf.GetProperty("PetName").GetString();
+        Rarity = _buf.GetProperty("Rarity").GetInt32();
+        Stamina = _buf.GetProperty("Stamina").GetInt32();
+        { var __json0 = _buf.GetProperty("AbilityIdList"); AbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  AbilityIdList.Add(__v0); }   }
     }
 
     public static CfgPet DeserializeCfgPet(JsonElement _buf)
@@ -24,17 +29,47 @@ public sealed partial class CfgPet : Luban.BeanBase
         return new CfgPet(_buf);
     }
 
+    /// <summary>
+    /// 宠物Id
+    /// </summary>
+    public readonly string PetId;
+    /// <summary>
+    /// 宠物名
+    /// </summary>
+    public readonly string PetName;
+    /// <summary>
+    /// 稀有度
+    /// </summary>
+    public readonly int Rarity;
+    /// <summary>
+    /// 体能
+    /// </summary>
+    public readonly int Stamina;
+    /// <summary>
+    /// 属性
+    /// </summary>
+    public readonly System.Collections.Generic.List<string> AbilityIdList;
    
     public const int __ID__ = 2015500859;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "PetId:" + PetId + ","
+        + "PetName:" + PetName + ","
+        + "Rarity:" + Rarity + ","
+        + "Stamina:" + Stamina + ","
+        + "AbilityIdList:" + Luban.StringUtil.CollectionToString(AbilityIdList) + ","
         + "}";
     }
 }

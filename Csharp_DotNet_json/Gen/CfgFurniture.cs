@@ -17,6 +17,13 @@ public sealed partial class CfgFurniture : Luban.BeanBase
 {
     public CfgFurniture(JsonElement _buf) 
     {
+        FurnitureId = _buf.GetProperty("FurnitureId").GetString();
+        TravelItemName = _buf.GetProperty("TravelItemName").GetString();
+        Description = _buf.GetProperty("Description").GetString();
+        Price = _buf.GetProperty("Price").GetInt32();
+        Width = _buf.GetProperty("Width").GetInt32();
+        Depth = _buf.GetProperty("Depth").GetInt32();
+        IsTableTopItem = _buf.GetProperty("IsTableTopItem").GetBoolean();
     }
 
     public static CfgFurniture DeserializeCfgFurniture(JsonElement _buf)
@@ -24,17 +31,50 @@ public sealed partial class CfgFurniture : Luban.BeanBase
         return new CfgFurniture(_buf);
     }
 
+    /// <summary>
+    /// 物品id
+    /// </summary>
+    public readonly string FurnitureId;
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public readonly string TravelItemName;
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public readonly string Description;
+    /// <summary>
+    /// 价格
+    /// </summary>
+    public readonly int Price;
+    public readonly int Width;
+    public readonly int Depth;
+    public readonly bool IsTableTopItem;
    
     public const int __ID__ = -184321010;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "FurnitureId:" + FurnitureId + ","
+        + "TravelItemName:" + TravelItemName + ","
+        + "Description:" + Description + ","
+        + "Price:" + Price + ","
+        + "Width:" + Width + ","
+        + "Depth:" + Depth + ","
+        + "IsTableTopItem:" + IsTableTopItem + ","
         + "}";
     }
 }

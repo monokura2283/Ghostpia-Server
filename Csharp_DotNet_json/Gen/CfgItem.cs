@@ -17,8 +17,23 @@ public sealed partial class CfgItem : Luban.BeanBase
 {
     public CfgItem(JsonElement _buf) 
     {
+        Id = _buf.GetProperty("id").GetInt32();
+        Name = _buf.GetProperty("name").GetString();
+        Desc = _buf.GetProperty("desc").GetString();
+        IconId = _buf.GetProperty("iconId").GetInt32();
+        MaxStackSize = _buf.GetProperty("maxStackSize").GetInt32();
         ItemType = (item.EType)_buf.GetProperty("itemType").GetInt32();
         { var __json0 = _buf.GetProperty("itemTags"); ItemTags = new System.Collections.Generic.List<item.ETag>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { item.ETag __v0;  __v0 = (item.ETag)__e0.GetInt32();  ItemTags.Add(__v0); }   }
+        ObtainMethod = (item.EObtainMethod)_buf.GetProperty("obtainMethod").GetInt32();
+        Durability = _buf.GetProperty("durability").GetInt32();
+        Price = _buf.GetProperty("price").GetInt32();
+        {if (_buf.TryGetProperty("expireTime", out var _j) && _j.ValueKind != JsonValueKind.Null) { ExpireTime = _j.GetInt64(); } else { ExpireTime = null; } }
+        Stackable = _buf.GetProperty("stackable").GetBoolean();
+        BatchUseable = _buf.GetProperty("batchUseable").GetBoolean();
+        Quality = (item.EQuality)_buf.GetProperty("quality").GetInt32();
+        ExchangeData = item.ItemExchange.DeserializeItemExchange(_buf.GetProperty("exchangeData"));
+        { var __json0 = _buf.GetProperty("craftList"); CraftList = new System.Collections.Generic.List<item.ItemCraft>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { item.ItemCraft __v0;  __v0 = item.ItemCraft.DeserializeItemCraft(__e0);  CraftList.Add(__v0); }   }
+        CraftTime = _buf.GetProperty("craftTime").GetInt32();
     }
 
     public static CfgItem DeserializeCfgItem(JsonElement _buf)
@@ -27,6 +42,26 @@ public sealed partial class CfgItem : Luban.BeanBase
     }
 
     /// <summary>
+    /// 物品id
+    /// </summary>
+    public readonly int Id;
+    /// <summary>
+    /// 名称
+    /// </summary>
+    public readonly string Name;
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public readonly string Desc;
+    /// <summary>
+    /// 物品图标
+    /// </summary>
+    public readonly int IconId;
+    /// <summary>
+    /// 最大堆叠数量
+    /// </summary>
+    public readonly int MaxStackSize;
+    /// <summary>
     /// 物品类型
     /// </summary>
     public readonly item.EType ItemType;
@@ -34,6 +69,46 @@ public sealed partial class CfgItem : Luban.BeanBase
     /// 物品标签
     /// </summary>
     public readonly System.Collections.Generic.List<item.ETag> ItemTags;
+    /// <summary>
+    /// 获取方法
+    /// </summary>
+    public readonly item.EObtainMethod ObtainMethod;
+    /// <summary>
+    /// 耐久度
+    /// </summary>
+    public readonly int Durability;
+    /// <summary>
+    /// 价格
+    /// </summary>
+    public readonly int Price;
+    /// <summary>
+    /// 过期时间
+    /// </summary>
+    public readonly long? ExpireTime;
+    /// <summary>
+    /// 能否堆叠
+    /// </summary>
+    public readonly bool Stackable;
+    /// <summary>
+    /// 能否批量使用
+    /// </summary>
+    public readonly bool BatchUseable;
+    /// <summary>
+    /// 品质
+    /// </summary>
+    public readonly item.EQuality Quality;
+    /// <summary>
+    /// 物品兑换配置
+    /// </summary>
+    public readonly item.ItemExchange ExchangeData;
+    /// <summary>
+    /// 物品合成配置
+    /// </summary>
+    public readonly System.Collections.Generic.List<item.ItemCraft> CraftList;
+    /// <summary>
+    /// 合成时间/采集时间（s）
+    /// </summary>
+    public readonly int CraftTime;
    
     public const int __ID__ = -1944177289;
     public override int GetTypeId() => __ID__;
@@ -42,13 +117,43 @@ public sealed partial class CfgItem : Luban.BeanBase
     {
         
         
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        ExchangeData?.ResolveRef(tables);
+        foreach (var _e in CraftList) { _e?.ResolveRef(tables); }
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "id:" + Id + ","
+        + "name:" + Name + ","
+        + "desc:" + Desc + ","
+        + "iconId:" + IconId + ","
+        + "maxStackSize:" + MaxStackSize + ","
         + "itemType:" + ItemType + ","
         + "itemTags:" + Luban.StringUtil.CollectionToString(ItemTags) + ","
+        + "obtainMethod:" + ObtainMethod + ","
+        + "durability:" + Durability + ","
+        + "price:" + Price + ","
+        + "expireTime:" + ExpireTime + ","
+        + "stackable:" + Stackable + ","
+        + "batchUseable:" + BatchUseable + ","
+        + "quality:" + Quality + ","
+        + "exchangeData:" + ExchangeData + ","
+        + "craftList:" + Luban.StringUtil.CollectionToString(CraftList) + ","
+        + "craftTime:" + CraftTime + ","
         + "}";
     }
 }

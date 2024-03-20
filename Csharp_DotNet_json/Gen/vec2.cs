@@ -13,17 +13,17 @@ using System.Text.Json;
 
 namespace cfg
 {
-public partial struct Vector2
+public partial struct vec2
 {
-    public Vector2(JsonElement _buf) 
+    public vec2(JsonElement _buf) 
     {
         X = _buf.GetProperty("x").GetSingle();
         Y = _buf.GetProperty("y").GetSingle();
     }
 
-    public static Vector2 DeserializeVector2(JsonElement _buf)
+    public static vec2 Deserializevec2(JsonElement _buf)
     {
-        return new Vector2(_buf);
+        return new vec2(_buf);
     }
 
     public readonly float X;

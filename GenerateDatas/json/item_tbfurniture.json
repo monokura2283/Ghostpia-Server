@@ -1,8 +1,56 @@
 [
-  {},
-  {},
-  {},
-  {},
-  {},
-  {}
+  {
+    "FurnitureId": "100001",
+    "TravelItemName": "Chair",
+    "Description": "",
+    "Price": 800,
+    "Width": 1,
+    "Depth": 1,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "100002",
+    "TravelItemName": "Bench",
+    "Description": "",
+    "Price": 1200,
+    "Width": 1,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "100003",
+    "TravelItemName": "Bookshelf",
+    "Description": "",
+    "Price": 1500,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "100004",
+    "TravelItemName": "Table",
+    "Description": "",
+    "Price": 2600,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "100005",
+    "TravelItemName": "Bed",
+    "Description": "",
+    "Price": 3000,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "200001",
+    "TravelItemName": "Boots",
+    "Description": "",
+    "Price": 0,
+    "Width": 1,
+    "Depth": 1,
+    "IsTableTopItem": false
+  }
 ]

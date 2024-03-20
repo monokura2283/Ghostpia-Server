@@ -17,6 +17,12 @@ public sealed partial class CfgPath : Luban.BeanBase
 {
     public CfgPath(JsonElement _buf) 
     {
+        PathId = _buf.GetProperty("PathId").GetString();
+        StartNodeId = _buf.GetProperty("StartNodeId").GetString();
+        EndNodeId = _buf.GetProperty("EndNodeId").GetString();
+        PathType = _buf.GetProperty("PathType").GetString();
+        Length = _buf.GetProperty("Length").GetInt32();
+        { var __json0 = _buf.GetProperty("PostcardTravelEventIdList"); PostcardTravelEventIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardTravelEventIdList.Add(__v0); }   }
     }
 
     public static CfgPath DeserializeCfgPath(JsonElement _buf)
@@ -24,17 +30,53 @@ public sealed partial class CfgPath : Luban.BeanBase
         return new CfgPath(_buf);
     }
 
+    /// <summary>
+    /// 路线Id
+    /// </summary>
+    public readonly string PathId;
+    /// <summary>
+    /// 开始节点Id
+    /// </summary>
+    public readonly string StartNodeId;
+    /// <summary>
+    /// 结束节点Id
+    /// </summary>
+    public readonly string EndNodeId;
+    /// <summary>
+    /// 路径类型
+    /// </summary>
+    public readonly string PathType;
+    /// <summary>
+    /// 路程距离
+    /// </summary>
+    public readonly int Length;
+    /// <summary>
+    /// 明信片事件Id
+    /// </summary>
+    public readonly System.Collections.Generic.List<string> PostcardTravelEventIdList;
    
     public const int __ID__ = -1943986551;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "PathId:" + PathId + ","
+        + "StartNodeId:" + StartNodeId + ","
+        + "EndNodeId:" + EndNodeId + ","
+        + "PathType:" + PathType + ","
+        + "Length:" + Length + ","
+        + "PostcardTravelEventIdList:" + Luban.StringUtil.CollectionToString(PostcardTravelEventIdList) + ","
         + "}";
     }
 }

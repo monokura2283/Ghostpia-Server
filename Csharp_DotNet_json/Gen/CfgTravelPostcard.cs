@@ -17,6 +17,10 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
 {
     public CfgTravelPostcard(JsonElement _buf) 
     {
+        PostcardTravelEventId = _buf.GetProperty("PostcardTravelEventId").GetString();
+        Postcard = _buf.GetProperty("Postcard").GetString();
+        RequiedTravelItemId = _buf.GetProperty("RequiedTravelItemId").GetString();
+        Percentage = _buf.GetProperty("Percentage").GetSingle();
     }
 
     public static CfgTravelPostcard DeserializeCfgTravelPostcard(JsonElement _buf)
@@ -24,17 +28,32 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         return new CfgTravelPostcard(_buf);
     }
 
+    /// <summary>
+    /// 路线Id
+    /// </summary>
+    public readonly string PostcardTravelEventId;
+    public readonly string Postcard;
+    public readonly string RequiedTravelItemId;
+    public readonly float Percentage;
    
     public const int __ID__ = 562887246;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
+        + "PostcardTravelEventId:" + PostcardTravelEventId + ","
+        + "Postcard:" + Postcard + ","
+        + "RequiedTravelItemId:" + RequiedTravelItemId + ","
+        + "Percentage:" + Percentage + ","
         + "}";
     }
 }

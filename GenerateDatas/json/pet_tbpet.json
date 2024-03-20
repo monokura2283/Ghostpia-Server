@@ -1,6 +1,48 @@
 [
-  {},
-  {},
-  {},
-  {}
+  {
+    "PetId": "100001",
+    "PetName": "Piggy",
+    "Rarity": 0,
+    "Stamina": 260,
+    "AbilityIdList": [
+      "103001",
+      "101001"
+    ]
+  },
+  {
+    "PetId": "100002",
+    "PetName": "Catty",
+    "Rarity": 1,
+    "Stamina": 280,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ]
+  },
+  {
+    "PetId": "100003",
+    "PetName": "Doggy",
+    "Rarity": 1,
+    "Stamina": 320,
+    "AbilityIdList": [
+      "101003",
+      "102007",
+      "104001",
+      "103002"
+    ]
+  },
+  {
+    "PetId": "100004",
+    "PetName": "Unicorn",
+    "Rarity": 2,
+    "Stamina": 450,
+    "AbilityIdList": [
+      "106001",
+      "105001",
+      "102005",
+      "101010"
+    ]
+  }
 ]
