@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using cfg;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -85,6 +86,22 @@ namespace Uholumin.Ghostmon
             if (petResult.Error != null)
             {
                 return ErrorHandler.ThrowError(petResult.Error);
+            }
+
+            if (petResult.Result.Count == 0)
+            {
+                petResult.Result = new List<PetEntityObject>();
+                var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
+                for (int i = 0; i < ConfigHandler.Tables.TbPet.DataList.Count; i++)
+                {
+                    var tbPet = ConfigHandler.Tables.TbPet.DataList[i];
+                    petResult.Result.Add(new PetEntityObject()
+                    {
+                        PetGameId = tbPet.PetId,
+                        PetTableId = tbPet.PetId,
+                        PetExp = 0,
+                    });
+                }
             }
 
             #endregion

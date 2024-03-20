@@ -11,7 +11,6 @@ namespace dev.Entity
             {
                 PetGameId = petEntityObject.PetGameId,
                 PetTableId = petEntityObject.PetTableId,
-                Abilities = petEntityObject.Abilities,
                 WalletAddress = string.Empty
             };
         }
@@ -22,7 +21,6 @@ namespace dev.Entity
             {
                 PetGameId = petServerEntity.PetGameId,
                 PetTableId = petServerEntity.PetTableId,
-                Abilities = petServerEntity.Abilities
             };
         }
     }
