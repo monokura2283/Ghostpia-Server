@@ -76,6 +76,9 @@
     <Content Include="ConfigTable\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="../GenerateDatas/*json/*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Folder Include="Extension\" />
   </ItemGroup>
 </Project>
