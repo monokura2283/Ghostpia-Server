@@ -2,11 +2,33 @@
 using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
+using cfg;
 
 namespace Uholumin.Ghostmon;
 
 public class ConfigHandler
 {
+    private static Tables _tables;
+
+    public static Tables Tables
+    {
+        get
+        {
+            if (_tables == null)
+            {
+                _tables = new cfg.Tables(ConfigHandler.LoadJson);
+            }
+
+            return _tables;
+        }
+    }
+
+
+    public ConfigHandler()
+    {
+        _tables ??= new cfg.Tables(ConfigHandler.LoadJson);
+    }
+
     public static async Task<string> LoadConfigAsync(string file, string fileExt = ".json")
     {
         var rootDirectory = GetRootDirectory();

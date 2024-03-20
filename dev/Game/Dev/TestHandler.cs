@@ -26,8 +26,7 @@ public class TestHandler
                 await req.ReadAsStringAsync());
 
 
-        var tables = new cfg.Tables(ConfigHandler.LoadJson);
-
+        // var tables = new cfg.Tables(ConfigHandler.LoadJson);
         // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
         // read json data file from [ConfigTable/item_tbItem.json]
         // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
@@ -39,7 +38,7 @@ public class TestHandler
         // var data = await File.ReadAllTextAsync(path);
         // log.LogInformation($"{data}");
         // return $"Tables Item Data- {tables.TbItem[1].Name}";
-        return "Good";
+        return ConfigHandler.Tables.TbPet["100001"].PetName;
     }
 
 
