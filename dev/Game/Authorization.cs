@@ -76,7 +76,7 @@ namespace Uholumin.Ghostmon
             // create new profile data  
             if (request.NewlyCreated)
             {
-                await CreateNewProfileDataAsync(entityProfile.Entity);
+                await CreateNewProfileDataAsync(entityProfile.Entity,  request.ProfileId);
             }
 
             // get currency of the user
@@ -207,8 +207,9 @@ namespace Uholumin.Ghostmon
         ///  Create new profile data
         /// </summary>
         /// <param name="entityKey"></param>
+        /// <param name="profileId"></param>
         /// <returns></returns>
-        private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey)
+        private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey, string profileId)
         {
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
@@ -218,9 +219,13 @@ namespace Uholumin.Ghostmon
             
             // write house data
             var houseData = HouseServerEntity.CreateDefault();
-            
-            
-            
+            var result = await PlayerDataHandler.AssignHouseDataAsync(profileId, houseData);
+
+            if (result.Error != null)
+            {
+                return ErrorHandler.ThrowError<AzfGetHouseDataResult>(result.Error.NetworkErrorCode,
+                    result.Error.Message);
+            }
             //new a profile data
             var profileData = ProfileServerEntityData.CreateDefault();
 
