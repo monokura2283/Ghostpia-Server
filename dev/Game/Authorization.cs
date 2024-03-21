@@ -1,7 +1,11 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using cfg;
+using dev.Entity;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
@@ -14,6 +18,7 @@ using Uholumin.Ghostmon.Pet;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
+using EntityKey = PlayFab.ProfilesModels.EntityKey;
 
 namespace Uholumin.Ghostmon
 {
@@ -68,6 +73,12 @@ namespace Uholumin.Ghostmon
                 displayName = nameResult.Result.DisplayName;
             }
 
+            // create new profile data  
+            if (request.NewlyCreated)
+            {
+                await CreateNewProfileDataAsync(entityProfile.Entity);
+            }
+
             // get currency of the user
             var currencyResult = await CurrencyHandler.GetCurrencyAsync(entityKey);
 
@@ -86,28 +97,12 @@ namespace Uholumin.Ghostmon
                 return ErrorHandler.ThrowError(petResult.Error);
             }
 
-            if (petResult.Result.Count == 0)
-            {
-                petResult.Result = new List<PetEntityObject>();
-                var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
-                for (int i = 0; i < ConfigHandler.Tables.TbPet.DataList.Count; i++)
-                {
-                    var tbPet = ConfigHandler.Tables.TbPet.DataList[i];
-                    petResult.Result.Add(new PetEntityObject()
-                    {
-                        PetGameId = tbPet.PetId,
-                        PetTableId = tbPet.PetId,
-                        PetExp = 0,
-                    });
-                }
-            }
-
             #endregion
 
             #region house
 
             // house data
-            var houseResult = await HouseModule.GetHouseClientDataAsync(entityProfile.Entity);
+            var houseResult = await HouseModule.GetHouseClientDataAsync(entityProfile.Entity, request.ProfileId);
 
             if (houseResult.Error != null)
             {
@@ -207,5 +202,45 @@ namespace Uholumin.Ghostmon
         //
         //     return result;
         // }
+
+        /// <summary>
+        ///  Create new profile data
+        /// </summary>
+        /// <param name="entityKey"></param>
+        /// <returns></returns>
+        private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey)
+        {
+            // write pets data
+            var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
+            var pets = ConfigHandler.Tables.TbPet.DataList.Select(tbPet => new PetServerEntity()
+                { PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0, }).ToList();
+            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() { Pets = pets });
+            
+            // write house data
+            var houseData = HouseServerEntity.CreateDefault();
+            
+            
+            
+            //new a profile data
+            var profileData = ProfileServerEntityData.CreateDefault();
+
+            for (var i = 0; i < pets.Count; i++)
+            {
+                var pet = pets[i];
+                var travelPlayer = new TravelPlayerEntityObject()
+                {
+                    PetGameId = pet.PetGameId,
+                    PetDataTableId = pet.PetTableId,
+                    TeamSlotIndex = (uint)i
+                };
+                profileData.Team.TeamPlayers.Add(travelPlayer);
+            }
+
+            // write profile data
+            var profileResult =
+                await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileEntityDataKey, profileData);
+
+            return new OkResult();
+        }
     }
 }

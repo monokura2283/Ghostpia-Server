@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using dev.Entity;
 using dev.Entity.Reward;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -15,6 +16,7 @@ namespace Uholumin.Ghostmon;
 public class PlayerDataHandler : BaseFunctionModule
 {
     public const string TravelRewardDataKey = "TravelRewardData";
+    public const string HouseDataKey = "HouseData";
 
 
     [FunctionName(AFunctions.UpdatePlayerDataMethod)]
@@ -47,6 +49,9 @@ public class PlayerDataHandler : BaseFunctionModule
         return updateResult;
     }
 
+
+    #region updates
+
     /// <summary>
     ///  Update User Reward Data
     /// </summary>
@@ -76,8 +81,33 @@ public class PlayerDataHandler : BaseFunctionModule
             };
     }
 
+    public static async Task<AzFExecuteResult<UpdateUserDataResult>> AssignHouseDataAsync(string playFabId,
+        HouseServerEntity data,
+        UserDataPermission permission = UserDataPermission.Public)
+    {
+        var taskResult = await PFabServerApi.UpdateUserReadOnlyDataAsync(new UpdateUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Data = new Dictionary<string, string>()
+            {
+                { HouseDataKey, JsonConvert.SerializeObject(data) }
+            },
+            Permission = permission
+        });
 
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
+        return taskResult.Error != null
+            ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
+            : new AzFExecuteResult<UpdateUserDataResult>()
+            {
+                Result = taskResult.Result
+            };
+    }
+
+    #endregion
+
+    #region helpers
+
+    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
     {
@@ -98,4 +128,8 @@ public class PlayerDataHandler : BaseFunctionModule
             Result = updateResult.Result
         };
     }
+
+    #endregion
+
+   
 }

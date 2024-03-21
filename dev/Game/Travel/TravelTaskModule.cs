@@ -92,12 +92,12 @@ public class TravelTaskModule : BaseFunctionModule
                 updateResult.Error.Message);
         }
 
-        //4.  TODO generate reward and cache 
-        var rewardData = RewardHandler.GenerateUserRewardData(travelEventId, profileEntity.Team,
-            teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
+        // //4.  TODO generate reward and cache 
+        // var rewardData = RewardHandler.GenerateUserRewardData(travelEventId, profileEntity.Team,
+        //     teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
 
         // 5. TODO write reward to the user
-        var rData = await PlayerDataHandler.AssignRewardDataAsync(playerFabId, rewardData);
+        // var rData = await PlayerDataHandler.AssignRewardDataAsync(playerFabId, rewardData);
 
         return new AzFExecuteResult<TravelTeamEntityObject>()
         {

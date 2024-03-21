@@ -6,6 +6,7 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using PlayFab;
 using PlayFab.DataModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -92,11 +93,26 @@ public class PetModule : BaseFunctionModule
         var pets = executeResult.Result;
         var petEntityObjects = new List<PetEntityObject>();
 
-         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
+        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
 
         return new AzFExecuteResult<List<PetEntityObject>>()
         {
             Result = petEntityObjects
         };
+    }
+
+
+    /// <summary>
+    ///  Set pet data
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <param name="dataObject"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetPetDataAsync(
+        PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
+    {
+        var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
+            dataObject);
+        return executeRes;
     }
 }

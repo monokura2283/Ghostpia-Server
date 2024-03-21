@@ -131,7 +131,6 @@ public partial class Profile
         return await SetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(entityDataType), data);
     }
 
-
     /// <summary>
     ///  Set Entity Object Data
     /// </summary>

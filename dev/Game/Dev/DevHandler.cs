@@ -41,7 +41,39 @@ public class DevHandler
         await FakeSetPetDataAsync(entityProfile.Entity, petEntityData);
         return new AzfEmptyResult();
     }
-    
+
+
+    [FunctionName(AFunctions.GmResetTravelTeamMethod)]
+    public static async Task<dynamic> ResetTeamDataTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.Get<AzfGmSetPetDataRequest>();
+        var entityProfile = context.CallerEntityProfile;
+
+        var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
+        if (executedResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfEmptyResult>(executedResult.Error.NetworkErrorCode,
+                executedResult.Error.Message);
+        }
+
+        executedResult.Result.Team = new TravelTeamEntityObject();
+        var updateResult =
+            await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileEntityDataKey,
+                executedResult.Result);
+        if (updateResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error.NetworkErrorCode,
+                updateResult.Error.Message);
+        }
+
+        return new AzfEmptyResult();
+    }
 
     #endregion
 
