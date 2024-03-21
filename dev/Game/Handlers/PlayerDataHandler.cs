@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading.Tasks;
+using dev.Entity.Reward;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -14,8 +14,11 @@ namespace Uholumin.Ghostmon;
 
 public class PlayerDataHandler : BaseFunctionModule
 {
+    public const string TravelRewardDataKey = "TravelRewardData";
+
+
     [FunctionName(AFunctions.UpdatePlayerDataMethod)]
-    public static async Task<dynamic> UpdateUserDataAsync(
+    public static async Task<dynamic> UpdateUserDataTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -33,7 +36,7 @@ public class PlayerDataHandler : BaseFunctionModule
             { "Brother", "Doug" }
         };
 
-        var updateResult = await UpdateUserData(request.ProfileId, data, UserDataPermission.Public);
+        var updateResult = await UpdateUserDataAsync(request.ProfileId, data, UserDataPermission.Public);
 
         if (updateResult.Error != null)
         {
@@ -44,7 +47,37 @@ public class PlayerDataHandler : BaseFunctionModule
         return updateResult;
     }
 
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserData(string playFabId,
+    /// <summary>
+    ///  Update User Reward Data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="data"></param>
+    /// <param name="permission"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<UpdateUserDataResult>> AssignRewardDataAsync(string playFabId,
+        RewardUserEntityData data,
+        UserDataPermission permission = UserDataPermission.Public)
+    {
+        var taskResult = await PFabServerApi.UpdateUserReadOnlyDataAsync(new UpdateUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Data = new Dictionary<string, string>()
+            {
+                { TravelRewardDataKey, JsonConvert.SerializeObject(data) }
+            },
+            Permission = permission
+        });
+
+        return taskResult.Error != null
+            ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
+            : new AzFExecuteResult<UpdateUserDataResult>()
+            {
+                Result = taskResult.Result
+            };
+    }
+
+
+    public static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
     {

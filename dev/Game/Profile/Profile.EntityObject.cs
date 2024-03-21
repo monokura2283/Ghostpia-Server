@@ -45,7 +45,7 @@ public partial class Profile
         };
     }
 
-
+    // get pet entity
     public static async Task<AzFExecuteResult<PetEntityData>> GetPetEntity(EntityKey entityKey)
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
@@ -65,6 +65,32 @@ public partial class Profile
             Result = profileEntity
         };
     }
+    
+    /// <summary>
+    /// get profile entity data 
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<ProfileServerEntityData>> GetProfileEntityAsync(EntityKey entityKey)
+    {
+        var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.ProfileEntityDataKey);
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<PetEntityData>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
+
+        // process data
+        var objResult = executeResult.Result;
+        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<ProfileServerEntityData>();
+        var json = objResult.DataObject.ToString();
+        var profileEntity = JsonConvert.DeserializeObject<ProfileServerEntityData>(json);
+        return new AzFExecuteResult<ProfileServerEntityData>
+        {
+            Result = profileEntity
+        };
+    }
+    
 
 
     private static async Task<AzFExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,

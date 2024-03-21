@@ -14,7 +14,6 @@ namespace Uholumin.Ghostmon
         {
             GoldCoin,
             SpiritualPower,
-            ActionPoint,
         }
 
         public static async Task<AzFExecuteResult<Dictionary<string, CurrencyPack>>> GetCurrencyAsync(

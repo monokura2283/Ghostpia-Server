@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using cfg;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -9,7 +8,6 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
-using Uholumin.Ghostmon.Dev;
 using Uholumin.Ghostmon.Economic;
 using Uholumin.Ghostmon.House;
 using Uholumin.Ghostmon.Pet;
