@@ -32,24 +32,104 @@ public class PlayerDataHandler : BaseFunctionModule
 
         var data = new Dictionary<string, string>()
         {
-            { "Father", "Fred" },
-            { "Mother", "Alice" },
-            { "Sister", "Lucy" },
-            { "Brother", "Doug" }
+            {"Father", "Fred"},
+            {"Mother", "Alice"},
+            {"Sister", "Lucy"},
+            {"Brother", "Doug"}
         };
 
-        var updateResult = await UpdateUserDataAsync(request.ProfileId, data, UserDataPermission.Public);
+        var updateResult = await UpdateUserReadonlyDataAsync(request.ProfileId, data, UserDataPermission.Public);
 
         if (updateResult.Error != null)
         {
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error.NetworkErrorCode,
-                updateResult.Error.Message);
+                                                                 updateResult.Error.Message);
         }
 
         return updateResult;
     }
 
 
+    #region getters
+
+    /// <summary>
+    ///  get from user data 
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="keys"></param>
+    /// <returns></returns>
+    public static async Task<Dictionary<string, PlayFab.ServerModels.UserDataRecord>> GetUserDataByKeys(
+        string playFabId, List<string> keys)
+    {
+        var request = new GetUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Keys = keys
+        };
+
+        var result = await PFabServerApi.GetUserDataAsync(request);
+
+        if (result.Error != null)
+        {
+            //throw new Exception($"An error occured while add new user data: {result.Error.GenerateErrorReport()}");
+            return new Dictionary<string, PlayFab.ServerModels.UserDataRecord>() { };
+        }
+
+        return result.Result.Data;
+    }
+    
+    
+    /// <summary>
+    /// get from user readonly data
+    /// </summary>
+    public static async Task<Dictionary<string, UserDataRecord>> GetUserReadonlyDataByKeys(
+        string playFabId, List<string> keys)
+    {
+        var request = new GetUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Keys = keys
+        };
+
+        var result = await PFabServerApi.GetUserReadOnlyDataAsync(request);
+
+        if (result.Error != null)
+        {
+            //throw new Exception($"An error occured while add new user data: {result.Error.GenerateErrorReport()}");
+            return new Dictionary<string, PlayFab.ServerModels.UserDataRecord>() { };
+        }
+
+        return result.Result.Data;
+    } 
+    
+    /// <summary>
+    ///  get user internal data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="keys"></param>
+    /// <returns></returns>
+    public static async Task<Dictionary<string, UserDataRecord>> GetUserInternalDataByKeys(
+        string playFabId, List<string> keys)
+    {
+        var request = new GetUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Keys = keys
+        };
+
+        var result = await PFabServerApi.GetUserInternalDataAsync(request);
+
+        if (result.Error != null)
+        {
+            //throw new Exception($"An error occured while add new user data: {result.Error.GenerateErrorReport()}");
+            return new Dictionary<string, PlayFab.ServerModels.UserDataRecord>() { };
+        }
+
+        return result.Result.Data;
+    }
+
+    #endregion
+    
     #region updates
 
     /// <summary>
@@ -68,7 +148,7 @@ public class PlayerDataHandler : BaseFunctionModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                { TravelRewardDataKey, JsonConvert.SerializeObject(data) }
+                {TravelRewardDataKey, JsonConvert.SerializeObject(data)}
             },
             Permission = permission
         });
@@ -90,7 +170,7 @@ public class PlayerDataHandler : BaseFunctionModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                { HouseDataKey, JsonConvert.SerializeObject(data) }
+                {HouseDataKey, JsonConvert.SerializeObject(data)}
             },
             Permission = permission
         });
@@ -105,9 +185,32 @@ public class PlayerDataHandler : BaseFunctionModule
 
     #endregion
 
-    #region helpers
+    #region setters
 
     private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
+        Dictionary<string, string> data,
+        UserDataPermission permission)
+    {
+        var updateResult = await PFabServerApi.UpdateUserDataAsync(new UpdateUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Data = data,
+            Permission = permission
+        });
+
+        if (updateResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error);
+        }
+
+        return new AzFExecuteResult<UpdateUserDataResult>()
+        {
+            Result = updateResult.Result
+        };
+    }
+    
+    
+    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserReadonlyDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
     {
@@ -129,7 +232,28 @@ public class PlayerDataHandler : BaseFunctionModule
         };
     }
 
-    #endregion
+    
+    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
+        Dictionary<string, string> data)
+    {
+        var updateResult = await PFabServerApi.UpdateUserInternalDataAsync(new UpdateUserInternalDataRequest()
+        {
+            PlayFabId = playFabId,
+            Data = data,
+        });
+
+        if (updateResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error);
+        }
+
+        return new AzFExecuteResult<UpdateUserDataResult>()
+        {
+            Result = updateResult.Result
+        };
+    }
 
    
+
+    #endregion
 }

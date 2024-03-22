@@ -138,6 +138,7 @@ namespace Uholumin.Ghostmon
             return result;
         }
 
+        #region server side 
 
         // [FunctionName(AFunctions.LoginAuthMethod)]
         // public static async Task<dynamic> LoginWithDevice(
@@ -162,7 +163,7 @@ namespace Uholumin.Ghostmon
         //         }
         //     });
         //
-        //     if (loginResult.Error != null)
+//     if (loginResult.Error != null)
         //     {
         //         return ErrorHandler.ThrowError<AzFErrorResult>(loginResult.Error);
         //     }
@@ -202,7 +203,8 @@ namespace Uholumin.Ghostmon
         //
         //     return result;
         // }
-
+        #endregion
+       
         /// <summary>
         ///  Create new profile data
         /// </summary>

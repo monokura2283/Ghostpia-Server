@@ -103,7 +103,7 @@ public class PetModule : BaseFunctionModule
 
 
     /// <summary>
-    ///  Set pet data
+    ///  Set pet data to entity object 
     /// </summary>
     /// <param name="entityKey"></param>
     /// <param name="dataObject"></param>
