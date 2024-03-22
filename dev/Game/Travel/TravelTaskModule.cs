@@ -96,7 +96,7 @@ public class TravelTaskModule : BaseFunctionModule
             teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
 
         // 5. TODO write reward to the user
-        // var rData = await PlayerDataHandler.AssignRewardDataAsync(playerFabId, rewardData);
+         var rData = await PlayerDataHandler.SetRewardDataAsync(playerFabId, rewardData);
 
         return new AzFExecuteResult<TravelTeamEntityObject>()
         {

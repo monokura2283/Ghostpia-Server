@@ -44,16 +44,19 @@ public class RewardHandler : BaseFunctionModule
 
         #region travelItem
 
-        // var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
-        // var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
-        // if (travelItemData != null)
-        // {
-        //     // todo remove the hard code amount
-        //     var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
-        //         teamTravelTools,
-        //         rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
-        //     rewardResList.Add(rewardItem);
-        // }
+        var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
+        var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
+        if (travelItemData != null)
+        {
+            // todo remove the hard code amount
+            var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
+                teamTravelTools,
+                rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
+            if (rewardItem != null)
+            {
+                rewardResList.Add(rewardItem);
+            }
+        }
 
         #endregion
 
@@ -67,7 +70,11 @@ public class RewardHandler : BaseFunctionModule
         //     var rewardItem = GenerateItemRewardData(furnitureItemData.FurnitureId, rewardData.FurnitureRequestId,
         //         teamTravelTools,
         //         rewardData.FurniturePercentage, 1, ERewardItemType.FurnitureItem);
-        //     rewardResList.Add(rewardItem);
+        //
+        //     if (rewardItem != null)
+        //     {
+        //         rewardResList.Add(rewardItem);
+        //     }
         // }
 
         #endregion
@@ -103,22 +110,25 @@ public class RewardHandler : BaseFunctionModule
         ERewardItemType rType)
     {
         // if the item is not in the toolbox, then return null
-        if (!requiredTableId.IsNullOrEmpty() && !toolbox.ContainsKey(requiredTableId))
+        if (!requiredTableId.IsNullOrEmpty())
         {
-            return null;
+            if (!toolbox.ContainsKey(requiredTableId))
+            {
+                return null;
+            }
         }
 
-        DateTime currentTime = DateTime.UtcNow;
+        var currentTime = DateTime.UtcNow;
         // if random seed not pass the chances
-        Random rand = new Random(currentTime.Millisecond);
+        var rand = new Random(currentTime.Millisecond);
 
         // Define your percentage range (e.g., 20% to 40%)
-        double minPercentage = 0.001;
-        double maxPercentage = 0.999;
+        var minPercentage = 0.001;
+        var maxPercentage = 0.999;
 
         // Generate a random number between 0 and 1
-        double randomValue = rand.NextDouble();
-        double randomNumber = minPercentage + (randomValue * (maxPercentage - minPercentage));
+        var randomValue = rand.NextDouble();
+        var randomNumber = minPercentage + (randomValue * (maxPercentage - minPercentage));
 
         if (randomNumber > chances)
         {

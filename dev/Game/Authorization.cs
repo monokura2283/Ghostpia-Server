@@ -244,7 +244,7 @@ namespace Uholumin.Ghostmon
 
             // write house data
             var houseData = HouseServerEntity.CreateDefault();
-            var result = await PlayerDataHandler.AssignHouseDataAsync(profileId, houseData);
+            var result = await PlayerDataHandler.SetHouseDataAsync(profileId, houseData);
 
             if (result.Error != null)
             {

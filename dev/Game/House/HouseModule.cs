@@ -63,7 +63,7 @@ namespace Uholumin.Ghostmon.House
             {
                 Floors = newHouseData.Floors
             };
-            var result = await PlayerDataHandler.AssignHouseDataAsync(request.ProfileId, toWrite);
+            var result = await PlayerDataHandler.SetHouseDataAsync(request.ProfileId, toWrite);
 
             if (result.Error != null)
             {

@@ -139,7 +139,7 @@ public class PlayerDataHandler : BaseFunctionModule
     /// <param name="data"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> AssignRewardDataAsync(string playFabId,
+    public static async Task<AzFExecuteResult<UpdateUserDataResult>> SetRewardDataAsync(string playFabId,
         RewardUserEntityData data,
         UserDataPermission permission = UserDataPermission.Public)
     {
@@ -161,7 +161,7 @@ public class PlayerDataHandler : BaseFunctionModule
             };
     }
 
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> AssignHouseDataAsync(string playFabId,
+    public static async Task<AzFExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
         HouseServerEntity data,
         UserDataPermission permission = UserDataPermission.Public)
     {
