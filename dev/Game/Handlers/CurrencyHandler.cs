@@ -1,8 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Threading.Tasks;
-using dev.Entity;
+﻿using System.Threading.Tasks;
 using PlayFab.EconomyModels;
-using Uholumin.Ghostmon.Economic;
 using Uholumin.Models;
 using EntityKey = PlayFab.ProfilesModels.EntityKey;
 
@@ -10,13 +7,16 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseFunctionModule
     {
-        public enum ECurrencyType
-        {
-            GoldCoin,
-            SpiritualPower,
-        }
+        #region operation
 
-        // ADD CURRENCY
+        /// <summary>
+        /// ADD CURRENCY - By friendly name
+        /// </summary>
+        /// <param name="profileId"></param>
+        /// <param name="entityKey"></param>
+        /// <param name="currencyType"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
             ECurrencyType currencyType, int amount)
@@ -24,14 +24,25 @@ namespace Uholumin.Ghostmon
             await EconomicHandler.OperateInventoryItem(
                 new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
-                    new InventoryItemReference()
-                        { Id = InventoryConstants.GetCurrencyItemId(currencyType) }, amount));
+                    new InventoryItemReference
+                    {
+                        AlternateId = new AlternateId
+                            { Type = "FriendlyId", Value = CurrencyConstants.GoldCoinFriendlyName }
+                    },
+                    amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 ProfileConstants.GetStatisticName(currencyType),
                 amount);
         }
 
-        // SUBTRACT CURRENCY
+        /// <summary>
+        ///  SUBTRACT CURRENCY - By friendly name
+        /// </summary>
+        /// <param name="profileId"></param>
+        /// <param name="entityKey"></param>
+        /// <param name="currencyType"></param>
+        /// <param name="amount"></param>
+        /// <returns></returns>
         public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> SubtractCurrencyAsync(string profileId,
             EntityKey entityKey,
             ECurrencyType currencyType, int amount)
@@ -40,7 +51,10 @@ namespace Uholumin.Ghostmon
                 new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
                     new InventoryItemReference()
-                        { Id = InventoryConstants.GetCurrencyItemId(currencyType) }, amount));
+                    {
+                        AlternateId = new AlternateId
+                            { Type = "FriendlyId", Value = CurrencyConstants.SPowerFriendlyName }
+                    }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 ProfileConstants.GetStatisticName(currencyType), amount);
         }
@@ -71,5 +85,7 @@ namespace Uholumin.Ghostmon
                 Result = new AzfUpdateStatisticResult()
             };
         }
+
+        #endregion
     }
 }

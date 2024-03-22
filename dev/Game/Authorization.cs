@@ -213,16 +213,16 @@ namespace Uholumin.Ghostmon
         private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey, string profileId)
         {
             // writes currencies
-           await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, CurrencyHandler.ECurrencyType.GoldCoin, 100);
-           await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, CurrencyHandler.ECurrencyType.SpiritualPower,1);
-            
+            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, ECurrencyType.GoldCoin, 100);
+            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, ECurrencyType.SpiritualPower, 1);
+
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
             var pets = ConfigHandler.Tables.TbPet.DataList.Select(tbPet => new PetServerEntity()
             {
                 PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0,
             }).ToList();
-            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() {Pets = pets});
+            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() { Pets = pets });
 
             // write house data
             var houseData = HouseServerEntity.CreateDefault();
@@ -231,7 +231,7 @@ namespace Uholumin.Ghostmon
             if (result.Error != null)
             {
                 return ErrorHandler.ThrowError<AzfGetHouseDataResult>(result.Error.NetworkErrorCode,
-                                                                      result.Error.Message);
+                    result.Error.Message);
             }
 
             //new a profile data
@@ -244,7 +244,7 @@ namespace Uholumin.Ghostmon
                 {
                     PetGameId = pet.PetGameId,
                     PetDataTableId = pet.PetTableId,
-                    TeamSlotIndex = (uint) i
+                    TeamSlotIndex = (uint)i
                 };
                 profileData.Team.TeamPlayers.Add(travelPlayer);
             }
