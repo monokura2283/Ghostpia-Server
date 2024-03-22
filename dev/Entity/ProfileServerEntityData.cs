@@ -7,11 +7,28 @@ namespace dev.Entity
     {
         public TravelTeamEntityObject Team { get; set; }
 
-        public static ProfileServerEntityData CreateDefault()
+        /// <summary>
+        ///  Build ProfileServerEntityData
+        /// </summary>
+        /// <returns></returns>
+        public static ProfileServerEntityData Build()
         {
             return new ProfileServerEntityData
             {
                 Team = new TravelTeamEntityObject(),
+            };
+        }
+
+        /// <summary>
+        ///  Build ProfileServerEntityData with TravelTeamEntityObject
+        /// </summary>
+        /// <param name="team"></param>
+        /// <returns></returns>
+        public static ProfileServerEntityData Build(TravelTeamEntityObject team)
+        {
+            return new ProfileServerEntityData
+            {
+                Team = team,
             };
         }
     }

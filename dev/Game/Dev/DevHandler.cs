@@ -64,7 +64,7 @@ public class DevHandler
 
         executedResult.Result.Team = new TravelTeamEntityObject();
         var updateResult =
-            await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileEntityDataKey,
+            await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileTeamDataKey,
                 executedResult.Result);
         if (updateResult.Error != null)
         {

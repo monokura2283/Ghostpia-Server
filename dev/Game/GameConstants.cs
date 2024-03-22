@@ -4,6 +4,7 @@ namespace Uholumin.Ghostmon
 {
     public class GameConstants
     {
+        public const int TRAVEL_TEAM_MAX_SIZE = 4;
     }
 
     public class CurrencyConstants
@@ -55,7 +56,7 @@ namespace Uholumin.Ghostmon
             return entityDataType switch
             {
                 EntityDataType.PetEntityDataKey => PetEntityDataKey,
-                EntityDataType.ProfileEntityDataKey => ProfileEntityDataKey,
+                EntityDataType.ProfileTeamDataKey => ProfileEntityDataKey,
                 _ => throw new ArgumentOutOfRangeException(nameof(entityDataType), entityDataType, null)
             };
         }

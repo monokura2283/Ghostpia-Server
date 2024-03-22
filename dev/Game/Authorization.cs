@@ -127,10 +127,16 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
+            #region reward
+
+            　
+
+            #endregion
+            
             #region team
 
             // team data
-            var teamResult = await TravelTeamModule.GetTeamClientDataAsync(entityProfile.Entity);
+            var teamResult = await TravelTeamModule.GetTeamDataAsync(entityProfile.Entity);
 
             if (teamResult.Error != null)
             {
@@ -253,7 +259,7 @@ namespace Uholumin.Ghostmon
             }
 
             //new a profile data
-            var profileData = ProfileServerEntityData.CreateDefault();
+            var profileData = ProfileServerEntityData.Build();
 
             // TODO Replace MID Data
             for (var i = 0; i < pets.Count; i++)
@@ -270,7 +276,7 @@ namespace Uholumin.Ghostmon
 
             // write profile data
             var profileResult =
-                await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileEntityDataKey, profileData);
+                await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileTeamDataKey, profileData);
 
             return new OkResult();
         }

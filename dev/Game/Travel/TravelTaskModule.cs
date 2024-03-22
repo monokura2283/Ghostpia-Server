@@ -84,7 +84,7 @@ public class TravelTaskModule : BaseFunctionModule
         profileEntity.Team = teamData;
         // write profile entity data
         var updateResult =
-            await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileEntityDataKey, profileEntity);
+            await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileTeamDataKey, profileEntity);
         if (updateResult.Error != null)
         {
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error.NetworkErrorCode,

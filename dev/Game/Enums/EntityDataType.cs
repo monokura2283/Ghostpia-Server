@@ -3,5 +3,5 @@
 public enum EntityDataType
 {
     PetEntityDataKey,
-    ProfileEntityDataKey
+    ProfileTeamDataKey
 }
