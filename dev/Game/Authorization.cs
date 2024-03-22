@@ -30,6 +30,8 @@ namespace Uholumin.Ghostmon
             HttpRequest req,
             ILogger log)
         {
+            #region request process
+
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
@@ -44,6 +46,10 @@ namespace Uholumin.Ghostmon
             var entityKey = entityProfile.Entity;
             var titleId = context.TitleAuthenticationContext.Id;
 
+            #endregion
+
+            #region read account info
+
             var accountInfo = await PFabServerApi.GetUserAccountInfoAsync(new GetUserAccountInfoRequest
             {
                 PlayFabId = request.ProfileId
@@ -55,6 +61,11 @@ namespace Uholumin.Ghostmon
                 var titleInfo = accountInfo.Result.UserInfo.TitleInfo;
                 displayName = titleInfo.DisplayName;
             }
+
+
+            #endregion
+
+            #region new account info
 
             // if display name is empty, set a random name
             if (displayName.IsNullOrEmpty())
@@ -76,6 +87,10 @@ namespace Uholumin.Ghostmon
                 await CreateNewProfileDataAsync(entityProfile.Entity, request.ProfileId);
             }
 
+            #endregion
+          
+            #region currency
+
             // get currency of the user
             var currencyResult =
                 await EconomicHandler.GetCurrencyPacks(
@@ -85,6 +100,8 @@ namespace Uholumin.Ghostmon
             {
                 return ErrorHandler.ThrowError(currencyResult.Error);
             }
+
+            #endregion
 
             #region pet
 
@@ -109,7 +126,6 @@ namespace Uholumin.Ghostmon
             }
 
             #endregion
-
 
             #region team
 
@@ -204,7 +220,9 @@ namespace Uholumin.Ghostmon
 
         #endregion
 
-        /// <summary>
+        #region create new account
+
+         /// <summary>
         ///  Create new profile data
         /// </summary>
         /// <param name="entityKey"></param>
@@ -237,6 +255,7 @@ namespace Uholumin.Ghostmon
             //new a profile data
             var profileData = ProfileServerEntityData.CreateDefault();
 
+            // TODO Replace MID Data
             for (var i = 0; i < pets.Count; i++)
             {
                 var pet = pets[i];
@@ -255,5 +274,8 @@ namespace Uholumin.Ghostmon
 
             return new OkResult();
         }
+
+        #endregion
+       
     }
 }

@@ -129,7 +129,7 @@ public class StatisticHandler : BaseFunctionModule
 
     public static async Task<AzFExecuteResult<AzfEmptyResult>> ResetStatisticsAsync(string statisticName)
     {
-        var adminApi = await PFabAdminAPIAsync();
+        var adminApi = await PFabAdminApiAsync();
 
         var request = new IncrementPlayerStatisticVersionRequest
         {
@@ -150,7 +150,7 @@ public class StatisticHandler : BaseFunctionModule
 
     public static async Task<AzFExecuteResult<AzfEmptyResult>> ResetProfileStatisticsAsync(string profileId)
     {
-        var adminApi = await PFabAdminAPIAsync();
+        var adminApi = await PFabAdminApiAsync();
 
         var resetRequest = new PlayFab.AdminModels.ResetUserStatisticsRequest
         {

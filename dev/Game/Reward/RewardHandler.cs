@@ -35,6 +35,7 @@ public class RewardHandler : BaseFunctionModule
         {
             foreach (var travelItem in travelTeamEntity.TravelItems)
             {
+                if (travelItem == null) continue;
                 teamTravelTools[travelItem.TableId] = travelItem;
             }
         }
@@ -43,46 +44,45 @@ public class RewardHandler : BaseFunctionModule
 
         #region travelItem
 
-        var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
-        var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
-        if (travelItemData != null)
-        {
-            // todo remove the hard code amount
-            var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
-                teamTravelTools,
-                rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
-            rewardResList.Add(rewardItem);
-        }
+        // var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
+        // var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
+        // if (travelItemData != null)
+        // {
+        //     // todo remove the hard code amount
+        //     var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
+        //         teamTravelTools,
+        //         rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
+        //     rewardResList.Add(rewardItem);
+        // }
 
         #endregion
 
         #region furnitureItem
 
-        var tableFurnitureItem = ConfigHandler.Tables.TbFurniture;
-        var furnitureItemData = tableFurnitureItem.Get(rewardData.FurnitureId);
-        if (furnitureItemData != null)
-        {
-            // todo remove the hard code amount
-            var rewardItem = GenerateItemRewardData(furnitureItemData.FurnitureId, rewardData.FurnitureRequestId,
-                teamTravelTools,
-                rewardData.FurniturePercentage, 1, ERewardItemType.FurnitureItem);
-            rewardResList.Add(rewardItem);
-        }
+        // var tableFurnitureItem = ConfigHandler.Tables.TbFurniture;
+        // var furnitureItemData = tableFurnitureItem.Get(rewardData.FurnitureId);
+        // if (furnitureItemData != null)
+        // {
+        //     // todo remove the hard code amount
+        //     var rewardItem = GenerateItemRewardData(furnitureItemData.FurnitureId, rewardData.FurnitureRequestId,
+        //         teamTravelTools,
+        //         rewardData.FurniturePercentage, 1, ERewardItemType.FurnitureItem);
+        //     rewardResList.Add(rewardItem);
+        // }
 
         #endregion
 
-
         #region petItem
 
-        var petItemData = ConfigHandler.Tables.TbPetItem.Get(rewardData.PetId);
-        if (petItemData != null)
-        {
-            // todo remove the hard code amount
-            var rewardItem = GenerateItemRewardData(petItemData.PetItemId, rewardData.PetRequestId,
-                teamTravelTools,
-                rewardData.PetPercentage, 1, ERewardItemType.PetItem);
-            rewardResList.Add(rewardItem);
-        }
+        // var petItemData = ConfigHandler.Tables.TbPetItem.Get(rewardData.PetId);
+        // if (petItemData != null)
+        // {
+        //     // todo remove the hard code amount
+        //     var rewardItem = GenerateItemRewardData(petItemData.PetItemId, rewardData.PetRequestId,
+        //         teamTravelTools,
+        //         rewardData.PetPercentage, 1, ERewardItemType.PetItem);
+        //     rewardResList.Add(rewardItem);
+        // }
 
         #endregion
 

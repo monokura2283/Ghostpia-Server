@@ -36,7 +36,7 @@ public class BaseFunctionModule
 
     private static PlayFabDataInstanceAPI _fabDataApi;
 
-    public static async Task<PlayFabDataInstanceAPI> GetFabDataAPIAsync()
+    protected static async Task<PlayFabDataInstanceAPI> GetFabDataApiAsync()
     {
         if (_fabDataApi == null)
         {
@@ -50,13 +50,13 @@ public class BaseFunctionModule
 
     private static PlayFabServerInstanceAPI _fabServerApi;
 
-    public static PlayFabServerInstanceAPI PFabServerApi =>
+    protected static PlayFabServerInstanceAPI PFabServerApi =>
         _fabServerApi ??= new PlayFabServerInstanceAPI(FabSettingApi);
 
 
     private static PlayFabAdminInstanceAPI _fabAdminAPI;
 
-    public static async Task<PlayFabAdminInstanceAPI> PFabAdminAPIAsync()
+    protected static async Task<PlayFabAdminInstanceAPI> PFabAdminApiAsync()
     {
         if (_fabAdminAPI != null) return _fabAdminAPI;
         var auth = await GetServerAuthContextAsync();
@@ -68,7 +68,7 @@ public class BaseFunctionModule
 
     private static PlayFabEconomyInstanceAPI _economyInstanceApi;
 
-    public static async Task<PlayFabEconomyInstanceAPI> PFabEconomyInstanceApi()
+    protected static async Task<PlayFabEconomyInstanceAPI> PFabEconomyInstanceApi()
     {
         if (_economyInstanceApi != null) return _economyInstanceApi;
         var auth = await GetServerAuthContextAsync();
@@ -92,6 +92,11 @@ public class BaseFunctionModule
         return authContext;
     }
 
+    /// <summary>
+    ///  title data 
+    /// </summary>
+    /// <param name="titleKey"></param>
+    /// <returns></returns>
     public static async Task<AzFExecuteResult<string>> GetRawInternalTitleDataAsync(string titleKey)
     {
         var request = new GetTitleDataRequest

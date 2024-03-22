@@ -96,7 +96,7 @@ public partial class Profile
     private static async Task<AzFExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
         string objectDataKey)
     {
-        var api = await GetFabDataAPIAsync();
+        var api = await GetFabDataApiAsync();
         var getRequest = new GetObjectsRequest
             { Entity = new PlayFab.DataModels.EntityKey { Id = entityKey.Id, Type = entityKey.Type } };
         var objects = await api.GetObjectsAsync(getRequest);
@@ -113,7 +113,7 @@ public partial class Profile
 
     public static async Task<Dictionary<string, ObjectResult>> GetAllEntityObjectData(EntityKey entityKey)
     {
-        var api = await GetFabDataAPIAsync();
+        var api = await GetFabDataApiAsync();
         var getRequest = new GetObjectsRequest
             { Entity = new PlayFab.DataModels.EntityKey { Id = entityKey.Id, Type = entityKey.Type } };
         var objects = await api.GetObjectsAsync(getRequest);
@@ -142,7 +142,7 @@ public partial class Profile
         EntityKey entityKey, string objectDataKey,
         object data)
     {
-        var api = await GetFabDataAPIAsync();
+        var api = await GetFabDataApiAsync();
         var updateRequest = new SetObjectsRequest
         {
             Entity = new PlayFab.DataModels.EntityKey { Id = entityKey.Id, Type = entityKey.Type },

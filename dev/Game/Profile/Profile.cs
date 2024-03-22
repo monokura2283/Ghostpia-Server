@@ -37,7 +37,7 @@ public partial class Profile : BaseFunctionModule
             PlayFabId = profileId
         };
 
-        var adminApi = await PFabAdminAPIAsync();
+        var adminApi = await PFabAdminApiAsync();
         var result = await adminApi.UpdateUserTitleDisplayNameAsync(request);
 
         if (result.Error != null)

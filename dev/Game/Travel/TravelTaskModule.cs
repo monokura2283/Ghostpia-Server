@@ -45,7 +45,6 @@ public class TravelTaskModule : BaseFunctionModule
 
     #endregion
 
-
     /// <summary>
     ///  Start the travel for the team, also write the reward to the user
     /// </summary>
@@ -83,7 +82,7 @@ public class TravelTaskModule : BaseFunctionModule
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = DateTime.UtcNow; //TODO change to server time 
         profileEntity.Team = teamData;
-
+        // write profile entity data
         var updateResult =
             await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileEntityDataKey, profileEntity);
         if (updateResult.Error != null)
@@ -93,8 +92,8 @@ public class TravelTaskModule : BaseFunctionModule
         }
 
         // //4.  TODO generate reward and cache 
-        // var rewardData = RewardHandler.GenerateUserRewardData(travelEventId, profileEntity.Team,
-        //     teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
+        var rewardData = RewardHandler.GenerateUserRewardData(travelEventId, profileEntity.Team,
+            teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
 
         // 5. TODO write reward to the user
         // var rData = await PlayerDataHandler.AssignRewardDataAsync(playerFabId, rewardData);
@@ -104,7 +103,7 @@ public class TravelTaskModule : BaseFunctionModule
             Result = teamData
         };
     }
-    
+
     private static string ChoosePathId(string travelEventId)
     {
         // todo choose map id

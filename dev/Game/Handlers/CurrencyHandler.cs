@@ -27,12 +27,10 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference
                     {
                         AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyConstants.GoldCoinFriendlyName }
-                    },
-                    amount));
+                            { Type = "FriendlyId", Value = CurrencyConstants.GetFriendlyName(currencyType) }
+                    }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                ProfileConstants.GetStatisticName(currencyType),
-                amount);
+                CurrencyConstants.GetStatisticName(currencyType), amount);
         }
 
         /// <summary>
@@ -53,10 +51,10 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference()
                     {
                         AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyConstants.SPowerFriendlyName }
+                            { Type = "FriendlyId", Value = CurrencyConstants.GetFriendlyName(currencyType) }
                     }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                ProfileConstants.GetStatisticName(currencyType), amount);
+                CurrencyConstants.GetStatisticName(currencyType), amount);
         }
 
 
@@ -74,8 +72,7 @@ namespace Uholumin.Ghostmon
             if (currencyType == ECurrencyType.SpiritualPower)
             {
                 return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                    ProfileConstants.GetStatisticName(currencyType),
-                    amount);
+                    CurrencyConstants.GetStatisticName(currencyType), amount);
             }
 
             // other types do not need to be updated

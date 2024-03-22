@@ -10,6 +10,29 @@ namespace Uholumin.Ghostmon
     {
         public const string GoldCoinFriendlyName = "GC";
         public const string SPowerFriendlyName = "SPP";
+
+        public static string GetFriendlyName(ECurrencyType currencyType)
+        {
+            return currencyType switch
+            {
+                ECurrencyType.GoldCoin => GoldCoinFriendlyName,
+                ECurrencyType.SpiritualPower => SPowerFriendlyName,
+                _ => throw new ArgumentOutOfRangeException(nameof(currencyType), currencyType, null)
+            };
+        }
+
+        public static string GetStatisticName(ECurrencyType currencyType)
+        {
+            switch (currencyType)
+            {
+                case ECurrencyType.GoldCoin:
+                    return ProfileConstants.GoldStatisticName;
+                case ECurrencyType.SpiritualPower:
+                    return ProfileConstants.SPowerStatisticName;
+            }
+
+            return string.Empty;
+        }
     }
 
     public class ProfileConstants
@@ -26,19 +49,6 @@ namespace Uholumin.Ghostmon
         // Daily Login Reward Statistic Name
         public const string DailyLoginRewardStatisticName = "ST_DailyLoginReward";
 
-
-        public static string GetStatisticName(ECurrencyType currencyType)
-        {
-            switch (currencyType)
-            {
-                case ECurrencyType.GoldCoin:
-                    return GoldStatisticName;
-                case ECurrencyType.SpiritualPower:
-                    return SPowerStatisticName;
-            }
-
-            return string.Empty;
-        }
 
         public static string GetEntityDataKey(EntityDataType entityDataType)
         {
