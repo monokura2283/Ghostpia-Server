@@ -25,9 +25,27 @@ public static class PlayFabHelper
         return JsonConvert.DeserializeObject<List<CharacterResult>>(rawData);
     }
     
+    /// <summary>
+    ///  use json converter to change same structure in different namespace
+    /// </summary>
+    /// <param name="result"></param>
+    /// <typeparam name="TIn"></typeparam>
+    /// <typeparam name="TOut"></typeparam>
+    /// <returns></returns>
     public static List<TOut> ToModels<TIn, TOut>(this List<TIn> result)
     {
         var rawData = JsonConvert.SerializeObject(result);
         return JsonConvert.DeserializeObject<List<TOut>>(rawData);
     }
+
+    /// <summary>
+    ///  use json converter to change same structure in different namespace
+    /// </summary>
+    public static TOut SwitchNameSpace<TIn, TOut>(TIn toConvert)
+    {
+        var rawData = JsonConvert.SerializeObject(toConvert);
+        return JsonConvert.DeserializeObject<TOut>(rawData);
+    }
+    
+    
 }

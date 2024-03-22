@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -57,10 +58,54 @@ public class EconomicHandler : BaseFunctionModule
 
     #endregion
 
-
     #region economic inventory
 
-    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetInventoryItemAsync(EntityKey entityKey)
+    /// <summary>
+    ///  currency stack id - GhostCoin and SpiritualPower
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<List<CurrencyPack>>> GetCurrencyPacks(EntityKey entityKey)
+    {
+        var userCurrencies = new List<CurrencyPack>();
+        
+        var request = new GetInventoryItemsRequest()
+        {
+            Entity = new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            Filter = "type eq 'currency'"
+        };
+        
+        var api = await PFabEconomyInstanceApi();
+        var currencies = await api.GetInventoryItemsAsync(request);
+        if (currencies.Error != null)
+        {
+            return ErrorHandler.ThrowError<List<CurrencyPack>>(currencies.Error);
+        }
+
+        foreach (var item in currencies.Result.Items)
+        {
+            userCurrencies.Add(new CurrencyPack()
+            {
+                Amount = item.Amount ?? 0,
+                CurrencyType = item.StackId
+            });
+        }
+
+        return new AzFExecuteResult<List<CurrencyPack>>()
+        {
+            Result = userCurrencies
+        };
+    }
+    
+    
+    
+    
+    /// <summary>
+    ///  get all players inventory
+    /// </summary>
+    /// <param name="entityKey"></param>
+    /// <returns></returns>
+    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetAllInventoryItemsAsync(EntityKey entityKey)
     {
         var request = new GetInventoryItemsRequest()
         {

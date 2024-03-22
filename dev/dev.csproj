@@ -67,6 +67,9 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\House\HouseEntity.cs">
       <Link>Models\Entity\House\HouseEntity.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Currency\CurrencyPackObject.cs">
+      <Link>Models\Entity\Currency\CurrencyPackObject.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">

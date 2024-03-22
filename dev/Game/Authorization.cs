@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using cfg;
 using dev.Entity;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
@@ -12,7 +10,6 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
-using Uholumin.Ghostmon.Economic;
 using Uholumin.Ghostmon.House;
 using Uholumin.Ghostmon.Pet;
 using Uholumin.Ghostmon.Travel;
@@ -76,11 +73,13 @@ namespace Uholumin.Ghostmon
             // create new profile data  
             if (request.NewlyCreated)
             {
-                await CreateNewProfileDataAsync(entityProfile.Entity,  request.ProfileId);
+                await CreateNewProfileDataAsync(entityProfile.Entity, request.ProfileId);
             }
 
             // get currency of the user
-            var currencyResult = await CurrencyHandler.GetCurrencyAsync(entityKey);
+            var currencyResult =
+                await EconomicHandler.GetCurrencyPacks(
+                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey));
 
             if (currencyResult.Error != null)
             {
@@ -128,8 +127,7 @@ namespace Uholumin.Ghostmon
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                SpiritualPower = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_SPOWER].Amount,
-                GoldCoin = currencyResult.Result[InventoryConstants.CURRENCY_TYPE_GOLD].Amount,
+                CurrencyPacks = currencyResult.Result.ToModels<CurrencyPack, CurrencyPackObject>(),
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result
@@ -138,7 +136,7 @@ namespace Uholumin.Ghostmon
             return result;
         }
 
-        #region server side 
+        #region server side
 
         // [FunctionName(AFunctions.LoginAuthMethod)]
         // public static async Task<dynamic> LoginWithDevice(
@@ -203,8 +201,9 @@ namespace Uholumin.Ghostmon
         //
         //     return result;
         // }
+
         #endregion
-       
+
         /// <summary>
         ///  Create new profile data
         /// </summary>
@@ -213,12 +212,18 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey, string profileId)
         {
+            // writes currencies
+           await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, CurrencyHandler.ECurrencyType.GoldCoin, 100);
+           await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, CurrencyHandler.ECurrencyType.SpiritualPower,1);
+            
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
             var pets = ConfigHandler.Tables.TbPet.DataList.Select(tbPet => new PetServerEntity()
-                { PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0, }).ToList();
-            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() { Pets = pets });
-            
+            {
+                PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0,
+            }).ToList();
+            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() {Pets = pets});
+
             // write house data
             var houseData = HouseServerEntity.CreateDefault();
             var result = await PlayerDataHandler.AssignHouseDataAsync(profileId, houseData);
@@ -226,8 +231,9 @@ namespace Uholumin.Ghostmon
             if (result.Error != null)
             {
                 return ErrorHandler.ThrowError<AzfGetHouseDataResult>(result.Error.NetworkErrorCode,
-                    result.Error.Message);
+                                                                      result.Error.Message);
             }
+
             //new a profile data
             var profileData = ProfileServerEntityData.CreateDefault();
 
@@ -238,7 +244,7 @@ namespace Uholumin.Ghostmon
                 {
                     PetGameId = pet.PetGameId,
                     PetDataTableId = pet.PetTableId,
-                    TeamSlotIndex = (uint)i
+                    TeamSlotIndex = (uint) i
                 };
                 profileData.Team.TeamPlayers.Add(travelPlayer);
             }

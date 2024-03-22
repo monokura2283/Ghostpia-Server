@@ -16,57 +16,6 @@ namespace Uholumin.Ghostmon
             SpiritualPower,
         }
 
-        public static async Task<AzFExecuteResult<Dictionary<string, CurrencyPack>>> GetCurrencyAsync(
-            EntityKey entityKey)
-        {
-            // initialize the result
-            var result = new Dictionary<string, CurrencyPack>();
-            result[InventoryConstants.CURRENCY_TYPE_GOLD] = new CurrencyPack()
-            {
-                CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_GOLD),
-                Amount = 0
-            };
-            result[InventoryConstants.CURRENCY_TYPE_SPOWER] = new CurrencyPack()
-            {
-                CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_SPOWER),
-                Amount = 0
-            };
-
-            // get the inventory items
-            var inventoryItemsResponse =
-                await EconomicHandler.GetInventoryItemAsync(new PlayFab.EconomyModels.EntityKey()
-                {
-                    Id = entityKey.Id, Type = entityKey.Type
-                });
-
-            foreach (var item in inventoryItemsResponse.Result.Items)
-            {
-                switch (item.Id)
-                {
-                    case InventoryConstants.CURRENCY_TYPE_GOLD:
-                        result[InventoryConstants.CURRENCY_TYPE_GOLD] = new CurrencyPack()
-                        {
-                            CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_GOLD),
-                            Amount = item.Amount ?? 0
-                        };
-                        break;
-                    case InventoryConstants.CURRENCY_TYPE_SPOWER:
-                        result[InventoryConstants.CURRENCY_TYPE_SPOWER] = new CurrencyPack()
-                        {
-                            CurrencyType = nameof(InventoryConstants.CURRENCY_TYPE_SPOWER),
-                            Amount = item.Amount ?? 0
-                        };
-                        break;
-                }
-            }
-
-            return new AzFExecuteResult<Dictionary<string, CurrencyPack>>()
-            {
-                Result = result
-            };
-        }
-
-
         // ADD CURRENCY
         public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
