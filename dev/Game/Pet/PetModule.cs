@@ -46,7 +46,7 @@ public class PetModule : BaseFunctionModule
         var pets = executeResult.Result;
         var petEntityObjects = new List<PetEntityObject>();
 
-        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
+        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
 
         var result = new AzfAllUserPetsResult()
         {
@@ -93,7 +93,7 @@ public class PetModule : BaseFunctionModule
         var pets = executeResult.Result;
         var petEntityObjects = new List<PetEntityObject>();
 
-        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToPetEntityObject()); });
+        pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
 
         return new AzFExecuteResult<List<PetEntityObject>>()
         {

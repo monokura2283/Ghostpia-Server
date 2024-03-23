@@ -3,7 +3,7 @@ using Uholumin.Models;
 
 namespace dev.Entity
 {
-    public class CurrencyPack : IClientObject<CurrencyPackObject>
+    public class CurrencyPack : IToClientObject<CurrencyPackObject>
     {
         public string CurrencyType;
         public int Amount;
