@@ -3,6 +3,9 @@ using Uholumin.Models;
 
 namespace dev.Entity
 {
+    /// <summary>
+    ///  Profile Team Data
+    /// </summary>
     public class ProfileServerEntityData : SeverEntityData
     {
         public TravelTeamEntityObject Team { get; set; }

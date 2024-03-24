@@ -5,7 +5,7 @@ using EntityKey = PlayFab.ProfilesModels.EntityKey;
 
 namespace Uholumin.Ghostmon
 {
-    public class CurrencyHandler : BaseFunctionModule
+    public class CurrencyHandler : BaseAzureModule
     {
         #region operation
 

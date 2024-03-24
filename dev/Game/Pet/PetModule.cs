@@ -13,7 +13,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Pet;
 
-public class PetModule : BaseFunctionModule
+public class PetModule : BaseAzureModule
 {
     [FunctionName(AFunctions.GetAllUsersPets)]
     public static async Task<dynamic> GetAllUsersPetsTrigger(

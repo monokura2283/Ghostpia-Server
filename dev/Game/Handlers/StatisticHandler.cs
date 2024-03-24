@@ -13,7 +13,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
 
-public class StatisticHandler : BaseFunctionModule
+public class StatisticHandler : BaseAzureModule
 {
     #region trigger
 

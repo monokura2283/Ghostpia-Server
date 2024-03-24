@@ -7,7 +7,7 @@ using GetUserDataResult = PlayFab.ServerModels.GetUserDataResult;
 
 namespace Uholumin.Ghostmon;
 
-public partial class Profile : BaseFunctionModule
+public partial class Profile : BaseAzureModule
 {
     public static async Task<AzFExecuteResult<GetUserDataResult>> GetProfileDataAsync(string profileId, string[] keys)
     {

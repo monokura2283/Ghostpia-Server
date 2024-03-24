@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -13,7 +14,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
 
-public class TravelTaskModule : BaseFunctionModule
+public class TravelTaskModule : BaseAzureModule
 {
     #region Trigger
 
@@ -59,29 +60,29 @@ public class TravelTaskModule : BaseFunctionModule
         var executedResult = await Profile.GetProfileEntityAsync(entityKey);
         if (executedResult.Error != null)
         {
-            //TODO FIX RETURN TYPE
-            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(executedResult.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error.NetworkErrorCode,
                 executedResult.Error.Message);
         }
 
         //  1. get team data, check if the team data is valid
         var profileEntity = executedResult.Result;
-        if (profileEntity.Team?.TeamPlayers == null || profileEntity.Team.TeamPlayers.Count == 0)
+        var result = IfTravelTeamCanTravel(profileEntity);
+        // if the data is not valid
+        if (result != NetworkErrorCode.None)
         {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(NetworkErrorCode.TeamDataNotFound);
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
         }
-
-        // 2. check if the team is already in travel
-        var teamData = profileEntity.Team;
-        if (teamData.ETeamTravelStatus == ETeamTravelStatus.Traveling)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(NetworkErrorCode.TeamAlreadyInTravel);
-        }
-
+        
         // 3. Start the travel and update the team data
+        var teamData = profileEntity.Team;
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = DateTime.UtcNow; //TODO change to server time 
         profileEntity.Team = teamData;
+       
+       //4.  TODO generate reward and cache 
+        var rewardData = RewardHandler.GenerateUserRewardData(playerFabId, travelEventId, profileEntity.Team,
+            teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
+        
         // write profile entity data
         var updateResult =
             await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileTeamDataKey, profileEntity);
@@ -90,13 +91,8 @@ public class TravelTaskModule : BaseFunctionModule
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error.NetworkErrorCode,
                 updateResult.Error.Message);
         }
-
-        // //4.  TODO generate reward and cache 
-        var rewardData = RewardHandler.GenerateUserRewardData(travelEventId, profileEntity.Team,
-            teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
-
         // 5. TODO write reward to the user
-         var rData = await PlayerDataHandler.SetRewardDataAsync(playerFabId, rewardData);
+        var rData = await PlayerDataHandler.SetRewardDataAsync(playerFabId, rewardData);
 
         return new AzFExecuteResult<TravelTeamEntityObject>()
         {
@@ -109,4 +105,35 @@ public class TravelTaskModule : BaseFunctionModule
         // todo choose map id
         return travelEventId.IsNullOrEmpty() ? "200001" : travelEventId;
     }
+
+    #region internal checks
+
+    /// <summary>
+    ///  1. check team data is null or not
+    ///  2. check if status is not traveling
+    ///  3. check the team is valid to travel
+    /// </summary>
+    /// <param name="profileEntity"></param>
+    /// <returns>if none, means can start travel</returns>
+    private static NetworkErrorCode IfTravelTeamCanTravel(ProfileServerEntityData profileEntity)
+    {
+        if (profileEntity.Team == null || profileEntity.Team.TeamPlayers == null)
+        {
+            return NetworkErrorCode.TeamDataNotFound;
+        }
+
+        if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Traveling)
+        {
+            return  NetworkErrorCode.TeamAlreadyInTravel;
+        }
+
+        if (profileEntity.Team.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
+        {
+            return NetworkErrorCode.TravelTeamCountNotEnough;
+        }
+
+        return NetworkErrorCode.None;
+    }
+
+    #endregion
 }

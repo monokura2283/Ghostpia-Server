@@ -12,7 +12,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.House
 {
-    public class HouseModule : BaseFunctionModule
+    public class HouseModule : BaseAzureModule
     {
         #region trigger
 

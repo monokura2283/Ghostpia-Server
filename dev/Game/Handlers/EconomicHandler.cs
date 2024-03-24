@@ -13,7 +13,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
 
-public class EconomicHandler : BaseFunctionModule
+public class EconomicHandler : BaseAzureModule
 {
     #region admin level
 

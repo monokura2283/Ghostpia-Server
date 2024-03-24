@@ -76,7 +76,7 @@ public partial class Profile
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.ProfileEntityDataKey);
         if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<PetEntityData>(executeResult.Error.NetworkErrorCode,
+            return ErrorHandler.ThrowError<ProfileServerEntityData>(executeResult.Error.NetworkErrorCode,
                 executeResult.Error.Message);
         }
 

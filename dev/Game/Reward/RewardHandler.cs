@@ -6,19 +6,20 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Reward;
 
-public class RewardHandler : BaseFunctionModule
+public class RewardHandler : BaseAzureModule
 {
     /// <summary>
     ///  Generate the travel reward data for the user
     ///  from the reward event id, read the reward condition
     ///  check the travel item, furniture, pet, post card and generate the reward data
     /// </summary>
+    /// <param name="profileId"></param>
     /// <param name="rewardTravelEventId"></param>
     /// <param name="travelTeamEntity"></param>
     /// <param name="beginTime"></param>
     /// <param name="endTime"></param>
     /// <returns></returns>
-    public static RewardUserEntityData GenerateUserRewardData(string rewardTravelEventId,
+    public static RewardUserEntityData GenerateUserRewardData(string profileId, string rewardTravelEventId,
         TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime)
     {
         var tableReward = ConfigHandler.Tables.TbTravelReward;
@@ -95,12 +96,8 @@ public class RewardHandler : BaseFunctionModule
 
         //TODO: assign post card data - Take photo
 
-        return new RewardUserEntityData()
-        {
-            RewardItems = rewardResList,
-            ExploredStartTime = beginTime,
-            ExploredEndTime = endTime
-        };
+        var rewardGameId = $"{profileId}_{rewardTravelEventId}_{beginTime}_{endTime}";
+        return RewardUserEntityData.Build(rewardGameId, beginTime, endTime, RewardedStatus.Unrewarded, rewardResList);
     }
 
 

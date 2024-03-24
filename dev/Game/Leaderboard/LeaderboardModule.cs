@@ -12,7 +12,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Leaderboard;
 
-public class LeaderboardModule : BaseFunctionModule
+public class LeaderboardModule : BaseAzureModule
 {
     [FunctionName(AFunctions.GetLeaderboardMethod)]
     public static async Task<dynamic> GetLeaderboardTrigger(

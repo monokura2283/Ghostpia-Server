@@ -13,7 +13,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
 
-public class PlayerDataHandler : BaseFunctionModule
+public class PlayerDataHandler : BaseAzureModule
 {
     public const string TravelRewardDataKey = "TravelRewardData";
     public const string HouseDataKey = "HouseData";

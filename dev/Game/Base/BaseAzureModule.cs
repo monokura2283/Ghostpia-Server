@@ -9,17 +9,22 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
 
-public class BaseFunctionModule
+public class BaseAzureModule
 {
     #region Environment Settings
 
-    public static string TitleId =>
-        Environment.GetEnvironmentVariable(Constants.PLAYFAB_TITLE_ID,
-            EnvironmentVariableTarget.Process);
+    private static string TitleId =>
+        Environment.GetEnvironmentVariable(Constants.PLAYFAB_TITLE_ID, EnvironmentVariableTarget.Process);
 
-    public static string SecretKey =>
-        Environment.GetEnvironmentVariable(Constants.PLAYFAB_DEV_SECRET_KEY,
-            EnvironmentVariableTarget.Process);
+    private static string SecretKey =>
+        Environment.GetEnvironmentVariable(Constants.PLAYFAB_DEV_SECRET_KEY, EnvironmentVariableTarget.Process);
+
+    public static string StorageConnectionString =>
+        Environment.GetEnvironmentVariable(Constants.StorageConnectionKey, EnvironmentVariableTarget.Process);
+
+    public static string CosmosConnectionString =>
+        Environment.GetEnvironmentVariable(Constants.CosmosTableConnectionKey, EnvironmentVariableTarget.Process);
+
 
     /// <summary>
     /// PlayFab settings based on Azure environment variables·
@@ -115,6 +120,40 @@ public class BaseFunctionModule
         {
             Result = rawData
         };
+    }
+
+    #endregion
+
+    #region Time
+
+    public static DateTime ServerTimeUtc => DateTime.UtcNow;
+
+    /// <summary>
+    ///  Unix Time Milliseconds
+    /// </summary>
+    public static long ServerTimestamp => DateToTimestamp(ServerTimeUtc);
+
+    /// <summary>
+    ///  Unix Time Milliseconds
+    /// </summary>
+    /// <param name="data"></param>
+    /// <returns></returns>
+    private static long DateToTimestamp(DateTime data)
+    {
+        return new DateTimeOffset(data).ToUnixTimeMilliseconds();
+    }
+
+    /// <summary>
+    ///  server local time offset
+    /// </summary>
+    public static long ServerTimezoneOffset
+    {
+        get
+        {
+            var curTimeZone = TimeZoneInfo.Local;
+            var offset = curTimeZone.GetUtcOffset(DateTime.Now);
+            return (long)offset.TotalMilliseconds;
+        }
     }
 
     #endregion

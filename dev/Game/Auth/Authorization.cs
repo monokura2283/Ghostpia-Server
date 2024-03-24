@@ -22,7 +22,7 @@ namespace Uholumin.Ghostmon
     /// <summary>
     ///  Authorization Module 
     /// </summary>
-    public class AuthorizationModule : BaseFunctionModule
+    public class AuthorizationModule : BaseAzureModule
     {
         [FunctionName(AFunctions.PostAuthMethod)]
         public static async Task<dynamic> PostLoginInitialize(

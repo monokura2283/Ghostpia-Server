@@ -13,7 +13,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
 
-public class TravelTeamModule : BaseFunctionModule
+public class TravelTeamModule : BaseAzureModule
 {
     #region trigger
 
@@ -142,8 +142,10 @@ public class TravelTeamModule : BaseFunctionModule
     /// <returns></returns>
     private static bool CheckTeamDataRequest(AzfUpdateTeamDataRequest request)
     {
+        // of the team player list is null
         if (request?.TeamPlayers == null) return false;
-        if (request.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_MAX_SIZE) return false;
+        // if the team member is greater than the max size
+        if (request.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE) return false;
 
         return true;
     }
