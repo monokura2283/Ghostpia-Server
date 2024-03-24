@@ -17,7 +17,7 @@ public static class ErrorHandler
     {
         if (message.IsNullOrEmpty()) message = code.ToString();
 
-        return new AzFExecuteResult<T>
+        return new AzfExecuteResult<T>
         {
             Error = new GameNetworkError()
             {
@@ -36,7 +36,7 @@ public static class ErrorHandler
     /// <returns></returns>
     public static dynamic ThrowError<TWrapResult>(PlayFabError pFabError) where TWrapResult : class
     {
-        return new AzFExecuteResult<TWrapResult>
+        return new AzfExecuteResult<TWrapResult>
         {
             Error = GameNetworkError.FromPlayFab(pFabError)
         };
@@ -47,11 +47,21 @@ public static class ErrorHandler
     /// </summary>
     /// <param name="error"></param>
     /// <returns></returns>
-    public static AzFErrorResult ThrowError(GameNetworkError error)
+    public static AzfErrorResult ThrowError(GameNetworkError error)
     {
-        return new AzFErrorResult
+        return new AzfErrorResult
         {
             Error = error
         };
     }
+
+
+    #region logic error
+
+    public static AzfExecuteResult<TErrorType> TitleDataNotFound<TErrorType>() where TErrorType : class
+    {
+        return ThrowError<TErrorType>(NetworkErrorCode.TitleDataNotFound);
+    }
+
+    #endregion
 }

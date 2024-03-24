@@ -9,7 +9,7 @@ namespace Uholumin.Ghostmon;
 
 public partial class Profile : BaseAzureModule
 {
-    public static async Task<AzFExecuteResult<GetUserDataResult>> GetProfileDataAsync(string profileId, string[] keys)
+    public static async Task<AzfExecuteResult<GetUserDataResult>> GetProfileDataAsync(string profileId, string[] keys)
     {
         var request = new GetUserDataRequest
         {
@@ -22,13 +22,13 @@ public partial class Profile : BaseAzureModule
             return ErrorHandler.ThrowError<GetUserDataResult>(getResult.Error);
         }
 
-        return new AzFExecuteResult<GetUserDataResult>
+        return new AzfExecuteResult<GetUserDataResult>
         {
             Result = getResult.Result
         };
     }
 
-    public static async Task<AzFExecuteResult<UpdateUserTitleDisplayNameResult>> UpdateUserTitleDisplayNameAsync(
+    public static async Task<AzfExecuteResult<UpdateUserTitleDisplayNameResult>> UpdateUserTitleDisplayNameAsync(
         string profileId, string displayName)
     {
         var request = new UpdateUserTitleDisplayNameRequest
@@ -45,7 +45,7 @@ public partial class Profile : BaseAzureModule
             return ErrorHandler.ThrowError<UpdateUserTitleDisplayNameResult>(result.Error);
         }
 
-        return new AzFExecuteResult<UpdateUserTitleDisplayNameResult>()
+        return new AzfExecuteResult<UpdateUserTitleDisplayNameResult>()
         {
             Result = result.Result
         };

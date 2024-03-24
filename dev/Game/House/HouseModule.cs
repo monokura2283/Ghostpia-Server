@@ -25,7 +25,7 @@ namespace Uholumin.Ghostmon.House
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
-            var request = context.Get<AzfuncRequest>();
+            var request = context.Get<AzfBaseRequest>();
             var entityProfile = context.CallerEntityProfile;
 
             var executeResult = await GetHouseClientDataAsync(entityProfile.Entity,request.ProfileId);
@@ -83,7 +83,7 @@ namespace Uholumin.Ghostmon.House
         /// <param name="entityKey"></param>
         /// <param name="playfabId"></param>
         /// <returns></returns>
-        public static async Task<AzFExecuteResult<HouseEntity>> GetHouseClientDataAsync(
+        public static async Task<AzfExecuteResult<HouseEntity>> GetHouseClientDataAsync(
             PlayFab.ProfilesModels.EntityKey entityKey, string playfabId)
         {
             var result = await PFabServerApi.GetUserReadOnlyDataAsync(new GetUserDataRequest()
@@ -96,7 +96,7 @@ namespace Uholumin.Ghostmon.House
             var severRecords = result.Result?.Data;
             if (severRecords == null || !severRecords.ContainsKey(PlayerDataHandler.HouseDataKey))
             {
-                return new AzFExecuteResult<HouseEntity>()
+                return new AzfExecuteResult<HouseEntity>()
                 {
                     Result = new HouseEntity()
                 };
@@ -113,7 +113,7 @@ namespace Uholumin.Ghostmon.House
                 };
             }
 
-            return new AzFExecuteResult<HouseEntity>()
+            return new AzfExecuteResult<HouseEntity>()
             {
                 Result = houseEntityObject
             };

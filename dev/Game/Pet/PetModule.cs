@@ -24,7 +24,7 @@ public class PetModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfuncRequest>();
+        var request = context.Get<AzfBaseRequest>();
 
         var entityProfile = context.CallerEntityProfile;
         var entityToken = context.TitleAuthenticationContext.EntityToken;
@@ -56,7 +56,7 @@ public class PetModule : BaseAzureModule
         return result;
     }
 
-    public static async Task<AzFExecuteResult<List<PetServerEntity>>> GetAllPetsFromUser(
+    public static async Task<AzfExecuteResult<List<PetServerEntity>>> GetAllPetsFromUser(
         PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         var executeResult =
@@ -67,7 +67,7 @@ public class PetModule : BaseAzureModule
                 executeResult.Error.Message);
         }
 
-        return new AzFExecuteResult<List<PetServerEntity>>()
+        return new AzfExecuteResult<List<PetServerEntity>>()
         {
             Result = executeResult.Result?.Pets
         };
@@ -79,7 +79,7 @@ public class PetModule : BaseAzureModule
     /// <param name="entityKey"></param>
     /// <param name="log"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<List<PetEntityObject>>> GetAllPetsEntityObjectsAsync(
+    public static async Task<AzfExecuteResult<List<PetEntityObject>>> GetAllPetsEntityObjectsAsync(
         PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         var executeResult = await GetAllPetsFromUser(entityKey, log);
@@ -95,7 +95,7 @@ public class PetModule : BaseAzureModule
 
         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
 
-        return new AzFExecuteResult<List<PetEntityObject>>()
+        return new AzfExecuteResult<List<PetEntityObject>>()
         {
             Result = petEntityObjects
         };
@@ -108,7 +108,7 @@ public class PetModule : BaseAzureModule
     /// <param name="entityKey"></param>
     /// <param name="dataObject"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetPetDataAsync(
+    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetPetDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
     {
         var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,

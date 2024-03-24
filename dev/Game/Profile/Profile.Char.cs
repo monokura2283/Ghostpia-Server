@@ -26,7 +26,7 @@ public partial class Profile
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfuncRequest>();
+        var request = context.Get<AzfBaseRequest>();
 
 
         // Call PlayFab API to get the list of characters for the player

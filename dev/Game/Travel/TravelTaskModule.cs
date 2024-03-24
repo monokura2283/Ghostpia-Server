@@ -53,7 +53,7 @@ public class TravelTaskModule : BaseAzureModule
     /// <param name="travelEventId"></param>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    private static async Task<AzFExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
+    private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
         string travelEventId,
         EntityKey entityKey)
     {
@@ -94,7 +94,7 @@ public class TravelTaskModule : BaseAzureModule
         // 5. TODO write reward to the user
         var rData = await PlayerDataHandler.SetRewardDataAsync(playerFabId, rewardData);
 
-        return new AzFExecuteResult<TravelTeamEntityObject>()
+        return new AzfExecuteResult<TravelTeamEntityObject>()
         {
             Result = teamData
         };

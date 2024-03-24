@@ -22,7 +22,7 @@ public partial class Profile
     /// <param name="eDataType"></param>
     /// <typeparam name="TEntityData"></typeparam>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
+    public static async Task<AzfExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
         EntityDataType eDataType)
         where TEntityData : SeverEntityData
     {
@@ -36,17 +36,17 @@ public partial class Profile
 
         // process data
         var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<TEntityData>();
+        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<TEntityData>();
         var json = objResult.DataObject.ToString();
         var severEntityData = JsonConvert.DeserializeObject<TEntityData>(json);
-        return new AzFExecuteResult<TEntityData>
+        return new AzfExecuteResult<TEntityData>
         {
             Result = severEntityData
         };
     }
 
     // get pet entity
-    public static async Task<AzFExecuteResult<PetEntityData>> GetPetEntity(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<PetEntityData>> GetPetEntity(EntityKey entityKey)
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
         if (executeResult.Error != null)
@@ -57,10 +57,10 @@ public partial class Profile
 
         // process data
         var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<PetEntityData>();
+        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<PetEntityData>();
         var json = objResult.DataObject.ToString();
         var profileEntity = JsonConvert.DeserializeObject<PetEntityData>(json);
-        return new AzFExecuteResult<PetEntityData>
+        return new AzfExecuteResult<PetEntityData>
         {
             Result = profileEntity
         };
@@ -71,7 +71,7 @@ public partial class Profile
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<ProfileServerEntityData>> GetProfileEntityAsync(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<ProfileServerEntityData>> GetProfileEntityAsync(EntityKey entityKey)
     {
         var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.ProfileEntityDataKey);
         if (executeResult.Error != null)
@@ -82,10 +82,10 @@ public partial class Profile
 
         // process data
         var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzFExecuteResult<ProfileServerEntityData>();
+        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<ProfileServerEntityData>();
         var json = objResult.DataObject.ToString();
         var profileEntity = JsonConvert.DeserializeObject<ProfileServerEntityData>(json);
-        return new AzFExecuteResult<ProfileServerEntityData>
+        return new AzfExecuteResult<ProfileServerEntityData>
         {
             Result = profileEntity
         };
@@ -93,7 +93,7 @@ public partial class Profile
     
 
 
-    private static async Task<AzFExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
+    private static async Task<AzfExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
         string objectDataKey)
     {
         var api = await GetFabDataApiAsync();
@@ -108,7 +108,7 @@ public partial class Profile
 
         var dataObjects = objects.Result.Objects;
         dataObjects.TryGetValue(objectDataKey, out var objResult);
-        return new AzFExecuteResult<ObjectResult>() { Result = objResult };
+        return new AzfExecuteResult<ObjectResult>() { Result = objResult };
     }
 
     public static async Task<Dictionary<string, ObjectResult>> GetAllEntityObjectData(EntityKey entityKey)
@@ -124,7 +124,7 @@ public partial class Profile
     }
 
 
-    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
+    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
         EntityKey entityKey,
         EntityDataType entityDataType, object data)
     {
@@ -138,7 +138,7 @@ public partial class Profile
     /// <param name="objectDataKey"></param>
     /// <param name="data"></param>
     /// <returns></returns>
-    private static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
+    private static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
         EntityKey entityKey, string objectDataKey,
         object data)
     {
@@ -161,6 +161,6 @@ public partial class Profile
             return ErrorHandler.ThrowError<PlayFabResult<SetObjectsResponse>>(updateResult.Error);
         }
 
-        return new AzFExecuteResult<PlayFabResult<SetObjectsResponse>>() { Result = updateResult };
+        return new AzfExecuteResult<PlayFabResult<SetObjectsResponse>>() { Result = updateResult };
     }
 }

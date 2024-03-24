@@ -28,7 +28,7 @@ public class PlayerDataHandler : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfuncRequest>();
+        var request = context.Get<AzfBaseRequest>();
 
         var data = new Dictionary<string, string>()
         {
@@ -139,7 +139,7 @@ public class PlayerDataHandler : BaseAzureModule
     /// <param name="data"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> SetRewardDataAsync(string playFabId,
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetRewardDataAsync(string playFabId,
         RewardUserEntityData data,
         UserDataPermission permission = UserDataPermission.Public)
     {
@@ -155,13 +155,13 @@ public class PlayerDataHandler : BaseAzureModule
 
         return taskResult.Error != null
             ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
-            : new AzFExecuteResult<UpdateUserDataResult>()
+            : new AzfExecuteResult<UpdateUserDataResult>()
             {
                 Result = taskResult.Result
             };
     }
 
-    public static async Task<AzFExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
         HouseServerEntity data,
         UserDataPermission permission = UserDataPermission.Public)
     {
@@ -177,7 +177,7 @@ public class PlayerDataHandler : BaseAzureModule
 
         return taskResult.Error != null
             ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
-            : new AzFExecuteResult<UpdateUserDataResult>()
+            : new AzfExecuteResult<UpdateUserDataResult>()
             {
                 Result = taskResult.Result
             };
@@ -187,7 +187,7 @@ public class PlayerDataHandler : BaseAzureModule
 
     #region setters
 
-    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
+    private static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
     {
@@ -203,14 +203,14 @@ public class PlayerDataHandler : BaseAzureModule
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error);
         }
 
-        return new AzFExecuteResult<UpdateUserDataResult>()
+        return new AzfExecuteResult<UpdateUserDataResult>()
         {
             Result = updateResult.Result
         };
     }
     
     
-    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserReadonlyDataAsync(string playFabId,
+    private static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserReadonlyDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
     {
@@ -226,14 +226,14 @@ public class PlayerDataHandler : BaseAzureModule
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error);
         }
 
-        return new AzFExecuteResult<UpdateUserDataResult>()
+        return new AzfExecuteResult<UpdateUserDataResult>()
         {
             Result = updateResult.Result
         };
     }
 
     
-    private static async Task<AzFExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
+    private static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
         Dictionary<string, string> data)
     {
         var updateResult = await PFabServerApi.UpdateUserInternalDataAsync(new UpdateUserInternalDataRequest()
@@ -247,7 +247,7 @@ public class PlayerDataHandler : BaseAzureModule
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error);
         }
 
-        return new AzFExecuteResult<UpdateUserDataResult>()
+        return new AzfExecuteResult<UpdateUserDataResult>()
         {
             Result = updateResult.Result
         };

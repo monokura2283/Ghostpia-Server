@@ -26,7 +26,7 @@ public class TravelTeamModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfuncRequest>();
+        var request = context.Get<AzfBaseRequest>();
         var entityProfile = context.CallerEntityProfile;
 
         var executeResult = await GetTeamDataAsync(entityProfile.Entity);
@@ -98,7 +98,7 @@ public class TravelTeamModule : BaseAzureModule
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<TravelTeamEntityObject>> GetTeamDataAsync(
+    public static async Task<AzfExecuteResult<TravelTeamEntityObject>> GetTeamDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey)
     {
         var profileEntityData =
@@ -110,7 +110,7 @@ public class TravelTeamModule : BaseAzureModule
                 profileEntityData.Error.Message);
         }
 
-        return new AzFExecuteResult<TravelTeamEntityObject>()
+        return new AzfExecuteResult<TravelTeamEntityObject>()
         {
             Result = profileEntityData.Result?.Team ?? new TravelTeamEntityObject()
         };
@@ -126,7 +126,7 @@ public class TravelTeamModule : BaseAzureModule
     /// <param name="entityKey"></param>
     /// <param name="teamData"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> SetTeamDataAsync(
+    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetTeamDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey, TravelTeamEntityObject teamData)
     {
         return await Profile.SetEntityObjectData(entityKey,

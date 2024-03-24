@@ -61,7 +61,7 @@ public class StatisticHandler : BaseAzureModule
 
     #region server-level
 
-    public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> UpdateProfileStatisticValueAsync(
+    public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> UpdateProfileStatisticValueAsync(
         string profileId, string statisticName, int statisticValue)
     {
         var request = new UpdatePlayerStatisticsRequest
@@ -111,7 +111,7 @@ public class StatisticHandler : BaseAzureModule
         #endregion
 
 
-        return new AzFExecuteResult<AzfUpdateStatisticResult>()
+        return new AzfExecuteResult<AzfUpdateStatisticResult>()
         {
             Result = new AzfUpdateStatisticResult
             {
@@ -127,7 +127,7 @@ public class StatisticHandler : BaseAzureModule
 
     #region admin-level
 
-    public static async Task<AzFExecuteResult<AzfEmptyResult>> ResetStatisticsAsync(string statisticName)
+    public static async Task<AzfExecuteResult<AzfEmptyResult>> ResetStatisticsAsync(string statisticName)
     {
         var adminApi = await PFabAdminApiAsync();
 
@@ -142,13 +142,13 @@ public class StatisticHandler : BaseAzureModule
             return ErrorHandler.ThrowError<AzfEmptyResult>(resetResult.Error);
         }
 
-        return new AzFExecuteResult<AzfEmptyResult>()
+        return new AzfExecuteResult<AzfEmptyResult>()
         {
             Result = new AzfEmptyResult()
         };
     }
 
-    public static async Task<AzFExecuteResult<AzfEmptyResult>> ResetProfileStatisticsAsync(string profileId)
+    public static async Task<AzfExecuteResult<AzfEmptyResult>> ResetProfileStatisticsAsync(string profileId)
     {
         var adminApi = await PFabAdminApiAsync();
 
@@ -175,7 +175,7 @@ public class StatisticHandler : BaseAzureModule
         //     return ErrorHandler.ThrowError<FunctionEmptyResult>(resetStatisticsResult.Error);
         // }
 
-        return new AzFExecuteResult<AzfEmptyResult>()
+        return new AzfExecuteResult<AzfEmptyResult>()
         {
             Result = new AzfEmptyResult()
         };
@@ -184,7 +184,7 @@ public class StatisticHandler : BaseAzureModule
     #endregion
 
 
-    public static async Task<AzFExecuteResult<StatisticValue>> GetProfileStatisticValueAsync(string profileID,
+    public static async Task<AzfExecuteResult<StatisticValue>> GetProfileStatisticValueAsync(string profileID,
         string statisticName)
     {
         var request = new GetPlayerStatisticsRequest
@@ -203,14 +203,14 @@ public class StatisticHandler : BaseAzureModule
         if (result.Result.Statistics.Count > 0)
         {
             var experienceStats = result.Result.Statistics.FirstOrDefault();
-            return new AzFExecuteResult<StatisticValue>
+            return new AzfExecuteResult<StatisticValue>
             {
                 Result = experienceStats
             };
         }
         else
         {
-            return new AzFExecuteResult<StatisticValue>()
+            return new AzfExecuteResult<StatisticValue>()
             {
                 Result = new StatisticValue
                 {

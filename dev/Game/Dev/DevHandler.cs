@@ -77,7 +77,7 @@ public class DevHandler
 
     #endregion
 
-    public static async Task<AzFExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
+    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
         PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
     {
         var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,

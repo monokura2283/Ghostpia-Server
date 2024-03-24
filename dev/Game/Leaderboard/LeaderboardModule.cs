@@ -35,7 +35,7 @@ public class LeaderboardModule : BaseAzureModule
     /// </summary>
     /// <param name="request"></param>
     /// <returns></returns>
-    private static async Task<AzFExecuteResult<AzfGetLeaderboardResult>> GetLeaderboardAsync(
+    private static async Task<AzfExecuteResult<AzfGetLeaderboardResult>> GetLeaderboardAsync(
         AzfGetLeaderboardRequest request)
     {
         var profileId = request.ProfileId;
@@ -61,7 +61,7 @@ public class LeaderboardModule : BaseAzureModule
         var leaderboardResult = await PFabServerApi.GetLeaderboardAsync(leaderboardRequest);
         if (leaderboardResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzFExecuteResult<AzfGetLeaderboardRequest>>(leaderboardResult.Error);
+            return ErrorHandler.ThrowError<AzfExecuteResult<AzfGetLeaderboardRequest>>(leaderboardResult.Error);
         }
 
         var leaderboard = leaderboardResult.Result;
@@ -101,7 +101,7 @@ public class LeaderboardModule : BaseAzureModule
             Version = versionResult
         };
 
-        return new AzFExecuteResult<AzfGetLeaderboardResult>
+        return new AzfExecuteResult<AzfGetLeaderboardResult>
         {
             Result = result
         };

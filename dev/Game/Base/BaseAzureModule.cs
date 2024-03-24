@@ -102,7 +102,7 @@ public class BaseAzureModule
     /// </summary>
     /// <param name="titleKey"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<string>> GetRawInternalTitleDataAsync(string titleKey)
+    public static async Task<AzfExecuteResult<string>> GetRawInternalTitleDataAsync(string titleKey)
     {
         var request = new GetTitleDataRequest
         {
@@ -116,7 +116,7 @@ public class BaseAzureModule
 
         var data = result.Result.Data;
         var rawData = data.TryGetValue(titleKey, out var value) ? value : string.Empty;
-        return new AzFExecuteResult<string>()
+        return new AzfExecuteResult<string>()
         {
             Result = rawData
         };

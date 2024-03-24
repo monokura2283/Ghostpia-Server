@@ -48,7 +48,7 @@ public class EconomicHandler : BaseAzureModule
                 .NetworkErrorCode);
         }
 
-        var result = new AzFExecuteResult<ExecuteInventoryOperationsResponse>()
+        var result = new AzfExecuteResult<ExecuteInventoryOperationsResponse>()
         {
             Result = operationResponse.Result
         };
@@ -65,7 +65,7 @@ public class EconomicHandler : BaseAzureModule
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<List<CurrencyPack>>> GetCurrencyPacks(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<List<CurrencyPack>>> GetCurrencyPacks(EntityKey entityKey)
     {
         var userCurrencies = new List<CurrencyPack>();
         
@@ -91,7 +91,7 @@ public class EconomicHandler : BaseAzureModule
             });
         }
 
-        return new AzFExecuteResult<List<CurrencyPack>>()
+        return new AzfExecuteResult<List<CurrencyPack>>()
         {
             Result = userCurrencies
         };
@@ -105,7 +105,7 @@ public class EconomicHandler : BaseAzureModule
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<GetInventoryItemsResponse>> GetAllInventoryItemsAsync(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<GetInventoryItemsResponse>> GetAllInventoryItemsAsync(EntityKey entityKey)
     {
         var request = new GetInventoryItemsRequest()
         {
@@ -119,7 +119,7 @@ public class EconomicHandler : BaseAzureModule
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
 
-        return new AzFExecuteResult<GetInventoryItemsResponse>()
+        return new AzfExecuteResult<GetInventoryItemsResponse>()
         {
             Result = inventoryItemsResponse.Result
         };
@@ -132,7 +132,7 @@ public class EconomicHandler : BaseAzureModule
     /// <param name="entityKey"></param>
     /// <param name="operation"></param>
     /// <returns></returns>
-    public static async Task<AzFExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItem(
+    public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItem(
         EntityKey entityKey, InventoryOperation operation)
     {
         var request = new ExecuteInventoryOperationsRequest()
@@ -148,7 +148,7 @@ public class EconomicHandler : BaseAzureModule
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryOperationResponse.Error);
         }
 
-        return new AzFExecuteResult<ExecuteInventoryOperationsResponse>()
+        return new AzfExecuteResult<ExecuteInventoryOperationsResponse>()
         {
             Result = inventoryOperationResponse.Result
         };

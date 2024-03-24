@@ -17,7 +17,7 @@ namespace Uholumin.Ghostmon
         /// <param name="currencyType"></param>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
+        public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
             ECurrencyType currencyType, int amount)
         {
@@ -41,7 +41,7 @@ namespace Uholumin.Ghostmon
         /// <param name="currencyType"></param>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> SubtractCurrencyAsync(string profileId,
+        public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> SubtractCurrencyAsync(string profileId,
             EntityKey entityKey,
             ECurrencyType currencyType, int amount)
         {
@@ -65,7 +65,7 @@ namespace Uholumin.Ghostmon
         /// <param name="currencyType"></param>
         /// <param name="amount"></param>
         /// <returns></returns>
-        public static async Task<AzFExecuteResult<AzfUpdateStatisticResult>> UpdateProfileCurrencyStatistics(
+        public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> UpdateProfileCurrencyStatistics(
             string profileId,
             ECurrencyType currencyType, int amount)
         {
@@ -76,7 +76,7 @@ namespace Uholumin.Ghostmon
             }
 
             // other types do not need to be updated
-            return new AzFExecuteResult<AzfUpdateStatisticResult>
+            return new AzfExecuteResult<AzfUpdateStatisticResult>
             {
                 Error = null,
                 Result = new AzfUpdateStatisticResult()

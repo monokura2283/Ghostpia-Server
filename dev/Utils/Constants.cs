@@ -15,4 +15,15 @@ public static class Constants
     public const string ProfileEntityKey = "title_player_account";
     public const string GroupEntityKey = "group";
     public const string LineageProfileAccountKey = "master_player_account";
+    
+    public static class TitleKeys
+    {
+        public const string ProfileTasksTitleKey = "CBSProfileTasks";
+        public const string NotificationsDataKey = "CBSNotifications";
+        
+        public const string FunctionMasterKey = "CBSFunctionsMasterKey";
+        public const string FunctionURLKey = "CBSFunctionsURLKey";
+        public const string FunctionStorageConnectionStringKey = "CBSStorageConnectionString";
+    }
 }
+
