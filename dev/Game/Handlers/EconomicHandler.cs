@@ -27,7 +27,7 @@ public class EconomicHandler : BaseAzureModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
-        var azfRequest = context.Get<AzfInventoryItemRequest>();
+        var azfRequest = context.GetRequest<AzfInventoryItemRequest>();
         var entityProfile = context.CallerEntityProfile;
         var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
 

@@ -26,7 +26,7 @@ public partial class Profile
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfBaseRequest>();
+        var request = context.GetRequest<AzfBaseRequest>();
 
 
         // Call PlayFab API to get the list of characters for the player
@@ -45,7 +45,7 @@ public partial class Profile
 
             var response = new AzfCharacterListResult()
             {
-                Characters = result.Result.Characters.ToModels<PlayFab.ServerModels.CharacterResult, CharacterResult>()
+                Characters = result.Result.Characters.SwitchNameSpace<PlayFab.ServerModels.CharacterResult, CharacterResult>()
             };
             // If successful, return the list of characters
             return response;

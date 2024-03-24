@@ -35,7 +35,7 @@ namespace Uholumin.Ghostmon
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
-            var request = context.Get<AzfPostLoginRequest>();
+            var request = context.GetRequest<AzfPostLoginRequest>();
             var displayName = string.Empty;
 
 
@@ -149,7 +149,7 @@ namespace Uholumin.Ghostmon
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                CurrencyPacks = currencyResult.Result.ToModels<CurrencyPack, CurrencyPackObject>(),
+                CurrencyPacks = currencyResult.Result.SwitchNameSpace<CurrencyPack, CurrencyPackObject>(),
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result

@@ -27,7 +27,7 @@ public class TravelTaskModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfStartTravelRequest>();
+        var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
         var travelId = ChoosePathId(request.DevTestTravelEventId);
         var newTeamResult = await StartTravelAsync(request.ProfileId, travelId, entityProfile.Entity);

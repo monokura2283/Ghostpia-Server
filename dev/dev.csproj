@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Azure.Functions.Extensions" Version="1.1.0" />
+    <PackageReference Include="Microsoft.Azure.WebJobs.Extensions.DurableTask" Version="3.0.0-rc.1" />
     <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="4.2.0" />
     <PackageReference Include="PlayFabAllSDK" Version="1.176.240301" />
     <Compile Include="../../GhostMonster-Project/Ghostpia/Assets/Codes/Network/Core/Shared/**/*.cs" />

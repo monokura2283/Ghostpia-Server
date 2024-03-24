@@ -21,7 +21,7 @@ public class TitleDataModule : BaseAzureModule
         HttpRequest req, ILogger log)
     {
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-        var request = context.Get<FunctionKeyRequest>();
+        var request = context.GetRequest<FunctionKeyRequest>();
         var dataKey = request.Key;
 
         var getResult = await GetTitleDataByKeyAsync(dataKey);

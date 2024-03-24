@@ -20,7 +20,7 @@ public class LeaderboardModule : BaseAzureModule
         HttpRequest req, ILogger log)
     {
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-        var request = context.Get<AzfGetLeaderboardRequest>();
+        var request = context.GetRequest<AzfGetLeaderboardRequest>();
         var getResult = await GetLeaderboardAsync(request);
         if (getResult.Error != null)
         {

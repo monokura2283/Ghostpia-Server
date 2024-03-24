@@ -25,7 +25,7 @@ namespace Uholumin.Ghostmon.House
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
-            var request = context.Get<AzfBaseRequest>();
+            var request = context.GetRequest<AzfBaseRequest>();
             var entityProfile = context.CallerEntityProfile;
 
             var executeResult = await GetHouseClientDataAsync(entityProfile.Entity,request.ProfileId);
@@ -55,7 +55,7 @@ namespace Uholumin.Ghostmon.House
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
-            var request = context.Get<AzfUpdateHouseDataRequest>();
+            var request = context.GetRequest<AzfUpdateHouseDataRequest>();
             var newHouseData = request.NewHouseEntity;
             var entityProfile = context.CallerEntityProfile;
 

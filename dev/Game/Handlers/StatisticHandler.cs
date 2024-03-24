@@ -23,7 +23,7 @@ public class StatisticHandler : BaseAzureModule
         HttpRequest req, ILogger log)
     {
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
-        var request = context.Get<AzfUpdateStatisticRequest>();
+        var request = context.GetRequest<AzfUpdateStatisticRequest>();
         var profileId = request.ProfileId;
         var statisticName = request.StatisticName;
         var statisticValue = request.StatisticValue;

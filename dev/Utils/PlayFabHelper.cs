@@ -8,7 +8,13 @@ namespace Uholumin.Ghostmon;
 
 public static class PlayFabHelper
 {
-    public static TAzFuncRequest Get<TAzFuncRequest>(this FunctionExecutionContext<dynamic> context)
+    /// <summary>
+    ///  Convert FunctionExecutionContext.FunctionArgument to  TAzFuncRequest
+    /// </summary>
+    /// <param name="context"></param>
+    /// <typeparam name="TAzFuncRequest"></typeparam>
+    /// <returns></returns>
+    public static TAzFuncRequest GetRequest<TAzFuncRequest>(this FunctionExecutionContext<dynamic> context)
         where TAzFuncRequest : AzfBaseRequest
     {
         var args = context.FunctionArgument;
@@ -17,22 +23,13 @@ public static class PlayFabHelper
     }
 
     /// <summary>
-    /// Convert ServerModels.CharacterResult to ClientModels.CharacterResult
-    /// </summary>
-    public static List<CharacterResult> ToClientCharacterModels(this List<PlayFab.ServerModels.CharacterResult> result)
-    {
-        var rawData = JsonConvert.SerializeObject(result);
-        return JsonConvert.DeserializeObject<List<CharacterResult>>(rawData);
-    }
-    
-    /// <summary>
     ///  use json converter to change same structure in different namespace
     /// </summary>
     /// <param name="result"></param>
     /// <typeparam name="TIn"></typeparam>
     /// <typeparam name="TOut"></typeparam>
     /// <returns></returns>
-    public static List<TOut> ToModels<TIn, TOut>(this List<TIn> result)
+    public static List<TOut> SwitchNameSpace<TIn, TOut>(this List<TIn> result)
     {
         var rawData = JsonConvert.SerializeObject(result);
         return JsonConvert.DeserializeObject<List<TOut>>(rawData);
@@ -46,6 +43,4 @@ public static class PlayFabHelper
         var rawData = JsonConvert.SerializeObject(toConvert);
         return JsonConvert.DeserializeObject<TOut>(rawData);
     }
-    
-    
 }

@@ -23,7 +23,7 @@ public class PostcardHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var azfRequest = context.Get<AzfInventoryItemRequest>();
+        var azfRequest = context.GetRequest<AzfInventoryItemRequest>();
         return new OkResult();
     }
 

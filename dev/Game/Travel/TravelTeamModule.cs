@@ -26,7 +26,7 @@ public class TravelTeamModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfBaseRequest>();
+        var request = context.GetRequest<AzfBaseRequest>();
         var entityProfile = context.CallerEntityProfile;
 
         var executeResult = await GetTeamDataAsync(entityProfile.Entity);
@@ -55,13 +55,13 @@ public class TravelTeamModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfUpdateTeamDataRequest>();
+        var request = context.GetRequest<AzfUpdateTeamDataRequest>();
         var entityProfile = context.CallerEntityProfile;
 
         // if not valid request
         if (!CheckTeamDataRequest(request))
         {
-            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(NetworkErrorCode.RequestDataInValid);
+            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(NetworkErrorCode.InValidRequestData);
         }
 
         #region team data object

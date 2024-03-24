@@ -28,7 +28,7 @@ public class PlayerDataHandler : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfBaseRequest>();
+        var request = context.GetRequest<AzfBaseRequest>();
 
         var data = new Dictionary<string, string>()
         {

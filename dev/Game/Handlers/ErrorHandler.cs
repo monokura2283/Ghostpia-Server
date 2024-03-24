@@ -62,6 +62,19 @@ public static class ErrorHandler
     {
         return ThrowError<TErrorType>(NetworkErrorCode.TitleDataNotFound);
     }
+    
+    public static AzfExecuteResult<TErrorType> InvalidRequest<TErrorType>() where TErrorType : class
+    {
+        return ThrowError<TErrorType>(NetworkErrorCode.InValidRequestData);
+    }
+    
+    public static  AzfExecuteResult<TErrorType> TaskAlreadyRunning<TErrorType>() where TErrorType : class
+    {
+        return ThrowError<TErrorType>(NetworkErrorCode.TaskAlreadyRunning);
+    }
 
     #endregion
+
+
+    
 }

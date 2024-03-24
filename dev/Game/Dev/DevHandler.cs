@@ -25,11 +25,11 @@ public class DevHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfGmSetPetDataRequest>();
+        var request = context.GetRequest<AzfGmSetPetDataRequest>();
         var entityProfile = context.CallerEntityProfile;
         if (request.PetEntityObjects == null)
         {
-            return ErrorHandler.ThrowError<GameNetworkError>(NetworkErrorCode.RequestDataInValid);
+            return ErrorHandler.ThrowError<GameNetworkError>(NetworkErrorCode.InValidRequestData);
         }
 
         var serverEntities = request.PetEntityObjects.ConvertAll(a => a.ToServerEntity());
@@ -52,7 +52,7 @@ public class DevHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.Get<AzfGmSetPetDataRequest>();
+        var request = context.GetRequest<AzfGmSetPetDataRequest>();
         var entityProfile = context.CallerEntityProfile;
 
         var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
