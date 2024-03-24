@@ -13,10 +13,10 @@ public class BaseAzureModule
 {
     #region Environment Settings
 
-    private static string TitleId =>
+    protected static string TitleId =>
         Environment.GetEnvironmentVariable(Constants.PLAYFAB_TITLE_ID, EnvironmentVariableTarget.Process);
 
-    private static string SecretKey =>
+    protected static string SecretKey =>
         Environment.GetEnvironmentVariable(Constants.PLAYFAB_DEV_SECRET_KEY, EnvironmentVariableTarget.Process);
 
     public static string StorageConnectionString =>

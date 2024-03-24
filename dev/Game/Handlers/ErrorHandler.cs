@@ -1,4 +1,5 @@
-﻿using PlayFab;
+﻿using System;
+using PlayFab;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Models;
 
@@ -42,6 +43,15 @@ public static class ErrorHandler
         };
     }
 
+    public static dynamic ThrowError<T>(GameNetworkError error) where T : class
+    {
+        return new AzfExecuteResult<T>()
+        {
+            Error = error
+        };
+    }
+
+
     /// <summary>
     ///  throw error from game network error
     /// </summary>
@@ -62,13 +72,13 @@ public static class ErrorHandler
     {
         return ThrowError<TErrorType>(NetworkErrorCode.TitleDataNotFound);
     }
-    
+
     public static AzfExecuteResult<TErrorType> InvalidRequest<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.InValidRequestData);
     }
-    
-    public static  AzfExecuteResult<TErrorType> TaskAlreadyRunning<TErrorType>() where TErrorType : class
+
+    public static AzfExecuteResult<TErrorType> TaskAlreadyRunning<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.TaskAlreadyRunning);
     }
@@ -76,5 +86,16 @@ public static class ErrorHandler
     #endregion
 
 
-    
+    public static dynamic ThrowTableError<T>(Exception error) where T : class
+    {
+        return new AzfExecuteResult<T>
+        {
+            Error = new GameNetworkError()
+            {
+                PFabErrorCode = PlayFabErrorCode.Unknown,
+                NetworkErrorCode = NetworkErrorCode.CosmosTableError,
+                Message = error.Message
+            }
+        };
+    }
 }
