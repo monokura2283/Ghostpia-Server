@@ -29,7 +29,7 @@ public static class PlayFabHelper
     /// <typeparam name="TIn"></typeparam>
     /// <typeparam name="TOut"></typeparam>
     /// <returns></returns>
-    public static List<TOut> SwitchNameSpace<TIn, TOut>(this List<TIn> result)
+    public static List<TOut> SwitchNameSpaceList<TIn, TOut>(this List<TIn> result)
     {
         var rawData = JsonConvert.SerializeObject(result);
         return JsonConvert.DeserializeObject<List<TOut>>(rawData);

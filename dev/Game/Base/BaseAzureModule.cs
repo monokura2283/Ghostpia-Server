@@ -39,6 +39,9 @@ public class BaseAzureModule
 
     #region Playfab Apis
 
+   
+  
+
     private static PlayFabDataInstanceAPI _fabDataApi;
 
     protected static async Task<PlayFabDataInstanceAPI> GetFabDataApiAsync()
@@ -83,7 +86,7 @@ public class BaseAzureModule
     }
 
 
-    private static async Task<PlayFabAuthenticationContext> GetServerAuthContextAsync()
+    public static async Task<PlayFabAuthenticationContext> GetServerAuthContextAsync()
     {
         var entityTokenRequest = new GetEntityTokenRequest();
         var authApi = new PlayFabAuthenticationInstanceAPI(FabSettingApi);

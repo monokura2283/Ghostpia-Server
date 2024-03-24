@@ -9,6 +9,7 @@ namespace Uholumin.Ghostmon
     {
         #region operation
 
+        
         /// <summary>
         /// ADD CURRENCY - By friendly name
         /// </summary>

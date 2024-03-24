@@ -45,7 +45,7 @@ public partial class Profile
 
             var response = new AzfCharacterListResult()
             {
-                Characters = result.Result.Characters.SwitchNameSpace<PlayFab.ServerModels.CharacterResult, CharacterResult>()
+                Characters = result.Result.Characters.SwitchNameSpaceList<PlayFab.ServerModels.CharacterResult, CharacterResult>()
             };
             // If successful, return the list of characters
             return response;

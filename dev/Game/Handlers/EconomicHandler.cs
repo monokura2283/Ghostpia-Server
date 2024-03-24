@@ -90,7 +90,7 @@ public class EconomicHandler : BaseAzureModule
                 CurrencyType = item.StackId
             });
         }
-
+        
         return new AzfExecuteResult<List<CurrencyPackObject>>()
         {
             Result = userCurrencies
