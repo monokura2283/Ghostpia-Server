@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using dev.Entity.Reward;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Models;
@@ -8,6 +9,8 @@ namespace Uholumin.Ghostmon.Reward;
 
 public class RewardHandler : BaseAzureModule
 {
+    #region generate  reward data
+
     /// <summary>
     ///  Generate the travel reward data for the user
     ///  from the reward event id, read the reward condition
@@ -19,7 +22,7 @@ public class RewardHandler : BaseAzureModule
     /// <param name="beginTime"></param>
     /// <param name="endTime"></param>
     /// <returns></returns>
-    public static RewardUserEntityData GenerateUserRewardData(string profileId, string rewardTravelEventId,
+    public static TravelRewardUserEntityDataObject GenerateUserRewardData(string profileId, string rewardTravelEventId,
         TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime)
     {
         var tableReward = ConfigHandler.Tables.TbTravelReward;
@@ -29,7 +32,7 @@ public class RewardHandler : BaseAzureModule
             return null;
         }
 
-        var rewardResList = new List<RewardResData>();
+        var rewardResList = new List<RewardResDataObject>();
         var teamTravelTools = new Dictionary<string, TravelItemObject>();
 
         if (travelTeamEntity != null)
@@ -97,11 +100,12 @@ public class RewardHandler : BaseAzureModule
         //TODO: assign post card data - Take photo
 
         var rewardGameId = $"{profileId}_{rewardTravelEventId}_{beginTime}_{endTime}";
-        return RewardUserEntityData.Build(rewardGameId, beginTime, endTime, RewardedStatus.Unrewarded, rewardResList);
+        return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, rewardResList,
+            ClaimStatus.Unrewarded);
     }
 
 
-    private static RewardResData GenerateItemRewardData(string tableId, string requiredTableId,
+    private static RewardResDataObject GenerateItemRewardData(string tableId, string requiredTableId,
         Dictionary<string, TravelItemObject> toolbox, float chances,
         int amount,
         ERewardItemType rType)
@@ -132,7 +136,7 @@ public class RewardHandler : BaseAzureModule
             return null;
         }
 
-        var rewardResData = new RewardResData()
+        var rewardResData = new RewardResDataObject()
         {
             ResTableId = tableId,
             ERewardItemType = rType,
@@ -141,4 +145,125 @@ public class RewardHandler : BaseAzureModule
 
         return rewardResData;
     }
+
+    #endregion
+
+
+    #region grent  reward
+
+    public static async Task<AzfExecuteResult<BundledRewardDataObject>> GrantRegistrationRewardAsync(string profileId)
+    {
+        // var levelResult = await ProfileExpModule.GetLevelTableAsync();
+        // if (levelResult.Error == null)
+        // {
+        //     var levelData = levelResult.Result;
+        //     if (levelData != null)
+        //     {
+        //         // grant reward
+        //         var rewardObject = levelData.RegistrationPrize;
+        //         var grantResult = await GrantRewardToProfileAsync(rewardObject, profileId);
+        //         // execute events
+        //         var profileEvent = levelData.RegistrationEvents;
+        //         // EventModule.ExecuteProfileEventContainer(profileId, profileEvent);
+        //         return new AzfExecuteResult<BundledRewardDataObject>
+        //         {
+        //             Result = rewardObject
+        //         };
+        //     }
+        // }
+
+        return new AzfExecuteResult<BundledRewardDataObject>() { };
+    }
+
+    public static async Task<AzfExecuteResult<GrantRewardResult>> GrantRewardToProfileAsync(RewardResDataObject rewardObject,
+        string profileID)
+    {
+        if (rewardObject != null)
+        {
+            var grantedInstances = new List<PlayFab.ClientModels.ItemInstance>();
+            // grant items
+            var items = rewardObject.BundledItems;
+            if (items != null && items.Count > 0)
+            {
+                var grantResult = await InternalGrantItemsToPlayerAsync(ItemsCatalogID, items, profileID);
+                if (grantResult.Error != null)
+                {
+                    return ErrorHandler.ThrowError<GrantRewardResult>(grantResult.Error);
+                }
+
+                var instances = grantResult.Result.ItemGrantResults ?? new List<GrantedItemInstance>();
+                var clientInstances = instances.ToClientInstances();
+                grantedInstances = grantedInstances.Concat(clientInstances).ToList();
+            }
+
+            // grant lutboxes
+            var lutboxes = rewardObject.Lootboxes;
+            if (lutboxes != null && lutboxes.Count > 0)
+            {
+                var grantResult = await InternalGrantItemsToPlayerAsync(ItemsCatalogID, lutboxes, profileID);
+                if (grantResult.Error != null)
+                {
+                    return ErrorHandler.ThrowError<GrantRewardResult>(grantResult.Error);
+                }
+
+                var instances = grantResult.Result.ItemGrantResults ?? new List<GrantedItemInstance>();
+                var clientInstances = instances.ToClientInstances();
+                grantedInstances = grantedInstances.Concat(clientInstances).ToList();
+            }
+
+            // grant currenices
+            var currencies = rewardObject.BundledVirtualCurrencies;
+            if (currencies != null && currencies.Keys.Count > 0)
+            {
+                foreach (var currency in currencies)
+                {
+                    var code = currency.Key;
+                    var val = currency.Value;
+                    await FabServerAPI.AddUserVirtualCurrencyAsync(new AddUserVirtualCurrencyRequest
+                    {
+                        PlayFabId = profileID,
+                        VirtualCurrency = code,
+                        Amount = (int)val
+                    });
+                }
+            }
+
+            // grant exp
+            var hasExp = rewardObject.AddExpirience;
+            var expVal = rewardObject.ExpirienceValue;
+            if (hasExp && expVal > 0)
+            {
+                var addExpResult = await ProfileExpModule.AddExpirienceToPlayerAsync(profileID, expVal);
+                if (addExpResult.Error == null)
+                {
+                    var levelInfo = addExpResult.Result ?? new FunctionAddExpirienceResult();
+                    if (levelInfo.NewLevelReached)
+                    {
+                        var levelReward = levelInfo.NewLevelReward ?? new GrantRewardResult();
+                        var grantedObject = levelReward.OriginReward ?? new RewardObject();
+                        var grantedLevelInstances =
+                            levelReward.GrantedInstances ?? new List<PlayFab.ClientModels.ItemInstance>();
+                        var grantedLevelCurrencies = levelReward.GrantedCurrencies ?? new Dictionary<string, uint>();
+                        currencies = currencies.Concat(grantedLevelCurrencies).ToDictionary(x => x.Key, x => x.Value);
+                        grantedInstances = grantedInstances.Concat(grantedLevelInstances).ToList();
+                        rewardObject.MergeReward(grantedObject);
+                    }
+                }
+            }
+
+            return new ExecuteResult<GrantRewardResult>
+            {
+                Result = new GrantRewardResult
+                {
+                    OriginReward = rewardObject,
+                    GrantedCurrencies = currencies,
+                    GrantedInstances = grantedInstances
+                }
+            };
+        }
+
+        return new ExecuteResult<GrantRewardResult>();
+    }
+
+    #endregion
 }

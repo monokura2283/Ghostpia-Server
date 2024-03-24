@@ -1,52 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
+using Uholumin.Models;
 
 namespace dev.Entity.Reward
 {
-    public enum RewardedStatus
-    {
-        Unrewarded,
-        Rewarded
-    }
-
-    public class RewardResData
-    {
-        public ERewardItemType ERewardItemType;
-        public string ResTableId;
-        public int Amount;
-    }
-
-    public enum ERewardItemType
-    {
-        PetItem,
-        FurnitureItem,
-        TravelItem,
-        PostCard,
-        GhostCoin,
-        SPower,
-        RewardPet // read from pet pool id
-    }
-
-
-    public class RewardUserEntityData
+    public class TravelRewardUserEntityDataObject : BundledRewardDataObject
     {
         public string RewardId;
         public DateTime ExploredStartTime;
         public DateTime ExploredEndTime;
-        public RewardedStatus RewardedStatus;
-        public List<RewardResData> RewardItems;
+        public ClaimStatus ClaimStatus;
 
-        public static RewardUserEntityData Build(string rewardId, DateTime exploredStartTime, DateTime exploredEndTime, RewardedStatus rewardedStatus, List<RewardResData> rewardItems)
+        public static TravelRewardUserEntityDataObject Build(string rewardId, DateTime exploredStartTime,
+            DateTime exploredEndTime,
+            List<RewardResDataObject> rewardItems, ClaimStatus claimStatus = ClaimStatus.Unrewarded)
         {
-            return new RewardUserEntityData()
+            return new TravelRewardUserEntityDataObject()
             {
                 RewardId = rewardId,
+                ClaimStatus = claimStatus,
+                RewardItems = rewardItems,
                 ExploredStartTime = exploredStartTime,
-                ExploredEndTime = exploredEndTime,
-                RewardedStatus = rewardedStatus,
-                RewardItems = rewardItems
+                ExploredEndTime = exploredEndTime
             };
         }
-       
     }
 }

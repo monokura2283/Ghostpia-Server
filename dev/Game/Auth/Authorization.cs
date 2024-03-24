@@ -149,7 +149,7 @@ namespace Uholumin.Ghostmon
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                CurrencyPacks = currencyResult.Result.SwitchNameSpace<CurrencyPack, CurrencyPackObject>(),
+                CurrencyPacks = currencyResult.Result,
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result

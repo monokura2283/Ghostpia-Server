@@ -136,11 +136,11 @@ public class PlayerDataHandler : BaseAzureModule
     ///  Update User Reward Data
     /// </summary>
     /// <param name="playFabId"></param>
-    /// <param name="data"></param>
+    /// <param name="dataObject"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
     public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetRewardDataAsync(string playFabId,
-        RewardUserEntityData data,
+        TravelRewardUserEntityDataObject dataObject,
         UserDataPermission permission = UserDataPermission.Public)
     {
         var taskResult = await PFabServerApi.UpdateUserReadOnlyDataAsync(new UpdateUserDataRequest()
@@ -148,7 +148,7 @@ public class PlayerDataHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                {TravelRewardDataKey, JsonConvert.SerializeObject(data)}
+                {TravelRewardDataKey, JsonConvert.SerializeObject(dataObject)}
             },
             Permission = permission
         });

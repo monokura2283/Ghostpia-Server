@@ -72,13 +72,13 @@ public class LeaderboardModule : BaseAzureModule
         var profileIDs = profileEntries.Select(x => x.PlayFabId).ToArray();
 
         // response data
-        var profileLeaderboard = new List<ProfileLeaderboardEntry>();
+        var profileLeaderboard = new List<ProfileLeaderboardEntryObject>();
         for (int i = 0; i < profileEntries.Count; i++)
         {
             var fabEntry = profileEntries[i];
             var entryId = fabEntry.PlayFabId;
             //todo query datatable
-            var profileInfo = new ProfileEntity()
+            var profileInfo = new ProfileEntityObject()
             {
                 ProfileId = entryId, DisplayName = fabEntry.DisplayName,
                 OnlineStatus = new OnlineStatus()
@@ -86,7 +86,7 @@ public class LeaderboardModule : BaseAzureModule
             var entryPosition = fabEntry.Position;
             var entryValue = fabEntry.StatValue;
             var playerLeaderboardEntry =
-                ProfileLeaderboardEntry.FromProfileEntity(profileInfo, entryPosition, entryValue);
+                ProfileLeaderboardEntryObject.FromProfileEntity(profileInfo, entryPosition, entryValue);
             profileLeaderboard.Add(playerLeaderboardEntry);
         }
 

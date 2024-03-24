@@ -65,9 +65,9 @@ public class EconomicHandler : BaseAzureModule
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<List<CurrencyPack>>> GetCurrencyPacks(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<List<CurrencyPackObject>>> GetCurrencyPacks(EntityKey entityKey)
     {
-        var userCurrencies = new List<CurrencyPack>();
+        var userCurrencies = new List<CurrencyPackObject>();
         
         var request = new GetInventoryItemsRequest()
         {
@@ -79,19 +79,19 @@ public class EconomicHandler : BaseAzureModule
         var currencies = await api.GetInventoryItemsAsync(request);
         if (currencies.Error != null)
         {
-            return ErrorHandler.ThrowError<List<CurrencyPack>>(currencies.Error);
+            return ErrorHandler.ThrowError<List<CurrencyPackObject>>(currencies.Error);
         }
 
         foreach (var item in currencies.Result.Items)
         {
-            userCurrencies.Add(new CurrencyPack()
+            userCurrencies.Add(new CurrencyPackObject()
             {
                 Amount = item.Amount ?? 0,
                 CurrencyType = item.StackId
             });
         }
 
-        return new AzfExecuteResult<List<CurrencyPack>>()
+        return new AzfExecuteResult<List<CurrencyPackObject>>()
         {
             Result = userCurrencies
         };

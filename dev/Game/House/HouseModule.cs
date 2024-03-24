@@ -56,7 +56,7 @@ namespace Uholumin.Ghostmon.House
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                     await req.ReadAsStringAsync());
             var request = context.GetRequest<AzfUpdateHouseDataRequest>();
-            var newHouseData = request.NewHouseEntity;
+            var newHouseData = request.NewHouseEntityObject;
             var entityProfile = context.CallerEntityProfile;
 
             var toWrite = new HouseServerEntity()
@@ -83,7 +83,7 @@ namespace Uholumin.Ghostmon.House
         /// <param name="entityKey"></param>
         /// <param name="playfabId"></param>
         /// <returns></returns>
-        public static async Task<AzfExecuteResult<HouseEntity>> GetHouseClientDataAsync(
+        public static async Task<AzfExecuteResult<HouseEntityObject>> GetHouseClientDataAsync(
             PlayFab.ProfilesModels.EntityKey entityKey, string playfabId)
         {
             var result = await PFabServerApi.GetUserReadOnlyDataAsync(new GetUserDataRequest()
@@ -91,14 +91,14 @@ namespace Uholumin.Ghostmon.House
                 PlayFabId = playfabId,
                 Keys = new List<string>() { PlayerDataHandler.HouseDataKey }
             });
-            HouseEntity houseEntityObject = null;
+            HouseEntityObject houseEntityObject = null;
 
             var severRecords = result.Result?.Data;
             if (severRecords == null || !severRecords.ContainsKey(PlayerDataHandler.HouseDataKey))
             {
-                return new AzfExecuteResult<HouseEntity>()
+                return new AzfExecuteResult<HouseEntityObject>()
                 {
-                    Result = new HouseEntity()
+                    Result = new HouseEntityObject()
                 };
             }
 
@@ -107,13 +107,13 @@ namespace Uholumin.Ghostmon.House
 
             if (houseData is { Floors: not null })
             {
-                houseEntityObject = new HouseEntity()
+                houseEntityObject = new HouseEntityObject()
                 {
                     Floors = houseData.Floors
                 };
             }
 
-            return new AzfExecuteResult<HouseEntity>()
+            return new AzfExecuteResult<HouseEntityObject>()
             {
                 Result = houseEntityObject
             };

@@ -1,13 +1,9 @@
 ﻿using dev.Interface;
-using Uholumin.Models;
 
-namespace dev.Entity
+namespace Uholumin.Models
 {
-    public class CurrencyPack : IToClientObject<CurrencyPackObject>
+    public partial class CurrencyPackObject : IToClientObject<CurrencyPackObject>
     {
-        public string CurrencyType;
-        public int Amount;
-
         public CurrencyPackObject ToClientObject()
         {
             return new CurrencyPackObject

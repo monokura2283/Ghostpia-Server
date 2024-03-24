@@ -38,15 +38,15 @@ namespace dev.Entity
 
     public class HouseServerEntity
     {
-        public List<HouseFloorEntity> Floors;
+        public List<HouseFloorEntityObject> Floors;
 
         public static HouseServerEntity CreateDefault()
         {
             return new HouseServerEntity()
             {
-                Floors = new List<HouseFloorEntity>()
+                Floors = new List<HouseFloorEntityObject>()
                 {
-                    new HouseFloorEntity(), new HouseFloorEntity()
+                    new(), new()
                 }
             };
         }
