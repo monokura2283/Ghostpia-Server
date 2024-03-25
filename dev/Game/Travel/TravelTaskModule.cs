@@ -80,7 +80,7 @@ public class TravelTaskModule : BaseAzureModule
         profileEntity.Team = teamData;
        
        //4.  TODO generate reward and cache 
-        var rewardData = RewardHandler.GenerateUserRewardData(playerFabId, travelEventId, profileEntity.Team,
+        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId, travelEventId, profileEntity.Team,
             teamData.LastBeginTravelTime, teamData.LastBeginTravelTime);
         
         // write profile entity data

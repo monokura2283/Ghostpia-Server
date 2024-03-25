@@ -12,6 +12,7 @@ using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.House;
 using Uholumin.Ghostmon.Pet;
+using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -46,6 +47,8 @@ namespace Uholumin.Ghostmon
             var entityKey = entityProfile.Entity;
             var titleId = context.TitleAuthenticationContext.Id;
 
+            log.LogInformation($"{entityKey.Id} - {entityKey.Type} - {entityToken}");
+
             #endregion
 
             #region read account info
@@ -61,7 +64,6 @@ namespace Uholumin.Ghostmon
                 var titleInfo = accountInfo.Result.UserInfo.TitleInfo;
                 displayName = titleInfo.DisplayName;
             }
-
 
             #endregion
 
@@ -88,7 +90,7 @@ namespace Uholumin.Ghostmon
             }
 
             #endregion
-          
+
             #region currency
 
             // get currency of the user
@@ -129,10 +131,10 @@ namespace Uholumin.Ghostmon
 
             #region reward
 
-            　
+            var res = await RewardHandler.GrantLoginRewardAsync(request.ProfileId, entityKey);
 
             #endregion
-            
+
             #region team
 
             // team data
@@ -228,7 +230,7 @@ namespace Uholumin.Ghostmon
 
         #region create new account
 
-         /// <summary>
+        /// <summary>
         ///  Create new profile data
         /// </summary>
         /// <param name="entityKey"></param>
@@ -282,6 +284,5 @@ namespace Uholumin.Ghostmon
         }
 
         #endregion
-       
     }
 }

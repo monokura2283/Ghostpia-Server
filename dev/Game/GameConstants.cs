@@ -62,4 +62,11 @@ namespace Uholumin.Ghostmon
             };
         }
     }
+
+
+    public class InventoryConstants
+    {
+        public const string GoldCoinStackId = "GoldCoin";
+        public const string SpiritualPowerStackId = "SpiritualPower";
+    }
 }

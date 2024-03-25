@@ -23,7 +23,8 @@ public class RewardHandler : BaseAzureModule
     /// <param name="beginTime"></param>
     /// <param name="endTime"></param>
     /// <returns></returns>
-    public static TravelRewardUserEntityDataObject GenerateUserRewardData(string profileId, string rewardTravelEventId,
+    public static TravelRewardUserEntityDataObject GenerateTravelRewardData(string profileId,
+        string rewardTravelEventId,
         TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime)
     {
         var tableReward = ConfigHandler.Tables.TbTravelReward;
@@ -152,6 +153,32 @@ public class RewardHandler : BaseAzureModule
 
     #region grent  reward
 
+    #region regist  reward
+
+    #endregion
+
+
+    #region login  reward
+
+    public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantLoginRewardAsync(string profileId,
+        PlayFab.ProfilesModels.EntityKey entityKey)
+    {
+        var result = await GrantRewardToProfileAsync(new BundledRewardDataObject()
+        {
+            CurrencyPacks = new List<CurrencyPackObject>()
+            {
+                new()
+                {
+                    CurrencyType = InventoryConstants.GoldCoinStackId,
+                    Amount = 100
+                }
+            }
+        }, profileId, entityKey);
+        return result;
+    }
+
+    #endregion
+
     public static async Task<AzfExecuteResult<BundledRewardDataObject>> GrantRegistrationRewardAsync(string profileId)
     {
         // var levelResult = await ProfileExpModule.GetLevelTableAsync();
@@ -176,9 +203,10 @@ public class RewardHandler : BaseAzureModule
         return new AzfExecuteResult<BundledRewardDataObject>() { };
     }
 
+
     public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantRewardToProfileAsync(
         BundledRewardDataObject rewardObject,
-        string profileId)
+        string profileId, PlayFab.ProfilesModels.EntityKey entityKey)
     {
         if (rewardObject != null)
         {
@@ -214,17 +242,19 @@ public class RewardHandler : BaseAzureModule
             //     grantedInstances = grantedInstances.Concat(clientInstances).ToList();
             // }
 
-            var accountInfo = await PFabServerApi.GetUserAccountInfoAsync(new GetUserAccountInfoRequest
-            {
-                PlayFabId = profileId
-            });
+            // var accountInfo = await PFabServerApi.GetUserAccountInfoAsync(new GetUserAccountInfoRequest
+            // {
+            //     PlayFabId = profileId
+            // });
+            //
+            // var entityKey = new EntityKey
+            // {
+            //     Id = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id,
+            //     Type = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id
+            // };
 
-            var entityKey = new EntityKey
-            {
-                Id = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id,
-                Type = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id
-            };
-            // grant currenices
+            #region currencies
+
             var currencies = rewardObject.CurrencyPacks;
             if (currencies is { Count: > 0 })
             {
@@ -233,10 +263,13 @@ public class RewardHandler : BaseAzureModule
                     var code = currency.CurrencyType;
                     var val = currency.Amount;
                     await CurrencyHandler.AddCurrencyAsync(profileId,
-                        PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.ProfilesModels.EntityKey>(entityKey),
+                        entityKey,
                         ECurrencyType.GoldCoin, val);
                 }
             }
+
+            #endregion
+
 
             // grant exp
             // var hasExp = rewardObject.AddExpirience;
@@ -261,18 +294,16 @@ public class RewardHandler : BaseAzureModule
             //     }
             // }
 
-            return new AzfExecuteResult<GrantRewardResult>
+            return new AzfExecuteResult<AzfGrantRewardResult>
             {
-                Result = new GrantRewardResult
+                Result = new AzfGrantRewardResult
                 {
                     OriginReward = rewardObject,
-                    GrantedCurrencies = currencies,
-                    GrantedInstances = grantedInstances
                 }
             };
         }
 
-        return new ExecuteResult<GrantRewardResult>();
+        return new AzfExecuteResult<AzfGrantRewardResult>();
     }
 
     #endregion
