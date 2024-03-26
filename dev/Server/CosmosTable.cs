@@ -97,8 +97,9 @@ public class CosmosTable
             return ErrorHandler.ThrowTableError<TableEntity>(err);
         }
     }
-    
-    public static async Task<AzfExecuteResult<List<TableEntity>>> QueryEntitiesAsync(string tableId, string [] keys, string queryFilter)
+
+    public static async Task<AzfExecuteResult<List<TableEntity>>> QueryEntitiesAsync(string tableId, string[] keys,
+        string queryFilter)
     {
         var client = new TableClient(TableConnectionString, tableId);
         try
@@ -110,6 +111,7 @@ public class CosmosTable
             {
                 resultList.Add(qEntity);
             }
+
             return new AzfExecuteResult<List<TableEntity>>
             {
                 Result = resultList
@@ -120,7 +122,7 @@ public class CosmosTable
             return ErrorHandler.ThrowTableError<List<TableEntity>>(err);
         }
     }
-    
+
 
     public static async Task<AzfExecuteResult<Azure.Response>> UpsertEntityAsync(string tableId, TableEntity entity)
     {
@@ -169,6 +171,24 @@ public class CosmosTable
             return new AzfExecuteResult<Azure.Response>
             {
                 Result = respone
+            };
+        }
+        catch (Exception err)
+        {
+            return ErrorHandler.ThrowTableError<Azure.Response>(err);
+        }
+    }
+
+
+    public static async Task<AzfExecuteResult<Azure.Response>> DeleteEntityAsync(string tableId, ITableEntity entity)
+    {
+        var client = new TableClient(TableConnectionString, tableId);
+        try
+        {
+            var response = await client.DeleteEntityAsync(entity.PartitionKey, entity.RowKey);
+            return new AzfExecuteResult<Azure.Response>
+            {
+                Result = response
             };
         }
         catch (Exception err)
@@ -235,4 +255,114 @@ public class CosmosTable
     }
 
     #endregion
+
+    public static async Task<AzfExecuteResult<List<TableEntity>>> GetTopFromTableAsync(string tableId, int count,
+        string filter = "", int? ttl = -1)
+    {
+        var client = new TableClient(TableConnectionString, tableId);
+        try
+        {
+            await client.CreateIfNotExistsAsync();
+
+            var queryResultsMaxPerPage = client.QueryAsync<TableEntity>(maxPerPage: count);
+            //var page = queryResultsMaxPerPage.AsPages();
+            var entities = await queryResultsMaxPerPage.ToListAsync();
+
+            /*var entityList = new List<TableEntity>();
+            foreach (var qEntity in entities.Values)
+            {
+                entityList.Add(qEntity);
+            }*/
+            return new AzfExecuteResult<List<TableEntity>>
+            {
+                Result = entities
+            };
+        }
+        catch (Exception err)
+        {
+            return ErrorHandler.ThrowTableError<List<TableEntity>>(err);
+        }
+    }
+
+    public static async Task<AzfExecuteResult<List<TableEntity>>> GetTopFromTableAndDeleteOutDatesAsync(string tableID,
+        int count, int? ttl)
+    {
+        var client = new TableClient(TableConnectionString, tableID);
+        try
+        {
+            var checkOutdated = ttl != null && ttl > 0;
+            await client.CreateIfNotExistsAsync();
+
+            var queryResultsMaxPerPage = client.QueryAsync<TableEntity>(maxPerPage: count);
+
+            var entityList = new List<TableEntity>();
+            var deleteList = new List<TableEntity>();
+            var firstPage = false;
+
+            string token = null;
+            do
+            {
+                await foreach (var page in queryResultsMaxPerPage.AsPages(token))
+                {
+                    if (!firstPage)
+                    {
+                        foreach (var entity in page.Values)
+                        {
+                            if (checkOutdated)
+                            {
+                                var dateOfset = entity.Timestamp;
+                                var ticks = dateOfset.GetValueOrDefault().UtcDateTime.AddSeconds((int)ttl).Ticks;
+                                var limitTicks = BaseAzureModule.ServerTimeUtc.Ticks;
+                                if (ticks < limitTicks)
+                                {
+                                    deleteList.Add(entity);
+                                }
+                                else
+                                {
+                                    entityList.Add(entity);
+                                }
+                            }
+                            else
+                            {
+                                entityList.Add(entity);
+                            }
+                        }
+
+                        firstPage = true;
+                    }
+                    else
+                    {
+                        foreach (var entity in page.Values)
+                        {
+                            deleteList.Add(entity);
+                        }
+                    }
+
+                    token = page.ContinuationToken;
+                }
+            } while (!string.IsNullOrEmpty(token));
+
+            var hasEntityToRemove = deleteList.Count > 0;
+            if (hasEntityToRemove)
+            {
+                var removeTaskList = new List<Task<AzfExecuteResult<Azure.Response>>>();
+                foreach (var entity in deleteList)
+                {
+                    var removeTask = DeleteEntityAsync(tableID, entity);
+                    removeTaskList.Add(removeTask);
+                }
+
+                await Task.WhenAll(removeTaskList);
+            }
+
+            return new AzfExecuteResult<List<TableEntity>>()
+            {
+                Result = entityList
+            };
+        }
+        catch (Exception err)
+        {
+            return ErrorHandler.ThrowTableError<List<TableEntity>>(err);
+        }
+    }
 }

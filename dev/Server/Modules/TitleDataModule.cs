@@ -100,4 +100,28 @@ public class TitleDataModule : BaseAzureModule
             }
         };
     }
+
+
+    public static async Task<AzfExecuteResult<T>> GetInternalTitleDataAsObjectAsync<T>(string titleKey) where T : class
+    {
+        var result = await GetRawInternalTitleDataAsync(titleKey);
+        if (result.Error != null)
+        {
+            return ErrorHandler.ThrowError<T>(result.Error);
+        }
+
+        var rawData = result.Result;
+        if (string.IsNullOrEmpty(rawData))
+        {
+            return new AzfExecuteResult<T>
+            {
+                Result = null
+            };
+        }
+
+        return new AzfExecuteResult<T>
+        {
+            Result = JsonConvert.DeserializeObject<T>(rawData)
+        };
+    }
 }

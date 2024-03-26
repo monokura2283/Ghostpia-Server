@@ -155,30 +155,6 @@ public class RewardHandler : BaseAzureModule
 
     #region regist  reward
 
-    #endregion
-
-
-    #region login  reward
-
-    public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantLoginRewardAsync(string profileId,
-        PlayFab.ProfilesModels.EntityKey entityKey)
-    {
-        var result = await GrantRewardToProfileAsync(new BundledRewardDataObject()
-        {
-            CurrencyPacks = new List<CurrencyPackObject>()
-            {
-                new()
-                {
-                    CurrencyType = InventoryConstants.GoldCoinStackId,
-                    Amount = 100
-                }
-            }
-        }, profileId, entityKey);
-        return result;
-    }
-
-    #endregion
-
     public static async Task<AzfExecuteResult<BundledRewardDataObject>> GrantRegistrationRewardAsync(string profileId)
     {
         // var levelResult = await ProfileExpModule.GetLevelTableAsync();
@@ -202,6 +178,30 @@ public class RewardHandler : BaseAzureModule
 
         return new AzfExecuteResult<BundledRewardDataObject>() { };
     }
+
+    #endregion
+
+
+    #region login  reward
+
+    public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantLoginRewardAsync(string profileId,
+        PlayFab.ProfilesModels.EntityKey entityKey)
+    {
+        var result = await GrantRewardToProfileAsync(new BundledRewardDataObject()
+        {
+            CurrencyPacks = new List<CurrencyPackObject>()
+            {
+                new()
+                {
+                    CurrencyType = InventoryConstants.GoldCoinStackId,
+                    Amount = 100
+                }
+            }
+        }, profileId, entityKey);
+        return result;
+    }
+
+    #endregion
 
 
     public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantRewardToProfileAsync(
