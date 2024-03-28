@@ -10,6 +10,7 @@ using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Uholumin.Ghostmon;
+using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -40,7 +41,228 @@ public class NotificationModule : BaseAzureModule
         return getResult.Result;
     }
 
+    [FunctionName(AFunctions.SendNotificationMethod)]
+    public static async Task<dynamic> SendNotificationTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req, ILogger log)
+    {
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfSendNotificationRequest>();
+        var profileId = request.ProfileId;
+        var notificationId = request.Id;
+
+        var getResult = await SendNotificationAsync(notificationId, profileId);
+        if (getResult.Error != null)
+        {
+            return ErrorHandler.ThrowError(getResult.Error);
+        }
+
+        return getResult.Result;
+    }
+
+    [FunctionName(AFunctions.ReadNotificationMethod)]
+    public static async Task<dynamic> ReadNotificationTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req, ILogger log)
+    {
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfIdRequest>();
+        var profileId = request.ProfileId;
+        var notificationInstanceId = request.Id;
+
+        var readResult = await ReadNotificationAsync(profileId, notificationInstanceId);
+        if (readResult.Error != null)
+        {
+            return ErrorHandler.ThrowError(readResult.Error);
+        }
+
+        return readResult.Result;
+    }
+
+
+    [FunctionName(AFunctions.ClaimNotificationRewardMethod)]
+    public static async Task<dynamic> ClaimNotificationRewardTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req, ILogger log)
+    {
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfIdRequest>();
+        var profileId = request.ProfileId;
+        var notificationInstanceId = request.Id;
+
+        var entityProfile = context.CallerEntityProfile;
+        var entityToken = context.TitleAuthenticationContext.EntityToken;
+        var entityKey = entityProfile.Entity;
+        var titleId = context.TitleAuthenticationContext.Id;
+
+        var readResult = await ClaimNotificationRewardAsync(profileId, notificationInstanceId, entityKey);
+        if (readResult.Error != null)
+        {
+            return ErrorHandler.ThrowError(readResult.Error);
+        }
+
+        return readResult.Result;
+    }
+
     #endregion
+
+
+    public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(
+        GhsNotificationObject notification, string toProfileId)
+    {
+        var getNotificationDataResult = await GetNotificationDataAsync();
+        if (getNotificationDataResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfSendNotificationResult>(getNotificationDataResult.Error);
+        }
+
+        var notificationsData = getNotificationDataResult.Result;
+        // generate instance id
+        var instanceId = System.Guid.NewGuid().ToString();
+        notification.InstanceId = instanceId;
+        // set date creation
+        notification.CreatedDate = ServerTimeUtc;
+
+        var ttl = notificationsData.GetTtl();
+        var sendResult = await TableNotificationHelper.SendProfileNotificationAsync(toProfileId, notification, ttl);
+        if (sendResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfSendNotificationResult>(sendResult.Error);
+        }
+
+        return new AzfExecuteResult<AzfSendNotificationResult>()
+        {
+            Result = new AzfSendNotificationResult
+            {
+                Notification = notification
+            }
+        };
+    }
+
+
+    public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(string notificationId,
+        string toProfileId)
+    {
+        var getNotificationDataResult = await GetNotificationDataAsync();
+        if (getNotificationDataResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfSendNotificationResult>(getNotificationDataResult.Error);
+        }
+
+        var notificationsData = getNotificationDataResult.Result;
+        var notificationDictionary = notificationsData.GetNotificationsAsDictionary();
+        if (!notificationDictionary.ContainsKey(notificationId))
+        {
+            return ErrorHandler.NotificationNotFound<AzfSendNotificationResult>();
+        }
+
+        var notification = notificationDictionary[notificationId];
+        // generate instance id
+        var instanceId = System.Guid.NewGuid().ToString();
+        notification.InstanceId = instanceId;
+        // set date creation
+        notification.CreatedDate = ServerTimeUtc;
+        // set target
+        var target = string.IsNullOrEmpty(toProfileId) ? NotificationTarget.Global : NotificationTarget.Profile;
+        notification.Target = target;
+
+        var ttl = notificationsData.GetTtl();
+        var sendResult = target == NotificationTarget.Profile
+            ? await TableNotificationHelper.SendProfileNotificationAsync(toProfileId, notification, ttl)
+            : await TableNotificationHelper.SendGlobalNotificationAsync(notification, ttl);
+        if (sendResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfSendNotificationResult>(sendResult.Error);
+        }
+
+        return new AzfExecuteResult<AzfSendNotificationResult>()
+        {
+            Result = new AzfSendNotificationResult
+            {
+                Notification = notification
+            }
+        };
+    }
+
+
+    public static async Task<AzfExecuteResult<AzfModifyNotificationResult>> ReadNotificationAsync(string profileId,
+        string notificationInstanceId)
+    {
+        var markResult =
+            await TableNotificationHelper.MarkNotificationAsReadAsync(profileId, notificationInstanceId);
+        if (markResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfModifyNotificationResult>(markResult.Error);
+        }
+
+        var getNotificationResult =
+            await TableNotificationHelper.GetProfileNotificationByInstanceIDAsync(profileId, notificationInstanceId);
+        if (getNotificationResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfModifyNotificationResult>(getNotificationResult.Error);
+        }
+
+        var notification = getNotificationResult.Result;
+
+        return new AzfExecuteResult<AzfModifyNotificationResult>()
+        {
+            Result = new AzfModifyNotificationResult()
+            {
+                Notification = notification
+            }
+        };
+    }
+
+    public static async Task<AzfExecuteResult<AzfClaimNotificationRewardResult>> ClaimNotificationRewardAsync(
+        string profileId, string notificationInstanceId, PlayFab.ProfilesModels.EntityKey entityKey)
+    {
+        var getNotificationResult =
+            await TableNotificationHelper.GetProfileNotificationByInstanceIDAsync(profileId, notificationInstanceId);
+        if (getNotificationResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfClaimNotificationRewardResult>(getNotificationResult.Error);
+        }
+
+        var notification = getNotificationResult.Result;
+        if (notification.RewardClaimed)
+        {
+            return ErrorHandler.AlreadyRewarded<AzfClaimNotificationRewardResult>();
+        }
+
+        if (!notification.ContainsReward)
+        {
+            return ErrorHandler.RewardNotFound<AzfClaimNotificationRewardResult>();
+        }
+
+        var reward = notification.Rewards;
+
+        var grantRewardResult = await RewardHandler.GrantRewardToProfileAsync(reward, profileId, entityKey);
+        if (grantRewardResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfClaimNotificationRewardResult>(grantRewardResult.Error);
+        }
+
+        var grantResult = grantRewardResult.Result;
+
+        var markResult =
+            await TableNotificationHelper.MarkNotificationAsRewardedAsync(profileId, notificationInstanceId);
+        if (markResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfClaimNotificationRewardResult>(markResult.Error);
+        }
+
+        notification.RewardClaimed = true;
+
+        return new AzfExecuteResult<AzfClaimNotificationRewardResult>
+        {
+            Result = new AzfClaimNotificationRewardResult
+            {
+                RewardResult = grantResult,
+                Notification = notification
+            }
+        };
+    }
+
 
     // public static async Task<AzfExecuteResult<AzfGetNotificationResult>> SendNotificationAsync(
     //     GhsNotificationObject notification, string toProfileId)

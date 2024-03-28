@@ -83,6 +83,22 @@ public static class ErrorHandler
         return ThrowError<TErrorType>(NetworkErrorCode.TaskAlreadyRunning);
     }
 
+    public static AzfExecuteResult<T> RewardNotFound<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.RewardNotFound);
+    }
+   
+    public static AzfExecuteResult<T> AlreadyRewarded<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.AlreadyRewarded);
+    }
+    
+    public static AzfExecuteResult<T> NotificationNotFound<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.NotificationNotFound);
+    }
+    
+  
     #endregion
 
 
@@ -98,4 +114,7 @@ public static class ErrorHandler
             }
         };
     }
+
+
+   
 }

@@ -37,8 +37,14 @@ namespace dev.Game.Notification
             var notifications = GetNotifications();
             return notifications.ToDictionary(x => x.Id, x => x);
         }
-        
-        
+
         //todo add ttl control  
+        public int GetTtl()
+        {
+            if (NotificationSecondsTTL == null)
+                return -1;
+            return (int)NotificationSecondsTTL;
+        }
+
     }
 }

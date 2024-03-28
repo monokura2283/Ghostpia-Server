@@ -3,6 +3,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
+using dev.Game.Notification;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -25,7 +26,17 @@ public class TestHandler
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
+        var request = context.GetRequest<AzfProfileIdRequest>();
+        var profileId = request.ProfileId;
 
+        await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Title = "This is only a test notification",
+            Message = $"Test message{DateTime.UtcNow}",
+            Rewards = null,
+            ContainsReward = false
+        }, profileId);
         // var tables = new cfg.Tables(ConfigHandler.LoadJson);
         // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
         // read json data file from [ConfigTable/item_tbItem.json]
