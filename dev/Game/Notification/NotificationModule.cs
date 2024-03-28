@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Modules;
 using dev.Server.StorageTable;
@@ -89,6 +90,71 @@ public class NotificationModule : BaseAzureModule
             {
                 Notifications = notificationsList
             }
+        };
+    }
+
+    public static async Task<AzfExecuteResult<AzfGetNotificationLastUpdateResult>> GetLastUpdateAsync(
+        string profileId)
+    {
+        var getProfileDataResult =
+            await PlayerDataHandler.GetUserInternalDataByKeys(profileId,
+                new List<string>() { PlayerDataHandler.ProfileNotificationUpdate });
+
+        getProfileDataResult.TryGetValue(PlayerDataHandler.ProfileNotificationUpdate, out var rawRecord);
+
+        if (rawRecord == null || string.IsNullOrEmpty(rawRecord.Value))
+        {
+            return new AzfExecuteResult<AzfGetNotificationLastUpdateResult>
+            {
+                Result = new AzfGetNotificationLastUpdateResult
+                {
+                    LastUpdateTicks = null
+                }
+            };
+        }
+        else
+        {
+            var result = long.TryParse(rawRecord.Value, out var date);
+            if (result)
+            {
+                return new AzfExecuteResult<AzfGetNotificationLastUpdateResult>
+                {
+                    Result = new AzfGetNotificationLastUpdateResult
+                    {
+                        LastUpdateTicks = date
+                    }
+                };
+            }
+            else
+            {
+                return new AzfExecuteResult<AzfGetNotificationLastUpdateResult>
+                {
+                    Result = new AzfGetNotificationLastUpdateResult
+                    {
+                        LastUpdateTicks = null
+                    }
+                };
+            }
+        }
+    }
+
+    public static async Task<AzfExecuteResult<AzfEmptyResult>> SaveLastUpdateAsync(string profileId, DateTime lastDate)
+    {
+        var rawData = lastDate.Ticks.ToString();
+        var saveResult =
+            await PlayerDataHandler.UpdateUserInternalDataAsync(profileId, new Dictionary<string, string>()
+            {
+                { PlayerDataHandler.ProfileNotificationUpdate, rawData }
+            });
+
+        if (saveResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfEmptyResult>(saveResult.Error);
+        }
+
+        return new AzfExecuteResult<AzfEmptyResult>
+        {
+            Result = new AzfEmptyResult()
         };
     }
 

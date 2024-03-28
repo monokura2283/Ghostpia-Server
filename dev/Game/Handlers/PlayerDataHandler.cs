@@ -17,7 +17,7 @@ public class PlayerDataHandler : BaseAzureModule
 {
     public const string TravelRewardDataKey = "TravelRewardData";
     public const string HouseDataKey = "HouseData";
-
+    public const string ProfileNotificationUpdate = "CBSNotificationUpdate";
 
     [FunctionName(AFunctions.UpdatePlayerDataMethod)]
     public static async Task<dynamic> UpdateUserDataTrigger(
@@ -32,10 +32,10 @@ public class PlayerDataHandler : BaseAzureModule
 
         var data = new Dictionary<string, string>()
         {
-            {"Father", "Fred"},
-            {"Mother", "Alice"},
-            {"Sister", "Lucy"},
-            {"Brother", "Doug"}
+            { "Father", "Fred" },
+            { "Mother", "Alice" },
+            { "Sister", "Lucy" },
+            { "Brother", "Doug" }
         };
 
         var updateResult = await UpdateUserReadonlyDataAsync(request.ProfileId, data, UserDataPermission.Public);
@@ -43,7 +43,7 @@ public class PlayerDataHandler : BaseAzureModule
         if (updateResult.Error != null)
         {
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error.NetworkErrorCode,
-                                                                 updateResult.Error.Message);
+                updateResult.Error.Message);
         }
 
         return updateResult;
@@ -77,8 +77,8 @@ public class PlayerDataHandler : BaseAzureModule
 
         return result.Result.Data;
     }
-    
-    
+
+
     /// <summary>
     /// get from user readonly data
     /// </summary>
@@ -100,8 +100,8 @@ public class PlayerDataHandler : BaseAzureModule
         }
 
         return result.Result.Data;
-    } 
-    
+    }
+
     /// <summary>
     ///  get user internal data
     /// </summary>
@@ -129,7 +129,7 @@ public class PlayerDataHandler : BaseAzureModule
     }
 
     #endregion
-    
+
     #region updates
 
     /// <summary>
@@ -148,7 +148,7 @@ public class PlayerDataHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                {TravelRewardDataKey, JsonConvert.SerializeObject(dataObject)}
+                { TravelRewardDataKey, JsonConvert.SerializeObject(dataObject) }
             },
             Permission = permission
         });
@@ -170,7 +170,7 @@ public class PlayerDataHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                {HouseDataKey, JsonConvert.SerializeObject(data)}
+                { HouseDataKey, JsonConvert.SerializeObject(data) }
             },
             Permission = permission
         });
@@ -208,8 +208,8 @@ public class PlayerDataHandler : BaseAzureModule
             Result = updateResult.Result
         };
     }
-    
-    
+
+
     private static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserReadonlyDataAsync(string playFabId,
         Dictionary<string, string> data,
         UserDataPermission permission)
@@ -232,8 +232,8 @@ public class PlayerDataHandler : BaseAzureModule
         };
     }
 
-    
-    private static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
+
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
         Dictionary<string, string> data)
     {
         var updateResult = await PFabServerApi.UpdateUserInternalDataAsync(new UpdateUserInternalDataRequest()
@@ -252,8 +252,6 @@ public class PlayerDataHandler : BaseAzureModule
             Result = updateResult.Result
         };
     }
-
-   
 
     #endregion
 }

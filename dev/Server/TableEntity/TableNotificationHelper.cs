@@ -52,7 +52,7 @@ public class TableNotificationHelper
         sBuilder.Append(profileID);
         var tableID = sBuilder.ToString();
 
-        var topEntityResult = await CosmosTable.GetFirstEntityAsync(NotificationTableID, ttl: ttl);
+        var topEntityResult = await CosmosTable.GetFirstEntityAsync(NotificationTableId, ttl: ttl);
         if (topEntityResult.Error != null)
         {
             return ErrorHandler.ThrowError<List<GhsNotificationObject>>(topEntityResult.Error);

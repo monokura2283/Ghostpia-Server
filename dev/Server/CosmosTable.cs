@@ -365,4 +365,22 @@ public class CosmosTable
             return ErrorHandler.ThrowTableError<List<TableEntity>>(err);
         }
     }
+
+    public static async Task<AzfExecuteResult<TableEntity>> GetFirstEntityAsync(string tableId, int? ttl = -1)
+    {
+        var client = new TableClient(TableConnectionString, tableId);
+        try
+        {
+            await client.CreateIfNotExistsAsync();
+            var entity = await client.QueryAsync<TableEntity>(maxPerPage: 1).FirstOrDefaultAsync();
+            return new AzfExecuteResult<TableEntity>
+            {
+                Result = entity
+            };
+        }
+        catch (Exception err)
+        {
+            return ErrorHandler.ThrowTableError<TableEntity>(err);
+        }
+    }
 }
