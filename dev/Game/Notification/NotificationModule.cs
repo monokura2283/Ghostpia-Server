@@ -107,7 +107,10 @@ public class NotificationModule : BaseAzureModule
     #endregion
 
 
-    public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(
+
+    #region send notification
+
+      public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(
         GhsNotificationObject notification, string toProfileId)
     {
         var getNotificationDataResult = await GetNotificationDataAsync();
@@ -184,6 +187,9 @@ public class NotificationModule : BaseAzureModule
         };
     }
 
+    #endregion
+
+    #region Read notification
 
     public static async Task<AzfExecuteResult<AzfModifyNotificationResult>> ReadNotificationAsync(string profileId,
         string notificationInstanceId)
@@ -212,6 +218,10 @@ public class NotificationModule : BaseAzureModule
             }
         };
     }
+
+    #endregion
+
+   
 
     public static async Task<AzfExecuteResult<AzfClaimNotificationRewardResult>> ClaimNotificationRewardAsync(
         string profileId, string notificationInstanceId, PlayFab.ProfilesModels.EntityKey entityKey)
@@ -262,12 +272,6 @@ public class NotificationModule : BaseAzureModule
             }
         };
     }
-
-
-    // public static async Task<AzfExecuteResult<AzfGetNotificationResult>> SendNotificationAsync(
-    //     GhsNotificationObject notification, string toProfileId)
-    // {
-    // }
 
     public static async Task<AzfExecuteResult<AzfGetNotificationResult>> GetNotificationsAsync(string profileId,
         NotificationRequest request, int maxCount, string category)
