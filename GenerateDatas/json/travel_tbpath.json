@@ -3,25 +3,25 @@
     "PathId": "100001",
     "StartNodeId": "100001",
     "EndNodeId": "100002",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 60,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100002",
     "StartNodeId": "100002",
     "EndNodeId": "100003",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 60,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100003",
     "StartNodeId": "100003",
     "EndNodeId": "100007",
-    "PathType": "Lake",
+    "PathType": 2,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100001"
     ]
   },
@@ -29,9 +29,9 @@
     "PathId": "100004",
     "StartNodeId": "100003",
     "EndNodeId": "100005",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 200,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100002"
     ]
   },
@@ -39,9 +39,9 @@
     "PathId": "100005",
     "StartNodeId": "100005",
     "EndNodeId": "100006",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100003"
     ]
   },
@@ -49,9 +49,9 @@
     "PathId": "100006",
     "StartNodeId": "100006",
     "EndNodeId": "100007",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100004"
     ]
   },
@@ -59,17 +59,17 @@
     "PathId": "100007",
     "StartNodeId": "100005",
     "EndNodeId": "100016",
-    "PathType": "Forest",
+    "PathType": 4,
     "Length": 60,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100008",
     "StartNodeId": "100016",
     "EndNodeId": "100017",
-    "PathType": "Forest",
+    "PathType": 4,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100007"
     ]
   },
@@ -77,9 +77,9 @@
     "PathId": "100009",
     "StartNodeId": "100004",
     "EndNodeId": "100017",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100008"
     ]
   },
@@ -87,9 +87,9 @@
     "PathId": "100010",
     "StartNodeId": "100017",
     "EndNodeId": "100018",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 30,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100009"
     ]
   },
@@ -97,33 +97,33 @@
     "PathId": "100011",
     "StartNodeId": "100018",
     "EndNodeId": "100019",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 120,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100012",
     "StartNodeId": "100019",
     "EndNodeId": "100020",
-    "PathType": "Lake",
+    "PathType": 2,
     "Length": 120,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100013",
     "StartNodeId": "100007",
     "EndNodeId": "100008",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100014",
     "StartNodeId": "100008",
     "EndNodeId": "100009",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100013"
     ]
   },
@@ -131,9 +131,9 @@
     "PathId": "100015",
     "StartNodeId": "100009",
     "EndNodeId": "100010",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100014"
     ]
   },
@@ -141,9 +141,9 @@
     "PathId": "100016",
     "StartNodeId": "100010",
     "EndNodeId": "100011",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100015"
     ]
   },
@@ -151,9 +151,9 @@
     "PathId": "100017",
     "StartNodeId": "100011",
     "EndNodeId": "100038",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100016"
     ]
   },
@@ -161,17 +161,17 @@
     "PathId": "100018",
     "StartNodeId": "100011",
     "EndNodeId": "100037",
-    "PathType": "Desert",
+    "PathType": 7,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100019",
     "StartNodeId": "100038",
     "EndNodeId": "100037",
-    "PathType": "Desert",
+    "PathType": 7,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100010"
     ]
   },
@@ -179,9 +179,9 @@
     "PathId": "100020",
     "StartNodeId": "100037",
     "EndNodeId": "100040",
-    "PathType": "Ruin",
+    "PathType": 8,
     "Length": 90,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100011"
     ]
   },
@@ -189,9 +189,9 @@
     "PathId": "100021",
     "StartNodeId": "100040",
     "EndNodeId": "100041",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100012"
     ]
   },
@@ -199,17 +199,17 @@
     "PathId": "100022",
     "StartNodeId": "100042",
     "EndNodeId": "100043",
-    "PathType": "Desert",
+    "PathType": 7,
     "Length": 120,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100023",
     "StartNodeId": "100043",
     "EndNodeId": "100044",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100017"
     ]
   },
@@ -217,9 +217,9 @@
     "PathId": "100024",
     "StartNodeId": "100044",
     "EndNodeId": "100045",
-    "PathType": "Desert",
+    "PathType": 7,
     "Length": 240,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100018"
     ]
   },
@@ -227,9 +227,9 @@
     "PathId": "100025",
     "StartNodeId": "100018",
     "EndNodeId": "100015",
-    "PathType": "Forest",
+    "PathType": 4,
     "Length": 180,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100019"
     ]
   },
@@ -237,9 +237,9 @@
     "PathId": "100026",
     "StartNodeId": "100013",
     "EndNodeId": "100015",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 90,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100020"
     ]
   },
@@ -247,17 +247,17 @@
     "PathId": "100027",
     "StartNodeId": "100015",
     "EndNodeId": "100021",
-    "PathType": "Forest",
+    "PathType": 4,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100028",
     "StartNodeId": "100021",
     "EndNodeId": "100022",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100021"
     ]
   },
@@ -265,9 +265,9 @@
     "PathId": "100029",
     "StartNodeId": "100022",
     "EndNodeId": "100023",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100022"
     ]
   },
@@ -275,25 +275,25 @@
     "PathId": "100030",
     "StartNodeId": "100023",
     "EndNodeId": "100026",
-    "PathType": "Lake",
+    "PathType": 2,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100031",
     "StartNodeId": "100023",
     "EndNodeId": "100024",
-    "PathType": "Forest",
+    "PathType": 4,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100032",
     "StartNodeId": "100024",
     "EndNodeId": "100025",
-    "PathType": "Ruin",
+    "PathType": 8,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100028"
     ]
   },
@@ -301,9 +301,9 @@
     "PathId": "100033",
     "StartNodeId": "100025",
     "EndNodeId": "100027",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100029"
     ]
   },
@@ -311,9 +311,9 @@
     "PathId": "100034",
     "StartNodeId": "100008",
     "EndNodeId": "100012",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100030"
     ]
   },
@@ -321,17 +321,17 @@
     "PathId": "100035",
     "StartNodeId": "100012",
     "EndNodeId": "100013",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 120,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100036",
     "StartNodeId": "100012",
     "EndNodeId": "100039",
-    "PathType": "Plain",
+    "PathType": 1,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100005"
     ]
   },
@@ -339,9 +339,9 @@
     "PathId": "100037",
     "StartNodeId": "100038",
     "EndNodeId": "100039",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100006"
     ]
   },
@@ -349,17 +349,17 @@
     "PathId": "100038",
     "StartNodeId": "100039",
     "EndNodeId": "100046",
-    "PathType": "Lake",
+    "PathType": 2,
     "Length": 60,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100039",
     "StartNodeId": "100046",
     "EndNodeId": "100014",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100023"
     ]
   },
@@ -367,9 +367,9 @@
     "PathId": "100040",
     "StartNodeId": "100013",
     "EndNodeId": "100014",
-    "PathType": "Mountain",
+    "PathType": 6,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100024"
     ]
   },
@@ -377,25 +377,25 @@
     "PathId": "100041",
     "StartNodeId": "100028",
     "EndNodeId": "100029",
-    "PathType": "City",
+    "PathType": 5,
     "Length": 120,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100042",
     "StartNodeId": "100029",
     "EndNodeId": "100031",
-    "PathType": "Snowfield",
+    "PathType": 9,
     "Length": 180,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100043",
     "StartNodeId": "100031",
     "EndNodeId": "100034",
-    "PathType": "Snowfield",
+    "PathType": 9,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100025"
     ]
   },
@@ -403,9 +403,9 @@
     "PathId": "100044",
     "StartNodeId": "100029",
     "EndNodeId": "100030",
-    "PathType": "Ruin",
+    "PathType": 8,
     "Length": 60,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100026"
     ]
   },
@@ -413,9 +413,9 @@
     "PathId": "100045",
     "StartNodeId": "100030",
     "EndNodeId": "100032",
-    "PathType": "Ruin",
+    "PathType": 8,
     "Length": 120,
-    "PostcardTravelEventIdList": [
+    "PostcardRewardIdList": [
       "100027"
     ]
   },
@@ -423,56 +423,56 @@
     "PathId": "100046",
     "StartNodeId": "100032",
     "EndNodeId": "100033",
-    "PathType": "Snowfield",
+    "PathType": 9,
     "Length": 180,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100047",
     "StartNodeId": "100033",
     "EndNodeId": "100031",
-    "PathType": "Cave",
+    "PathType": 3,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100048",
     "StartNodeId": "100002",
     "EndNodeId": "100004",
-    "PathType": "BusLane",
+    "PathType": 10,
     "Length": 180,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100049",
     "StartNodeId": "100046",
     "EndNodeId": "100024",
-    "PathType": "BusLane",
+    "PathType": 10,
     "Length": 60,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100050",
     "StartNodeId": "100005",
     "EndNodeId": "100013",
-    "PathType": "BusLane",
+    "PathType": 10,
     "Length": 90,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100051",
     "StartNodeId": "100041",
     "EndNodeId": "100042",
-    "PathType": "BusLane",
+    "PathType": 10,
     "Length": 240,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   },
   {
     "PathId": "100052",
     "StartNodeId": "100027",
     "EndNodeId": "100028",
-    "PathType": "BusLane",
+    "PathType": 10,
     "Length": 240,
-    "PostcardTravelEventIdList": []
+    "PostcardRewardIdList": []
   }
 ]

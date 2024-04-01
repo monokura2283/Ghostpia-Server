@@ -28,7 +28,7 @@ public partial class TbTravelPostcard
             CfgTravelPostcard _v;
             _v = CfgTravelPostcard.DeserializeCfgTravelPostcard(_ele);
             _dataList.Add(_v);
-            _dataMap.Add(_v.PostcardTravelEventId, _v);
+            _dataMap.Add(_v.RewardId, _v);
         }
     }
 

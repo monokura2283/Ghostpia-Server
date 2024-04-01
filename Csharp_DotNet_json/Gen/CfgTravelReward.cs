@@ -17,19 +17,14 @@ public sealed partial class CfgTravelReward : Luban.BeanBase
 {
     public CfgTravelReward(JsonElement _buf) 
     {
-        RewardTravelEventId = _buf.GetProperty("RewardTravelEventId").GetString();
-        TravelItemId = _buf.GetProperty("TravelItemId").GetString();
-        TravelItemRequestId = _buf.GetProperty("TravelItemRequestId").GetString();
-        TravelItemPercentage = _buf.GetProperty("TravelItemPercentage").GetSingle();
-        HomeItemId = _buf.GetProperty("HomeItemId").GetString();
-        HomeItemRequestId = _buf.GetProperty("HomeItemRequestId").GetString();
-        HomeItemPercentage = _buf.GetProperty("HomeItemPercentage").GetSingle();
-        FurnitureId = _buf.GetProperty("FurnitureId").GetString();
-        FurnitureRequestId = _buf.GetProperty("FurnitureRequestId").GetString();
-        FurniturePercentage = _buf.GetProperty("FurniturePercentage").GetSingle();
-        PetId = _buf.GetProperty("PetId").GetString();
-        PetRequestId = _buf.GetProperty("PetRequestId").GetString();
-        PetPercentage = _buf.GetProperty("PetPercentage").GetSingle();
+        RewardId = _buf.GetProperty("RewardId").GetString();
+        ResGroupCount = _buf.GetProperty("ResGroupCount").GetInt32();
+        { var __json0 = _buf.GetProperty("ResItemId"); ResItemId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  ResItemId.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("ResCount"); ResCount = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  ResCount.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("ResType"); ResType = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  ResType.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("ResItemPercentage"); ResItemPercentage = new System.Collections.Generic.List<float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { float __v0;  __v0 = __e0.GetSingle();  ResItemPercentage.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("TravelItemRequiedId"); TravelItemRequiedId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  TravelItemRequiedId.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("PetPoolId"); PetPoolId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PetPoolId.Add(__v0); }   }
     }
 
     public static CfgTravelReward DeserializeCfgTravelReward(JsonElement _buf)
@@ -40,55 +35,35 @@ public sealed partial class CfgTravelReward : Luban.BeanBase
     /// <summary>
     /// 路线奖励Id
     /// </summary>
-    public readonly string RewardTravelEventId;
+    public readonly string RewardId;
     /// <summary>
-    /// 旅行用物品Id
+    /// 奖励类型的数量
     /// </summary>
-    public readonly string TravelItemId;
+    public readonly int ResGroupCount;
     /// <summary>
-    /// 所需的物品Id
+    /// 奖励物品Id
     /// </summary>
-    public readonly string TravelItemRequestId;
+    public readonly System.Collections.Generic.List<string> ResItemId;
     /// <summary>
-    /// 获得概率
+    /// 每种奖励的数量
     /// </summary>
-    public readonly float TravelItemPercentage;
+    public readonly System.Collections.Generic.List<int> ResCount;
     /// <summary>
-    /// 家用物品Id
+    /// 奖励类型
     /// </summary>
-    public readonly string HomeItemId;
-    /// <summary>
-    /// 所需的物品Id
-    /// </summary>
-    public readonly string HomeItemRequestId;
+    public readonly System.Collections.Generic.List<int> ResType;
     /// <summary>
     /// 获得概率
     /// </summary>
-    public readonly float HomeItemPercentage;
-    /// <summary>
-    /// 家具物品Id
-    /// </summary>
-    public readonly string FurnitureId;
+    public readonly System.Collections.Generic.List<float> ResItemPercentage;
     /// <summary>
     /// 所需的物品Id
     /// </summary>
-    public readonly string FurnitureRequestId;
+    public readonly System.Collections.Generic.List<string> TravelItemRequiedId;
     /// <summary>
-    /// 获得概率
+    /// 宠物池子Id
     /// </summary>
-    public readonly float FurniturePercentage;
-    /// <summary>
-    /// 旅行用物品Id
-    /// </summary>
-    public readonly string PetId;
-    /// <summary>
-    /// 所需的物品Id
-    /// </summary>
-    public readonly string PetRequestId;
-    /// <summary>
-    /// 获得概率
-    /// </summary>
-    public readonly float PetPercentage;
+    public readonly System.Collections.Generic.List<string> PetPoolId;
    
     public const int __ID__ = 330274125;
     public override int GetTypeId() => __ID__;
@@ -103,29 +78,19 @@ public sealed partial class CfgTravelReward : Luban.BeanBase
         
         
         
-        
-        
-        
-        
-        
     }
 
     public override string ToString()
     {
         return "{ "
-        + "RewardTravelEventId:" + RewardTravelEventId + ","
-        + "TravelItemId:" + TravelItemId + ","
-        + "TravelItemRequestId:" + TravelItemRequestId + ","
-        + "TravelItemPercentage:" + TravelItemPercentage + ","
-        + "HomeItemId:" + HomeItemId + ","
-        + "HomeItemRequestId:" + HomeItemRequestId + ","
-        + "HomeItemPercentage:" + HomeItemPercentage + ","
-        + "FurnitureId:" + FurnitureId + ","
-        + "FurnitureRequestId:" + FurnitureRequestId + ","
-        + "FurniturePercentage:" + FurniturePercentage + ","
-        + "PetId:" + PetId + ","
-        + "PetRequestId:" + PetRequestId + ","
-        + "PetPercentage:" + PetPercentage + ","
+        + "RewardId:" + RewardId + ","
+        + "ResGroupCount:" + ResGroupCount + ","
+        + "ResItemId:" + Luban.StringUtil.CollectionToString(ResItemId) + ","
+        + "ResCount:" + Luban.StringUtil.CollectionToString(ResCount) + ","
+        + "ResType:" + Luban.StringUtil.CollectionToString(ResType) + ","
+        + "ResItemPercentage:" + Luban.StringUtil.CollectionToString(ResItemPercentage) + ","
+        + "TravelItemRequiedId:" + Luban.StringUtil.CollectionToString(TravelItemRequiedId) + ","
+        + "PetPoolId:" + Luban.StringUtil.CollectionToString(PetPoolId) + ","
         + "}";
     }
 }

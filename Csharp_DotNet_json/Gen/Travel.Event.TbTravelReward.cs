@@ -28,7 +28,7 @@ public partial class TbTravelReward
             CfgTravelReward _v;
             _v = CfgTravelReward.DeserializeCfgTravelReward(_ele);
             _dataList.Add(_v);
-            _dataMap.Add(_v.RewardTravelEventId, _v);
+            _dataMap.Add(_v.RewardId, _v);
         }
     }
 

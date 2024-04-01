@@ -50,19 +50,19 @@ public class RewardHandler : BaseAzureModule
 
         #region travelItem
 
-        var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
-        var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
-        if (travelItemData != null)
-        {
-            // todo remove the hard code amount
-            var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
-                teamTravelTools,
-                rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
-            if (rewardItem != null)
-            {
-                rewardResList.Add(rewardItem);
-            }
-        }
+        // var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
+        // var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
+        // if (travelItemData != null)
+        // {
+        //     // todo remove the hard code amount
+        //     var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
+        //         teamTravelTools,
+        //         rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
+        //     if (rewardItem != null)
+        //     {
+        //         rewardResList.Add(rewardItem);
+        //     }
+        // }
 
         #endregion
 

@@ -1,122 +1,168 @@
 [
   {
-    "RewardTravelEventId": "100001",
-    "TravelItemId": "",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "200001",
-    "FurnitureRequestId": "800001",
-    "FurniturePercentage": 0.3,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "100001",
+    "ResGroupCount": 0,
+    "ResItemId": [
+      "200001"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.3
+    ],
+    "TravelItemRequiedId": [
+      "800001"
+    ],
+    "PetPoolId": [
+      "100001"
+    ]
   },
   {
-    "RewardTravelEventId": "200001",
-    "TravelItemId": "200001",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200001",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200001"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100002"
+    ]
   },
   {
-    "RewardTravelEventId": "200002",
-    "TravelItemId": "200002",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200002",
+    "ResGroupCount": 2,
+    "ResItemId": [
+      "200001",
+      "200002"
+    ],
+    "ResCount": [
+      2,
+      1
+    ],
+    "ResType": [
+      1,
+      1
+    ],
+    "ResItemPercentage": [
+      0.05,
+      0.1
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100003"
+    ]
   },
   {
-    "RewardTravelEventId": "200003",
-    "TravelItemId": "200003",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200003",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200003"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100004"
+    ]
   },
   {
-    "RewardTravelEventId": "200004",
-    "TravelItemId": "200004",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200004",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200004"
+    ],
+    "ResCount": [
+      2
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100005"
+    ]
   },
   {
-    "RewardTravelEventId": "200005",
-    "TravelItemId": "200005",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200005",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200005"
+    ],
+    "ResCount": [
+      2
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100006"
+    ]
   },
   {
-    "RewardTravelEventId": "200006",
-    "TravelItemId": "200006",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200006",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200006"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100007"
+    ]
   },
   {
-    "RewardTravelEventId": "200007",
-    "TravelItemId": "200007",
-    "TravelItemRequestId": "",
-    "TravelItemPercentage": 0.05,
-    "HomeItemId": "",
-    "HomeItemRequestId": "",
-    "HomeItemPercentage": 0,
-    "FurnitureId": "",
-    "FurnitureRequestId": "",
-    "FurniturePercentage": 0,
-    "PetId": "",
-    "PetRequestId": "",
-    "PetPercentage": 0
+    "RewardId": "200007",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200007"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": [
+      "100007"
+    ]
   }
 ]

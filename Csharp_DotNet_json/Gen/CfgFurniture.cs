@@ -18,7 +18,7 @@ public sealed partial class CfgFurniture : Luban.BeanBase
     public CfgFurniture(JsonElement _buf) 
     {
         FurnitureId = _buf.GetProperty("FurnitureId").GetString();
-        TravelItemName = _buf.GetProperty("TravelItemName").GetString();
+        FurnitureName = _buf.GetProperty("FurnitureName").GetString();
         Description = _buf.GetProperty("Description").GetString();
         Price = _buf.GetProperty("Price").GetInt32();
         Width = _buf.GetProperty("Width").GetInt32();
@@ -38,7 +38,7 @@ public sealed partial class CfgFurniture : Luban.BeanBase
     /// <summary>
     /// 名称
     /// </summary>
-    public readonly string TravelItemName;
+    public readonly string FurnitureName;
     /// <summary>
     /// 描述
     /// </summary>
@@ -69,7 +69,7 @@ public sealed partial class CfgFurniture : Luban.BeanBase
     {
         return "{ "
         + "FurnitureId:" + FurnitureId + ","
-        + "TravelItemName:" + TravelItemName + ","
+        + "FurnitureName:" + FurnitureName + ","
         + "Description:" + Description + ","
         + "Price:" + Price + ","
         + "Width:" + Width + ","

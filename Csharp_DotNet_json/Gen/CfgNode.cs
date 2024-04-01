@@ -19,7 +19,7 @@ public sealed partial class CfgNode : Luban.BeanBase
     {
         NodeId = _buf.GetProperty("NodeId").GetString();
         NodeType = _buf.GetProperty("NodeType").GetInt32();
-        { var __json0 = _buf.GetProperty("RewardTravelEventIdList"); RewardTravelEventIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RewardTravelEventIdList.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("RewardIdList"); RewardIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RewardIdList.Add(__v0); }   }
     }
 
     public static CfgNode DeserializeCfgNode(JsonElement _buf)
@@ -38,7 +38,7 @@ public sealed partial class CfgNode : Luban.BeanBase
     /// <summary>
     /// 奖励事件Id
     /// </summary>
-    public readonly System.Collections.Generic.List<string> RewardTravelEventIdList;
+    public readonly System.Collections.Generic.List<string> RewardIdList;
    
     public const int __ID__ = -1944033178;
     public override int GetTypeId() => __ID__;
@@ -55,7 +55,7 @@ public sealed partial class CfgNode : Luban.BeanBase
         return "{ "
         + "NodeId:" + NodeId + ","
         + "NodeType:" + NodeType + ","
-        + "RewardTravelEventIdList:" + Luban.StringUtil.CollectionToString(RewardTravelEventIdList) + ","
+        + "RewardIdList:" + Luban.StringUtil.CollectionToString(RewardIdList) + ","
         + "}";
     }
 }

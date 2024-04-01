@@ -1,34 +1,34 @@
 [
   {
     "FurnitureId": "100001",
-    "TravelItemName": "Chair",
+    "FurnitureName": "Chair",
     "Description": "",
     "Price": 800,
-    "Width": 1,
-    "Depth": 1,
-    "IsTableTopItem": true
-  },
-  {
-    "FurnitureId": "100002",
-    "TravelItemName": "Bench",
-    "Description": "",
-    "Price": 1200,
-    "Width": 1,
-    "Depth": 2,
-    "IsTableTopItem": true
-  },
-  {
-    "FurnitureId": "100003",
-    "TravelItemName": "Bookshelf",
-    "Description": "",
-    "Price": 1500,
     "Width": 2,
     "Depth": 2,
     "IsTableTopItem": true
   },
   {
+    "FurnitureId": "100002",
+    "FurnitureName": "Bench",
+    "Description": "",
+    "Price": 1200,
+    "Width": 4,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
+    "FurnitureId": "100003",
+    "FurnitureName": "Bookshelf",
+    "Description": "",
+    "Price": 1500,
+    "Width": 3,
+    "Depth": 2,
+    "IsTableTopItem": true
+  },
+  {
     "FurnitureId": "100004",
-    "TravelItemName": "Table",
+    "FurnitureName": "Table",
     "Description": "",
     "Price": 2600,
     "Width": 2,
@@ -37,16 +37,124 @@
   },
   {
     "FurnitureId": "100005",
-    "TravelItemName": "Bed",
+    "FurnitureName": "Bed",
     "Description": "",
     "Price": 3000,
-    "Width": 2,
-    "Depth": 2,
+    "Width": 4,
+    "Depth": 5,
     "IsTableTopItem": true
   },
   {
+    "FurnitureId": "100006",
+    "FurnitureName": "Audio",
+    "Description": "",
+    "Price": 1000,
+    "Width": 1,
+    "Depth": 1,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100007",
+    "FurnitureName": "Bedside table",
+    "Description": "",
+    "Price": 1000,
+    "Width": 1,
+    "Depth": 1,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100008",
+    "FurnitureName": "Bookcase",
+    "Description": "",
+    "Price": 1000,
+    "Width": 3,
+    "Depth": 2,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100009",
+    "FurnitureName": "Clothes",
+    "Description": "",
+    "Price": 1000,
+    "Width": 3,
+    "Depth": 1,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100010",
+    "FurnitureName": "Cushion",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100011",
+    "FurnitureName": "Fridge",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 3,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100012",
+    "FurnitureName": "Hand shank",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100013",
+    "FurnitureName": "Mirror",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 1,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100014",
+    "FurnitureName": "Skateboarding",
+    "Description": "",
+    "Price": 1000,
+    "Width": 4,
+    "Depth": 3,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100015",
+    "FurnitureName": "Sofa side table",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 1,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100016",
+    "FurnitureName": "Sofa",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 3,
+    "IsTableTopItem": false
+  },
+  {
+    "FurnitureId": "100017",
+    "FurnitureName": "Plants",
+    "Description": "",
+    "Price": 1000,
+    "Width": 2,
+    "Depth": 2,
+    "IsTableTopItem": false
+  },
+  {
     "FurnitureId": "200001",
-    "TravelItemName": "Boots",
+    "FurnitureName": "Boots",
     "Description": "",
     "Price": 0,
     "Width": 1,

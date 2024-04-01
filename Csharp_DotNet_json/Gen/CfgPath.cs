@@ -20,9 +20,9 @@ public sealed partial class CfgPath : Luban.BeanBase
         PathId = _buf.GetProperty("PathId").GetString();
         StartNodeId = _buf.GetProperty("StartNodeId").GetString();
         EndNodeId = _buf.GetProperty("EndNodeId").GetString();
-        PathType = _buf.GetProperty("PathType").GetString();
+        PathType = _buf.GetProperty("PathType").GetInt32();
         Length = _buf.GetProperty("Length").GetInt32();
-        { var __json0 = _buf.GetProperty("PostcardTravelEventIdList"); PostcardTravelEventIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardTravelEventIdList.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("PostcardRewardIdList"); PostcardRewardIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardRewardIdList.Add(__v0); }   }
     }
 
     public static CfgPath DeserializeCfgPath(JsonElement _buf)
@@ -45,7 +45,7 @@ public sealed partial class CfgPath : Luban.BeanBase
     /// <summary>
     /// 路径类型
     /// </summary>
-    public readonly string PathType;
+    public readonly int PathType;
     /// <summary>
     /// 路程距离
     /// </summary>
@@ -53,7 +53,7 @@ public sealed partial class CfgPath : Luban.BeanBase
     /// <summary>
     /// 明信片事件Id
     /// </summary>
-    public readonly System.Collections.Generic.List<string> PostcardTravelEventIdList;
+    public readonly System.Collections.Generic.List<string> PostcardRewardIdList;
    
     public const int __ID__ = -1943986551;
     public override int GetTypeId() => __ID__;
@@ -76,7 +76,7 @@ public sealed partial class CfgPath : Luban.BeanBase
         + "EndNodeId:" + EndNodeId + ","
         + "PathType:" + PathType + ","
         + "Length:" + Length + ","
-        + "PostcardTravelEventIdList:" + Luban.StringUtil.CollectionToString(PostcardTravelEventIdList) + ","
+        + "PostcardRewardIdList:" + Luban.StringUtil.CollectionToString(PostcardRewardIdList) + ","
         + "}";
     }
 }

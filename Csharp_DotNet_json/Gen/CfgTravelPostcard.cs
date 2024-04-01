@@ -17,10 +17,12 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
 {
     public CfgTravelPostcard(JsonElement _buf) 
     {
-        PostcardTravelEventId = _buf.GetProperty("PostcardTravelEventId").GetString();
-        Postcard = _buf.GetProperty("Postcard").GetString();
-        RequiedTravelItemId = _buf.GetProperty("RequiedTravelItemId").GetString();
-        Percentage = _buf.GetProperty("Percentage").GetSingle();
+        RewardId = _buf.GetProperty("RewardId").GetString();
+        { var __json0 = _buf.GetProperty("PostcardId"); PostcardId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardId.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("RequiedTravelItemId"); RequiedTravelItemId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RequiedTravelItemId.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("Percentage"); Percentage = new System.Collections.Generic.List<float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { float __v0;  __v0 = __e0.GetSingle();  Percentage.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("PostcardCount"); PostcardCount = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  PostcardCount.Add(__v0); }   }
+        RewardGroupAmount = _buf.GetProperty("RewardGroupAmount").GetInt32();
     }
 
     public static CfgTravelPostcard DeserializeCfgTravelPostcard(JsonElement _buf)
@@ -31,10 +33,27 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
     /// <summary>
     /// 路线Id
     /// </summary>
-    public readonly string PostcardTravelEventId;
-    public readonly string Postcard;
-    public readonly string RequiedTravelItemId;
-    public readonly float Percentage;
+    public readonly string RewardId;
+    /// <summary>
+    /// 每种明信片的奖励Id
+    /// </summary>
+    public readonly System.Collections.Generic.List<string> PostcardId;
+    /// <summary>
+    /// 每种奖励的Id
+    /// </summary>
+    public readonly System.Collections.Generic.List<string> RequiedTravelItemId;
+    /// <summary>
+    /// 每种奖励的概率
+    /// </summary>
+    public readonly System.Collections.Generic.List<float> Percentage;
+    /// <summary>
+    /// 每种奖励的数量
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> PostcardCount;
+    /// <summary>
+    /// 奖励类型的数量
+    /// </summary>
+    public readonly int RewardGroupAmount;
    
     public const int __ID__ = 562887246;
     public override int GetTypeId() => __ID__;
@@ -45,15 +64,19 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         
         
         
+        
+        
     }
 
     public override string ToString()
     {
         return "{ "
-        + "PostcardTravelEventId:" + PostcardTravelEventId + ","
-        + "Postcard:" + Postcard + ","
-        + "RequiedTravelItemId:" + RequiedTravelItemId + ","
-        + "Percentage:" + Percentage + ","
+        + "RewardId:" + RewardId + ","
+        + "PostcardId:" + Luban.StringUtil.CollectionToString(PostcardId) + ","
+        + "RequiedTravelItemId:" + Luban.StringUtil.CollectionToString(RequiedTravelItemId) + ","
+        + "Percentage:" + Luban.StringUtil.CollectionToString(Percentage) + ","
+        + "PostcardCount:" + Luban.StringUtil.CollectionToString(PostcardCount) + ","
+        + "RewardGroupAmount:" + RewardGroupAmount + ","
         + "}";
     }
 }

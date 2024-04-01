@@ -2,230 +2,232 @@
   {
     "NodeId": "100001",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": [
+      "100001"
+    ]
   },
   {
     "NodeId": "100002",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100003",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100004",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100005",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100006",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100007",
     "NodeType": 0,
-    "RewardTravelEventIdList": [
+    "RewardIdList": [
       "100001"
     ]
   },
   {
     "NodeId": "100008",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100009",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100010",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100011",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100012",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100013",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100014",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100015",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100016",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100017",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100018",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100019",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100020",
     "NodeType": 1,
-    "RewardTravelEventIdList": [
+    "RewardIdList": [
       "100001"
     ]
   },
   {
     "NodeId": "100021",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100022",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100023",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100024",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100025",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100026",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100027",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100028",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100029",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100030",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100031",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100032",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100033",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100034",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100035",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100036",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100037",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100038",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100039",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100040",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100041",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100042",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100043",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100044",
     "NodeType": 0,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   },
   {
     "NodeId": "100045",
     "NodeType": 1,
-    "RewardTravelEventIdList": []
+    "RewardIdList": []
   }
 ]
