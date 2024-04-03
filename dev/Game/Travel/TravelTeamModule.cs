@@ -78,6 +78,8 @@ public class TravelTeamModule : BaseAzureModule
         #endregion
 
         // write data
+        teamData.Result.TeamPlayers = request.TeamPlayers;
+        
         var result = await SetTeamDataAsync(entityProfile.Entity, teamData.Result);
 
         if (result.Error != null)
@@ -86,7 +88,12 @@ public class TravelTeamModule : BaseAzureModule
                 result.Error.Message);
         }
 
-        return result;
+        return new AzfGetTravelTeamResult()
+        {
+            ProfileId = request.ProfileId,
+            TravelTeam = teamData.Result
+        };
+      
     }
 
     #endregion

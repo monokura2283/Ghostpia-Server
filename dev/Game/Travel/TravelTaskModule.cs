@@ -206,7 +206,6 @@ public class TravelTaskModule : BaseAzureModule
             return NetworkErrorCode.TeamAlreadyArrived;
         }
         
-        
         if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Traveling)
         {
             return NetworkErrorCode.TeamAlreadyInTravel;
