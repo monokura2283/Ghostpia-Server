@@ -151,8 +151,6 @@ public class RewardHandler : BaseAzureModule
     #endregion
 
 
-    #region grent  reward
-
     #region regist  reward
 
     public static async Task<AzfExecuteResult<BundledRewardDataObject>> GrantRegistrationRewardAsync(string profileId)
@@ -204,7 +202,8 @@ public class RewardHandler : BaseAzureModule
                     ResTableId = "100001",
                     ERewardItemType = ERewardItemType.FurnitureItem,
                     Amount = 1
-                }, new RewardResDataObject()
+                },
+                new RewardResDataObject()
                 {
                     ResTableId = "100004",
                     ERewardItemType = ERewardItemType.FurnitureItem,
@@ -215,8 +214,7 @@ public class RewardHandler : BaseAzureModule
                     ResTableId = "100002",
                     ERewardItemType = ERewardItemType.TravelItem,
                     Amount = 1
-                }, 
-                
+                },
             }
         }, profileId, entityKey);
         return result;
@@ -326,6 +324,4 @@ public class RewardHandler : BaseAzureModule
 
         return new AzfExecuteResult<AzfGrantRewardResult>();
     }
-
-    #endregion
 }
