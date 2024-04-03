@@ -110,15 +110,24 @@ public class TravelTeamModule : BaseAzureModule
                 profileEntityData.Error.Message);
         }
 
+        // update team status by utc time
+        var teamResult = profileEntityData.Result?.Team ?? new TravelTeamEntityObject();
+        if (teamResult.ETeamTravelStatus == ETeamTravelStatus.Traveling)
+        {
+            if (ServerTimeUtc > teamResult.CompleteTravelTime)
+            {
+                teamResult.ETeamTravelStatus = ETeamTravelStatus.Arrived;
+                await SetTeamDataAsync(entityKey, teamResult);
+            }
+        }
+
+
         return new AzfExecuteResult<TravelTeamEntityObject>()
         {
-            Result = profileEntityData.Result?.Team ?? new TravelTeamEntityObject()
+            Result = teamResult
         };
     }
-    
-    
-  
-    
+
 
     /// <summary>
     ///  set team entity data

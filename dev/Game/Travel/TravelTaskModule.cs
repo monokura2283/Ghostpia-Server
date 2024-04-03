@@ -68,7 +68,6 @@ public class TravelTaskModule : BaseAzureModule
 
         //  1. get team data, update the team data (status)
         var profileEntity = executedResult.Result;
-        var result = TryCompleteTravel(profileEntity);
         // 2. try claim rewards
         var dataKey = PlayerDataHandler.TravelRewardDataKey;
         var travelRewardData = await PlayerDataHandler.GetUserInternalDataByKeys(request.ProfileId,
@@ -209,7 +208,7 @@ public class TravelTaskModule : BaseAzureModule
     }
 
 
-    private static NetworkErrorCode TryCompleteTravel(ProfileServerEntityData profileEntity)
+    public static NetworkErrorCode TryCompleteTravel(ProfileServerEntityData profileEntity)
     {
         if (profileEntity.Team == null || profileEntity.Team.TeamPlayers == null)
         {
