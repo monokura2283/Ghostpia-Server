@@ -87,6 +87,13 @@ public class TravelTaskModule : BaseAzureModule
 
             if (ServerTimeUtc > travelEndTime && rData.ClaimStatus == ClaimStatus.Unrewarded)
             {
+                // set team status to none
+                if (profileEntity.Team.ETeamTravelStatus != ETeamTravelStatus.None)
+                {
+                    profileEntity.Team.ETeamTravelStatus = ETeamTravelStatus.None;
+                    await TravelTeamModule.SetTeamDataAsync(entityProfile.Entity, profileEntity.Team);
+                }
+
                 // claim the reward // todo update packs
                 rData.ClaimStatus = ClaimStatus.Rewarded;
                 var claimResult = await PlayerDataHandler.SetRewardDataAsync(request.ProfileId, rData);
@@ -194,6 +201,12 @@ public class TravelTaskModule : BaseAzureModule
             return NetworkErrorCode.TeamDataNotFound;
         }
 
+        if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Arrived)
+        {
+            return NetworkErrorCode.TeamAlreadyArrived;
+        }
+        
+        
         if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Traveling)
         {
             return NetworkErrorCode.TeamAlreadyInTravel;
@@ -202,27 +215,6 @@ public class TravelTaskModule : BaseAzureModule
         if (profileEntity.Team.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
         {
             return NetworkErrorCode.TravelTeamCountNotEnough;
-        }
-
-        return NetworkErrorCode.None;
-    }
-
-
-    public static NetworkErrorCode TryCompleteTravel(ProfileServerEntityData profileEntity)
-    {
-        if (profileEntity.Team == null || profileEntity.Team.TeamPlayers == null)
-        {
-            return NetworkErrorCode.TeamDataNotFound;
-        }
-
-        if (profileEntity.Team.ETeamTravelStatus != ETeamTravelStatus.Traveling)
-        {
-            // check if the server utc time is greater than the complete time
-            var hasComplete = ServerTimeUtc > profileEntity.Team.CompleteTravelTime;
-            if (hasComplete)
-            {
-                profileEntity.Team.ETeamTravelStatus = ETeamTravelStatus.Arrived;
-            }
         }
 
         return NetworkErrorCode.None;
