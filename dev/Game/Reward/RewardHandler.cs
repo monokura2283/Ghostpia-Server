@@ -196,6 +196,27 @@ public class RewardHandler : BaseAzureModule
                     CurrencyType = InventoryConstants.GoldCoinStackId,
                     Amount = 100
                 }
+            },
+            RewardItems = new List<RewardResDataObject>()
+            {
+                new()
+                {
+                    ResTableId = "100001",
+                    ERewardItemType = ERewardItemType.FurnitureItem,
+                    Amount = 1
+                }, new RewardResDataObject()
+                {
+                    ResTableId = "100004",
+                    ERewardItemType = ERewardItemType.FurnitureItem,
+                    Amount = 1
+                },
+                new RewardResDataObject()
+                {
+                    ResTableId = "100002",
+                    ERewardItemType = ERewardItemType.TravelItem,
+                    Amount = 1
+                }, 
+                
             }
         }, profileId, entityKey);
         return result;

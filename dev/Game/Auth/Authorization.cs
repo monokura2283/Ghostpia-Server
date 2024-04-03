@@ -154,7 +154,8 @@ namespace Uholumin.Ghostmon
                 CurrencyPacks = currencyResult.Result,
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
-                TravelTeamEntityObject = teamResult.Result
+                TravelTeamEntityObject = teamResult.Result,
+                RewardData = res.Error == null ? res.Result : null
             };
 
             return result;
