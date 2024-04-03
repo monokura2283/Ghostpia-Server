@@ -81,6 +81,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="MapData\*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="ConfigTable\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -88,5 +91,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Folder Include="Extension\" />
+    <Folder Include="MapData\" />
   </ItemGroup>
 </Project>
