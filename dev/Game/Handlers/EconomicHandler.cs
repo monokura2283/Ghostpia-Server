@@ -40,7 +40,7 @@ public class EconomicHandler : BaseAzureModule
                 {
                     AlternateId = new AlternateId() { Type = "FriendlyId", Value = azfRequest.ItemFriendId }
                 }, amount));
-    
+
         // get operation result
         if (operationResponse.Error != null)
         {
@@ -68,13 +68,13 @@ public class EconomicHandler : BaseAzureModule
     public static async Task<AzfExecuteResult<List<CurrencyPackObject>>> GetCurrencyPacks(EntityKey entityKey)
     {
         var userCurrencies = new List<CurrencyPackObject>();
-        
+
         var request = new GetInventoryItemsRequest()
         {
             Entity = new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
             Filter = "type eq 'currency'"
         };
-        
+
         var api = await PFabEconomyInstanceApi();
         var currencies = await api.GetInventoryItemsAsync(request);
         if (currencies.Error != null)
@@ -90,16 +90,14 @@ public class EconomicHandler : BaseAzureModule
                 CurrencyType = item.StackId
             });
         }
-        
+
         return new AzfExecuteResult<List<CurrencyPackObject>>()
         {
             Result = userCurrencies
         };
     }
-    
-    
-    
-    
+
+
     /// <summary>
     ///  get all players inventory
     /// </summary>
@@ -118,6 +116,35 @@ public class EconomicHandler : BaseAzureModule
         {
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
+
+
+        for (var index = 0; index < inventoryItemsResponse.Result.Items.Count; index++)
+        {
+            var item = inventoryItemsResponse.Result.Items[index];
+            var result = await api.GetItemAsync(new GetItemRequest()
+            {
+                Id = item.Id
+            });
+
+            item.DisplayProperties = result.Result.Item.DisplayProperties;
+            await api.UpdateInventoryItemsAsync(new UpdateInventoryItemsRequest()
+            {
+                Entity = entityKey,
+
+                Item = new InventoryItem()
+                {
+                    Id = item.Id,
+                    DisplayProperties = item.DisplayProperties,
+                    Type = item.Type,
+                    StackId = item.StackId,
+                    Amount = item.Amount,
+                    ExpirationDate = item.ExpirationDate
+                }
+            });
+
+            inventoryItemsResponse.Result.Items[index] = item;
+        }
+
 
         return new AzfExecuteResult<GetInventoryItemsResponse>()
         {

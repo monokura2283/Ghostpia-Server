@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
@@ -147,6 +148,22 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
+            #region inventory item
+
+            var inventoryResult = await EconomicHandler.GetAllInventoryItemsAsync(new PlayFab.EconomyModels.EntityKey()
+            {
+                Type = entityProfile.Entity.Type,
+                Id = entityProfile.Entity.Id
+            });
+
+            if (inventoryResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(inventoryResult.Error);
+            }
+
+
+            #endregion
+
             var result = new AzfPostLoginResult()
             {
                 ProfileId = request.ProfileId,
@@ -155,7 +172,8 @@ namespace Uholumin.Ghostmon
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result,
-                RewardData = res.Error == null ? res.Result : null
+                RewardData = res.Error == null ? res.Result : null,
+                InventoryItems = inventoryResult.Result.Items,
             };
 
             return result;

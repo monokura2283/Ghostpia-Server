@@ -26,21 +26,19 @@ public class TravelTeamModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.GetRequest<AzfBaseRequest>();
+        var request = context.GetRequest<AzfProfileIdRequest>();
         var entityProfile = context.CallerEntityProfile;
-
-        var executeResult = await GetTeamDataAsync(entityProfile.Entity);
-
-        if (executeResult.Error != null)
+        var executedResult = await GetTeamDataAsync(entityProfile.Entity);
+        if (executedResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(executedResult.Error.NetworkErrorCode,
+                executedResult.Error.Message);
         }
 
         var result = new AzfGetTravelTeamResult()
         {
             ProfileId = request.ProfileId,
-            TravelTeam = executeResult.Result
+            TravelTeam = executedResult.Result
         };
 
         return result;
@@ -79,7 +77,7 @@ public class TravelTeamModule : BaseAzureModule
 
         // write data
         teamData.Result.TeamPlayers = request.TeamPlayers;
-        
+
         var result = await SetTeamDataAsync(entityProfile.Entity, teamData.Result);
 
         if (result.Error != null)
@@ -93,7 +91,6 @@ public class TravelTeamModule : BaseAzureModule
             ProfileId = request.ProfileId,
             TravelTeam = teamData.Result
         };
-      
     }
 
     #endregion
@@ -162,6 +159,8 @@ public class TravelTeamModule : BaseAzureModule
         if (request?.TeamPlayers == null) return false;
         // if the team member is greater than the max size
         if (request.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE) return false;
+
+        // todo check travel items 
 
         return true;
     }
