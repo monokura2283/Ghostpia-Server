@@ -4,8 +4,8 @@ namespace Uholumin.Ghostmon
 {
     public class GameConstants
     {
-        public const int TRAVEL_TEAM_TASK_MIN_SIZE = 4;
-        public const int TRAVEL_TEAM_MAX_SIZE = 6;
+        public const int TRAVEL_TEAM_TASK_MIN_SIZE = 1;
+        public const int TRAVEL_TEAM_MAX_SIZE = 4;
     }
 
     public class CurrencyConstants

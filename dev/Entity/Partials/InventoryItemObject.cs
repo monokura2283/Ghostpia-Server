@@ -17,9 +17,4 @@ public partial class InventoryItemObject
             ExpirationDate = item.ExpirationDate
         };
     }
-
-    public class FriendlyNamePair
-    {
-        public string FriendlyName;
-    }
 }

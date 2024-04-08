@@ -130,7 +130,7 @@ public class PlayerDataHandler : BaseAzureModule
 
     #endregion
 
-    #region updates
+    #region cache
 
     /// <summary>
     ///  Update User Reward Data
@@ -139,7 +139,7 @@ public class PlayerDataHandler : BaseAzureModule
     /// <param name="dataObject"></param>
     /// <param name="permission"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetRewardDataAsync(string playFabId,
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> CacheTravelRewardDataAsync(string playFabId,
         TravelRewardUserEntityDataObject dataObject,
         UserDataPermission permission = UserDataPermission.Public)
     {
@@ -160,8 +160,9 @@ public class PlayerDataHandler : BaseAzureModule
                 Result = taskResult.Result
             };
     }
-    
-    
+
+  
+
 
     public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
         HouseServerEntity data,

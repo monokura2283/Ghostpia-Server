@@ -9,6 +9,7 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -26,30 +27,29 @@ public class TestHandler
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
-        var request = context.GetRequest<AzfProfileIdRequest>();
-        var profileId = request.ProfileId;
-
-        await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
-        {
-            Id = Guid.NewGuid().ToString(),
-            Title = "This is only a test notification",
-            Message = $"Test message{DateTime.UtcNow}",
-            Rewards = null,
-            ContainsReward = false
-        }, profileId);
-        // var tables = new cfg.Tables(ConfigHandler.LoadJson);
-        // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
-        // read json data file from [ConfigTable/item_tbItem.json]
-        // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
-        // log.LogInformation($"Path - {path}");
-        // // var itemData = await File.ReadAllTextAsync("ConfigTable/item_tbItem.json");
-        // var strData = ReadAndDisplayFilesAsync(path, executionContext);
-        //
-        // log.LogInformation($"{strData.Result}");
-        // var data = await File.ReadAllTextAsync(path);
-        // log.LogInformation($"{data}");
-        // return $"Tables Item Data- {tables.TbItem[1].Name}";
-        return ConfigHandler.Tables.TbPet["100001"].PetName;
+        // var request = context.GetRequest<AzfProfileIdRequest>();
+        // var profileId = request.ProfileId;
+        // await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
+        // {
+        //     Id = Guid.NewGuid().ToString(),
+        //     Title = "This is only a test notification",
+        //     Message = $"Test message{DateTime.UtcNow}",
+        //     Rewards = null,
+        //     ContainsReward = false
+        // }, profileId);
+        // // var tables = new cfg.Tables(ConfigHandler.LoadJson);
+        // // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
+        // // read json data file from [ConfigTable/item_tbItem.json]
+        // // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
+        // // log.LogInformation($"Path - {path}");
+        // // // var itemData = await File.ReadAllTextAsync("ConfigTable/item_tbItem.json");
+        // // var strData = ReadAndDisplayFilesAsync(path, executionContext);
+        // //
+        // // log.LogInformation($"{strData.Result}");
+        // // var data = await File.ReadAllTextAsync(path);
+        // // log.LogInformation($"{data}");
+        // // return $"Tables Item Data- {tables.TbItem[1].Name}";
+       return ConfigHandler.Tables.TbPet["100001"].PetName;
     }
 
 

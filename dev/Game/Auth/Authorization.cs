@@ -150,17 +150,13 @@ namespace Uholumin.Ghostmon
 
             #region inventory item
 
-            var inventoryResult = await EconomicHandler.GetAllInventoryItemsAsync(new PlayFab.EconomyModels.EntityKey()
-            {
-                Type = entityProfile.Entity.Type,
-                Id = entityProfile.Entity.Id
-            });
+            var inventoryResult =
+                await EconomicHandler.GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
 
             if (inventoryResult.Error != null)
             {
                 return ErrorHandler.ThrowError(inventoryResult.Error);
             }
-
 
             #endregion
 
@@ -173,7 +169,7 @@ namespace Uholumin.Ghostmon
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result,
                 RewardData = res.Error == null ? res.Result : null,
-                InventoryItems = inventoryResult.Result.Items,
+                InventoryItems = inventoryResult.Result,
             };
 
             return result;

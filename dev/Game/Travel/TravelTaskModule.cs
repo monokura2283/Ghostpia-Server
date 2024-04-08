@@ -96,7 +96,7 @@ public class TravelTaskModule : BaseAzureModule
 
                 // claim the reward // todo update packs
                 rData.ClaimStatus = ClaimStatus.Rewarded;
-                var claimResult = await PlayerDataHandler.SetRewardDataAsync(request.ProfileId, rData);
+                var claimResult = await PlayerDataHandler.CacheTravelRewardDataAsync(request.ProfileId, rData);
                 if (claimResult.Error != null)
                 {
                     return ErrorHandler.ThrowError<TravelTeamEntityObject>(claimResult.Error.NetworkErrorCode,
@@ -141,8 +141,10 @@ public class TravelTaskModule : BaseAzureModule
                 executedResult.Error.Message);
         }
 
-        //  1. get team data, check if the team data is valid
+        //  1. get team data
         var profileEntity = executedResult.Result;
+
+        // 2. check if the team can travel
         var result = IfTravelTeamCanTravel(profileEntity);
         // if the data is not valid
         if (result != NetworkErrorCode.None)
@@ -154,7 +156,7 @@ public class TravelTaskModule : BaseAzureModule
         var teamData = profileEntity.Team;
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = ServerTimeUtc;
-        teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(5); // todo replace with real travel time
+        teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(10); // todo replace with real travel time
         profileEntity.Team = teamData;
 
         //4.  TODO generate reward and cache 
@@ -171,8 +173,32 @@ public class TravelTaskModule : BaseAzureModule
         }
 
         // 5. TODO write reward to the user
-        var rData = await PlayerDataHandler.SetRewardDataAsync(playerFabId, rewardData);
+        var rData = await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
 
+        var takePhotoTimeSlots = new Dictionary<string, DateTime>();
+
+        #region simulation
+
+        int tableId = 100001;
+        for (int i = 0; i < 5; i++)
+        {
+            takePhotoTimeSlots[tableId.ToString()] = ServerTimeUtc.AddMinutes(2);
+            tableId++;
+        }
+
+        #endregion
+
+
+        // 6. generate postcards
+        var postcards =
+            await PostcardHandler.GenerateTravelPostcardData(playerFabId, takePhotoTimeSlots, profileEntity.Team);
+
+        if (postcards.Error != null)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error.NetworkErrorCode,
+                postcards.Error.Message);
+        }
+        
         return new AzfExecuteResult<TravelTeamEntityObject>()
         {
             Result = teamData
@@ -205,7 +231,7 @@ public class TravelTaskModule : BaseAzureModule
         {
             return NetworkErrorCode.TeamAlreadyArrived;
         }
-        
+
         if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Traveling)
         {
             return NetworkErrorCode.TeamAlreadyInTravel;
@@ -214,6 +240,11 @@ public class TravelTaskModule : BaseAzureModule
         if (profileEntity.Team.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
         {
             return NetworkErrorCode.TravelTeamCountNotEnough;
+        }
+
+        if (profileEntity.Team.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE)
+        {
+            return NetworkErrorCode.TeamMemberOutOfMax;
         }
 
         return NetworkErrorCode.None;

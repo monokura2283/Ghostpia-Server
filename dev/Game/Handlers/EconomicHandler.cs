@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
 using Microsoft.AspNetCore.Http;
@@ -58,6 +59,38 @@ public class EconomicHandler : BaseAzureModule
 
     #endregion
 
+
+    #region Triggers
+
+    [FunctionName(AFunctions.GetInventoryMethod)]
+    public static async Task<dynamic> GetInventoryTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+
+        var azfRequest = context.GetRequest<AzfGetAllUserInventoryRequest>();
+        var entityProfile = context.CallerEntityProfile;
+
+        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
+
+        if (result.Error != null)
+        {
+            return ErrorHandler.ThrowError(result.Error);
+        }
+
+        return new AzfGetAllUserInventoryResult()
+        {
+            Inventory = result.Result
+        };
+    }
+
+    #endregion
+
+
     #region economic inventory
 
     /// <summary>
@@ -98,12 +131,38 @@ public class EconomicHandler : BaseAzureModule
     }
 
 
+    public static async Task<AzfExecuteResult<List<InventoryItemObject>>> GetAllUserInventoryItemAsync(
+        string entityType,
+        string entityKeyId)
+    {
+        var inventoryResult = await FabInventoryItemsAsync(new PlayFab.EconomyModels.EntityKey()
+        {
+            Type = entityType,
+            Id = entityKeyId
+        });
+
+        if (inventoryResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfExecuteResult<List<InventoryItemObject>>>(inventoryResult.Error);
+        }
+
+        var inventoryItems =
+            inventoryResult.Result?.Items?.Select(InventoryItemObject.Build).ToList();
+
+        return new AzfExecuteResult<List<InventoryItemObject>>()
+        {
+            Result = inventoryItems
+        };
+    }
+
+
     /// <summary>
     ///  get all players inventory
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<GetInventoryItemsResponse>> GetAllInventoryItemsAsync(EntityKey entityKey)
+    private static async Task<AzfExecuteResult<GetInventoryItemsResponse>> FabInventoryItemsAsync(
+        EntityKey entityKey)
     {
         var request = new GetInventoryItemsRequest()
         {
