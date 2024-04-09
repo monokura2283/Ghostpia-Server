@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using dev.Entity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -62,7 +63,8 @@ public class DevHandler
                 executedResult.Error.Message);
         }
 
-        executedResult.Result.Team = new TravelTeamEntityObject();
+        executedResult.Result.Team.ETeamTravelStatus = ETeamTravelStatus.None;
+        
         var updateResult =
             await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileTeamDataKey,
                 executedResult.Result);
@@ -84,4 +86,24 @@ public class DevHandler
             dataObject);
         return executeRes;
     }
+
+    #region simple debugger log
+
+    public static async Task<dynamic> UpdateDebuggerLog(string playFabId, EContent content, string logContent)
+    {
+        var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(playFabId,
+            new Dictionary<string, string>()
+            {
+                { $"LOG-{content}", $"{logContent}" }
+            });
+        return executeRes;
+    }
+
+    public enum EContent
+    {
+        NextPostcardClaimTime,
+    }
+
+    #endregion
+  
 }

@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
 using dev.Game.Notification;
+using dev.Server.StorageTable;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -26,6 +28,10 @@ public class TestHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfProfileIdRequest>();
+        var playFabId = request.ProfileId;
+
+        #region old
 
         // var request = context.GetRequest<AzfProfileIdRequest>();
         // var profileId = request.ProfileId;
@@ -49,7 +55,23 @@ public class TestHandler
         // // var data = await File.ReadAllTextAsync(path);
         // // log.LogInformation($"{data}");
         // // return $"Tables Item Data- {tables.TbItem[1].Name}";
-       return ConfigHandler.Tables.TbPet["100001"].PetName;
+
+        #endregion
+
+        var cachedList = new List<PostcardEntityObject>();
+        var allCachedPostcards =
+            await PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { "ToClaimPostcardData" });
+        allCachedPostcards.TryGetValue("ToClaimPostcardData", out var cachedPostcards);
+        log.LogInformation($"Cached Storage {cachedPostcards.Value}");
+        if (cachedPostcards != null)
+        {
+            cachedList = JsonConvert.DeserializeObject<List<PostcardEntityObject>>(cachedPostcards.Value);
+        }
+
+        log.LogInformation($"Try write data to table storage {cachedList.Count}");
+        var result = await TableProfileHelper.UpdateProfileDataAsync(request.ProfileId, cachedList, log);
+
+        return result.Result.Status;
     }
 
 

@@ -7,7 +7,7 @@ namespace Uholumin.Models;
 public partial class PostcardEntityObject
 {
     #region status
-
+    
     public bool CanClaim = false;
     public bool DirectlySend = false;
     public bool IsClaimed = false;

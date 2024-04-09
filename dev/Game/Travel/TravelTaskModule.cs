@@ -117,6 +117,15 @@ public class TravelTaskModule : BaseAzureModule
                 return ErrorHandler.ThrowError<AzfGrantRewardResult>(NetworkErrorCode.TravelClaimAlreadyClaimed);
             }
         }
+        else
+        {
+            // if no cached reward data and team is arrived, set team status to none
+            if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Arrived)
+            {
+                profileEntity.Team.ETeamTravelStatus = ETeamTravelStatus.None;
+                await TravelTeamModule.SetTeamDataAsync(entityProfile.Entity, profileEntity.Team);
+            }
+        }
 
         return new AzfGrantRewardResult();
     }
@@ -156,7 +165,7 @@ public class TravelTaskModule : BaseAzureModule
         var teamData = profileEntity.Team;
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = ServerTimeUtc;
-        teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(10); // todo replace with real travel time
+        teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
         profileEntity.Team = teamData;
 
         //4.  TODO generate reward and cache 
@@ -182,7 +191,7 @@ public class TravelTaskModule : BaseAzureModule
         int tableId = 100001;
         for (int i = 0; i < 5; i++)
         {
-            takePhotoTimeSlots[tableId.ToString()] = ServerTimeUtc.AddMinutes(2);
+            takePhotoTimeSlots[tableId.ToString()] = ServerTimeUtc.AddSeconds(30 * (i + 1));
             tableId++;
         }
 
@@ -198,7 +207,7 @@ public class TravelTaskModule : BaseAzureModule
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error.NetworkErrorCode,
                 postcards.Error.Message);
         }
-        
+
         return new AzfExecuteResult<TravelTeamEntityObject>()
         {
             Result = teamData

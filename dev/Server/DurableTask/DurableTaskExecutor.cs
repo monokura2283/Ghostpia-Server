@@ -30,7 +30,7 @@ public class DurableTaskExecutor : BaseAzureModule
 
     #region triggers
 
-    [FunctionName(ServerFunctions.StartDurableTaskMethod)]
+    // [FunctionName(ServerFunctions.StartDurableTaskMethod)]
     public static async Task<dynamic> StartDurableTaskTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post")]
         HttpRequest req, [DurableClient] IDurableOrchestrationClient starter, ILogger log)
@@ -47,7 +47,7 @@ public class DurableTaskExecutor : BaseAzureModule
         return startResult.Result;
     }
 
-    [FunctionName(ServerFunctions.DurableTaskEndMethod)]
+    // [FunctionName(ServerFunctions.DurableTaskEndMethod)]
     public static async Task<string> DurableTaskEnd([ActivityTrigger] string requestBody, ILogger log)
     {
         var request = JsonConvert.DeserializeObject<FunctionDurableTaskRequest>(requestBody);
@@ -81,7 +81,7 @@ public class DurableTaskExecutor : BaseAzureModule
         return string.Empty;
     }
 
-    [FunctionName(ServerFunctions.DurableContextProcessMethod)]
+    // [FunctionName(ServerFunctions.DurableContextProcessMethod)]
     public static async Task DurableContextProcess([OrchestrationTrigger] IDurableOrchestrationContext context)
     {
         var requestContent = context.GetInput<string>();

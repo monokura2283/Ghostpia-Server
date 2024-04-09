@@ -143,14 +143,13 @@ public class PlayerDataHandler : BaseAzureModule
         TravelRewardUserEntityDataObject dataObject,
         UserDataPermission permission = UserDataPermission.Public)
     {
-        var taskResult = await PFabServerApi.UpdateUserReadOnlyDataAsync(new UpdateUserDataRequest()
+        var taskResult = await PFabServerApi.UpdateUserInternalDataAsync(new UpdateUserInternalDataRequest()
         {
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
                 { TravelRewardDataKey, JsonConvert.SerializeObject(dataObject) }
             },
-            Permission = permission
         });
 
         return taskResult.Error != null
