@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Castle.Core.Logging;
 using cfg.Travel.Event;
-using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
-using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
@@ -19,16 +18,16 @@ namespace Uholumin.Ghostmon;
 
 public class PostcardHandler : BaseAzureModule
 {
-    private static Random _random;
-
-    static PostcardHandler()
-    {
-        _random = new Random();
-    }
+    // private static Random _random;
+    //
+    // static PostcardHandler()
+    // {
+    //     _random = new Random();
+    // }
 
     public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
 
-    [FunctionName("Test Photo")]
+    [FunctionName(AFunctions.ClaimPostcardMethod)]
     public static async Task<dynamic> AdminTestPostcardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
@@ -37,30 +36,42 @@ public class PostcardHandler : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfClaimTravelPostcardsRequest>();
+        var postcards = await ClaimPostcardsAsync(request.ProfileId);
+        if (postcards.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
+                postcards.Error.Message);
+        }
 
 
-        return new OkResult();
+        return new AzfClaimPostcardsResult()
+        {
+            Postcards = postcards.Result
+        };
     }
 
     #region Triggers
 
-    [FunctionName(AFunctions.ClaimPostcardMethod)]
     public static async Task<dynamic> ClaimPostcardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
-        ILogger log)
+        ILogger log, ExecutionContext executionContext)
     {
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfClaimTravelPostcardsRequest>();
 
-        var postcards = await ClaimPostcardsAsync(request.ProfileId);
 
-        return new AzfClaimPostcardsResult()
-        {
-            Postcards = postcards
-        };
+        // var postcards = await ClaimPostcardsAsync(request.ProfileId);
+        // if (postcards.Error != null)
+        // {
+        //     return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
+        //         postcards.Error.Message);
+        // }
+
+        return new OkResult();
     }
 
     #endregion
@@ -85,11 +96,17 @@ public class PostcardHandler : BaseAzureModule
         {
             var postCard = AssignPostcardsByTableCondition(rewardPcTable, element.Key, element.Value, teamEntityObject,
                 inTeamTravelItems);
+
+
             if (postCard != null)
             {
                 newPostcardList.Add(postCard);
             }
         }
+
+        await StatisticHandler.UpdateProfileStatisticValueAsync(playFabId, "DEV-PostcardGenerated",
+            newPostcardList.Count);
+
 
         // write new postcard data to player data
         if (newPostcardList.Count > 0)
@@ -108,12 +125,13 @@ public class PostcardHandler : BaseAzureModule
     {
         var pcDataRw = rewardPcTable.Get(tableId);
         if (pcDataRw == null) return null;
+     
         // prepare data
         var count = pcDataRw.PostcardId.Count;
         var postcardIds = pcDataRw.PostcardId;
         var totalPercent = pcDataRw.Percentage.Sum();
         // random pick a card
-        var targetPick = _random.Next(0, (int)totalPercent * 100);
+        var targetPick = new Random().Next(0, (int)totalPercent * 100);
 
         // check targetPick is in which range 
         var ranges = new List<float>();
@@ -133,6 +151,8 @@ public class PostcardHandler : BaseAzureModule
         // check required travel item
         var requiredInfo = pcDataRw.RequiedTravelItemId[index];
 
+        return CreatePostcardAsync(travelTeam, dateTime, postcardTableId);
+        
         if (requiredInfo.IsNullOrEmpty() /*|| inTeamTravelItems.Contains(requiredInfo)*/) // todo use real condition 
         {
             return CreatePostcardAsync(travelTeam, dateTime, postcardTableId);
@@ -166,7 +186,7 @@ public class PostcardHandler : BaseAzureModule
     /// </summary>
     /// <param name="playFabId"></param>
     /// <returns></returns>
-    public static async Task<List<PostcardEntityObject>> ClaimPostcardsAsync(string playFabId)
+    public static async Task<AzfExecuteResult<List<PostcardEntityObject>>> ClaimPostcardsAsync(string playFabId)
     {
         var returnList = new List<PostcardEntityObject>();
         var getAllCachedPostcards =
@@ -195,7 +215,10 @@ public class PostcardHandler : BaseAzureModule
             await CacheTravelPostcardDataAsync(playFabId, postcardList);
         }
 
-        return returnList;
+        return new AzfExecuteResult<List<PostcardEntityObject>>()
+        {
+            Result = returnList
+        };
     }
 
 
