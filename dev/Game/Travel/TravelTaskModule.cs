@@ -32,8 +32,9 @@ public class TravelTaskModule : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
-        var travelId = ChoosePathId(request.DevTestTravelEventId);
-        var newTeamResult = await StartTravelAsync(request.ProfileId, travelId, entityProfile.Entity);
+        // var travelId = ChoosePathId(request.DevTestTravelEventId);
+
+        var newTeamResult = await StartTravelAsync(request.ProfileId, entityProfile.Entity, log);
 
         if (newTeamResult.Error != null)
         {
@@ -102,14 +103,18 @@ public class TravelTaskModule : BaseAzureModule
                     return ErrorHandler.ThrowError<TravelTeamEntityObject>(claimResult.Error.NetworkErrorCode,
                         claimResult.Error.Message);
                 }
+                var toClaimRewardBundle = new BundledRewardDataObject()
+                {
+                    RewardItems = rData.RewardItems,
+                    CurrencyPacks = rData.CurrencyPacks
+                };
+             
+                // grant reward to player
+                await RewardHandler.GrantRewardToProfileAsync( toClaimRewardBundle, request.ProfileId, entityProfile.Entity);
 
                 return new AzfGrantRewardResult()
                 {
-                    OriginReward = new BundledRewardDataObject()
-                    {
-                        RewardItems = rData.RewardItems,
-                        CurrencyPacks = rData.CurrencyPacks
-                    }
+                    OriginReward = toClaimRewardBundle 
                 };
             }
             else if (rData.ClaimStatus == ClaimStatus.Rewarded)
@@ -136,12 +141,10 @@ public class TravelTaskModule : BaseAzureModule
     ///  Start the travel for the team, also write the reward to the user
     /// </summary>
     /// <param name="playerFabId"></param>
-    /// <param name="travelEventId"></param>
     /// <param name="entityKey"></param>
     /// <returns></returns>
     private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
-        string travelEventId,
-        EntityKey entityKey)
+        EntityKey entityKey, ILogger log)
     {
         var executedResult = await Profile.GetProfileEntityAsync(entityKey);
         if (executedResult.Error != null)
@@ -168,11 +171,16 @@ public class TravelTaskModule : BaseAzureModule
         teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
         profileEntity.Team = teamData;
 
-        //4.  TODO generate reward and cache 
-        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId, travelEventId, profileEntity.Team,
-            teamData.LastBeginTravelTime, teamData.CompleteTravelTime);
+        var routeData = GetTravelRouteData(profileEntity.Team);
+        log.LogInformation($"Start generate reward for {playerFabId}");
 
-        // write profile entity data
+        //4. generate reward and cache 
+        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId, routeData.DestinationId,
+            profileEntity.Team,
+            teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
+        log.LogInformation($"reward data item count {rewardData.RewardItems.Count}");
+
+        // write profile entity data - update status
         var updateResult =
             await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileTeamDataKey, profileEntity);
         if (updateResult.Error != null)
@@ -181,12 +189,13 @@ public class TravelTaskModule : BaseAzureModule
                 updateResult.Error.Message);
         }
 
-        // 5. TODO write reward to the user
-        var rData = await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
+        // 5.  write cache reward to player data
+        await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
 
+        // prepare postcards data
         var takePhotoTimeSlots = new Dictionary<string, DateTime>();
 
-        #region simulation
+        #region simulation take photo time slots
 
         int tableId = 100001;
         for (int i = 0; i < 5; i++)
@@ -196,7 +205,6 @@ public class TravelTaskModule : BaseAzureModule
         }
 
         #endregion
-
 
         // 6. generate postcards
         var postcards =
@@ -212,12 +220,6 @@ public class TravelTaskModule : BaseAzureModule
         {
             Result = teamData
         };
-    }
-
-    private static string ChoosePathId(string travelEventId)
-    {
-        // todo choose map id
-        return travelEventId.IsNullOrEmpty() ? "200001" : travelEventId;
     }
 
     #region internal checks
@@ -259,5 +261,25 @@ public class TravelTaskModule : BaseAzureModule
         return NetworkErrorCode.None;
     }
 
+
+    /// <summary>
+    ///  Get the travel route data
+    ///  todo get travel route data
+    /// </summary>
+    /// <param name="teamData"></param>
+    /// <returns></returns>
+    private static TravelRouteData GetTravelRouteData(TravelTeamEntityObject teamData)
+    {
+        return new TravelRouteData()
+        {
+            DestinationId = ConfigHandler.Tables.TbTravelReward.DataList[1].RewardId
+        };
+    }
+
     #endregion
+}
+
+public class TravelRouteData
+{
+    public string DestinationId { get; set; }
 }

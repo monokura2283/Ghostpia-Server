@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity.Reward;
-using PlayFab.ServerModels;
+using Microsoft.Extensions.Logging;
+using PlayFab.EconomyModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Models;
 
@@ -10,6 +12,17 @@ namespace Uholumin.Ghostmon.Reward;
 
 public class RewardHandler : BaseAzureModule
 {
+    #region ctor
+
+    private static Random _random;
+
+    static RewardHandler()
+    {
+        _random = new Random();
+    }
+
+    #endregion
+
     #region generate  reward data
 
     /// <summary>
@@ -18,99 +31,74 @@ public class RewardHandler : BaseAzureModule
     ///  check the travel item, furniture, pet, post card and generate the reward data
     /// </summary>
     /// <param name="profileId"></param>
-    /// <param name="rewardTravelEventId"></param>
+    /// <param name="travelRewardId"></param>
     /// <param name="travelTeamEntity"></param>
     /// <param name="beginTime"></param>
     /// <param name="endTime"></param>
     /// <returns></returns>
     public static TravelRewardUserEntityDataObject GenerateTravelRewardData(string profileId,
-        string rewardTravelEventId,
-        TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime)
+        string travelRewardId,
+        TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime, ILogger log)
     {
+        #region prepare team reward data
+
         var tableReward = ConfigHandler.Tables.TbTravelReward;
-        var rewardData = tableReward.Get(rewardTravelEventId);
-        if (rewardData == null)
+        var rewardDataRow = tableReward.Get(travelRewardId);
+        if (rewardDataRow == null || travelTeamEntity == null)
         {
             return null;
         }
 
-        var rewardResList = new List<RewardResDataObject>();
-        var teamTravelTools = new Dictionary<string, TravelItemObject>();
+        log.LogInformation($"GenerateTravelRewardData: {profileId} - {travelRewardId} - {beginTime} - {endTime}");
 
-        if (travelTeamEntity != null)
+        var teamTravelTools = new Dictionary<string, TravelItemObject>();
+        foreach (var travelItem in travelTeamEntity.TravelItems)
         {
-            foreach (var travelItem in travelTeamEntity.TravelItems)
+            if (travelItem == null) continue;
+            teamTravelTools[travelItem.TableId] = travelItem;
+        }
+
+        log.LogInformation("teamTravelTools count: " + teamTravelTools.Count);
+
+        #endregion
+
+        // generate reward item data 
+        // var totalPercent = rewardDataRow.ResItemPercentage.Sum();
+        // var targetPick = _random.Next(0, (int)totalPercent * 100);
+
+        var rewardResList = new List<RewardResDataObject>();
+
+        for (int i = 0; i < rewardDataRow.ResGroupCount; i++)
+        {
+            log.LogInformation("data item index" + i);
+            var rewardPercent = rewardDataRow.ResItemPercentage[i];
+            var itemTableId = rewardDataRow.ResItemId[i];
+            var resType = rewardDataRow.ResType[i];
+            var amount = rewardDataRow.ResCount[i];
+            // optional data
+            var requiredItemId = string.Empty;
+            if (rewardDataRow.TravelItemRequiedId.Count > i)
             {
-                if (travelItem == null) continue;
-                teamTravelTools[travelItem.TableId] = travelItem;
+                requiredItemId = rewardDataRow.TravelItemRequiedId[i];
+            }
+
+            var rewardItem = GenerateItemRewardData(itemTableId,
+                requiredItemId, teamTravelTools, rewardPercent, amount, resType);
+            if (rewardItem != null)
+            {
+                rewardResList.Add(rewardItem);
             }
         }
 
-        // assign the reward item data
-
-        #region travelItem
-
-        // var tableTravelItem = ConfigHandler.Tables.TbTravelItem;
-        // var travelItemData = tableTravelItem.Get(rewardData.TravelItemId);
-        // if (travelItemData != null)
-        // {
-        //     // todo remove the hard code amount
-        //     var rewardItem = GenerateItemRewardData(travelItemData.TravelItemId, rewardData.TravelItemRequestId,
-        //         teamTravelTools,
-        //         rewardData.TravelItemPercentage, 10, ERewardItemType.TravelItem);
-        //     if (rewardItem != null)
-        //     {
-        //         rewardResList.Add(rewardItem);
-        //     }
-        // }
-
-        #endregion
-
-        #region furnitureItem
-
-        // var tableFurnitureItem = ConfigHandler.Tables.TbFurniture;
-        // var furnitureItemData = tableFurnitureItem.Get(rewardData.FurnitureId);
-        // if (furnitureItemData != null)
-        // {
-        //     // todo remove the hard code amount
-        //     var rewardItem = GenerateItemRewardData(furnitureItemData.FurnitureId, rewardData.FurnitureRequestId,
-        //         teamTravelTools,
-        //         rewardData.FurniturePercentage, 1, ERewardItemType.FurnitureItem);
-        //
-        //     if (rewardItem != null)
-        //     {
-        //         rewardResList.Add(rewardItem);
-        //     }
-        // }
-
-        #endregion
-
-        #region petItem
-
-        // var petItemData = ConfigHandler.Tables.TbPetItem.Get(rewardData.PetId);
-        // if (petItemData != null)
-        // {
-        //     // todo remove the hard code amount
-        //     var rewardItem = GenerateItemRewardData(petItemData.PetItemId, rewardData.PetRequestId,
-        //         teamTravelTools,
-        //         rewardData.PetPercentage, 1, ERewardItemType.PetItem);
-        //     rewardResList.Add(rewardItem);
-        // }
-
-        #endregion
-
-        //TODO: assign post card data - Take photo
-
-        var rewardGameId = $"{profileId}_{rewardTravelEventId}_{beginTime}_{endTime}";
+        var rewardGameId = $"{profileId}_{travelRewardId}_{beginTime}_{endTime}";
+        log.LogInformation("Start Build Reward Object" + rewardGameId);
         return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, rewardResList,
             ClaimStatus.Unrewarded);
     }
 
 
     private static RewardResDataObject GenerateItemRewardData(string tableId, string requiredTableId,
-        Dictionary<string, TravelItemObject> toolbox, float chances,
-        int amount,
-        ERewardItemType rType)
+        Dictionary<string, TravelItemObject> toolbox, float chances, int amount, int rType)
     {
         // if the item is not in the toolbox, then return null
         if (!requiredTableId.IsNullOrEmpty())
@@ -121,27 +109,30 @@ public class RewardHandler : BaseAzureModule
             }
         }
 
-        var currentTime = DateTime.UtcNow;
-        // if random seed not pass the chances
-        var rand = new Random(currentTime.Millisecond);
-
-        // Define your percentage range (e.g., 20% to 40%)
-        var minPercentage = 0.001;
-        var maxPercentage = 0.999;
-
-        // Generate a random number between 0 and 1
-        var randomValue = rand.NextDouble();
-        var randomNumber = minPercentage + (randomValue * (maxPercentage - minPercentage));
-
-        if (randomNumber > chances)
+        // if the reward type is not valid, then return null
+        if (rType is > (int)ERewardItemType.RewardPet or < 0)
         {
             return null;
         }
 
+        // Define your percentage range (e.g., 20% to 40%)
+        var minPercentage = 0.000;
+        var maxPercentage = 1;
+
+        // Generate a random number between 0 and 1
+        var randomValue = _random.NextDouble();
+        var randomNumber = minPercentage + (randomValue * (maxPercentage - minPercentage));
+
+        // todo use real condition
+        // if (randomNumber > chances) 
+        // {
+        //     return null;
+        // }
+
         var rewardResData = new RewardResDataObject()
         {
             ResTableId = tableId,
-            ERewardItemType = rType,
+            ERewardItemType = (ERewardItemType)rType,
             Amount = amount
         };
 
@@ -229,48 +220,20 @@ public class RewardHandler : BaseAzureModule
     {
         if (rewardObject != null)
         {
-            var grantedInstances = new List<PlayFab.ClientModels.ItemInstance>();
-
-            // // grant items
-            // var items = rewardObject.;
-            // if (items != null && items.Count > 0)
-            // {
-            //     var grantResult = await InternalGrantItemsToPlayerAsync(ItemsCatalogID, items, profileID);
-            //     if (grantResult.Error != null)
-            //     {
-            //         return ErrorHandler.ThrowError<GrantRewardResult>(grantResult.Error);
-            //     }
-            //
-            //     var instances = grantResult.Result.ItemGrantResults ?? new List<GrantedItemInstance>();
-            //     var clientInstances = instances.ToClientInstances();
-            //     grantedInstances = grantedInstances.Concat(clientInstances).ToList();
-            // }
-            //
-            // // grant lutboxes
-            // var lutboxes = rewardObject.Lootboxes;
-            // if (lutboxes != null && lutboxes.Count > 0)
-            // {
-            //     var grantResult = await InternalGrantItemsToPlayerAsync(ItemsCatalogID, lutboxes, profileID);
-            //     if (grantResult.Error != null)
-            //     {
-            //         return ErrorHandler.ThrowError<GrantRewardResult>(grantResult.Error);
-            //     }
-            //
-            //     var instances = grantResult.Result.ItemGrantResults ?? new List<GrantedItemInstance>();
-            //     var clientInstances = instances.ToClientInstances();
-            //     grantedInstances = grantedInstances.Concat(clientInstances).ToList();
-            // }
-
-            // var accountInfo = await PFabServerApi.GetUserAccountInfoAsync(new GetUserAccountInfoRequest
-            // {
-            //     PlayFabId = profileId
-            // });
-            //
-            // var entityKey = new EntityKey
-            // {
-            //     Id = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id,
-            //     Type = accountInfo.Result?.UserInfo.TitleInfo?.TitlePlayerAccount?.Id
-            // };
+            // grant items
+            var rewardItems = rewardObject.RewardItems;
+            foreach (var rItem in rewardItems)
+            {
+                var grantResult = await EconomicHandler.OperateInventoryItem(new EntityKey()
+                {
+                    Id = entityKey.Id, Type = entityKey.Type
+                }, EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
+                    new InventoryItemReference()
+                    {
+                        AlternateId = new AlternateId()
+                            { Type = "FriendlyId", Value = $"{rItem.ERewardItemType}_{rItem.ResTableId}" }
+                    }, rItem.Amount));
+            }
 
             #region currencies
 

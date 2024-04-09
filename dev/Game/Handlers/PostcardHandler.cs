@@ -19,12 +19,12 @@ namespace Uholumin.Ghostmon;
 
 public class PostcardHandler : BaseAzureModule
 {
-    // private static Random _random;
-    //
-    // static PostcardHandler()
-    // {
-    //     _random = new Random();
-    // }
+    private static Random _random;
+
+    static PostcardHandler()
+    {
+        _random = new Random();
+    }
 
     public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
 
@@ -132,7 +132,7 @@ public class PostcardHandler : BaseAzureModule
         var postcardIds = pcDataRw.PostcardId;
         var totalPercent = pcDataRw.Percentage.Sum();
         // random pick a card
-        var targetPick = new Random().Next(0, (int)totalPercent * 100);
+        var targetPick = _random.Next(0, (int)totalPercent * 100);
 
         // check targetPick is in which range 
         var ranges = new List<float>();
