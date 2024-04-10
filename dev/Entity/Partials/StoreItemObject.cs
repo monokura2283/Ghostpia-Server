@@ -13,7 +13,7 @@ public partial class StoreItemObject
             StoreItemId = tableData.StoreItemId.ToString(),
             StoreDisplayName = tableData.DisplayName,
             StoreDescription = tableData.Description,
-            ItemType = (EShopItemType)tableData.StoreItemId,
+            ItemType = (EShopItemType)tableData.ItemType,
             ResItemTableId = tableData.ResItemTableId,
             HasQuantityLimit = tableData.HasQuantityLimit,
             LimitInfo = new StoreLimitInfo()

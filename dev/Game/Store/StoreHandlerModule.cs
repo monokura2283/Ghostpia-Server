@@ -77,7 +77,7 @@ namespace Uholumin.Ghostmon.Store
 
         private static async Task<AzfExecuteResult<StoreObject>> GetStoreWithProfileLimitsAsync(
             GhsProfileObject profileDetail,
-            int storeId, ILogger log)
+            string storeId, ILogger log)
         {
             var profileId = profileDetail.ProfileId;
             var requestDate = ServerTimeUtc;
@@ -97,7 +97,7 @@ namespace Uholumin.Ghostmon.Store
         }
 
         private static async Task<AzfExecuteResult<StoreObject>> GetStoreTitleWithProfileLimitsAsync(
-            GhsProfileObject profileDetail, int storeId, DateTime requestDate)
+            GhsProfileObject profileDetail, string storeId, DateTime requestDate)
         {
             var storeItemTable = ConfigHandler.Tables.TbStoreItem;
             var storeTable = ConfigHandler.Tables.TbStore;
@@ -120,9 +120,8 @@ namespace Uholumin.Ghostmon.Store
             {
                 var item = store.Items[i];
                 if (item.IsNullOrEmpty()) continue;
-                var itemId = int.Parse(item);
                 // if get store item data 
-                if (storeItemTable.DataMap.TryGetValue(itemId, out var storeItemData))
+                if (storeItemTable.DataMap.TryGetValue(item, out var storeItemData))
                 {
                     var newObject = StoreItemObject.Build(storeItemData);
                     if (newObject != null)
