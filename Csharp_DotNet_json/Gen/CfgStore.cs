@@ -17,7 +17,8 @@ public sealed partial class CfgStore : Luban.BeanBase
 {
     public CfgStore(JsonElement _buf) 
     {
-        StoreId = _buf.GetProperty("StoreId").GetInt32();
+        StoreId = _buf.GetProperty("StoreId").GetString();
+        StoreName = _buf.GetProperty("StoreName").GetString();
         StoreType = _buf.GetProperty("StoreType").GetInt32();
         { var __json0 = _buf.GetProperty("Items"); Items = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  Items.Add(__v0); }   }
     }
@@ -30,7 +31,11 @@ public sealed partial class CfgStore : Luban.BeanBase
     /// <summary>
     /// 商店Id
     /// </summary>
-    public readonly int StoreId;
+    public readonly string StoreId;
+    /// <summary>
+    /// 商店名称
+    /// </summary>
+    public readonly string StoreName;
     /// <summary>
     /// 商店的类型
     /// </summary>
@@ -48,12 +53,14 @@ public sealed partial class CfgStore : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
     {
         return "{ "
         + "StoreId:" + StoreId + ","
+        + "StoreName:" + StoreName + ","
         + "StoreType:" + StoreType + ","
         + "Items:" + Luban.StringUtil.CollectionToString(Items) + ","
         + "}";

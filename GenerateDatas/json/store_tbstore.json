@@ -1,6 +1,7 @@
 [
   {
-    "StoreId": 1000001,
+    "StoreId": "1000001",
+    "StoreName": "Game Store",
     "StoreType": 0,
     "Items": [
       "1000003",
@@ -15,7 +16,8 @@
     ]
   },
   {
-    "StoreId": 1000002,
+    "StoreId": "1000002",
+    "StoreName": "Furniture Store",
     "StoreType": 1,
     "Items": [
       "1000001",

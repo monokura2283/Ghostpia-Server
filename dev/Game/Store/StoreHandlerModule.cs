@@ -16,7 +16,6 @@ namespace Uholumin.Ghostmon.Store
 {
     public class StoreHandlerModule : BaseAzureModule
     {
-
         #region Trigger
 
         [FunctionName(AFunctions.GetAllStoresMethod)]
@@ -33,7 +32,8 @@ namespace Uholumin.Ghostmon.Store
             {
                 return ErrorHandler.ThrowError(storeResult.Error);
             }
-            return storeResult;
+
+            return storeResult.Result;
         }
 
         #endregion

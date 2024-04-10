@@ -17,7 +17,7 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
 {
     public CfgStoreItem(JsonElement _buf) 
     {
-        StoreItemId = _buf.GetProperty("StoreItemId").GetInt32();
+        StoreItemId = _buf.GetProperty("StoreItemId").GetString();
         DisplayName = _buf.GetProperty("DisplayName").GetString();
         Description = _buf.GetProperty("Description").GetString();
         ItemType = _buf.GetProperty("ItemType").GetInt32();
@@ -27,7 +27,6 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
         HasQuantityLimit = _buf.GetProperty("HasQuantityLimit").GetBoolean();
         LimitPeriodType = _buf.GetProperty("LimitPeriodType").GetInt32();
         MaxQuantity = _buf.GetProperty("MaxQuantity").GetInt32();
-        LeftQuantity = _buf.GetProperty("LeftQuantity").GetInt32();
         {if (_buf.TryGetProperty("ResetLimitDate", out var _j) && _j.ValueKind != JsonValueKind.Null) { ResetLimitDate = _j.GetInt64(); } else { ResetLimitDate = null; } }
     }
 
@@ -39,7 +38,7 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
     /// <summary>
     /// 商店出售商品Id
     /// </summary>
-    public readonly int StoreItemId;
+    public readonly string StoreItemId;
     /// <summary>
     /// 商品名称
     /// </summary>
@@ -77,10 +76,6 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
     /// </summary>
     public readonly int MaxQuantity;
     /// <summary>
-    /// 剩余数量
-    /// </summary>
-    public readonly int LeftQuantity;
-    /// <summary>
     /// 重置限制时间
     /// </summary>
     public readonly long? ResetLimitDate;
@@ -90,7 +85,6 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
 
     public  void ResolveRef(Tables tables)
     {
-        
         
         
         
@@ -117,7 +111,6 @@ public sealed partial class CfgStoreItem : Luban.BeanBase
         + "HasQuantityLimit:" + HasQuantityLimit + ","
         + "LimitPeriodType:" + LimitPeriodType + ","
         + "MaxQuantity:" + MaxQuantity + ","
-        + "LeftQuantity:" + LeftQuantity + ","
         + "ResetLimitDate:" + ResetLimitDate + ","
         + "}";
     }

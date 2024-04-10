@@ -15,12 +15,12 @@ namespace cfg.Store
 {
 public partial class TbStore
 {
-    private readonly System.Collections.Generic.Dictionary<int, CfgStore> _dataMap;
+    private readonly System.Collections.Generic.Dictionary<string, CfgStore> _dataMap;
     private readonly System.Collections.Generic.List<CfgStore> _dataList;
     
     public TbStore(JsonElement _buf)
     {
-        _dataMap = new System.Collections.Generic.Dictionary<int, CfgStore>();
+        _dataMap = new System.Collections.Generic.Dictionary<string, CfgStore>();
         _dataList = new System.Collections.Generic.List<CfgStore>();
         
         foreach(JsonElement _ele in _buf.EnumerateArray())
@@ -32,12 +32,12 @@ public partial class TbStore
         }
     }
 
-    public System.Collections.Generic.Dictionary<int, CfgStore> DataMap => _dataMap;
+    public System.Collections.Generic.Dictionary<string, CfgStore> DataMap => _dataMap;
     public System.Collections.Generic.List<CfgStore> DataList => _dataList;
 
-    public CfgStore GetOrDefault(int key) => _dataMap.TryGetValue(key, out var v) ? v : null;
-    public CfgStore Get(int key) => _dataMap[key];
-    public CfgStore this[int key] => _dataMap[key];
+    public CfgStore GetOrDefault(string key) => _dataMap.TryGetValue(key, out var v) ? v : null;
+    public CfgStore Get(string key) => _dataMap[key];
+    public CfgStore this[string key] => _dataMap[key];
 
     public void ResolveRef(Tables tables)
     {

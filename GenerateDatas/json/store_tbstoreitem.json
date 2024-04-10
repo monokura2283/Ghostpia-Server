@@ -1,6 +1,6 @@
 [
   {
-    "StoreItemId": 1000001,
+    "StoreItemId": "1000001",
     "DisplayName": "Chair",
     "Description": "Furniture Item",
     "ItemType": 1,
@@ -28,11 +28,10 @@
     "HasQuantityLimit": true,
     "LimitPeriodType": 1,
     "MaxQuantity": 1,
-    "LeftQuantity": 1,
     "ResetLimitDate": 1712768400
   },
   {
-    "StoreItemId": 1000002,
+    "StoreItemId": "1000002",
     "DisplayName": "TV bench",
     "Description": "Furniture Item",
     "ItemType": 1,
@@ -60,14 +59,13 @@
     "HasQuantityLimit": true,
     "LimitPeriodType": 2,
     "MaxQuantity": 2,
-    "LeftQuantity": 2,
     "ResetLimitDate": 1712854800
   },
   {
-    "StoreItemId": 1000003,
+    "StoreItemId": "1000003",
     "DisplayName": "Lifebuoy",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200001",
     "Discounts": [
       [
@@ -91,14 +89,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000004,
+    "StoreItemId": "1000004",
     "DisplayName": "Trekking Poles",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200002",
     "Discounts": [
       [
@@ -122,14 +119,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000005,
+    "StoreItemId": "1000005",
     "DisplayName": "Lamp",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200003",
     "Discounts": [],
     "Prices": [
@@ -140,14 +136,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000006,
+    "StoreItemId": "1000006",
     "DisplayName": "Compass",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200004",
     "Discounts": [],
     "Prices": [
@@ -158,14 +153,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000007,
+    "StoreItemId": "1000007",
     "DisplayName": "Fan",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200005",
     "Discounts": [],
     "Prices": [
@@ -176,14 +170,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000008,
+    "StoreItemId": "1000008",
     "DisplayName": "Skateboard",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200006",
     "Discounts": [],
     "Prices": [
@@ -194,14 +187,13 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": 1000009,
+    "StoreItemId": "1000009",
     "DisplayName": "Snowboard",
     "Description": "Travel Item",
-    "ItemType": 0,
+    "ItemType": 2,
     "ResItemTableId": "200007",
     "Discounts": [],
     "Prices": [
@@ -212,7 +204,6 @@
     ],
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
-    "MaxQuantity": 0,
-    "LeftQuantity": 0
+    "MaxQuantity": 0
   }
 ]
