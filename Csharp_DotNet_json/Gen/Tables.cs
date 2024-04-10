@@ -14,44 +14,50 @@ namespace cfg
 {
 public partial class Tables
 {
-    public item.TbItem TbItem {get; }
     public item.TbTravelItem TbTravelItem {get; }
     public item.TbPetItem TbPetItem {get; }
     public item.TbFurniture TbFurniture {get; }
+    public item.TbPostcard TbPostcard {get; }
     public Travel.TbPath TbPath {get; }
     public Travel.TbNode TbNode {get; }
     public Travel.Event.TbTravelPostcard TbTravelPostcard {get; }
     public Travel.Event.TbTravelReward TbTravelReward {get; }
     public Pet.TbPet TbPet {get; }
     public Pet.TbPetAbility TbPetAbility {get; }
+    public Store.TbStore TbStore {get; }
+    public Store.TbStoreItem TbStoreItem {get; }
 
     public Tables(System.Func<string, JsonElement> loader)
     {
-        TbItem = new item.TbItem(loader("item_tbitem"));
         TbTravelItem = new item.TbTravelItem(loader("item_tbtravelitem"));
         TbPetItem = new item.TbPetItem(loader("item_tbpetitem"));
         TbFurniture = new item.TbFurniture(loader("item_tbfurniture"));
+        TbPostcard = new item.TbPostcard(loader("item_tbpostcard"));
         TbPath = new Travel.TbPath(loader("travel_tbpath"));
         TbNode = new Travel.TbNode(loader("travel_tbnode"));
         TbTravelPostcard = new Travel.Event.TbTravelPostcard(loader("travel_event_tbtravelpostcard"));
         TbTravelReward = new Travel.Event.TbTravelReward(loader("travel_event_tbtravelreward"));
         TbPet = new Pet.TbPet(loader("pet_tbpet"));
         TbPetAbility = new Pet.TbPetAbility(loader("pet_tbpetability"));
+        TbStore = new Store.TbStore(loader("store_tbstore"));
+        TbStoreItem = new Store.TbStoreItem(loader("store_tbstoreitem"));
         ResolveRef();
     }
     
     private void ResolveRef()
     {
-        TbItem.ResolveRef(this);
         TbTravelItem.ResolveRef(this);
         TbPetItem.ResolveRef(this);
         TbFurniture.ResolveRef(this);
+        TbPostcard.ResolveRef(this);
         TbPath.ResolveRef(this);
         TbNode.ResolveRef(this);
         TbTravelPostcard.ResolveRef(this);
         TbTravelReward.ResolveRef(this);
         TbPet.ResolveRef(this);
         TbPetAbility.ResolveRef(this);
+        TbStore.ResolveRef(this);
+        TbStoreItem.ResolveRef(this);
     }
 }
 

@@ -6,16 +6,18 @@
     "Price": 800,
     "Width": 2,
     "Depth": 2,
-    "IsTableTopItem": true
+    "IsTableTopItem": true,
+    "IsHavePetSlots": true
   },
   {
     "FurnitureId": "100002",
-    "FurnitureName": "Bench",
+    "FurnitureName": "TV bench",
     "Description": "",
     "Price": 1200,
     "Width": 4,
     "Depth": 2,
-    "IsTableTopItem": true
+    "IsTableTopItem": true,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100003",
@@ -24,16 +26,18 @@
     "Price": 1500,
     "Width": 3,
     "Depth": 2,
-    "IsTableTopItem": true
+    "IsTableTopItem": true,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100004",
     "FurnitureName": "Table",
     "Description": "",
     "Price": 2600,
-    "Width": 2,
-    "Depth": 2,
-    "IsTableTopItem": true
+    "Width": 4,
+    "Depth": 4,
+    "IsTableTopItem": true,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100005",
@@ -42,7 +46,8 @@
     "Price": 3000,
     "Width": 4,
     "Depth": 5,
-    "IsTableTopItem": true
+    "IsTableTopItem": true,
+    "IsHavePetSlots": true
   },
   {
     "FurnitureId": "100006",
@@ -51,7 +56,8 @@
     "Price": 1000,
     "Width": 1,
     "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100007",
@@ -60,16 +66,18 @@
     "Price": 1000,
     "Width": 1,
     "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100008",
     "FurnitureName": "Bookcase",
     "Description": "",
     "Price": 1000,
-    "Width": 3,
+    "Width": 2,
     "Depth": 2,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100009",
@@ -78,7 +86,8 @@
     "Price": 1000,
     "Width": 3,
     "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100010",
@@ -87,7 +96,8 @@
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": true
   },
   {
     "FurnitureId": "100011",
@@ -96,7 +106,8 @@
     "Price": 1000,
     "Width": 2,
     "Depth": 3,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100012",
@@ -105,25 +116,28 @@
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100013",
     "FurnitureName": "Mirror",
     "Description": "",
     "Price": 1000,
-    "Width": 2,
+    "Width": 1,
     "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100014",
     "FurnitureName": "Skateboarding",
     "Description": "",
     "Price": 1000,
-    "Width": 4,
-    "Depth": 3,
-    "IsTableTopItem": false
+    "Width": 3,
+    "Depth": 2,
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100015",
@@ -132,16 +146,18 @@
     "Price": 1000,
     "Width": 2,
     "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   },
   {
     "FurnitureId": "100016",
     "FurnitureName": "Sofa",
     "Description": "",
     "Price": 1000,
-    "Width": 2,
-    "Depth": 3,
-    "IsTableTopItem": false
+    "Width": 3,
+    "Depth": 2,
+    "IsTableTopItem": false,
+    "IsHavePetSlots": true
   },
   {
     "FurnitureId": "100017",
@@ -150,15 +166,7 @@
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
-    "IsTableTopItem": false
-  },
-  {
-    "FurnitureId": "200001",
-    "FurnitureName": "Boots",
-    "Description": "",
-    "Price": 0,
-    "Width": 1,
-    "Depth": 1,
-    "IsTableTopItem": false
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   }
 ]

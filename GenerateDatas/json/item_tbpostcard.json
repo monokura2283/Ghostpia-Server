@@ -1,0 +1,9 @@
+[
+  {
+    "PostcardId": "300001",
+    "Frame": "CommonFrame",
+    "Photo": "Eiffel Tower",
+    "PostcardInfo": "I see the eiffel tower!",
+    "DateTimeFormat": "yyyy.MM.dd   HH:mm:ss"
+  }
+]

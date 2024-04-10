@@ -1,0 +1,218 @@
+[
+  {
+    "StoreItemId": 1000001,
+    "DisplayName": "Chair",
+    "Description": "Furniture Item",
+    "ItemType": 1,
+    "ResItemTableId": "100001",
+    "Discounts": [
+      [
+        "GhostCoin",
+        100
+      ],
+      [
+        "SpiritualPower",
+        100
+      ]
+    ],
+    "Prices": [
+      [
+        "GhostCoin",
+        100
+      ],
+      [
+        "SpiritualPower",
+        100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1,
+    "LeftQuantity": 1,
+    "ResetLimitDate": 1712768400
+  },
+  {
+    "StoreItemId": 1000002,
+    "DisplayName": "TV bench",
+    "Description": "Furniture Item",
+    "ItemType": 1,
+    "ResItemTableId": "100002",
+    "Discounts": [
+      [
+        "GhostCoin",
+        90
+      ],
+      [
+        "SpiritualPower",
+        90
+      ]
+    ],
+    "Prices": [
+      [
+        "GhostCoin",
+        90
+      ],
+      [
+        "SpiritualPower",
+        90
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 2,
+    "MaxQuantity": 2,
+    "LeftQuantity": 2,
+    "ResetLimitDate": 1712854800
+  },
+  {
+    "StoreItemId": 1000003,
+    "DisplayName": "Lifebuoy",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200001",
+    "Discounts": [
+      [
+        "GhostCoin",
+        100
+      ],
+      [
+        "SpiritualPower",
+        100
+      ]
+    ],
+    "Prices": [
+      [
+        "GhostCoin",
+        100
+      ],
+      [
+        "SpiritualPower",
+        100
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000004,
+    "DisplayName": "Trekking Poles",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200002",
+    "Discounts": [
+      [
+        "GhostCoin",
+        90
+      ],
+      [
+        "SpiritualPower",
+        90
+      ]
+    ],
+    "Prices": [
+      [
+        "GhostCoin",
+        90
+      ],
+      [
+        "SpiritualPower",
+        90
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000005,
+    "DisplayName": "Lamp",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200003",
+    "Discounts": [],
+    "Prices": [
+      [
+        "GhostCoin",
+        500
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000006,
+    "DisplayName": "Compass",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200004",
+    "Discounts": [],
+    "Prices": [
+      [
+        "SpiritualPower",
+        999
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000007,
+    "DisplayName": "Fan",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200005",
+    "Discounts": [],
+    "Prices": [
+      [
+        "GhostCoin",
+        20
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000008,
+    "DisplayName": "Skateboard",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200006",
+    "Discounts": [],
+    "Prices": [
+      [
+        "SpiritualPower",
+        50
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  },
+  {
+    "StoreItemId": 1000009,
+    "DisplayName": "Snowboard",
+    "Description": "Travel Item",
+    "ItemType": 0,
+    "ResItemTableId": "200007",
+    "Discounts": [],
+    "Prices": [
+      [
+        "GhostCoin",
+        20000
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0,
+    "LeftQuantity": 0
+  }
+]

@@ -6,6 +6,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -29,6 +34,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -48,6 +57,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -69,6 +82,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -88,6 +105,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -109,6 +130,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -128,6 +153,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -149,6 +178,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -168,6 +201,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -189,6 +226,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -208,6 +249,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -229,6 +274,10 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001"
@@ -248,6 +297,10 @@
     "PostcardId": [
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -269,6 +322,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -294,6 +352,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -317,6 +380,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -342,6 +410,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -365,6 +438,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -390,6 +468,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -413,6 +496,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -438,6 +526,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -461,6 +554,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -486,6 +584,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -509,6 +612,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -534,6 +642,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -557,6 +670,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -582,6 +700,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -605,6 +728,11 @@
       "300001",
       "300001",
       "300001"
+    ],
+    "PostcardCap": [
+      4,
+      4,
+      4
     ],
     "RequiedTravelItemId": [
       "800001",
@@ -630,6 +758,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -654,6 +787,11 @@
       "300001",
       "300001"
     ],
+    "PostcardCap": [
+      4,
+      4,
+      4
+    ],
     "RequiedTravelItemId": [
       "800001",
       "800001",
@@ -676,6 +814,9 @@
     "PostcardId": [
       "300001"
     ],
+    "PostcardCap": [
+      4
+    ],
     "RequiedTravelItemId": [
       "800001"
     ],
@@ -691,6 +832,9 @@
     "RewardId": "200002",
     "PostcardId": [
       "300001"
+    ],
+    "PostcardCap": [
+      4
     ],
     "RequiedTravelItemId": [
       "800001"
@@ -708,6 +852,9 @@
     "PostcardId": [
       "300001"
     ],
+    "PostcardCap": [
+      4
+    ],
     "RequiedTravelItemId": [
       "800001"
     ],
@@ -724,6 +871,9 @@
     "PostcardId": [
       "300001"
     ],
+    "PostcardCap": [
+      4
+    ],
     "RequiedTravelItemId": [
       "800001"
     ],
@@ -739,6 +889,9 @@
     "RewardId": "200005",
     "PostcardId": [
       "300001"
+    ],
+    "PostcardCap": [
+      4
     ],
     "RequiedTravelItemId": [
       "800001"

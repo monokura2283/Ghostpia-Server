@@ -19,6 +19,7 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
     {
         RewardId = _buf.GetProperty("RewardId").GetString();
         { var __json0 = _buf.GetProperty("PostcardId"); PostcardId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardId.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("PostcardCap"); PostcardCap = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  PostcardCap.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("RequiedTravelItemId"); RequiedTravelItemId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RequiedTravelItemId.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("Percentage"); Percentage = new System.Collections.Generic.List<float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { float __v0;  __v0 = __e0.GetSingle();  Percentage.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("PostcardCount"); PostcardCount = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  PostcardCount.Add(__v0); }   }
@@ -38,6 +39,10 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
     /// 每种明信片的奖励Id
     /// </summary>
     public readonly System.Collections.Generic.List<string> PostcardId;
+    /// <summary>
+    /// 明信片容量
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> PostcardCap;
     /// <summary>
     /// 每种奖励的Id
     /// </summary>
@@ -66,6 +71,7 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
@@ -73,6 +79,7 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         return "{ "
         + "RewardId:" + RewardId + ","
         + "PostcardId:" + Luban.StringUtil.CollectionToString(PostcardId) + ","
+        + "PostcardCap:" + Luban.StringUtil.CollectionToString(PostcardCap) + ","
         + "RequiedTravelItemId:" + Luban.StringUtil.CollectionToString(RequiedTravelItemId) + ","
         + "Percentage:" + Luban.StringUtil.CollectionToString(Percentage) + ","
         + "PostcardCount:" + Luban.StringUtil.CollectionToString(PostcardCount) + ","

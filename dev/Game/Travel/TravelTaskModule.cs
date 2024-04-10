@@ -60,6 +60,8 @@ public class TravelTaskModule : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfClaimTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
+
+        // get team data
         var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
         if (executedResult.Error != null)
         {
@@ -95,7 +97,7 @@ public class TravelTaskModule : BaseAzureModule
                     await TravelTeamModule.SetTeamDataAsync(entityProfile.Entity, profileEntity.Team);
                 }
 
-                // claim the reward // todo update packs
+                // claim the reward 
                 rData.ClaimStatus = ClaimStatus.Rewarded;
                 var claimResult = await PlayerDataHandler.CacheTravelRewardDataAsync(request.ProfileId, rData);
                 if (claimResult.Error != null)
@@ -103,18 +105,20 @@ public class TravelTaskModule : BaseAzureModule
                     return ErrorHandler.ThrowError<TravelTeamEntityObject>(claimResult.Error.NetworkErrorCode,
                         claimResult.Error.Message);
                 }
+
+                // grant reward to player   update packs
                 var toClaimRewardBundle = new BundledRewardDataObject()
                 {
                     RewardItems = rData.RewardItems,
                     CurrencyPacks = rData.CurrencyPacks
                 };
-             
-                // grant reward to player
-                await RewardHandler.GrantRewardToProfileAsync( toClaimRewardBundle, request.ProfileId, entityProfile.Entity);
+                await RewardHandler.GrantRewardToProfileAsync(toClaimRewardBundle, request.ProfileId,
+                    entityProfile.Entity);
 
+                // return the reward
                 return new AzfGrantRewardResult()
                 {
-                    OriginReward = toClaimRewardBundle 
+                    OriginReward = toClaimRewardBundle
                 };
             }
             else if (rData.ClaimStatus == ClaimStatus.Rewarded)
@@ -155,7 +159,6 @@ public class TravelTaskModule : BaseAzureModule
 
         //  1. get team data
         var profileEntity = executedResult.Result;
-
         // 2. check if the team can travel
         var result = IfTravelTeamCanTravel(profileEntity);
         // if the data is not valid
@@ -163,14 +166,13 @@ public class TravelTaskModule : BaseAzureModule
         {
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
         }
-
         // 3. Start the travel and update the team data
         var teamData = profileEntity.Team;
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = ServerTimeUtc;
         teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
         profileEntity.Team = teamData;
-
+        // get travel route data
         var routeData = GetTravelRouteData(profileEntity.Team);
         log.LogInformation($"Start generate reward for {playerFabId}");
 

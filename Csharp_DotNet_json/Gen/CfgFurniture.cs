@@ -24,6 +24,7 @@ public sealed partial class CfgFurniture : Luban.BeanBase
         Width = _buf.GetProperty("Width").GetInt32();
         Depth = _buf.GetProperty("Depth").GetInt32();
         IsTableTopItem = _buf.GetProperty("IsTableTopItem").GetBoolean();
+        IsHavePetSlots = _buf.GetProperty("IsHavePetSlots").GetBoolean();
     }
 
     public static CfgFurniture DeserializeCfgFurniture(JsonElement _buf)
@@ -50,12 +51,17 @@ public sealed partial class CfgFurniture : Luban.BeanBase
     public readonly int Width;
     public readonly int Depth;
     public readonly bool IsTableTopItem;
+    /// <summary>
+    /// 是否有宠物位置
+    /// </summary>
+    public readonly bool IsHavePetSlots;
    
     public const int __ID__ = -184321010;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
         
         
         
@@ -75,6 +81,7 @@ public sealed partial class CfgFurniture : Luban.BeanBase
         + "Width:" + Width + ","
         + "Depth:" + Depth + ","
         + "IsTableTopItem:" + IsTableTopItem + ","
+        + "IsHavePetSlots:" + IsHavePetSlots + ","
         + "}";
     }
 }

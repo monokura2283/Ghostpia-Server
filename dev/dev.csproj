@@ -74,6 +74,18 @@
     <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\GrantRewardResult.cs">
       <Link>Models\EntityObject\GrantRewardResult.cs</Link>
     </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Store\StoreLimitInfo.cs">
+      <Link>Models\Entity\Store\StoreLimitInfo.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Common\DatePeriod.cs">
+      <Link>Models\Common\DatePeriod.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Store\StoreItemObject.cs">
+      <Link>Models\Entity\Store\StoreItemObject.cs</Link>
+    </Compile>
+    <Compile Update="..\..\GhostMonster-Project\Ghostpia\Assets\Codes\Network\Core\Shared\Models\Entity\Store\GhsStoreObject.cs">
+      <Link>Models\Entity\Store\GhsStoreObject.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
