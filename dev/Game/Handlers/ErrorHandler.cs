@@ -100,9 +100,14 @@ public static class ErrorHandler
     
     public static AzfExecuteResult<T> StoreNotFound<T>() where T : class
     {
-        return ThrowError<T>(NetworkErrorCode.NotificationNotFound);
+        return ThrowError<T>(NetworkErrorCode.StoreNotFound);
     }
     
+    public static AzfExecuteResult<T> ItemNotFound<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.ItemNotFound);
+    }
+  
   
     #endregion
 

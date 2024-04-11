@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -7,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.EconomyModels;
 using PlayFab.ProfilesModels;
+using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 using EntityKey = PlayFab.EconomyModels.EntityKey;
@@ -51,6 +53,18 @@ namespace Uholumin.Ghostmon.Store
             var grantedCurrencies = new Dictionary<string, uint>();
             StoreLimitInfo limitation = null;
             var ecoApi = await PFabEconomyInstanceApi();
+
+            if (storeId.IsNullOrEmpty()) return ErrorHandler.StoreNotFound<AzfPurchaseResult>();
+            if (itemFabId.IsNullOrEmpty())
+            {
+                itemFabId = EconomicUtil.GetEconomicItemId(EconomicUtil.GetFriendlyName(resType.ToString(), itemResId));
+            }
+
+            if (itemFabId.IsNullOrEmpty())
+            {
+                log.LogWarning( $"Item not found - {resType} - {itemResId} - {itemFabId}");
+                return ErrorHandler.ItemNotFound<AzfPurchaseResult>();
+            }
 
             log.LogInformation($"eco Api - {profileId} - {itemFabId} - {storeId} with {priceInfo.Amount}");
             var purchaseRes = await ecoApi.PurchaseInventoryItemsAsync(new PurchaseInventoryItemsRequest
