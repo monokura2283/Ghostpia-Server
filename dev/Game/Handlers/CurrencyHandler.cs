@@ -7,9 +7,19 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
+        public const string GhostCoin = "GhostCoin";
+        public const string SpiritualPower = "SpiritualPower";
+
+        public static string GetCurrencyItemIdByKey(string key)
+        {
+            return key == GhostCoin
+                ? "939b0dfd-9516-44a7-b9a1-743f688ececa"
+                : "28acf455-7139-411c-890b-7c81b2a75e2c";
+        }
+
+
         #region operation
 
-        
         /// <summary>
         /// ADD CURRENCY - By friendly name
         /// </summary>

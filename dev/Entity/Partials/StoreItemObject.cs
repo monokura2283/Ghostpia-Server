@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using cfg;
+using Uholumin.Ghostmon;
 
 namespace Uholumin.Models;
 
@@ -8,6 +9,19 @@ public partial class StoreItemObject
     public static StoreItemObject Build(CfgStoreItem tableData)
     {
         if (tableData == null) return null;
+
+        var priceKey = tableData.Prices.Keys;
+        var priceInfo = new Dictionary<string, PriceInfo>();
+
+        foreach (var key in priceKey)
+        {
+            priceInfo.Add(key, new PriceInfo()
+            {
+                PriceItemId = CurrencyHandler.GetCurrencyItemIdByKey(key),
+                Amount = tableData.Prices[key]
+            });
+        }
+
         return new StoreItemObject
         {
             StoreItemId = tableData.StoreItemId.ToString(),
@@ -23,7 +37,8 @@ public partial class StoreItemObject
                 ResetLimitDate = tableData.ResetLimitDate
             },
             Discounts = tableData.Discounts,
-            Prices = tableData.Prices
+            PriceInfos = priceInfo,
+            Prices = tableData.Prices,
         };
     }
 }

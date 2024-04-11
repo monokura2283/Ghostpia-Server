@@ -96,6 +96,9 @@
     <Content Include="MapData\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Configs\*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="ConfigTable\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
