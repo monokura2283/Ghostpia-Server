@@ -76,6 +76,11 @@ namespace Uholumin.Ghostmon.Store
                 StoreId = storeId
             });
 
+            if (purchaseRes.Error != null)
+            {
+                return ErrorHandler.ThrowError<AzfPurchaseResult>(purchaseRes.Error);
+            }
+
             log.LogInformation($"PurchaseInventoryItemsAsync Transactions- {purchaseRes.Result.TransactionIds.Count}");
 
             // if (isPack && catalogID != CatalogKeys.ItemsCatalogID)
