@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using cfg;
+using dev.Utils;
 using Uholumin.Ghostmon;
 
 namespace Uholumin.Models;
@@ -9,7 +10,6 @@ public partial class StoreItemObject
     public static StoreItemObject Build(CfgStoreItem tableData)
     {
         if (tableData == null) return null;
-
         var priceKey = tableData.Prices.Keys;
         var priceInfo = new Dictionary<string, PriceInfo>();
 
@@ -22,13 +22,17 @@ public partial class StoreItemObject
             });
         }
 
+        var itemTabId = tableData.ResItemTableId;
+        var fabId = EconomicUtil.GetEconomicItemId(
+            EconomicUtil.GetFriendlyName(((EShopItemType)tableData.ItemType).ToString(), itemTabId));
+
         return new StoreItemObject
         {
-            StoreItemId = tableData.StoreItemId.ToString(),
+            StoreItemId = fabId,
             StoreDisplayName = tableData.DisplayName,
             StoreDescription = tableData.Description,
             ItemType = (EShopItemType)tableData.ItemType,
-            ResItemTableId = tableData.ResItemTableId,
+            ResItemTableId = itemTabId,
             HasQuantityLimit = tableData.HasQuantityLimit,
             LimitInfo = new StoreLimitInfo()
             {

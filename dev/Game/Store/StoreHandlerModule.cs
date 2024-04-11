@@ -126,7 +126,7 @@ namespace Uholumin.Ghostmon.Store
                     var newObject = StoreItemObject.Build(storeItemData);
                     if (newObject != null)
                     {
-                        newObject.StoreId = storeId.ToString();
+                        newObject.StoreId = "8550b15b-94bf-463d-aab7-60a0306bc72b";
                         storeItemObjects.Add(newObject);
                     }
                 }
