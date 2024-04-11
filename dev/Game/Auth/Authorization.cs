@@ -158,7 +158,7 @@ namespace Uholumin.Ghostmon
 
             #region reward
 
-            var res = await RewardHandler.GrantLoginRewardAsync(request.ProfileId, entityKey);
+            var res = await RewardHandler.GrantLoginRewardAsync(request.ProfileId, entityKey, log);
 
             #endregion
 
@@ -185,7 +185,7 @@ namespace Uholumin.Ghostmon
             }
 
             #endregion
-           
+
 
             var result = new AzfPostLoginResult()
             {

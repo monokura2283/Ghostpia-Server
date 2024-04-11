@@ -10,7 +10,6 @@ using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ProfilesModels;
-using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -61,6 +60,7 @@ public class TravelTaskModule : BaseAzureModule
         var request = context.GetRequest<AzfClaimTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
 
+        log.LogInformation($"Get Profile {entityProfile.Entity.Id}");
         // get team data
         var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
         if (executedResult.Error != null)
@@ -78,7 +78,7 @@ public class TravelTaskModule : BaseAzureModule
             {
                 dataKey
             });
-
+        log.LogInformation($"Get title reward data: {travelRewardData.Count}");
         if (travelRewardData.TryGetValue(dataKey, out var rewardData))
         {
             var rData = JsonConvert.DeserializeObject<TravelRewardUserEntityDataObject>(rewardData.Value);
@@ -87,8 +87,10 @@ public class TravelTaskModule : BaseAzureModule
             var travelEndTimeStamp = name.Split('_').Last();
             // convert to datetime
             var travelEndTime = DateTime.Parse(travelEndTimeStamp);
+            var isWaitToReward = ServerTimeUtc > travelEndTime && rData.ClaimStatus == ClaimStatus.Unrewarded;
+            log.LogInformation($" reward data is WaitToClaim: {isWaitToReward}");
 
-            if (ServerTimeUtc > travelEndTime && rData.ClaimStatus == ClaimStatus.Unrewarded)
+            if (isWaitToReward)
             {
                 // set team status to none
                 if (profileEntity.Team.ETeamTravelStatus != ETeamTravelStatus.None)
@@ -102,7 +104,7 @@ public class TravelTaskModule : BaseAzureModule
                 var claimResult = await PlayerDataHandler.CacheTravelRewardDataAsync(request.ProfileId, rData);
                 if (claimResult.Error != null)
                 {
-                    return ErrorHandler.ThrowError<TravelTeamEntityObject>(claimResult.Error.NetworkErrorCode,
+                    return ErrorHandler.ThrowError<AzfGrantRewardResult>(claimResult.Error.NetworkErrorCode,
                         claimResult.Error.Message);
                 }
 
@@ -112,8 +114,18 @@ public class TravelTaskModule : BaseAzureModule
                     RewardItems = rData.RewardItems,
                     CurrencyPacks = rData.CurrencyPacks
                 };
-                await RewardHandler.GrantRewardToProfileAsync(toClaimRewardBundle, request.ProfileId,
-                    entityProfile.Entity);
+                log.LogInformation(
+                    $" grant reward to player{rData.RewardId} | {toClaimRewardBundle.RewardItems.Count}");
+
+                var claimReward = await RewardHandler.GrantRewardToProfileAsync(toClaimRewardBundle, request.ProfileId,
+                    entityProfile.Entity, log);
+
+                if (claimResult.Error != null)
+                {
+                    return ErrorHandler.ThrowError<AzfGrantRewardResult>(claimResult.Error);
+                }
+
+                log.LogInformation(claimReward.Result.OriginReward.RewardItems.Count.ToString());
 
                 // return the reward
                 return new AzfGrantRewardResult()
@@ -166,6 +178,7 @@ public class TravelTaskModule : BaseAzureModule
         {
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
         }
+
         // 3. Start the travel and update the team data
         var teamData = profileEntity.Team;
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;

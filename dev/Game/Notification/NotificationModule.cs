@@ -95,7 +95,7 @@ public class NotificationModule : BaseAzureModule
         var entityKey = entityProfile.Entity;
         var titleId = context.TitleAuthenticationContext.Id;
 
-        var readResult = await ClaimNotificationRewardAsync(profileId, notificationInstanceId, entityKey);
+        var readResult = await ClaimNotificationRewardAsync(profileId, notificationInstanceId, entityKey, log);
         if (readResult.Error != null)
         {
             return ErrorHandler.ThrowError(readResult.Error);
@@ -107,10 +107,9 @@ public class NotificationModule : BaseAzureModule
     #endregion
 
 
-
     #region send notification
 
-      public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(
+    public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(
         GhsNotificationObject notification, string toProfileId)
     {
         var getNotificationDataResult = await GetNotificationDataAsync();
@@ -221,10 +220,9 @@ public class NotificationModule : BaseAzureModule
 
     #endregion
 
-   
 
     public static async Task<AzfExecuteResult<AzfClaimNotificationRewardResult>> ClaimNotificationRewardAsync(
-        string profileId, string notificationInstanceId, PlayFab.ProfilesModels.EntityKey entityKey)
+        string profileId, string notificationInstanceId, PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         var getNotificationResult =
             await TableNotificationHelper.GetProfileNotificationByInstanceIDAsync(profileId, notificationInstanceId);
@@ -246,7 +244,7 @@ public class NotificationModule : BaseAzureModule
 
         var reward = notification.Rewards;
 
-        var grantRewardResult = await RewardHandler.GrantRewardToProfileAsync(reward, profileId, entityKey);
+        var grantRewardResult = await RewardHandler.GrantRewardToProfileAsync(reward, profileId, entityKey, log);
         if (grantRewardResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfClaimNotificationRewardResult>(grantRewardResult.Error);

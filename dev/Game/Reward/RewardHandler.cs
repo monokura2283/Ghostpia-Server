@@ -174,7 +174,7 @@ public class RewardHandler : BaseAzureModule
     #region login  reward
 
     public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantLoginRewardAsync(string profileId,
-        PlayFab.ProfilesModels.EntityKey entityKey)
+        PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         var result = await GrantRewardToProfileAsync(new BundledRewardDataObject()
         {
@@ -207,7 +207,7 @@ public class RewardHandler : BaseAzureModule
                     Amount = 1
                 },
             }
-        }, profileId, entityKey);
+        }, profileId, entityKey, log);
         return result;
     }
 
@@ -216,7 +216,7 @@ public class RewardHandler : BaseAzureModule
 
     public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantRewardToProfileAsync(
         BundledRewardDataObject rewardObject,
-        string profileId, PlayFab.ProfilesModels.EntityKey entityKey)
+        string profileId, PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
     {
         if (rewardObject != null)
         {
@@ -224,6 +224,7 @@ public class RewardHandler : BaseAzureModule
             var rewardItems = rewardObject.RewardItems;
             foreach (var rItem in rewardItems)
             {
+                log.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
                 var grantResult = await EconomicHandler.OperateInventoryItem(new EntityKey()
                 {
                     Id = entityKey.Id, Type = entityKey.Type

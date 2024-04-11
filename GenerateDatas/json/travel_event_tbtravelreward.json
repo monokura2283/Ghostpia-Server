@@ -1,7 +1,7 @@
 [
   {
     "RewardId": "100001",
-    "ResGroupCount": 0,
+    "ResGroupCount": 1,
     "ResItemId": [
       "200001"
     ],
@@ -9,7 +9,7 @@
       1
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.3
@@ -31,7 +31,7 @@
       1
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
@@ -53,8 +53,8 @@
       1
     ],
     "ResType": [
-      1,
-      1
+      2,
+      2
     ],
     "ResItemPercentage": [
       0.05,
@@ -75,7 +75,7 @@
       1
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
@@ -95,7 +95,7 @@
       2
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
@@ -115,7 +115,7 @@
       2
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
@@ -135,7 +135,7 @@
       1
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
@@ -155,7 +155,7 @@
       1
     ],
     "ResType": [
-      1
+      2
     ],
     "ResItemPercentage": [
       0.05
