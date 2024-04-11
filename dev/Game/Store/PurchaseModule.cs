@@ -5,8 +5,11 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using PlayFab.EconomyModels;
+using PlayFab.ProfilesModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
+using EntityKey = PlayFab.EconomyModels.EntityKey;
 
 namespace Uholumin.Ghostmon.Store
 {
@@ -20,28 +23,60 @@ namespace Uholumin.Ghostmon.Store
             var context =
                 JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
             var request = context.GetRequest<AzfIAPPostProcessRequest>();
+            var entityProfile = context.CallerEntityProfile;
+            var entityToken = context.TitleAuthenticationContext.EntityToken;
+            var entityKey = entityProfile.Entity;
+            var titleId = context.TitleAuthenticationContext.Id;
 
-            var processResult = await PostPurchaseProcessAsync(request);
+            log.LogInformation($" start PostIapProcessTrigger - {entityKey.Id}");
+            var processResult = await PostPurchaseProcessAsync(request, entityProfile, log);
             if (processResult.Error != null)
             {
                 return ErrorHandler.ThrowError(processResult.Error);
             }
 
+            log.LogInformation($" Finish PostIapProcessTrigger - {processResult.Result}");
             return processResult.Result;
         }
 
-
         public static async Task<AzfExecuteResult<AzfPurchaseResult>> PostPurchaseProcessAsync(
-            AzfIAPPostProcessRequest request)
+            AzfIAPPostProcessRequest request, EntityProfileBody entityProfile, ILogger log)
         {
             var profileId = request.ProfileId;
-            var resType = request.ItemType;
-            var itemId = request.StoreItemId;
-            var isPack = request.IsPack;
-            var storeId = request.StoreId;
-
+            var resType = request.ItemResType;
+            var itemResId = request.ItemResTableId;
+            var itemFabId = request.StoreItemFabId;
+            var storeId = request.StoreFabId;
+            var priceInfo = request.PriceInfo;
             var grantedCurrencies = new Dictionary<string, uint>();
             StoreLimitInfo limitation = null;
+            var ecoApi = await PFabEconomyInstanceApi();
+
+            log.LogInformation($"eco Api - {profileId} - {itemFabId} - {storeId} with {priceInfo.Amount}");
+            var purchaseRes = await ecoApi.PurchaseInventoryItemsAsync(new PurchaseInventoryItemsRequest
+            {
+                Amount = 1,
+                Entity = new EntityKey()
+                {
+                    Id = entityProfile.Entity.Id,
+                    Type = entityProfile.Entity.Type
+                },
+                Item = new InventoryItemReference()
+                {
+                    Id = itemFabId,
+                },
+                PriceAmounts = new()
+                {
+                    new PurchasePriceAmount()
+                    {
+                        Amount = priceInfo.Amount,
+                        ItemId = priceInfo.PriceItemId
+                    }
+                },
+                StoreId = storeId
+            });
+
+            log.LogInformation($"PurchaseInventoryItemsAsync Transactions- {purchaseRes.Result.TransactionIds.Count}");
 
             // if (isPack && catalogID != CatalogKeys.ItemsCatalogID)
             // {
@@ -114,14 +149,12 @@ namespace Uholumin.Ghostmon.Store
             //         limitation = result.Limitation;
             //     }
             // }
-
             return new AzfExecuteResult<AzfPurchaseResult>()
             {
                 Result = new AzfPurchaseResult
                 {
                     ProfileId = profileId,
-                    GrantedCurrencies = grantedCurrencies,
-                    LimitationInfo = limitation
+                    TransactionIds = purchaseRes.Result.TransactionIds
                 }
             };
         }
