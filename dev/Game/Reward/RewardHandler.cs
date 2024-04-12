@@ -247,7 +247,7 @@ public class RewardHandler : BaseAzureModule
                     var val = currency.Amount;
                     await CurrencyHandler.AddCurrencyAsync(profileId,
                         entityKey,
-                        ECurrencyType.GoldCoin, val);
+                        ECurrencyType.GhostCoin, val);
                 }
             }
 

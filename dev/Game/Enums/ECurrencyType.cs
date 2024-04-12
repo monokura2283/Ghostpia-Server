@@ -2,6 +2,6 @@
 
 public enum ECurrencyType
 {
-    GoldCoin,
+    GhostCoin,
     SpiritualPower,
 }

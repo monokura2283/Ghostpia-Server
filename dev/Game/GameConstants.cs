@@ -10,24 +10,11 @@ namespace Uholumin.Ghostmon
 
     public class CurrencyConstants
     {
-        public const string GoldCoinFriendlyName = "GC";
-        public const string SPowerFriendlyName = "SPP";
-
-        public static string GetFriendlyName(ECurrencyType currencyType)
-        {
-            return currencyType switch
-            {
-                ECurrencyType.GoldCoin => GoldCoinFriendlyName,
-                ECurrencyType.SpiritualPower => SPowerFriendlyName,
-                _ => throw new ArgumentOutOfRangeException(nameof(currencyType), currencyType, null)
-            };
-        }
-
         public static string GetStatisticName(ECurrencyType currencyType)
         {
             switch (currencyType)
             {
-                case ECurrencyType.GoldCoin:
+                case ECurrencyType.GhostCoin:
                     return ProfileConstants.GoldStatisticName;
                 case ECurrencyType.SpiritualPower:
                     return ProfileConstants.SPowerStatisticName;

@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using dev.Utils;
 using PlayFab.EconomyModels;
 using Uholumin.Models;
 using EntityKey = PlayFab.ProfilesModels.EntityKey;
@@ -7,16 +8,26 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
-        public const string GhostCoin = "GhostCoin";
-        public const string SpiritualPower = "SpiritualPower";
+        private const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
+        private const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
 
         public static string GetCurrencyItemIdByKey(string key)
         {
-            return key == GhostCoin
-                ? "939b0dfd-9516-44a7-b9a1-743f688ececa"
-                : "28acf455-7139-411c-890b-7c81b2a75e2c";
+            return EconomicUtil.GetEconomicItemId(key);
         }
 
+        public static string GetFriendlyName(ECurrencyType eCurrencyType)
+        {
+            switch (eCurrencyType)
+            {
+                case ECurrencyType.GhostCoin:
+                    return CurrencyGhostCoinFriendlyName;
+                case ECurrencyType.SpiritualPower:
+                    return CurrencySpiritualPowerFriendlyName;
+                default:
+                    throw new System.ArgumentOutOfRangeException(nameof(eCurrencyType), eCurrencyType, null);
+            }
+        }
 
         #region operation
 
@@ -38,7 +49,7 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference
                     {
                         AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyConstants.GetFriendlyName(currencyType) }
+                            { Type = "FriendlyId", Value = CurrencyHandler.GetFriendlyName(currencyType) }
                     }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 CurrencyConstants.GetStatisticName(currencyType), amount);
@@ -62,7 +73,7 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference()
                     {
                         AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyConstants.GetFriendlyName(currencyType) }
+                            { Type = "FriendlyId", Value = CurrencyHandler.GetFriendlyName(currencyType) }
                     }, amount));
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 CurrencyConstants.GetStatisticName(currencyType), amount);
