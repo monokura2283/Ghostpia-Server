@@ -8,8 +8,8 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
-        private const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
-        private const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
+        public const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
+        public const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
 
         public static string GetCurrencyItemIdByKey(string key)
         {

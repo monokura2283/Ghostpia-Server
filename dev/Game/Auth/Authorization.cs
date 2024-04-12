@@ -26,31 +26,6 @@ namespace Uholumin.Ghostmon
     /// </summary>
     public class AuthorizationModule : BaseAzureModule
     {
-        [FunctionName(AFunctions.TryClaimPostcardMethod)]
-        public static async Task<dynamic> PostCardTrigger(
-            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
-            HttpRequest req,
-            ILogger log)
-        {
-            var context =
-                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
-                    await req.ReadAsStringAsync());
-            var request = context.GetRequest<AzfClaimTravelPostcardsRequest>();
-
-            log.LogInformation("Claiming postcards...");
-            var postcards = await PostcardHandler.ClaimPostcardsAsync(request.ProfileId, log);
-            if (postcards.Error != null)
-            {
-                return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
-                    postcards.Error.Message);
-            }
-
-            return new AzfClaimPostcardsResult()
-            {
-                Postcards = postcards.Result
-            };
-        }
-
 
         [FunctionName(AFunctions.PostAuthMethod)]
         public static async Task<dynamic> PostLoginInitialize(

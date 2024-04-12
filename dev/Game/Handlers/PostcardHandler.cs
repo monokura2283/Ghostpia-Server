@@ -28,7 +28,9 @@ public class PostcardHandler : BaseAzureModule
 
     public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
 
-    public static async Task<dynamic> ClaimPostcardTrigger(
+    
+    [FunctionName(AFunctions.TryClaimPostcardMethod)]
+    public static async Task<dynamic> PostCardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log)
@@ -37,17 +39,18 @@ public class PostcardHandler : BaseAzureModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfClaimTravelPostcardsRequest>();
-        var postcards = await ClaimPostcardsAsync(request.ProfileId, log);
+
+        log.LogInformation("Claiming postcards...");
+        var postcards = await PostcardHandler.ClaimPostcardsAsync(request.ProfileId, log);
         if (postcards.Error != null)
         {
             return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
                 postcards.Error.Message);
         }
 
-
         return new AzfClaimPostcardsResult()
         {
-            Postcards = new List<PostcardEntityObject>()
+            Postcards = postcards.Result
         };
     }
 

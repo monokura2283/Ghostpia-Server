@@ -5,7 +5,7 @@ namespace Uholumin.Ghostmon
     public class GameConstants
     {
         public const int TRAVEL_TEAM_TASK_MIN_SIZE = 1;
-        public const int TRAVEL_TEAM_MAX_SIZE = 4;
+        public const int TRAVEL_TEAM_MAX_SIZE = 6;
     }
 
     public class CurrencyConstants
@@ -48,12 +48,5 @@ namespace Uholumin.Ghostmon
                 _ => throw new ArgumentOutOfRangeException(nameof(entityDataType), entityDataType, null)
             };
         }
-    }
-
-
-    public class InventoryConstants
-    {
-        public const string GoldCoinStackId = "GoldCoin";
-        public const string SpiritualPowerStackId = "SpiritualPower";
     }
 }
