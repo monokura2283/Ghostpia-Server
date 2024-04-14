@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
 using dev.Entity.Reward;
@@ -32,10 +33,10 @@ public class PlayerDataHandler : BaseAzureModule
 
         var data = new Dictionary<string, string>()
         {
-            { "Father", "Fred" },
-            { "Mother", "Alice" },
-            { "Sister", "Lucy" },
-            { "Brother", "Doug" }
+            {"Father", "Fred"},
+            {"Mother", "Alice"},
+            {"Sister", "Lucy"},
+            {"Brother", "Doug"}
         };
 
         var updateResult = await UpdateUserReadonlyDataAsync(request.ProfileId, data, UserDataPermission.Public);
@@ -43,11 +44,52 @@ public class PlayerDataHandler : BaseAzureModule
         if (updateResult.Error != null)
         {
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error.NetworkErrorCode,
-                updateResult.Error.Message);
+                                                                 updateResult.Error.Message);
         }
 
         return updateResult;
     }
+
+
+    #region single getter
+
+    /// <summary>
+    ///  get user internal data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="key"></param>
+    /// <returns></returns>
+    public static async Task<AzfExecuteResult<TResult>> GetUserInternalDataByKey<TResult>(
+        string playFabId, string key) where TResult : class
+    {
+        var request = new GetUserDataRequest()
+        {
+            PlayFabId = playFabId,
+            Keys = new List<string>() {key}
+        };
+
+        var result = await PFabServerApi.GetUserInternalDataAsync(request);
+
+        if (result.Error != null)
+        {
+            return new  AzfExecuteResult<TResult>()
+            {
+                Error = GameNetworkError.FromPlayFab(result.Error)
+            };
+        }
+
+        if (result.Result.Data == null || !result.Result.Data.ContainsKey(key))
+        {
+             return ErrorHandler.TitleDataNotFound<TResult>();
+        }
+        
+        return new AzfExecuteResult<TResult>()
+        {
+            Result = JsonConvert.DeserializeObject<TResult>( result.Result.Data[key].Value)
+        };
+    }
+
+    #endregion
 
 
     #region getters
@@ -148,7 +190,7 @@ public class PlayerDataHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                { TravelRewardDataKey, JsonConvert.SerializeObject(dataObject) }
+                {TravelRewardDataKey, JsonConvert.SerializeObject(dataObject)}
             },
         });
 
@@ -160,8 +202,6 @@ public class PlayerDataHandler : BaseAzureModule
             };
     }
 
-  
-
 
     public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
         HouseServerEntity data,
@@ -172,7 +212,7 @@ public class PlayerDataHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                { HouseDataKey, JsonConvert.SerializeObject(data) }
+                {HouseDataKey, JsonConvert.SerializeObject(data)}
             },
             Permission = permission
         });
@@ -234,6 +274,12 @@ public class PlayerDataHandler : BaseAzureModule
         };
     }
 
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
+        Dictionary<string, object> dataObjects)
+    {
+        var dataDict = dataObjects.ToDictionary(obj => obj.Key, obj => JsonConvert.SerializeObject(obj.Value));
+        return await UpdateUserInternalDataAsync(playFabId, dataDict);
+    }
 
     public static async Task<AzfExecuteResult<UpdateUserDataResult>> UpdateUserInternalDataAsync(string playFabId,
         Dictionary<string, string> data)

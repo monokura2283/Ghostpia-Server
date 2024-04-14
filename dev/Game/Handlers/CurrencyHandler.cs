@@ -8,26 +8,11 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
-        public const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
-        public const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
-
         public static string GetCurrencyItemIdByKey(string key)
         {
             return EconomicUtil.GetEconomicItemId(key);
         }
 
-        public static string GetFriendlyName(ECurrencyType eCurrencyType)
-        {
-            switch (eCurrencyType)
-            {
-                case ECurrencyType.GhostCoin:
-                    return CurrencyGhostCoinFriendlyName;
-                case ECurrencyType.SpiritualPower:
-                    return CurrencySpiritualPowerFriendlyName;
-                default:
-                    throw new System.ArgumentOutOfRangeException(nameof(eCurrencyType), eCurrencyType, null);
-            }
-        }
 
         #region operation
 
@@ -41,18 +26,19 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
-            ECurrencyType currencyType, int amount)
+            EGameFabResType currencyType, int amount)
         {
-            await EconomicHandler.OperateInventoryItem(
-                new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            await EconomicHandler.OperateInventoryItemByFriendlyId(
+                new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
-                    new InventoryItemReference
-                    {
-                        AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyHandler.GetFriendlyName(currencyType) }
-                    }, amount));
+                                                           new InventoryItemReference
+                                                           {
+                                                               AlternateId =
+                                                                   EconomicSystemConstants.GetAlternateId(currencyType)
+                                                           }, amount), null);
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                CurrencyConstants.GetStatisticName(currencyType), amount);
+                                                                           StaticsConstants.GetStatisticName(
+                                                                               currencyType), amount);
         }
 
         /// <summary>
@@ -65,18 +51,19 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> SubtractCurrencyAsync(string profileId,
             EntityKey entityKey,
-            ECurrencyType currencyType, int amount)
+            EGameFabResType currencyType, int amount)
         {
-            await EconomicHandler.OperateInventoryItem(
-                new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            await EconomicHandler.OperateInventoryItemByFriendlyId(
+                new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-                    new InventoryItemReference()
-                    {
-                        AlternateId = new AlternateId
-                            { Type = "FriendlyId", Value = CurrencyHandler.GetFriendlyName(currencyType) }
-                    }, amount));
+                                                           new InventoryItemReference()
+                                                           {
+                                                               AlternateId =
+                                                                   EconomicSystemConstants.GetAlternateId(currencyType)
+                                                           }, amount), null);
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                CurrencyConstants.GetStatisticName(currencyType), amount);
+                                                                           StaticsConstants.GetStatisticName(
+                                                                               currencyType), amount);
         }
 
 
@@ -89,12 +76,13 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> UpdateProfileCurrencyStatistics(
             string profileId,
-            ECurrencyType currencyType, int amount)
+            EGameFabResType currencyType, int amount)
         {
-            if (currencyType == ECurrencyType.SpiritualPower)
+            if (currencyType == EGameFabResType.GameSpiritualPower)
             {
                 return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                    CurrencyConstants.GetStatisticName(currencyType), amount);
+                                                                               StaticsConstants.GetStatisticName(
+                                                                                   currencyType), amount);
             }
 
             // other types do not need to be updated

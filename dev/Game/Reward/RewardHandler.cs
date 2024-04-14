@@ -22,7 +22,7 @@ public class RewardHandler : BaseAzureModule
     }
 
     #endregion
-    
+
     #region logics
 
     #region register reward
@@ -64,8 +64,8 @@ public class RewardHandler : BaseAzureModule
             {
                 new()
                 {
-                    CurrencyType = ECurrencyType.GhostCoin.ToString(),
-                    Amount = 10000
+                    CurrencyType = EGameFabResType.GhostCoin,
+                    Amount = 1000
                 }
             },
             RewardItems = new List<RewardResDataObject>()
@@ -113,34 +113,45 @@ public class RewardHandler : BaseAzureModule
     {
         if (rewardObject != null)
         {
+            #region items
+            
             // grant items
             var rewardItems = rewardObject.RewardItems;
             foreach (var rItem in rewardItems)
             {
                 log.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
-                var grantResult = await EconomicHandler.OperateInventoryItem(new EntityKey()
+
+                var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
+                                                                           new InventoryItemReference()
+                                                                           {
+                                                                               AlternateId = new AlternateId()
+                                                                               {
+                                                                                   Type = EconomicSystemConstants
+                                                                                       .FriendlyId,
+                                                                                   Value =
+                                                                                       $"{rItem.ERewardItemType}_{rItem.ResTableId}"
+                                                                               }
+                                                                           }, rItem.Amount);
+
+                var grantResult = await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
                 {
                     Id = entityKey.Id, Type = entityKey.Type
-                }, EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
-                    new InventoryItemReference()
-                    {
-                        AlternateId = new AlternateId()
-                            { Type = "FriendlyId", Value = $"{rItem.ERewardItemType}_{rItem.ResTableId}" }
-                    }, rItem.Amount));
+                }, operation, log);
             }
 
+            #endregion
+           
             #region currencies
 
             var currencies = rewardObject.CurrencyPacks;
-            if (currencies is { Count: > 0 })
+            if (currencies is {Count: > 0})
             {
                 foreach (var currency in currencies)
                 {
-                    var code = currency.CurrencyType;
                     var val = currency.Amount;
                     await CurrencyHandler.AddCurrencyAsync(profileId,
-                        entityKey,
-                        ECurrencyType.GhostCoin, val);
+                                                           entityKey, currency.CurrencyType
+                                                         , val);
                 }
             }
 
@@ -198,8 +209,10 @@ public class RewardHandler : BaseAzureModule
     /// <param name="endTime"></param>
     /// <returns></returns>
     public static TravelRewardUserEntityDataObject GenerateTravelRewardData(string profileId,
-        string travelRewardId,
-        TravelTeamEntityObject travelTeamEntity, DateTime beginTime, DateTime endTime, ILogger log)
+                                                                            string travelRewardId,
+                                                                            TravelTeamEntityObject travelTeamEntity,
+                                                                            DateTime beginTime, DateTime endTime,
+                                                                            ILogger log)
     {
         #region prepare team reward data
 
@@ -244,7 +257,7 @@ public class RewardHandler : BaseAzureModule
             }
 
             var rewardItem = CreateRewardRes(itemTableId,
-                requiredItemId, teamTravelTools, rewardPercent, amount, resType);
+                                             requiredItemId, teamTravelTools, rewardPercent, amount, resType);
             if (rewardItem != null)
             {
                 rewardResList.Add(rewardItem);
@@ -254,7 +267,7 @@ public class RewardHandler : BaseAzureModule
         var rewardGameId = $"{profileId}_{travelRewardId}_{beginTime}_{endTime}";
         log.LogInformation("Build Reward Object" + rewardGameId);
         return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, rewardResList,
-            ClaimStatus.Unrewarded);
+                                                      ClaimStatus.Unrewarded);
     }
 
     #endregion
@@ -272,7 +285,8 @@ public class RewardHandler : BaseAzureModule
     /// <param name="rType"></param>
     /// <returns></returns>
     private static RewardResDataObject CreateRewardRes(string tableId, string requiredTableId,
-        Dictionary<string, TravelItemObject> toolbox, float chances, int amount, int rType)
+                                                       Dictionary<string, TravelItemObject> toolbox, float chances,
+                                                       int amount, int rType)
     {
         // if the item is not in the toolbox, then return null
         if (!requiredTableId.IsNullOrEmpty())
@@ -284,7 +298,7 @@ public class RewardHandler : BaseAzureModule
         }
 
         // if the reward type is not valid, then return null
-        if (rType is > (int)ERewardItemType.RewardPet or < 0)
+        if (rType is > (int) ERewardItemType.RewardPet or < 0)
         {
             return null;
         }
@@ -306,7 +320,7 @@ public class RewardHandler : BaseAzureModule
         var rewardResData = new RewardResDataObject()
         {
             ResTableId = tableId,
-            ERewardItemType = (ERewardItemType)rType,
+            ERewardItemType = (ERewardItemType) rType,
             Amount = amount
         };
 

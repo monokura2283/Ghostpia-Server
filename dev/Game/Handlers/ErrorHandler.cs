@@ -65,6 +65,19 @@ public static class ErrorHandler
         };
     }
 
+    public static dynamic ThrowTableError<T>(Exception error) where T : class
+    {
+        return new AzfExecuteResult<T>
+        {
+            Error = new GameNetworkError()
+            {
+                PFabErrorCode = PlayFabErrorCode.Unknown,
+                NetworkErrorCode = NetworkErrorCode.CosmosTableError,
+                Message = error.Message
+            }
+        };
+    }
+
 
     #region logic error
 
@@ -87,44 +100,56 @@ public static class ErrorHandler
     {
         return ThrowError<T>(NetworkErrorCode.RewardNotFound);
     }
-   
+
     public static AzfExecuteResult<T> AlreadyRewarded<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.AlreadyRewarded);
     }
-    
+
     public static AzfExecuteResult<T> NotificationNotFound<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.NotificationNotFound);
-    }  
-    
+    }
+
     public static AzfExecuteResult<T> StoreNotFound<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.StoreNotFound);
     }
-    
+
     public static AzfExecuteResult<T> ItemNotFound<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.ItemNotFound);
     }
-  
-  
-    #endregion
 
-
-    public static dynamic ThrowTableError<T>(Exception error) where T : class
+    public static AzfExecuteResult<T> FoodHubHasReward<T>() where T : class
     {
-        return new AzfExecuteResult<T>
-        {
-            Error = new GameNetworkError()
-            {
-                PFabErrorCode = PlayFabErrorCode.Unknown,
-                NetworkErrorCode = NetworkErrorCode.CosmosTableError,
-                Message = error.Message
-            }
-        };
+        return ThrowError<T>(NetworkErrorCode.FoodHubHasRewards);
     }
 
+    public static AzfExecuteResult<T> CanNotClaimFoodRewardYet<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.CanNotClaimFoodRewardYet);
+    }
 
-   
+    public static AzfExecuteResult<T> NotEnoughFoodHubReward<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.NotEnoughFoodHubReward);
+    }
+
+    public static AzfExecuteResult<T> FoodHubRewardAlreadyClaimed<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.FoodHubRewardAlreadyClaimed);
+    }
+
+    public static AzfExecuteResult<T> FoodSpoilage<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.FoodSpoilage);
+    }
+
+    #endregion
+
+    public static AzfExecuteResult<T> NoEnoughInHomePet<T>() where T : class 
+    {
+        return ThrowError<T>(NetworkErrorCode.FoodSpoilage);
+    }
 }

@@ -33,20 +33,28 @@ public class EconomicHandler : BaseAzureModule
         var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
 
         // convert to server enum
-        var operateType = (OperationType)azfRequest.OperationType;
-        var operationResponse = await OperateInventoryItem(new EntityKey()
-                { Id = entityProfile.Entity.Id, Type = entityProfile.Entity.Type },
-            GenerateInventoryOperation(operateType,
-                new InventoryItemReference()
-                {
-                    AlternateId = new AlternateId() { Type = "FriendlyId", Value = azfRequest.ItemFriendId }
-                }, amount));
+        var operateType = (OperationType) azfRequest.OperationType;
+        var operation = GenerateInventoryOperation(operateType,
+                                                   new InventoryItemReference()
+                                                   {
+                                                       AlternateId = new AlternateId()
+                                                       {
+                                                           Type = "FriendlyId",
+                                                           Value = azfRequest.ItemFriendId
+                                                       }
+                                                   }, amount);
+
+        var operationResponse = await OperateInventoryItemByFriendlyId(new EntityKey()
+        {
+            Id = entityProfile.Entity.Id,
+            Type = entityProfile.Entity.Type
+        }, operation, log);
 
         // get operation result
         if (operationResponse.Error != null)
         {
             return ErrorHandler.ThrowError<ExecuteInventoryOperationsResponse>(operationResponse.Error
-                .NetworkErrorCode);
+                                                                                   .NetworkErrorCode);
         }
 
         var result = new AzfExecuteResult<ExecuteInventoryOperationsResponse>()
@@ -104,7 +112,7 @@ public class EconomicHandler : BaseAzureModule
 
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            Entity = new EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
             Filter = "type eq 'currency'"
         };
 
@@ -117,10 +125,19 @@ public class EconomicHandler : BaseAzureModule
 
         foreach (var item in currencies.Result.Items)
         {
+            var itemProperty =
+                JsonConvert.DeserializeObject<BaseInvItemProperty>(item.DisplayProperties.ToString() ?? string.Empty);
+
+            if (itemProperty == null)
+            {
+                continue;
+            }
+
+            // set currency pack
             userCurrencies.Add(new CurrencyPackObject()
             {
                 Amount = item.Amount ?? 0,
-                CurrencyType = item.StackId
+                CurrencyType = EconomicSystemConstants.GetCurrencyTypeByFriendlyName(itemProperty.FriendlyName),
             });
         }
 
@@ -166,7 +183,7 @@ public class EconomicHandler : BaseAzureModule
     {
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type }
+            Entity = new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type}
         };
 
         var api = await PFabEconomyInstanceApi();
@@ -216,15 +233,15 @@ public class EconomicHandler : BaseAzureModule
     ///  operate inventory item
     /// </summary>
     /// <param name="entityKey"></param>
-    /// <param name="operation"></param>
+    /// <param name="operation">use GenerateInventoryOperation(OperationType operationType, InventoryItemReference itemReference, int amount = 0)</param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItem(
-        EntityKey entityKey, InventoryOperation operation)
+    public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItemByFriendlyId(
+        EntityKey entityKey, InventoryOperation operation, ILogger log)
     {
         var request = new ExecuteInventoryOperationsRequest()
         {
-            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
-            Operations = new List<InventoryOperation> { operation }
+            Entity = new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
+            Operations = new List<InventoryOperation> {operation}
         };
 
         var api = await PFabEconomyInstanceApi();
@@ -256,7 +273,7 @@ public class EconomicHandler : BaseAzureModule
     }
 
     public static InventoryOperation GenerateInventoryOperation(OperationType operationType,
-        InventoryItemReference itemReference, int amount = 0)
+                                                                InventoryItemReference itemReference, int amount = 0)
     {
         var inventoryOperation = new InventoryOperation();
 

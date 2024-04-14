@@ -39,9 +39,6 @@ public class BaseAzureModule
 
     #region Playfab Apis
 
-   
-  
-
     private static PlayFabDataInstanceAPI _fabDataApi;
 
     protected static async Task<PlayFabDataInstanceAPI> GetFabDataApiAsync()
@@ -109,7 +106,7 @@ public class BaseAzureModule
     {
         var request = new GetTitleDataRequest
         {
-            Keys = new List<string>() { titleKey }
+            Keys = new List<string>() {titleKey}
         };
         var result = await PFabServerApi.GetTitleInternalDataAsync(request);
         if (result.Error != null)
@@ -155,9 +152,15 @@ public class BaseAzureModule
         {
             var curTimeZone = TimeZoneInfo.Local;
             var offset = curTimeZone.GetUtcOffset(DateTime.Now);
-            return (long)offset.TotalMilliseconds;
+            return (long) offset.TotalMilliseconds;
         }
     }
+
+    #endregion
+
+    #region economy database
+
+    public static Dictionary<string, string> ItemLookupDatabase => ConfigHandler.ItemLookupDatabase;
 
     #endregion
 }

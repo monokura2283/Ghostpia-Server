@@ -256,8 +256,8 @@ namespace Uholumin.Ghostmon
         private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey, string profileId)
         {
             // writes currencies
-            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, ECurrencyType.GhostCoin, 100);
-            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, ECurrencyType.SpiritualPower, 1);
+            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GhostCoin, 100);
+            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GameSpiritualPower, 1);
 
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;

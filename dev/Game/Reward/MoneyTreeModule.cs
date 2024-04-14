@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
@@ -13,14 +12,13 @@ namespace Uholumin.Ghostmon.Reward
 {
     public class MoneyTreeModule : RewardHandler
     {
-        private const int MaxMoneyTreeReward = 300;
-        private const int CoinPerHour = 30;
-
-        private const string MoneyTreeLastRequestTime = "MoneyTreeLastRequestTime";
+        private const int MaxMoneyTreeReward = 200;
+        private const int CoinPerHour = 20;
+        private static string MoneyTreeInternalDataInfo => PlayerDataConstants.MoneyTreeInternalDataInfo;
 
         #region triggers
 
-        [FunctionName(AFunctions.GetTravelTeamDataMethod)]
+        [FunctionName(AFunctions.ClaimMoneyTreeMethod)]
         public static async Task<dynamic> ClaimMoneyTree(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
             HttpRequest req,
@@ -32,23 +30,55 @@ namespace Uholumin.Ghostmon.Reward
             var request = context.GetRequest<AzfProfileIdRequest>();
             var entityProfile = context.CallerEntityProfile;
             var profileId = request.ProfileId;
-            var moneyTreeData = await GetMoneyTreeRewards(profileId);
-            if (moneyTreeData != null)
+
+            // get money tree rewards
+            var moneyTreeRewards = await GetMoneyTreeRewards(profileId, log);
+            if (moneyTreeRewards != null)
             {
-                var result = await GrantRewardToProfileAsync(moneyTreeData, request.ProfileId,
-                    entityProfile.Entity, log);
+                var result = await GrantRewardToProfileAsync(moneyTreeRewards, request.ProfileId,
+                                                             entityProfile.Entity, log);
                 if (result.Error != null)
                 {
-                    return ErrorHandler.ThrowError<BundledRewardDataObject>(result.Error.NetworkErrorCode,
-                        result.Error.Message);
+                    return ErrorHandler.ThrowError<BundledRewardDataObject>(result.Error);
                 }
 
-                await PlayerDataHandler.UpdateUserInternalDataAsync(profileId, new Dictionary<string, string>()
-                    {
-                        { MoneyTreeLastRequestTime, JsonConvert.SerializeObject(ServerTimeUtc) }
-                    }
-                );
+                //write new data into player data 
+                var currentDateInfo = new MoneyTreeDataInfo(ServerTimeUtc);
+                var executeResult = await PlayerDataHandler.UpdateUserInternalDataAsync(
+                    profileId, new Dictionary<string, object>() {{MoneyTreeInternalDataInfo, currentDateInfo}});
+
+                if (executeResult.Error != null)
+                {
+                    log.LogWarning($" Error while updating player data: {profileId} - {executeResult.Error.Message}");
+                }
+
                 return result.Result;
+            }
+
+            return null;
+        }
+
+        [FunctionName(AFunctions.GetMoneyTreeStatusMethod)]
+        public static async Task<dynamic> GetMoneyTreeStatus(
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+            HttpRequest req,
+            ILogger log)
+        {
+            var context =
+                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                    await req.ReadAsStringAsync());
+            var request = context.GetRequest<AzfProfileIdRequest>();
+            var entityProfile = context.CallerEntityProfile;
+            var profileId = request.ProfileId;
+
+            var data = await PlayerDataHandler.GetUserInternalDataByKeys(profileId,
+                                                                         new List<string> {MoneyTreeInternalDataInfo});
+            if (data.TryGetValue(MoneyTreeInternalDataInfo, out var moneyTreeData))
+            {
+                return new AzfMoneyTreeStatusResult()
+                {
+                    Info = JsonConvert.DeserializeObject<MoneyTreeDataInfo>(moneyTreeData.Value)
+                };
             }
 
             return null;
@@ -57,29 +87,40 @@ namespace Uholumin.Ghostmon.Reward
         #endregion
 
 
-        public static async Task<BundledRewardDataObject> GetMoneyTreeRewards(string profileId)
+        /// <summary>
+        ///  get money tree rewards, return null if not enough time passed
+        ///  the hourly reward is [CoinPerHour] coins, max reward is [MaxMoneyTreeReward] coins
+        ///  the reward is calculated based on the time passed since the last request
+        ///  the reward is granted in ghost coins
+        ///  the reward is granted only if the time passed is more than 1 hour
+        /// </summary>
+        /// <param name="profileId"></param>
+        /// <param name="log"></param>
+        /// <returns></returns>
+        public static async Task<BundledRewardDataObject> GetMoneyTreeRewards(string profileId, ILogger log)
         {
             var data = await PlayerDataHandler.GetUserInternalDataByKeys(profileId,
-                new List<string> { MoneyTreeLastRequestTime });
+                                                                         new List<string> {MoneyTreeInternalDataInfo});
 
-            int TimeRangeHours = 0;
+            var timeRangeHours = 0;
             // first time
-            if (!data.ContainsKey(MoneyTreeLastRequestTime))
+            if (!data.ContainsKey(MoneyTreeInternalDataInfo))
             {
-                TimeRangeHours = 5;
+                timeRangeHours = 2; // assign 2 hours' worth of coins
             }
             else
             {
-                TimeRangeHours =
-                    (ServerTimeUtc - JsonConvert.DeserializeObject<DateTime>(data[MoneyTreeLastRequestTime].Value))
-                    .Hours;
+                var cached =
+                    JsonConvert.DeserializeObject<MoneyTreeDataInfo>(data[MoneyTreeInternalDataInfo].Value);
+                timeRangeHours = (ServerTimeUtc - cached.MoneyTreeStartTime).Hours;
             }
 
-            var rewardCoins = CoinPerHour * TimeRangeHours;
+            var rewardCoins = CoinPerHour * timeRangeHours;
             // clamp to max reward
             rewardCoins = rewardCoins > MaxMoneyTreeReward ? MaxMoneyTreeReward : rewardCoins;
 
             if (rewardCoins < CoinPerHour) return null; // if not enough time passed 
+
 
             return new BundledRewardDataObject()
             {
@@ -87,8 +128,8 @@ namespace Uholumin.Ghostmon.Reward
                 {
                     new()
                     {
-                        CurrencyType = ECurrencyType.GhostCoin.ToString(),
-                        Amount = (int)rewardCoins
+                        CurrencyType = EGameFabResType.GhostCoin,
+                        Amount = (int) rewardCoins
                     }
                 },
             };
