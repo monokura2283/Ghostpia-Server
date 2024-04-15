@@ -31,7 +31,7 @@ public class LeaderboardModule : BaseAzureModule
     }
 
 
-    [FunctionName(AFunctions.GetLeaderboardMethod)]
+    [FunctionName(AFunctions.GetSPowerLeaderboardMethod)]
     public static async Task<dynamic> GetSpiritualPowerLeaderboardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req, ILogger log)
@@ -40,9 +40,39 @@ public class LeaderboardModule : BaseAzureModule
 
         return new AzfGetLeaderboardResult
         {
-            Leaderboard = new List<ProfileLeaderboardEntryObject>(),
+            Leaderboard = new List<ProfileLeaderboardEntryObject>()
+            {
+                new ProfileLeaderboardEntryObject()
+                {
+                    ProfileId = "1",
+                    DisplayName = "Test",
+                    LeaderboardPosition = 1,
+                    LeaderboardValue = 100
+                },
+                new ProfileLeaderboardEntryObject()
+                {
+                    ProfileId = "2",
+                    DisplayName = "Test2",
+                    LeaderboardPosition = 2,
+                    LeaderboardValue = 90
+                },
+                new ProfileLeaderboardEntryObject()
+                {
+                    ProfileId = "3",
+                    DisplayName = "Test3",
+                    LeaderboardPosition = 3,
+                    LeaderboardValue = 80
+                },
+                new ProfileLeaderboardEntryObject()
+                {
+                    ProfileId = "4",
+                    DisplayName = "Test4",
+                    LeaderboardPosition = 4,
+                    LeaderboardValue = 70
+                },
+            },
             NextReset = null,
-            Version = 0
+            ProfileEntryObject = null,
         };
     }
 
