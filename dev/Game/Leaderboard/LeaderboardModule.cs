@@ -9,12 +9,12 @@ using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
+using Uholumin.Models.Leadboard;
 
 namespace Uholumin.Ghostmon.Leaderboard;
 
 public class LeaderboardModule : BaseAzureModule
 {
-    [FunctionName(AFunctions.GetLeaderboardMethod)]
     public static async Task<dynamic> GetLeaderboardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req, ILogger log)
@@ -29,6 +29,23 @@ public class LeaderboardModule : BaseAzureModule
 
         return getResult.Result;
     }
+
+
+    [FunctionName(AFunctions.GetLeaderboardMethod)]
+    public static async Task<dynamic> GetSpiritualPowerLeaderboardTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req, ILogger log)
+    {
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+
+        return new AzfGetLeaderboardResult
+        {
+            Leaderboard = new List<ProfileLeaderboardEntryObject>(),
+            NextReset = null,
+            Version = 0
+        };
+    }
+
 
     /// <summary>
     /// Get Leaderboard
