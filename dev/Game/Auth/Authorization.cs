@@ -26,7 +26,6 @@ namespace Uholumin.Ghostmon
     /// </summary>
     public class AuthorizationModule : BaseAzureModule
     {
-
         [FunctionName(AFunctions.PostAuthMethod)]
         public static async Task<dynamic> PostLoginInitialize(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -95,10 +94,11 @@ namespace Uholumin.Ghostmon
 
             #region currency
 
+            log.LogInformation($"Get currency packs -- {request.ProfileId}");
             // get currency of the user
             var currencyResult =
                 await EconomicHandler.GetCurrencyPacks(
-                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey));
+                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey), log);
 
             if (currencyResult.Error != null)
             {
@@ -256,8 +256,8 @@ namespace Uholumin.Ghostmon
         private static async Task<dynamic> CreateNewProfileDataAsync(EntityKey entityKey, string profileId)
         {
             // writes currencies
-            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GhostCoin, 100);
-            await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GameSpiritualPower, 1);
+            // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GhostCoin, 100);
+            // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GameSpiritualPower, 1);
 
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;

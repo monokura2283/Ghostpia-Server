@@ -33,16 +33,16 @@ public class EconomicHandler : BaseAzureModule
         var amount = Math.Clamp(azfRequest.Amount, 0, azfRequest.Amount);
 
         // convert to server enum
-        var operateType = (OperationType) azfRequest.OperationType;
+        var operateType = (OperationType)azfRequest.OperationType;
         var operation = GenerateInventoryOperation(operateType,
-                                                   new InventoryItemReference()
-                                                   {
-                                                       AlternateId = new AlternateId()
-                                                       {
-                                                           Type = "FriendlyId",
-                                                           Value = azfRequest.ItemFriendId
-                                                       }
-                                                   }, amount);
+            new InventoryItemReference()
+            {
+                AlternateId = new AlternateId()
+                {
+                    Type = "FriendlyId",
+                    Value = azfRequest.ItemFriendId
+                }
+            }, amount);
 
         var operationResponse = await OperateInventoryItemByFriendlyId(new EntityKey()
         {
@@ -54,7 +54,7 @@ public class EconomicHandler : BaseAzureModule
         if (operationResponse.Error != null)
         {
             return ErrorHandler.ThrowError<ExecuteInventoryOperationsResponse>(operationResponse.Error
-                                                                                   .NetworkErrorCode);
+                .NetworkErrorCode);
         }
 
         var result = new AzfExecuteResult<ExecuteInventoryOperationsResponse>()
@@ -106,13 +106,14 @@ public class EconomicHandler : BaseAzureModule
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<List<CurrencyPackObject>>> GetCurrencyPacks(EntityKey entityKey)
+    public static async Task<AzfExecuteResult<List<CurrencyPackObject>>> GetCurrencyPacks(EntityKey entityKey,
+        ILogger log)
     {
         var userCurrencies = new List<CurrencyPackObject>();
 
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
+            Entity = new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
             Filter = "type eq 'currency'"
         };
 
@@ -133,11 +134,13 @@ public class EconomicHandler : BaseAzureModule
                 continue;
             }
 
+            var ctype = EconomicSystemConstants.GetCurrencyTypeByFriendlyName(itemProperty.FriendlyName);
+            log.LogInformation($"Currency type: {ctype} - {itemProperty.FriendlyName}");
             // set currency pack
             userCurrencies.Add(new CurrencyPackObject()
             {
                 Amount = item.Amount ?? 0,
-                CurrencyType = EconomicSystemConstants.GetCurrencyTypeByFriendlyName(itemProperty.FriendlyName),
+                CurrencyType = ctype,
             });
         }
 
@@ -183,7 +186,7 @@ public class EconomicHandler : BaseAzureModule
     {
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type}
+            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type }
         };
 
         var api = await PFabEconomyInstanceApi();
@@ -240,8 +243,8 @@ public class EconomicHandler : BaseAzureModule
     {
         var request = new ExecuteInventoryOperationsRequest()
         {
-            Entity = new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
-            Operations = new List<InventoryOperation> {operation}
+            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
+            Operations = new List<InventoryOperation> { operation }
         };
 
         var api = await PFabEconomyInstanceApi();
@@ -273,7 +276,7 @@ public class EconomicHandler : BaseAzureModule
     }
 
     public static InventoryOperation GenerateInventoryOperation(OperationType operationType,
-                                                                InventoryItemReference itemReference, int amount = 0)
+        InventoryItemReference itemReference, int amount = 0)
     {
         var inventoryOperation = new InventoryOperation();
 
