@@ -39,7 +39,7 @@ namespace Uholumin.Ghostmon.Reward
 
 
             var result = await GrantRewardToProfileAsync(walletFoodReward.Result, request.ProfileId,
-                                                         entityProfile.Entity, log);
+                entityProfile.Entity, log);
             if (result.Error != null)
             {
                 return ErrorHandler.ThrowError<BundledRewardDataObject>(result.Error);
@@ -47,7 +47,7 @@ namespace Uholumin.Ghostmon.Reward
 
             return new AzfClaimFoodHubRewardResult()
             {
-                 GrantRewardResult = result.Result
+                GrantRewardResult = result.Result
             };
         }
 
@@ -132,12 +132,12 @@ namespace Uholumin.Ghostmon.Reward
 
             // consume the ghost coins
             var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-                                                                       new InventoryItemReference()
-                                                                       {
-                                                                           AlternateId =
-                                                                               EconomicSystemConstants.GetAlternateId(
-                                                                                   EGameFabResType.GhostCoin)
-                                                                       }, toConsumeGhostCoin);
+                new InventoryItemReference()
+                {
+                    AlternateId =
+                        EconomicSystemConstants.GetAlternateId(
+                            EGameFabResType.GhostCoin)
+                }, toConsumeGhostCoin);
 
             // consume the food
             var operationResult =
@@ -153,7 +153,8 @@ namespace Uholumin.Ghostmon.Reward
             }
 
             // send fill food wallet request
-            var foodInfo = new FoodHubDataInfo(ServerTimeUtc.AddHours(GameConstants.MAX_FOOD_HUB_HOUR));
+            // var foodInfo = new FoodHubDataInfo(ServerTimeUtc.AddHours(GameConstants.MAX_FOOD_HUB_HOUR));
+            var foodInfo = new FoodHubDataInfo(ServerTimeUtc.AddMinutes(GameConstants.MAX_FOOD_HUB_HOUR));
             foodInfo = await MidWalletHandler.SendFillFoodWalletRequest(profileId, foodInfo, log);
 
             // return the result
@@ -161,6 +162,37 @@ namespace Uholumin.Ghostmon.Reward
             {
                 ProfileId = profileId,
                 FoodHubDataInfo = foodInfo
+            };
+        }
+
+
+        [FunctionName(AFunctions.GetFoodHubStatusMethod)]
+        public static async Task<dynamic> GetFoodHubStatus(
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+            HttpRequest req,
+            ILogger log)
+        {
+            var context =
+                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                    await req.ReadAsStringAsync());
+            var request = context.GetRequest<AzfProfileIdRequest>();
+            var entityProfile = context.CallerEntityProfile;
+            var profileId = request.ProfileId;
+
+            var data = await MidWalletHandler.GetFoodHubDataInfo(profileId, log);
+            if (data != null)
+            {
+                return new AzfGetFoodHubResult()
+                {
+                    ProfileId = profileId,
+                    FoodHubDataInfo = data
+                };
+            }
+
+            return new AzfGetFoodHubResult()
+            {
+                ProfileId = profileId,
+                FoodHubDataInfo = null
             };
         }
 
