@@ -8,11 +8,6 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
-        public static string GetCurrencyItemIdByKey(string key)
-        {
-            return EconomicUtil.GetEconomicItemId(key);
-        }
-
 
         #region operation
 

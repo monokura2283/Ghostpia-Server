@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Entity;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -28,7 +29,7 @@ namespace Uholumin.Ghostmon.House
             var request = context.GetRequest<AzfBaseRequest>();
             var entityProfile = context.CallerEntityProfile;
 
-            var executeResult = await GetHouseClientDataAsync(entityProfile.Entity,request.ProfileId);
+            var executeResult = await GetHouseClientDataAsync(entityProfile.Entity, request.ProfileId);
 
             if (executeResult.Error != null)
             {
@@ -59,11 +60,11 @@ namespace Uholumin.Ghostmon.House
             var newHouseData = request.NewHouseEntityObject;
             var entityProfile = context.CallerEntityProfile;
 
-            var toWrite = new HouseServerEntity()
+            var toWrite = new HouseServerDataInfo()
             {
                 Floors = newHouseData.Floors
             };
-            var result = await PlayerDataHandler.SetHouseDataAsync(request.ProfileId, toWrite);
+            var result = await SetHouseDataAsync(request.ProfileId, toWrite);
 
             if (result.Error != null)
             {
@@ -76,7 +77,6 @@ namespace Uholumin.Ghostmon.House
 
         #endregion
 
-
         /// <summary>
         ///   Get House Data - client entity object
         /// </summary>
@@ -86,15 +86,11 @@ namespace Uholumin.Ghostmon.House
         public static async Task<AzfExecuteResult<HouseEntityObject>> GetHouseClientDataAsync(
             PlayFab.ProfilesModels.EntityKey entityKey, string playfabId)
         {
-            var result = await PFabServerApi.GetUserReadOnlyDataAsync(new GetUserDataRequest()
-            {
-                PlayFabId = playfabId,
-                Keys = new List<string>() { PlayerDataHandler.HouseDataKey }
-            });
-            HouseEntityObject houseEntityObject = null;
+            var result =
+                await PlayerDataHandler.GetUserInternalDataByKey<HouseServerDataInfo>(playfabId,
+                    PlayerDataConstants.HouseInternalDataKey);
 
-            var severRecords = result.Result?.Data;
-            if (severRecords == null || !severRecords.ContainsKey(PlayerDataHandler.HouseDataKey))
+            if (result.Error != null)
             {
                 return new AzfExecuteResult<HouseEntityObject>()
                 {
@@ -102,8 +98,9 @@ namespace Uholumin.Ghostmon.House
                 };
             }
 
-            var houseData =
-                JsonConvert.DeserializeObject<HouseServerEntity>(severRecords[PlayerDataHandler.HouseDataKey].Value);
+            HouseEntityObject houseEntityObject = null;
+
+            var houseData = result.Result;
 
             if (houseData is { Floors: not null })
             {
@@ -117,6 +114,30 @@ namespace Uholumin.Ghostmon.House
             {
                 Result = houseEntityObject
             };
+        }
+
+        
+        /// <summary>
+        ///  set house data in player data container 
+        /// </summary>
+        /// <param name="playFabId"></param>
+        /// <param name="data"></param>
+        /// <param name="permission"></param>
+        /// <returns></returns>
+
+        public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
+            HouseServerDataInfo data,
+            UserDataPermission permission = UserDataPermission.Public)
+        {
+            var taskResult = await PlayerDataHandler.UpdateUserInternalDataAsync(playFabId,
+                PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.HouseInternalDataKey, data));
+
+            return taskResult.Error != null
+                ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
+                : new AzfExecuteResult<UpdateUserDataResult>()
+                {
+                    Result = taskResult.Result
+                };
         }
     }
 }

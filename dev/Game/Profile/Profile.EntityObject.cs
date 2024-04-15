@@ -22,76 +22,74 @@ public partial class Profile
     /// <param name="eDataType"></param>
     /// <typeparam name="TEntityData"></typeparam>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
-        EntityDataType eDataType)
-        where TEntityData : SeverEntityData
-    {
-        var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(eDataType));
-
-        if (executeResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<TEntityData>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
-        }
-
-        // process data
-        var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<TEntityData>();
-        var json = objResult.DataObject.ToString();
-        var severEntityData = JsonConvert.DeserializeObject<TEntityData>(json);
-        return new AzfExecuteResult<TEntityData>
-        {
-            Result = severEntityData
-        };
-    }
+    // public static async Task<AzfExecuteResult<TEntityData>> GetProfileEntityData<TEntityData>(EntityKey entityKey,
+    //     EntityDataType eDataType)
+    //     where TEntityData : SeverEntityData
+    // {
+    //     var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(eDataType));
+    //
+    //     if (executeResult.Error != null)
+    //     {
+    //         return ErrorHandler.ThrowError<TEntityData>(executeResult.Error.NetworkErrorCode,
+    //             executeResult.Error.Message);
+    //     }
+    //
+    //     // process data
+    //     var objResult = executeResult.Result;
+    //     if (objResult is not { DataObject: not null }) return new AzfExecuteResult<TEntityData>();
+    //     var json = objResult.DataObject.ToString();
+    //     var severEntityData = JsonConvert.DeserializeObject<TEntityData>(json);
+    //     return new AzfExecuteResult<TEntityData>
+    //     {
+    //         Result = severEntityData
+    //     };
+    // }
 
     // get pet entity
-    public static async Task<AzfExecuteResult<PetEntityData>> GetPetEntity(EntityKey entityKey)
-    {
-        var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
-        if (executeResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<PetEntityData>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
-        }
-
-        // process data
-        var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<PetEntityData>();
-        var json = objResult.DataObject.ToString();
-        var profileEntity = JsonConvert.DeserializeObject<PetEntityData>(json);
-        return new AzfExecuteResult<PetEntityData>
-        {
-            Result = profileEntity
-        };
-    }
+    // public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetPetEntity(EntityKey entityKey)
+    // {
+    //     var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.PetEntityDataKey);
+    //     if (executeResult.Error != null)
+    //     {
+    //         return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
+    //             executeResult.Error.Message);
+    //     }
+    //
+    //     // process data
+    //     var objResult = executeResult.Result;
+    //     if (objResult is not { DataObject: not null }) return new AzfExecuteResult<PetPlayerDataInfo>();
+    //     var json = objResult.DataObject.ToString();
+    //     var profileEntity = JsonConvert.DeserializeObject<PetPlayerDataInfo>(json);
+    //     return new AzfExecuteResult<PetPlayerDataInfo>
+    //     {
+    //         Result = profileEntity
+    //     };
+    // }
     
     /// <summary>
     /// get profile entity data 
     /// </summary>
     /// <param name="entityKey"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<ProfileServerEntityData>> GetProfileEntityAsync(EntityKey entityKey)
-    {
-        var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.ProfileEntityDataKey);
-        if (executeResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<ProfileServerEntityData>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
-        }
-
-        // process data
-        var objResult = executeResult.Result;
-        if (objResult is not { DataObject: not null }) return new AzfExecuteResult<ProfileServerEntityData>();
-        var json = objResult.DataObject.ToString();
-        var profileEntity = JsonConvert.DeserializeObject<ProfileServerEntityData>(json);
-        return new AzfExecuteResult<ProfileServerEntityData>
-        {
-            Result = profileEntity
-        };
-    }
-    
-
+    // public static async Task<AzfExecuteResult<ProfileTeamDataInfo>> GetPr1ofileEntityAsync(EntityKey entityKey)
+    // {
+    //     var executeResult = await GetEntityObjectData(entityKey, ProfileConstants.ProfileEntityDataKey);
+    //     if (executeResult.Error != null)
+    //     {
+    //         return ErrorHandler.ThrowError<ProfileTeamDataInfo>(executeResult.Error.NetworkErrorCode,
+    //             executeResult.Error.Message);
+    //     }
+    //
+    //     // process data
+    //     var objResult = executeResult.Result;
+    //     if (objResult is not { DataObject: not null }) return new AzfExecuteResult<ProfileTeamDataInfo>();
+    //     var json = objResult.DataObject.ToString();
+    //     var profileEntity = JsonConvert.DeserializeObject<ProfileTeamDataInfo>(json);
+    //     return new AzfExecuteResult<ProfileTeamDataInfo>
+    //     {
+    //         Result = profileEntity
+    //     };
+    // }
 
     private static async Task<AzfExecuteResult<ObjectResult>> GetEntityObjectData(EntityKey entityKey,
         string objectDataKey)
@@ -121,14 +119,6 @@ public partial class Profile
         return objects.Error != null
             ? (Dictionary<string, ObjectResult>)ErrorHandler.ThrowError<Dictionary<string, ObjectResult>>(objects.Error)
             : objects.Result.Objects;
-    }
-
-
-    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetEntityObjectData(
-        EntityKey entityKey,
-        EntityDataType entityDataType, object data)
-    {
-        return await SetEntityObjectData(entityKey, ProfileConstants.GetEntityDataKey(entityDataType), data);
     }
 
     /// <summary>

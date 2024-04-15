@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
 using dev.Entity.Reward;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -16,8 +17,6 @@ namespace Uholumin.Ghostmon;
 
 public class PlayerDataHandler : BaseAzureModule
 {
-    public const string TravelRewardDataKey = "TravelRewardData";
-    public const string HouseDataKey = "HouseData";
     public const string ProfileNotificationUpdate = "CBSNotificationUpdate";
 
     [FunctionName(AFunctions.UpdatePlayerDataMethod)]
@@ -33,10 +32,10 @@ public class PlayerDataHandler : BaseAzureModule
 
         var data = new Dictionary<string, string>()
         {
-            {"Father", "Fred"},
-            {"Mother", "Alice"},
-            {"Sister", "Lucy"},
-            {"Brother", "Doug"}
+            { "Father", "Fred" },
+            { "Mother", "Alice" },
+            { "Sister", "Lucy" },
+            { "Brother", "Doug" }
         };
 
         var updateResult = await UpdateUserReadonlyDataAsync(request.ProfileId, data, UserDataPermission.Public);
@@ -44,7 +43,7 @@ public class PlayerDataHandler : BaseAzureModule
         if (updateResult.Error != null)
         {
             return ErrorHandler.ThrowError<UpdateUserDataResult>(updateResult.Error.NetworkErrorCode,
-                                                                 updateResult.Error.Message);
+                updateResult.Error.Message);
         }
 
         return updateResult;
@@ -65,14 +64,14 @@ public class PlayerDataHandler : BaseAzureModule
         var request = new GetUserDataRequest()
         {
             PlayFabId = playFabId,
-            Keys = new List<string>() {key}
+            Keys = new List<string>() { key }
         };
 
         var result = await PFabServerApi.GetUserInternalDataAsync(request);
 
         if (result.Error != null)
         {
-            return new  AzfExecuteResult<TResult>()
+            return new AzfExecuteResult<TResult>()
             {
                 Error = GameNetworkError.FromPlayFab(result.Error)
             };
@@ -80,12 +79,12 @@ public class PlayerDataHandler : BaseAzureModule
 
         if (result.Result.Data == null || !result.Result.Data.ContainsKey(key))
         {
-             return ErrorHandler.TitleDataNotFound<TResult>();
+            return ErrorHandler.TitleDataNotFound<TResult>();
         }
-        
+
         return new AzfExecuteResult<TResult>()
         {
-            Result = JsonConvert.DeserializeObject<TResult>( result.Result.Data[key].Value)
+            Result = JsonConvert.DeserializeObject<TResult>(result.Result.Data[key].Value)
         };
     }
 
@@ -185,14 +184,8 @@ public class PlayerDataHandler : BaseAzureModule
         TravelRewardUserEntityDataObject dataObject,
         UserDataPermission permission = UserDataPermission.Public)
     {
-        var taskResult = await PFabServerApi.UpdateUserInternalDataAsync(new UpdateUserInternalDataRequest()
-        {
-            PlayFabId = playFabId,
-            Data = new Dictionary<string, string>()
-            {
-                {TravelRewardDataKey, JsonConvert.SerializeObject(dataObject)}
-            },
-        });
+        var taskResult = await PlayerDataHandler.UpdateUserInternalDataAsync(playFabId,
+            PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.TravelRewardInternalDataKey, dataObject));
 
         return taskResult.Error != null
             ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
@@ -203,27 +196,7 @@ public class PlayerDataHandler : BaseAzureModule
     }
 
 
-    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
-        HouseServerEntity data,
-        UserDataPermission permission = UserDataPermission.Public)
-    {
-        var taskResult = await PFabServerApi.UpdateUserReadOnlyDataAsync(new UpdateUserDataRequest()
-        {
-            PlayFabId = playFabId,
-            Data = new Dictionary<string, string>()
-            {
-                {HouseDataKey, JsonConvert.SerializeObject(data)}
-            },
-            Permission = permission
-        });
-
-        return taskResult.Error != null
-            ? ErrorHandler.ThrowError<UpdateUserDataResult>(taskResult.Error)
-            : new AzfExecuteResult<UpdateUserDataResult>()
-            {
-                Result = taskResult.Result
-            };
-    }
+  
 
     #endregion
 

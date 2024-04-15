@@ -34,7 +34,7 @@ public class DevHandler
         }
 
         var serverEntities = request.PetEntityObjects.ConvertAll(a => a.ToServerEntity());
-        var petEntityData = new PetEntityData()
+        var petEntityData = new PetPlayerDataInfo()
         {
             Pets = serverEntities
         };
@@ -56,23 +56,23 @@ public class DevHandler
         var request = context.GetRequest<AzfGmSetPetDataRequest>();
         var entityProfile = context.CallerEntityProfile;
 
-        var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
-        if (executedResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfEmptyResult>(executedResult.Error.NetworkErrorCode,
-                executedResult.Error.Message);
-        }
-
-        executedResult.Result.Team.ETeamTravelStatus = ETeamTravelStatus.None;
-        
-        var updateResult =
-            await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileTeamDataKey,
-                executedResult.Result);
-        if (updateResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error.NetworkErrorCode,
-                updateResult.Error.Message);
-        }
+        // var executedResult = await Profile.GetProfileEntityAsync(entityProfile.Entity);
+        // if (executedResult.Error != null)
+        // {
+        //     return ErrorHandler.ThrowError<AzfEmptyResult>(executedResult.Error.NetworkErrorCode,
+        //         executedResult.Error.Message);
+        // }
+        //
+        // executedResult.Result.Team.ETeamTravelStatus = ETeamTravelStatus.None;
+        //
+        // var updateResult =
+        //     await Profile.SetEntityObjectData(entityProfile.Entity, EntityDataType.ProfileTeamDataKey,
+        //         executedResult.Result);
+        // if (updateResult.Error != null)
+        // {
+        //     return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error.NetworkErrorCode,
+        //         updateResult.Error.Message);
+        // }
 
         return new AzfEmptyResult();
     }
@@ -80,11 +80,12 @@ public class DevHandler
     #endregion
 
     public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> FakeSetPetDataAsync(
-        PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
+        PlayFab.ProfilesModels.EntityKey entityKey, PetPlayerDataInfo dataInfoObject)
     {
-        var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
-            dataObject);
-        return executeRes;
+        // var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
+        //     dataObject);
+        // return executeRes;
+        return new AzfExecuteResult<PlayFabResult<SetObjectsResponse>>();
     }
 
     #region simple debugger log

@@ -6,7 +6,7 @@ namespace dev.Entity
     /// <summary>
     ///  Profile Team Data
     /// </summary>
-    public class ProfileServerEntityData : SeverEntityData
+    public class ProfileTeamDataInfo
     {
         public TravelTeamEntityObject Team { get; set; }
 
@@ -14,9 +14,9 @@ namespace dev.Entity
         ///  Build ProfileServerEntityData
         /// </summary>
         /// <returns></returns>
-        public static ProfileServerEntityData Build()
+        public static ProfileTeamDataInfo Build()
         {
-            return new ProfileServerEntityData
+            return new ProfileTeamDataInfo
             {
                 Team = new TravelTeamEntityObject(),
             };
@@ -27,22 +27,25 @@ namespace dev.Entity
         /// </summary>
         /// <param name="team"></param>
         /// <returns></returns>
-        public static ProfileServerEntityData Build(TravelTeamEntityObject team)
+        public static ProfileTeamDataInfo Build(TravelTeamEntityObject team)
         {
-            return new ProfileServerEntityData
+            return new ProfileTeamDataInfo
             {
                 Team = team,
             };
         }
     }
 
-    public class HouseServerEntity
+    /// <summary>
+    ///  server house server data
+    /// </summary>
+    public class HouseServerDataInfo
     {
         public List<HouseFloorEntityObject> Floors;
 
-        public static HouseServerEntity CreateDefault()
+        public static HouseServerDataInfo CreateDefault()
         {
-            return new HouseServerEntity()
+            return new HouseServerDataInfo()
             {
                 Floors = new List<HouseFloorEntityObject>()
                 {

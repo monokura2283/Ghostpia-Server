@@ -14,6 +14,10 @@ namespace Uholumin.Ghostmon
         public const int MAX_FOOD_HUB_HOUR = 8;
         public const int PER_PET_CONSUME_GOLD = 5;
         public const int MAX_IN_HOME_PET = 40;
+        
+        // money tree
+        public const int MaxMoneyTreeReward = 200;
+        public const int CoinPerHour = 20;
     }
 
     public class StaticsConstants
@@ -36,32 +40,17 @@ namespace Uholumin.Ghostmon
         }
     }
 
-    public class ProfileConstants
-    {
-        // Profile Entity Data
-        public const string PetEntityDataKey = "PetEntityData";
-        public const string ProfileEntityDataKey = "ProfileEntityData";
-
-
-        // Daily Login Reward Statistic Name
-        public const string DailyLoginRewardStatisticName = "ST_DailyLoginReward";
-
-
-        public static string GetEntityDataKey(EntityDataType entityDataType)
-        {
-            return entityDataType switch
-            {
-                EntityDataType.PetEntityDataKey => PetEntityDataKey,
-                EntityDataType.ProfileTeamDataKey => ProfileEntityDataKey,
-                _ => throw new ArgumentOutOfRangeException(nameof(entityDataType), entityDataType, null)
-            };
-        }
-    }
-
     public class PlayerDataConstants
     {
         public const string MoneyTreeInternalDataInfo = "MoneyTreeDataInfo";
         public const string FoodHubInternalDataInfo = "FoodHubDataInfo";
+        public const string UserPetsInternalDataInfo = "UserPetsDataInfo";
+
+        public const string TravelRewardInternalDataKey = "TravelRewardDataInfo";
+        public const string TravelTeamInternalDataKey = "TravelTeamDataInfo";
+        public const string HouseInternalDataKey = "HouseDataInfo";
+
+
     }
 
     public class EconomicSystemConstants

@@ -110,7 +110,7 @@ namespace Uholumin.Ghostmon
             #region pet
 
             // pet data
-            var petResult = await PetModule.GetAllPetsEntityObjectsAsync(entityProfile.Entity, log);
+            var petResult = await PetModule.GetClientPetObjectsAsync(request.ProfileId, log);
 
             if (petResult.Error != null)
             {
@@ -140,7 +140,7 @@ namespace Uholumin.Ghostmon
             #region team
 
             // team data
-            var teamResult = await TravelTeamModule.GetTeamDataAsync(entityProfile.Entity);
+            var teamResult = await TravelTeamModule.GetTeamDataAsync(request.ProfileId);
 
             if (teamResult.Error != null)
             {
@@ -265,11 +265,12 @@ namespace Uholumin.Ghostmon
             {
                 PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0,
             }).ToList();
-            await PetModule.SetPetDataAsync(entityKey, new PetEntityData() { Pets = pets });
+
+            await PetModule.SetPetPlayerDataAsync(profileId, new PetPlayerDataInfo() { Pets = pets });
 
             // write house data
-            var houseData = HouseServerEntity.CreateDefault();
-            var result = await PlayerDataHandler.SetHouseDataAsync(profileId, houseData);
+            var houseData = HouseServerDataInfo.CreateDefault();
+            var result = await HouseModule.SetHouseDataAsync(profileId, houseData);
 
             if (result.Error != null)
             {
@@ -278,7 +279,7 @@ namespace Uholumin.Ghostmon
             }
 
             //new a profile data
-            var profileData = ProfileServerEntityData.Build();
+            var profileData = ProfileTeamDataInfo.Build();
 
             // TODO Replace MID Data
             for (var i = 0; i < pets.Count; i++)
@@ -295,7 +296,8 @@ namespace Uholumin.Ghostmon
 
             // write profile data
             var profileResult =
-                await Profile.SetEntityObjectData(entityKey, EntityDataType.ProfileTeamDataKey, profileData);
+                await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+                    PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.TravelTeamInternalDataKey, profileData));
 
             return new OkResult();
         }

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Entity;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -8,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
+using PlayFab.ServerModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -35,7 +37,7 @@ public class PetModule : BaseAzureModule
         // log.LogInformation($"objResult Data string is null: {objResult.EscapedDataObject}");
         // log.LogInformation($"profileEntity Data string is null: {profileEntity == null}");
 
-        var executeResult = await GetAllPetsFromUser(entityProfile.Entity, log);
+        var executeResult = await GetAllPetsFromUser(request.ProfileId, log);
 
         if (executeResult.Error != null)
         {
@@ -56,11 +58,18 @@ public class PetModule : BaseAzureModule
         return result;
     }
 
+    /// <summary>
+    ///  get pet infos from user player data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="log"></param>
+    /// <returns></returns>
     public static async Task<AzfExecuteResult<List<PetServerEntity>>> GetAllPetsFromUser(
-        PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+        string playFabId, ILogger log)
     {
         var executeResult =
-            await Profile.GetProfileEntityData<PetEntityData>(entityKey, EntityDataType.PetEntityDataKey);
+            await PlayerDataHandler.GetUserInternalDataByKey<PetPlayerDataInfo>(playFabId,
+                PlayerDataConstants.UserPetsInternalDataInfo);
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
@@ -76,13 +85,12 @@ public class PetModule : BaseAzureModule
     /// <summary>
     ///   Get all pets entity objects for client
     /// </summary>
-    /// <param name="entityKey"></param>
     /// <param name="log"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<List<PetEntityObject>>> GetAllPetsEntityObjectsAsync(
-        PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+    public static async Task<AzfExecuteResult<List<PetEntityObject>>> GetClientPetObjectsAsync(
+        string playFabId, ILogger log)
     {
-        var executeResult = await GetAllPetsFromUser(entityKey, log);
+        var executeResult = await GetAllPetsFromUser(playFabId, log);
 
         if (executeResult.Error != null)
         {
@@ -103,16 +111,16 @@ public class PetModule : BaseAzureModule
 
 
     /// <summary>
-    ///  Set pet data to entity object 
+    ///  Set pet data to player internal data
     /// </summary>
-    /// <param name="entityKey"></param>
-    /// <param name="dataObject"></param>
+    /// <param name="profileId"></param>
+    /// <param name="dataInfoObject"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<PlayFabResult<SetObjectsResponse>>> SetPetDataAsync(
-        PlayFab.ProfilesModels.EntityKey entityKey, PetEntityData dataObject)
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetPetPlayerDataAsync(
+        string profileId, PetPlayerDataInfo dataInfoObject)
     {
-        var executeRes = await Profile.SetEntityObjectData(entityKey, EntityDataType.PetEntityDataKey,
-            dataObject);
+        var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+            PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.UserPetsInternalDataInfo, dataInfoObject));
         return executeRes;
     }
 }

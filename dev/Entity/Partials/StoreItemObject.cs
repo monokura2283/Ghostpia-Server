@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using cfg;
 using dev.Utils;
-using Uholumin.Ghostmon;
 
 namespace Uholumin.Models;
 
@@ -13,11 +12,12 @@ public partial class StoreItemObject
         var priceKey = tableData.Prices.Keys;
         var priceInfo = new Dictionary<string, PriceInfo>();
 
+        // price key is item friendly name
         foreach (var key in priceKey)
         {
             priceInfo.Add(key, new PriceInfo()
             {
-                PriceItemId = CurrencyHandler.GetCurrencyItemIdByKey(key),
+                PriceItemId = EconomicUtil.GetEconomicItemId(key),
                 Amount = tableData.Prices[key]
             });
         }
@@ -42,7 +42,6 @@ public partial class StoreItemObject
             },
             Discounts = tableData.Discounts,
             PriceInfos = priceInfo,
-            Prices = tableData.Prices,
         };
     }
 }
