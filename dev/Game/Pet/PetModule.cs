@@ -45,7 +45,7 @@ public class PetModule : BaseAzureModule
                 executeResult.Error.Message);
         }
 
-        var pets = executeResult.Result;
+        var pets = executeResult.Result?.Pets;
         var petEntityObjects = new List<PetEntityObject>();
 
         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
@@ -64,22 +64,14 @@ public class PetModule : BaseAzureModule
     /// <param name="playFabId"></param>
     /// <param name="log"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<List<PetServerEntity>>> GetAllPetsFromUser(
+    public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
         string playFabId, ILogger log)
     {
         var executeResult =
             await PlayerDataHandler.GetUserInternalDataByKey<PetPlayerDataInfo>(playFabId,
                 PlayerDataConstants.UserPetsInternalDataInfo);
-        if (executeResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<ObjectResult>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
-        }
 
-        return new AzfExecuteResult<List<PetServerEntity>>()
-        {
-            Result = executeResult.Result?.Pets
-        };
+        return executeResult;
     }
 
     /// <summary>
@@ -98,7 +90,7 @@ public class PetModule : BaseAzureModule
                 executeResult.Error.Message);
         }
 
-        var pets = executeResult.Result;
+        var pets = executeResult.Result?.Pets;
         var petEntityObjects = new List<PetEntityObject>();
 
         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });

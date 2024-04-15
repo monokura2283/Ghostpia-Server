@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
 using dev.Utils;
@@ -10,6 +12,7 @@ using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
 using PlayFab.ServerModels;
+using Uholumin.Ghostmon.Pet;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -56,13 +59,41 @@ public class TravelTeamModule : BaseAzureModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfUpdateTeamDataRequest>();
-        var entityProfile = context.CallerEntityProfile;
+        // get all user pets
+        var allPetsResult = await PetModule.GetAllPetsFromUser(request.ProfileId, log);
+        if (allPetsResult.Error != null)
+        {
+            return ErrorHandler.NoPetInUser<AzfGetTravelTeamResult>();
+        }
+
+        if (allPetsResult.Result?.Pets == null)
+        {
+            return ErrorHandler.NoPetInUser<AzfGetTravelTeamResult>();
+        }
+
+        var pets = allPetsResult.Result.Pets;
+        var allPetsGameIdDict = pets.ToDictionary(pet => pet.PetGameId, pet => pet);
+        var allPetsTableIdDict = pets.ToDictionary(pet => pet.PetTableId, pet => pet);
 
         // if not valid request
-        if (!CheckTeamDataRequest(request))
+        if (!CheckTeamDataRequest(request, allPetsGameIdDict, allPetsTableIdDict))
         {
-            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(NetworkErrorCode.InValidRequestData);
+            return ErrorHandler.InvalidRequest<AzfGetTravelTeamResult>();
         }
+
+        // prepare team data 
+        var newTeamPlayers = request.TeamPlayers.ToDictionary(p => p.PetGameId, p => p);
+        var petPlayerDataInfo = allPetsResult.Result;
+
+        for (int i = 0; i < petPlayerDataInfo.Pets.Count; i++)
+        {
+            var isInTeam = newTeamPlayers.ContainsKey(petPlayerDataInfo.Pets[i].PetGameId);
+            petPlayerDataInfo.Pets[i].IsInTeam = isInTeam;
+        }
+
+        // write player data
+        await PlayerDataHandler.UpdateUserInternalDataAsync(request.ProfileId,
+            PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.UserPetsInternalDataInfo, petPlayerDataInfo));
 
         #region team data object
 
@@ -75,10 +106,9 @@ public class TravelTeamModule : BaseAzureModule
                 teamData.Error.Message);
         }
 
-        #endregion
-
         // write data
         teamData.Result.TeamPlayers = request.TeamPlayers;
+
 
         var result = await SetTeamPlayerDataAsync(request.ProfileId, teamData.Result);
 
@@ -87,6 +117,9 @@ public class TravelTeamModule : BaseAzureModule
             return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(result.Error.NetworkErrorCode,
                 result.Error.Message);
         }
+
+        #endregion
+
 
         return new AzfGetTravelTeamResult()
         {
@@ -153,15 +186,25 @@ public class TravelTeamModule : BaseAzureModule
     ///  todo  - add more conditions
     /// </summary>
     /// <param name="request"></param>
+    /// <param name="allPetsGameIdDict"></param>
+    /// <param name="allPetsTableIdDict"></param>
     /// <returns></returns>
-    private static bool CheckTeamDataRequest(AzfUpdateTeamDataRequest request)
+    private static bool CheckTeamDataRequest(AzfUpdateTeamDataRequest request,
+        Dictionary<string, PetServerEntity> allPetsGameIdDict, Dictionary<string, PetServerEntity> allPetsTableIdDict)
     {
         // of the team player list is null
         if (request?.TeamPlayers == null) return false;
         // if the team member is greater than the max size
         if (request.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE) return false;
 
-        // todo check travel items 
+        var teamPlayers = request.TeamPlayers;
+
+        for (int i = 0; i < teamPlayers.Count; i++)
+        {
+            var teamPlayer = teamPlayers[i];
+            if (teamPlayer == null) return false;
+            if (!allPetsGameIdDict.ContainsKey(teamPlayer.PetGameId)) return false;
+        }
 
         return true;
     }

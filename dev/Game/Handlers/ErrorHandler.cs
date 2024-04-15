@@ -89,6 +89,11 @@ public static class ErrorHandler
     public static AzfExecuteResult<TErrorType> InvalidRequest<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.InValidRequestData);
+    } 
+    
+    public static AzfExecuteResult<TErrorType> NoPetInUser<TErrorType>() where TErrorType : class
+    {
+        return ThrowError<TErrorType>(NetworkErrorCode.NoPetInUser);
     }
 
     public static AzfExecuteResult<TErrorType> TaskAlreadyRunning<TErrorType>() where TErrorType : class

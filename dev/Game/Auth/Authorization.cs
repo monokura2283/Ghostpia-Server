@@ -94,7 +94,7 @@ namespace Uholumin.Ghostmon
 
             #region currency
 
-            // /  log.LogInformation($"Get currency packs -- {request.ProfileId}");
+            // -- log.LogInformation($"Get currency packs -- {request.ProfileId}");
             // get currency of the user
             var currencyResult =
                 await EconomicHandler.GetCurrencyPacks(
@@ -261,9 +261,12 @@ namespace Uholumin.Ghostmon
 
             // write pets data
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
-            var pets = ConfigHandler.Tables.TbPet.DataList.Select(tbPet => new PetServerEntity()
+            var pets = petDataTableRows.Select(tbPet => new PetServerEntity()
             {
-                PetGameId = tbPet.PetId, PetTableId = tbPet.PetId, Exp = 0,
+                // guid id
+                PetGameId = ProfileNameHelper.GenerateNewGuid(),
+                PetTableId = tbPet.PetId,
+                Exp = 0,
             }).ToList();
 
             await PetModule.SetPetPlayerDataAsync(profileId, new PetPlayerDataInfo() { Pets = pets });
@@ -278,26 +281,26 @@ namespace Uholumin.Ghostmon
                     result.Error.Message);
             }
 
-            //new a profile data
-            var profileData = ProfileTeamDataInfo.Build();
-
-            // TODO Replace MID Data
-            for (var i = 0; i < pets.Count; i++)
-            {
-                var pet = pets[i];
-                var travelPlayer = new TravelPlayerEntityObject()
-                {
-                    PetGameId = pet.PetGameId,
-                    PetDataTableId = pet.PetTableId,
-                    TeamSlotIndex = (uint)i
-                };
-                profileData.Team.TeamPlayers.Add(travelPlayer);
-            }
-
-            // write profile data
-            var profileResult =
-                await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                    PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.TravelTeamInternalDataKey, profileData));
+            // //new a profile data
+            // var profileData = ProfileTeamDataInfo.Build();
+            //
+            // // TODO Replace MID Data
+            // for (var i = 0; i < pets.Count; i++)
+            // {
+            //     var pet = pets[i];
+            //     var travelPlayer = new TravelPlayerEntityObject()
+            //     {
+            //         PetGameId = pet.PetGameId,
+            //         PetDataTableId = pet.PetTableId,
+            //         TeamSlotIndex = (uint)i
+            //     };
+            //     profileData.Team.TeamPlayers.Add(travelPlayer);
+            // }
+            //
+            // // write profile data
+            // var profileResult =
+            //     await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+            //         PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.TravelTeamInternalDataKey, profileData));
 
             return new OkResult();
         }

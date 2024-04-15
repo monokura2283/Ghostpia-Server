@@ -17,7 +17,7 @@ public partial class StoreItemObject
         {
             priceInfo.Add(key, new PriceInfo()
             {
-                PriceItemId = EconomicUtil.GetEconomicItemId(key),
+                PriceItemId = EconomicUtil.GetEconomicItemId("Currency_" + key), //todo remove hard code
                 Amount = tableData.Prices[key]
             });
         }

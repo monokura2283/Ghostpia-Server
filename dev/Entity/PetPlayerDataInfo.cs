@@ -12,12 +12,17 @@ public class PetPlayerDataInfo
 
 public class PetServerEntity : IToClientObject<PetEntityObject>
 {
+    /// <summary>
+    ///  game fab id
+    /// </summary>
     public string PetGameId; // unique in game 
-    public string PetTableId; // lookup in table
+    /// <summary>
+    /// data table id
+    /// </summary>
+    public string PetTableId; 
     public int Exp; // experience
-
+    public bool IsInTeam; // is in travel
     public List<string> Abilities = new();
-
     //-- used in server
     public string WalletAddress;
 
