@@ -94,7 +94,7 @@ namespace Uholumin.Ghostmon
 
             #region currency
 
-            log.LogInformation($"Get currency packs -- {request.ProfileId}");
+            // /  log.LogInformation($"Get currency packs -- {request.ProfileId}");
             // get currency of the user
             var currencyResult =
                 await EconomicHandler.GetCurrencyPacks(

@@ -31,31 +31,42 @@ namespace Uholumin.Ghostmon.Reward
             var entityProfile = context.CallerEntityProfile;
             var profileId = request.ProfileId;
 
+            log.LogInformation("Start claiming money tree reward");
             // get money tree rewards
             var moneyTreeRewards = await GetMoneyTreeRewards(profileId, log);
+            log.LogInformation($"Received money tree reward - {moneyTreeRewards != null}");
             if (moneyTreeRewards != null)
             {
                 var result = await GrantRewardToProfileAsync(moneyTreeRewards, request.ProfileId,
-                                                             entityProfile.Entity, log);
+                    entityProfile.Entity, log);
+            
                 if (result.Error != null)
                 {
                     return ErrorHandler.ThrowError<BundledRewardDataObject>(result.Error);
                 }
 
+                log.LogInformation("generate money tree ");
                 //write new data into player data 
                 var currentDateInfo = new MoneyTreeDataInfo(ServerTimeUtc);
+                log.LogInformation("write new data into player data ");
                 var executeResult = await PlayerDataHandler.UpdateUserInternalDataAsync(
-                    profileId, new Dictionary<string, object>() {{MoneyTreeInternalDataInfo, currentDateInfo}});
+                    profileId, new Dictionary<string, object>() { { MoneyTreeInternalDataInfo, currentDateInfo } });
 
                 if (executeResult.Error != null)
                 {
                     log.LogWarning($" Error while updating player data: {profileId} - {executeResult.Error.Message}");
                 }
 
-                return result.Result;
+                return new AzfClaimMoneyTreeResult()
+                {
+                    GrantReward = result.Result
+                };
             }
 
-            return null;
+            return new AzfClaimMoneyTreeResult()
+            {
+                GrantReward = null
+            };
         }
 
         [FunctionName(AFunctions.GetMoneyTreeStatusMethod)]
@@ -72,7 +83,7 @@ namespace Uholumin.Ghostmon.Reward
             var profileId = request.ProfileId;
 
             var data = await PlayerDataHandler.GetUserInternalDataByKeys(profileId,
-                                                                         new List<string> {MoneyTreeInternalDataInfo});
+                new List<string> { MoneyTreeInternalDataInfo });
             if (data.TryGetValue(MoneyTreeInternalDataInfo, out var moneyTreeData))
             {
                 return new AzfMoneyTreeStatusResult()
@@ -81,7 +92,10 @@ namespace Uholumin.Ghostmon.Reward
                 };
             }
 
-            return null;
+            return new AzfMoneyTreeStatusResult()
+            {
+                Info = null
+            };
         }
 
         #endregion
@@ -99,13 +113,18 @@ namespace Uholumin.Ghostmon.Reward
         /// <returns></returns>
         public static async Task<BundledRewardDataObject> GetMoneyTreeRewards(string profileId, ILogger log)
         {
+            log.LogInformation(" Get money tree rewards info");
             var data = await PlayerDataHandler.GetUserInternalDataByKeys(profileId,
-                                                                         new List<string> {MoneyTreeInternalDataInfo});
+                new List<string> { MoneyTreeInternalDataInfo });
+
+            log.LogInformation($"-=-=------Done Get Data {data.Count}");
 
             var timeRangeHours = 0;
             // first time
-            if (!data.ContainsKey(MoneyTreeInternalDataInfo))
+            if (!data.ContainsKey(MoneyTreeInternalDataInfo) ||
+                data[MoneyTreeInternalDataInfo].Value == null)
             {
+                log.LogInformation($"-=-=----- nodata");
                 timeRangeHours = 2; // assign 2 hours' worth of coins
             }
             else
@@ -113,6 +132,7 @@ namespace Uholumin.Ghostmon.Reward
                 var cached =
                     JsonConvert.DeserializeObject<MoneyTreeDataInfo>(data[MoneyTreeInternalDataInfo].Value);
                 timeRangeHours = (ServerTimeUtc - cached.MoneyTreeStartTime).Hours;
+                log.LogInformation($"cached hours :{timeRangeHours}");
             }
 
             var rewardCoins = CoinPerHour * timeRangeHours;
@@ -129,7 +149,7 @@ namespace Uholumin.Ghostmon.Reward
                     new()
                     {
                         CurrencyType = EGameFabResType.GhostCoin,
-                        Amount = (int) rewardCoins
+                        Amount = (int)rewardCoins
                     }
                 },
             };

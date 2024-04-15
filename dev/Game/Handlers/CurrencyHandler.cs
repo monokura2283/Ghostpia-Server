@@ -28,6 +28,7 @@ namespace Uholumin.Ghostmon
             EntityKey entityKey,
             EGameFabResType currencyType, int amount)
         {
+            
             await EconomicHandler.OperateInventoryItemByFriendlyId(
                 new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
@@ -36,6 +37,7 @@ namespace Uholumin.Ghostmon
                                                                AlternateId =
                                                                    EconomicSystemConstants.GetAlternateId(currencyType)
                                                            }, amount), null);
+        
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                                                                            StaticsConstants.GetStatisticName(
                                                                                currencyType), amount);
