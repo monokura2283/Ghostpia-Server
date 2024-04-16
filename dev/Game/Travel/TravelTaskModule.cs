@@ -11,6 +11,7 @@ using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ProfilesModels;
+using Uholumin.Ghostmon.Map;
 using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -177,8 +178,7 @@ public class TravelTaskModule : BaseAzureModule
 
         if (executedResult.Error != null)
         {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error.NetworkErrorCode,
-                executedResult.Error.Message);
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error);
         }
 
         //  1. get team data
@@ -193,16 +193,20 @@ public class TravelTaskModule : BaseAzureModule
 
         // 3. Start the travel and update the team data
         var teamData = profileTeam.Team;
+        var mapData = MapLoader.GetTravelMap();
+        // get travel route data
+        var routeData =  TravelUtil.GenerateTravelRoute(mapData, teamData, log);
+
         teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
         teamData.LastBeginTravelTime = ServerTimeUtc;
         teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
         profileTeam.Team = teamData;
-        // get travel route data
-        var routeData = GetTravelRouteData(profileTeam.Team);
+
+
         log.LogInformation($"Start generate reward for {playerFabId}");
 
         //4. generate reward and cache 
-        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId, routeData.DestinationId,
+        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId, "200001",
             profileTeam.Team,
             teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
         log.LogInformation($"reward data item count {rewardData.RewardItems.Count}");
@@ -240,8 +244,7 @@ public class TravelTaskModule : BaseAzureModule
 
         if (postcards.Error != null)
         {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error.NetworkErrorCode,
-                postcards.Error.Message);
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error);
         }
 
         return new AzfExecuteResult<TravelTeamEntityObject>()
@@ -289,25 +292,5 @@ public class TravelTaskModule : BaseAzureModule
         return NetworkErrorCode.None;
     }
 
-
-    /// <summary>
-    ///  Get the travel route data
-    ///  todo get travel route data
-    /// </summary>
-    /// <param name="teamData"></param>
-    /// <returns></returns>
-    private static TravelRouteData GetTravelRouteData(TravelTeamEntityObject teamData)
-    {
-        return new TravelRouteData()
-        {
-            DestinationId = ConfigHandler.Tables.TbTravelReward.DataList[1].RewardId
-        };
-    }
-
     #endregion
-}
-
-public class TravelRouteData
-{
-    public string DestinationId { get; set; }
 }
