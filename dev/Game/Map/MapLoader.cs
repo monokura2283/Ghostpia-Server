@@ -28,10 +28,6 @@ public class MapLoader
         return GameMapDataDictionary.TryGetValue(id, out var mapData) ? mapData : null;
     }
 
-    private static void Initialize()
-    {
-    }
-
     /// <summary>
     ///  load game maps, for now it only has one file 
     /// </summary>
@@ -40,6 +36,7 @@ public class MapLoader
         var configTableDirectory = Path.Combine(RootDirectory, "MapData");
         var data = File.ReadAllText(Path.Combine(configTableDirectory, "TravelMapData.json"));
         log.LogInformation("LoadGameMaps - TravelMapData.json loaded. - data: " + data);
-        GameMapDataDictionary["Area_001"] = JsonConvert.DeserializeObject<TravelMapDataModel>(data);
+        var mapData = JsonConvert.DeserializeObject<TravelMapDataModel>(data);
+        GameMapDataDictionary["Area_001"] = mapData;
     }
 }

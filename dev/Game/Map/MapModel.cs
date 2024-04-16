@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace Uholumin.Ghostmon.Map;
 
@@ -22,12 +23,41 @@ public class TravelMapDataModel
 public class MapPathData
 {
     public string pathId;
-    public cfg.CfgPath PathData;
 }
 
 [Serializable]
 public class MapAreaData
 {
     public string areaId;
-    public cfg.CfgNode AreaData;
+    [JsonProperty("AreaData")] public AreaData AreaData { get; set; }
+}
+
+public partial class AreaData
+{
+    [JsonProperty("NodeId")]
+    public string NodeId { get; set; }
+    [JsonProperty("NodeType")] public long NodeType { get; set; }
+    [JsonProperty("RewardIdList")]
+    public List<string> RewardIdList { get; set; }
+}
+
+public partial class PathData
+{
+    [JsonProperty("PathId")]
+    public string PathId { get; set; }
+
+    [JsonProperty("StartNodeId")]
+    public string StartNodeId { get; set; }
+
+    [JsonProperty("EndNodeId")]
+    public string EndNodeId { get; set; }
+
+    [JsonProperty("PathType")]
+    public long PathType { get; set; }
+
+    [JsonProperty("Length")]
+    public long Length { get; set; }
+
+    [JsonProperty("PostcardRewardIdList")]
+    public List<string> PostcardRewardIdList { get; set; }
 }
