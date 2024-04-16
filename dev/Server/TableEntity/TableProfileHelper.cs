@@ -32,6 +32,7 @@ public class TableProfileHelper
 
     public static async Task<AzfExecuteResult<GhsProfileObject>> GetProfileDetailAsync(string profileId, ILogger logger)
     {
+        logger.LogInformation($" to get profile detail: {profileId}");
         var entityResult = await CosmosTable.GetEntityAsync(ProfileTableID, ProfilePartitionKey, profileId, GetKeys());
         if (entityResult.Error != null)
         {

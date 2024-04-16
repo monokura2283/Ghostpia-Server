@@ -32,7 +32,8 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
         {
             PetGameId = PetGameId,
             PetTableId = PetTableId,
-            PetExp = Exp
+            PetExp = Exp,
+            IsInTeam = IsInTeam
         };
     }
 }

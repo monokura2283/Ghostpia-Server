@@ -28,7 +28,7 @@ public class NotificationModule : BaseAzureModule
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfGetNotificationRequest>();
         var profileId = request.ProfileId;
-        var query = request.Request;
+        var query = request.ENotificationRequestType;
         var maxCount = request.MaxCount;
         var category = request.Category;
 
@@ -46,11 +46,12 @@ public class NotificationModule : BaseAzureModule
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req, ILogger log)
     {
+        // analyze request
         var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfSendNotificationRequest>();
         var profileId = request.ProfileId;
-        var notificationId = request.Id;
-
+        var notificationId = request.NotificationId;
+        // send notification
         var getResult = await SendNotificationAsync(notificationId, profileId);
         if (getResult.Error != null)
         {
@@ -125,8 +126,15 @@ public class NotificationModule : BaseAzureModule
         // set date creation
         notification.CreatedDate = ServerTimeUtc;
 
+        // set target
+        var target = string.IsNullOrEmpty(toProfileId) ? NotificationTarget.Global : NotificationTarget.Profile;
+        notification.Target = target;
         var ttl = notificationsData.GetTtl();
-        var sendResult = await TableNotificationHelper.SendProfileNotificationAsync(toProfileId, notification, ttl);
+        var sendResult = target == NotificationTarget.Profile
+            ? await TableNotificationHelper.SendProfileNotificationAsync(toProfileId, notification, ttl)
+            : await TableNotificationHelper.SendGlobalNotificationAsync(notification, ttl);
+        
+        
         if (sendResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfSendNotificationResult>(sendResult.Error);
@@ -142,8 +150,14 @@ public class NotificationModule : BaseAzureModule
     }
 
 
+    /// <summary>
+    ///   Send notification to profile or global
+    /// </summary>
+    /// <param name="notificationId"></param>
+    /// <param name="toProfileId">if null, it is a global notification</param>
+    /// <returns></returns>
     public static async Task<AzfExecuteResult<AzfSendNotificationResult>> SendNotificationAsync(string notificationId,
-        string toProfileId)
+        string toProfileId = "")
     {
         var getNotificationDataResult = await GetNotificationDataAsync();
         if (getNotificationDataResult.Error != null)
@@ -160,18 +174,19 @@ public class NotificationModule : BaseAzureModule
 
         var notification = notificationDictionary[notificationId];
         // generate instance id
-        var instanceId = System.Guid.NewGuid().ToString();
+        var instanceId = ProfileNameHelper.GenerateNewGuid();
         notification.InstanceId = instanceId;
         // set date creation
         notification.CreatedDate = ServerTimeUtc;
+  
         // set target
         var target = string.IsNullOrEmpty(toProfileId) ? NotificationTarget.Global : NotificationTarget.Profile;
         notification.Target = target;
-
         var ttl = notificationsData.GetTtl();
         var sendResult = target == NotificationTarget.Profile
             ? await TableNotificationHelper.SendProfileNotificationAsync(toProfileId, notification, ttl)
             : await TableNotificationHelper.SendGlobalNotificationAsync(notification, ttl);
+        
         if (sendResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfSendNotificationResult>(sendResult.Error);
@@ -272,7 +287,7 @@ public class NotificationModule : BaseAzureModule
     }
 
     public static async Task<AzfExecuteResult<AzfGetNotificationResult>> GetNotificationsAsync(string profileId,
-        NotificationRequest request, int maxCount, string category)
+        ENotificationRequest request, int maxCount, string category)
     {
         var getNotificationDataResult = await GetNotificationDataAsync();
         if (getNotificationDataResult.Error != null)
@@ -283,21 +298,23 @@ public class NotificationModule : BaseAzureModule
         var notificationsData = getNotificationDataResult.Result;
         var ttl = -1;
         var notificationsResult = new AzfExecuteResult<List<GhsNotificationObject>>();
-        if (request == NotificationRequest.Profile)
-        {
-            var getLastUpdate = await GetLastUpdateAsync(profileId);
-            if (getLastUpdate.Error != null)
-            {
-                return ErrorHandler.ThrowError<AzfGetNotificationResult>(getLastUpdate.Error);
-            }
 
-            var lastUpdate = getLastUpdate.Result.LastUpdateTicks;
-            notificationsResult = await TableNotificationHelper.GetProfileNotificationsAsync(profileId, maxCount,
-                lastUpdate, ttl);
-        }
-        else if (request == NotificationRequest.Global)
+        switch (request)
         {
-            notificationsResult = await TableNotificationHelper.GetGlobalNotificationsAsync(maxCount, ttl);
+            case ENotificationRequest.Profile:
+                var getLastUpdate = await GetLastUpdateAsync(profileId);
+                if (getLastUpdate.Error != null)
+                {
+                    return ErrorHandler.ThrowError<AzfGetNotificationResult>(getLastUpdate.Error);
+                }
+
+                var lastUpdate = getLastUpdate.Result.LastUpdateTicks;
+                notificationsResult = await TableNotificationHelper.GetProfileNotificationsAsync(profileId, maxCount,
+                    lastUpdate, ttl);
+                break;
+            case ENotificationRequest.Global:
+                notificationsResult = await TableNotificationHelper.GetGlobalNotificationsAsync(maxCount, ttl);
+                break;
         }
 
         if (notificationsResult.Error != null)
@@ -382,11 +399,17 @@ public class NotificationModule : BaseAzureModule
         };
     }
 
+
+    /// <summary>
+    ///  title data for notifications
+    /// </summary>
+    /// <returns></returns>
     private static async Task<AzfExecuteResult<NotificationsData>> GetNotificationDataAsync()
     {
         var dataResult =
             await TitleDataModule.GetInternalTitleDataAsObjectAsync<NotificationsData>(Constants.TitleKeys
                 .NotificationsDataKey);
+
         if (dataResult.Error != null)
         {
             return ErrorHandler.ThrowError<NotificationsData>(dataResult.Error);

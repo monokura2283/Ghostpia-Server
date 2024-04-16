@@ -44,6 +44,34 @@ public class TableNotificationHelper
     }
 
 
+
+    public static async Task<AzfExecuteResult<AzfEmptyResult>> SendGlobalNotificationAsync(
+        GhsNotificationObject notification, int ttl)
+    {
+        var sendResult = await SendNotificationAsync(NotificationTableId, notification, ttl);
+        if (sendResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfEmptyResult>(sendResult.Error);
+        }
+
+        var checkOutDatedResult = await CosmosTable.GetTopFromTableAndDeleteOutDatesAsync(NotificationTableId,
+            NotificationsData.MAX_NOTIFICATIONS_LENGTH, ttl);
+        if (checkOutDatedResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfEmptyResult>(checkOutDatedResult.Error);
+        }
+
+        return new AzfExecuteResult<AzfEmptyResult>()
+        {
+            Result = new AzfEmptyResult()
+        };
+    }
+
+    #endregion
+
+    #region profile player
+
+    
     public static async Task<AzfExecuteResult<List<GhsNotificationObject>>> GetProfileNotificationsAsync(
         string profileID,
         int maxCount, long? lastUpdate, int ttl)
@@ -112,41 +140,18 @@ public class TableNotificationHelper
             Result = notifications
         };
     }
-
-    public static async Task<AzfExecuteResult<AzfEmptyResult>> SendGlobalNotificationAsync(
-        GhsNotificationObject notification, int ttl)
-    {
-        var sendResult = await SendNotificationAsync(NotificationTableId, notification, ttl);
-        if (sendResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfEmptyResult>(sendResult.Error);
-        }
-
-        var checkOutDatedResult = await CosmosTable.GetTopFromTableAndDeleteOutDatesAsync(NotificationTableId,
-            NotificationsData.MAX_NOTIFICATIONS_LENGTH, ttl);
-        if (checkOutDatedResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfEmptyResult>(checkOutDatedResult.Error);
-        }
-
-        return new AzfExecuteResult<AzfEmptyResult>()
-        {
-            Result = new AzfEmptyResult()
-        };
-    }
+    
 
     #endregion
-
-
+   
     #region operates
 
     public static async Task<AzfExecuteResult<AzfEmptyResult>> SendProfileNotificationAsync(string profileId,
         GhsNotificationObject notification, int ttl)
     {
-        var sBuilder = new StringBuilder(ProfileTablePrefix);
-        sBuilder.Append(profileId);
-        var tableID = sBuilder.ToString();
-        var sendResult = await SendNotificationAsync(tableID, notification, ttl);
+        var sBuilder = new StringBuilder(ProfileTablePrefix).Append(profileId);
+        var tableId = sBuilder.ToString();
+        var sendResult = await SendNotificationAsync(tableId, notification, ttl);
         if (sendResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfEmptyResult>(sendResult.Error);

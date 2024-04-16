@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using System.Text.Json;
 using System.Threading.Tasks;
 using cfg;
@@ -10,6 +9,8 @@ namespace Uholumin.Ghostmon;
 
 public class ConfigHandler
 {
+    private static string RootDirectory => GameCommon.GetRootDirectory();
+
     private static Tables _tables;
 
     public static Tables Tables
@@ -50,8 +51,7 @@ public class ConfigHandler
 
     private static Dictionary<string, string> LoadConfigs()
     {
-        var rootDirectory = GetRootDirectory();
-        var configTableDirectory = Path.Combine(rootDirectory, "Configs");
+        var configTableDirectory = Path.Combine(RootDirectory, "Configs");
         var data = File.ReadAllText(Path.Combine(configTableDirectory, "EcoDatabase.json"));
         _itemLookupDatabase = JsonConvert.DeserializeObject<Dictionary<string, string>>(data);
         return _itemLookupDatabase;
@@ -59,18 +59,9 @@ public class ConfigHandler
 
     public static async Task<string> LoadConfigAsync(string file, string fileExt = ".json")
     {
-        var rootDirectory = GetRootDirectory();
-        var configTableDirectory = Path.Combine(rootDirectory, "ConfigTable");
+        var configTableDirectory = Path.Combine(RootDirectory, "ConfigTable");
         var data = await File.ReadAllTextAsync(Path.Combine(configTableDirectory, file));
         return data;
-    }
-
-    public static string GetRootDirectory()
-    {
-        var binDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        var rootDirectory = Path.GetFullPath(Path.Combine(binDirectory, ".."));
-        // log.LogInformation($"Path - {path}");
-        return rootDirectory;
     }
 
 
@@ -81,8 +72,7 @@ public class ConfigHandler
     /// <returns></returns>
     public static JsonElement LoadJson(string file)
     {
-        var rootDirectory = GetRootDirectory();
-        var jsonDirectory = Path.Combine(rootDirectory, "json");
+        var jsonDirectory = Path.Combine(RootDirectory, "json");
         return JsonDocument.Parse(System.IO.File.ReadAllBytes(Path.Combine(jsonDirectory, file + ".json")))
             .RootElement;
     }

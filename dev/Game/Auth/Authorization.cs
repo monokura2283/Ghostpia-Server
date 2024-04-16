@@ -59,6 +59,7 @@ namespace Uholumin.Ghostmon
                 PlayFabId = request.ProfileId
             });
 
+            log.LogInformation($"Account Info -- {request.ProfileId}");
             // if the account info is not null, get the display name
             if (accountInfo.Error == null)
             {
@@ -70,6 +71,7 @@ namespace Uholumin.Ghostmon
 
             #region new account info
 
+            log.LogInformation($"New Account -- {request.ProfileId}");
             // create new profile data  
             if (request.NewlyCreated || displayName.IsNullOrEmpty())
             {
@@ -92,23 +94,10 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
-            #region currency
-
-            // -- log.LogInformation($"Get currency packs -- {request.ProfileId}");
-            // get currency of the user
-            var currencyResult =
-                await EconomicHandler.GetCurrencyPacks(
-                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey), log);
-
-            if (currencyResult.Error != null)
-            {
-                return ErrorHandler.ThrowError(currencyResult.Error);
-            }
-
-            #endregion
 
             #region pet
 
+            log.LogInformation($"Get Pet -- {request.ProfileId}");
             // pet data
             var petResult = await PetModule.GetClientPetObjectsAsync(request.ProfileId, log);
 
@@ -133,18 +122,20 @@ namespace Uholumin.Ghostmon
 
             #region reward
 
+            log.LogInformation($"Get Login Reward -- {request.ProfileId}");
             var res = await RewardHandler.GrantLoginRewardAsync(request.ProfileId, entityKey, log);
 
             #endregion
 
             #region team
 
+            log.LogInformation($"Get team data -- {request.ProfileId}");
             // team data
             var teamResult = await TravelTeamModule.GetTeamDataAsync(request.ProfileId);
 
             if (teamResult.Error != null)
             {
-                return ErrorHandler.ThrowError(teamResult.Error);
+                teamResult = new AzfExecuteResult<TravelTeamEntityObject>();
             }
 
             #endregion
@@ -161,12 +152,26 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
+            #region currency
+
+            log.LogInformation($"Get currency packs -- {request.ProfileId}");
+            // get currency of the user
+            var currencyResult =
+                await EconomicHandler.GetCurrencyPacks(
+                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey), log);
+
+            if (currencyResult.Error != null)
+            {
+                return ErrorHandler.ThrowError(currencyResult.Error);
+            }
+
+            #endregion
 
             var result = new AzfPostLoginResult()
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                CurrencyPacks = currencyResult.Result,
+                CurrencyPacks = currencyResult?.Result,
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result,
@@ -179,69 +184,7 @@ namespace Uholumin.Ghostmon
 
         #region server side
 
-        // [FunctionName(AFunctions.LoginAuthMethod)]
-        // public static async Task<dynamic> LoginWithDevice(
-        //     [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
-        //     HttpRequest req,
-        //     ILogger log)
-        // {
-        //     var context =
-        //         JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
-        //             await req.ReadAsStringAsync());
-        //     var request = context.Get<AzFLoginWithDeviceRequest>();
-        //
-        //     var loginResult = await PFabServerApi.LoginWithServerCustomIdAsync(new LoginWithServerCustomIdRequest()
-        //     {
-        //         CreateAccount = request.CreateAccount,
-        //         ServerCustomId = request.CustomId,
-        //         InfoRequestParameters = new GetPlayerCombinedInfoRequestParams()
-        //         {
-        //             GetPlayerProfile = true,
-        //             GetCharacterInventories = true,
-        //             GetUserInventory = true
-        //         }
-        //     });
-        //
-//     if (loginResult.Error != null)
-        //     {
-        //         return ErrorHandler.ThrowError<AzFErrorResult>(loginResult.Error);
-        //     }
-        //
-        //     // The EntityKey is used to make any kind of calls to the API and is what links every request and response to the user logged in.
-        //     var entityKey = loginResult.Result.EntityToken.Entity;
-        //     string displayName;
-        //     // a new created account
-        //     if (loginResult.Result.NewlyCreated || loginResult.Result.InfoResultPayload.PlayerProfile == null)
-        //     {
-        //         var generatedName = ProfileNameHelper.GenerateNickname();
-        //         var nameResult =
-        //             await ProfileModule.UpdateUserTitleDisplayNameAsync(request.ProfileId, $"dev-t-{generatedName}");
-        //
-        //         if (nameResult.Error != null)
-        //         {
-        //             return ErrorHandler.ThrowError(nameResult.Error);
-        //         }
-        //
-        //         displayName = nameResult.Result.DisplayName;
-        //         
-        //         // grant the user some items
-        //         
-        //         var pets = DevHandler.FakeSetPetDataAsync( )
-        //         
-        //     }
-        //     else
-        //     {
-        //         displayName = loginResult.Result.InfoResultPayload.PlayerProfile.DisplayName;
-        //     }
-        //
-        //     var result = new AzFPostLoginResult()
-        //     {
-        //         ProfileID = request.ProfileId,
-        //         DisplayName = displayName,
-        //     };
-        //
-        //     return result;
-        // }
+        
 
         #endregion
 

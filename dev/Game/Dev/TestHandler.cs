@@ -7,10 +7,12 @@ using System.Threading.Tasks;
 using dev.Game.Notification;
 using dev.Server.StorageTable;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Uholumin.Ghostmon.Map;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -19,8 +21,12 @@ namespace Uholumin.Ghostmon.Dev;
 
 public class TestHandler
 {
-    [FunctionName("TestTable")]
-    public static async Task<dynamic> TestTableTrigger(
+    private const string TestFunctionName = "TestTable";
+    private const string TestMapDataLoader = "TestMapLoader";
+
+    #region Send Global Mail Trigger
+
+    public static async Task<dynamic> SendGlobalMailTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,
         ILogger log, ExecutionContext executionContext)
@@ -28,52 +34,87 @@ public class TestHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.GetRequest<AzfProfileIdRequest>();
-        var playFabId = request.ProfileId;
-
-        #region old
-
-        // var request = context.GetRequest<AzfProfileIdRequest>();
-        // var profileId = request.ProfileId;
-        // await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
-        // {
-        //     Id = Guid.NewGuid().ToString(),
-        //     Title = "This is only a test notification",
-        //     Message = $"Test message{DateTime.UtcNow}",
-        //     Rewards = null,
-        //     ContainsReward = false
-        // }, profileId);
-        // // var tables = new cfg.Tables(ConfigHandler.LoadJson);
-        // // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
-        // // read json data file from [ConfigTable/item_tbItem.json]
-        // // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
-        // // log.LogInformation($"Path - {path}");
-        // // // var itemData = await File.ReadAllTextAsync("ConfigTable/item_tbItem.json");
-        // // var strData = ReadAndDisplayFilesAsync(path, executionContext);
-        // //
-        // // log.LogInformation($"{strData.Result}");
-        // // var data = await File.ReadAllTextAsync(path);
-        // // log.LogInformation($"{data}");
-        // // return $"Tables Item Data- {tables.TbItem[1].Name}";
-
-        #endregion
-
-        var cachedList = new List<PostcardEntityObject>();
-        var allCachedPostcards =
-            await PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { "ToClaimPostcardData" });
-        allCachedPostcards.TryGetValue("ToClaimPostcardData", out var cachedPostcards);
-        log.LogInformation($"Cached Storage {cachedPostcards.Value}");
-        if (cachedPostcards != null)
+        await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
         {
-            cachedList = JsonConvert.DeserializeObject<List<PostcardEntityObject>>(cachedPostcards.Value);
-        }
+            Id = Guid.NewGuid().ToString(),
+            Title = "Welcome to Ghostmon!",
+            Message = $"Welcome message {DateTime.UtcNow}",
+            Rewards = new BundledRewardDataObject()
+            {
+                CurrencyPacks = new List<CurrencyPackObject>()
+                {
+                    new CurrencyPackObject()
+                    {
+                        CurrencyType = EGameFabResType.GhostCoin,
+                        Amount = 100
+                    }
+                }
+            },
+            ContainsReward = false
+        }, string.Empty);
 
-        log.LogInformation($"Try write data to table storage {cachedList.Count}");
-        var result = await TableProfileHelper.UpdateProfileDataAsync(request.ProfileId, cachedList, log);
 
-        return result.Result.Status;
+        return new OkResult();
     }
 
+    #endregion
+
+
+    [FunctionName(TestMapDataLoader)]
+    public static async Task<dynamic> TestLoadMapTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log, ExecutionContext executionContext)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var mapData = MapLoader.GetTravelMap();
+        return mapData;
+    }
+
+
+    #region old
+
+    // var request = context.GetRequest<AzfProfileIdRequest>();
+    // var playFabId = request.ProfileId;
+    // // var request = context.GetRequest<AzfProfileIdRequest>();
+    // var profileId = request.ProfileId;
+    // await NotificationModule.SendNotificationAsync(new GhsNotificationObject()
+    // {
+    //     Id = Guid.NewGuid().ToString(),
+    //     Title = "This is only a test notification",
+    //     Message = $"Test message{DateTime.UtcNow}",
+    //     Rewards = null,
+    //     ContainsReward = false
+    // }, profileId);
+    // // var tables = new cfg.Tables(ConfigHandler.LoadJson);
+    // // log.LogInformation($"Tables Item Data- {tables.TbItem[1].Name}");
+    // // read json data file from [ConfigTable/item_tbItem.json]
+    // // var path = Path.Combine(executionContext.FunctionAppDirectory, "ConfigTable/item_tbItem.json");
+    // // log.LogInformation($"Path - {path}");
+    // // // var itemData = await File.ReadAllTextAsync("ConfigTable/item_tbItem.json");
+    // // var strData = ReadAndDisplayFilesAsync(path, executionContext);
+    // //
+    // // log.LogInformation($"{strData.Result}");
+    // // var data = await File.ReadAllTextAsync(path);
+    // // log.LogInformation($"{data}");
+    // // return $"Tables Item Data- {tables.TbItem[1].Name}";
+    // var cachedList = new List<PostcardEntityObject>();
+    // var allCachedPostcards =
+    //     await PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { "ToClaimPostcardData" });
+    // allCachedPostcards.TryGetValue("ToClaimPostcardData", out var cachedPostcards);
+    // log.LogInformation($"Cached Storage {cachedPostcards.Value}");
+    // if (cachedPostcards != null)
+    // {
+    //     cachedList = JsonConvert.DeserializeObject<List<PostcardEntityObject>>(cachedPostcards.Value);
+    // }
+    //
+    // log.LogInformation($"Try write data to table storage {cachedList.Count}");
+    // var result = await TableProfileHelper.UpdateProfileDataAsync(request.ProfileId, cachedList, log);
+    // return result.Result.Status;
+
+    #endregion
 
     public static async Task<dynamic> ReadAndDisplayFilesAsync(string fileName,
         Microsoft.Azure.WebJobs.ExecutionContext context)

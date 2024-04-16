@@ -89,8 +89,8 @@ public static class ErrorHandler
     public static AzfExecuteResult<TErrorType> InvalidRequest<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.InValidRequestData);
-    } 
-    
+    }
+
     public static AzfExecuteResult<TErrorType> NoPetInUser<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.NoPetInUser);
@@ -153,8 +153,17 @@ public static class ErrorHandler
 
     #endregion
 
-    public static AzfExecuteResult<T> NoEnoughInHomePet<T>() where T : class 
+    public static AzfExecuteResult<T> NoEnoughInHomePet<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.FoodSpoilage);
+    }
+
+    public static AzfExecuteResult<TResult> PlayerDataNotFound<TResult>(string key) where TResult : class
+    {
+        return ThrowError<TResult>(new GameNetworkError()
+        {
+            NetworkErrorCode = NetworkErrorCode.PlayerDataNotFound,
+            Message = key
+        });
     }
 }

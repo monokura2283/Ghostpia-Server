@@ -14,7 +14,8 @@ public partial class PetEntityObject : IToServerEntity<PetServerEntity>
         {
             PetGameId = PetGameId,
             PetTableId = PetTableId,
-            WalletAddress = string.Empty
+            WalletAddress = string.Empty,
+            IsInTeam = false
         };
     }
 }

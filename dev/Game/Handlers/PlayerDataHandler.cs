@@ -79,7 +79,7 @@ public class PlayerDataHandler : BaseAzureModule
 
         if (result.Result.Data == null || !result.Result.Data.ContainsKey(key))
         {
-            return ErrorHandler.TitleDataNotFound<TResult>();
+            return new AzfExecuteResult<TResult>() { Result = null };
         }
 
         return new AzfExecuteResult<TResult>()
@@ -194,9 +194,6 @@ public class PlayerDataHandler : BaseAzureModule
                 Result = taskResult.Result
             };
     }
-
-
-  
 
     #endregion
 

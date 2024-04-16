@@ -40,13 +40,14 @@ namespace Uholumin.Ghostmon.Store
 
         public static async Task<AzfExecuteResult<GhsStoresResult>> GetStoresAsync(string profileId, ILogger log)
         {
-            var profileResult = await TableProfileHelper.GetProfileDetailAsync(profileId, log);
-            if (profileResult.Error != null)
-            {
-                return ErrorHandler.ThrowError<GhsStoresResult>(profileResult.Error);
-            }
+            // var profileResult = await TableProfileHelper.GetProfileDetailAsync(profileId, log);
+            // if (profileResult.Error != null)
+            // {
+            //     return ErrorHandler.ThrowError<GhsStoresResult>(profileResult.Error);
+            // }
 
-            var profileDetail = profileResult.Result;
+            log.LogInformation("Get Stores");
+            // var profileDetail = profileResult.Result;
             // get stores
             var storeDatas = ConfigHandler.Tables.TbStore.DataList;
             var storeIDs = storeDatas.Select(x => x.StoreId).ToList();
@@ -56,7 +57,7 @@ namespace Uholumin.Ghostmon.Store
             // generate store data with user profile limits
             foreach (var id in storeIDs)
             {
-                var storeTask = GetStoreWithProfileLimitsAsync(profileDetail, id, log);
+                var storeTask = GetStoreWithProfileLimitsAsync(null, id, log);
                 taskList.Add(storeTask);
             }
 
@@ -79,7 +80,6 @@ namespace Uholumin.Ghostmon.Store
             GhsProfileObject profileDetail,
             string storeId, ILogger log)
         {
-            var profileId = profileDetail.ProfileId;
             var requestDate = ServerTimeUtc;
             // get store data -> also check if store enabled under conditions
             var storeBaseInfo = await GetStoreTitleWithProfileLimitsAsync(profileDetail, storeId, requestDate);
