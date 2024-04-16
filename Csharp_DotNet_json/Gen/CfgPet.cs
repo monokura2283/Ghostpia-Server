@@ -22,6 +22,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         Rarity = _buf.GetProperty("Rarity").GetInt32();
         Stamina = _buf.GetProperty("Stamina").GetInt32();
         { var __json0 = _buf.GetProperty("AbilityIdList"); AbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  AbilityIdList.Add(__v0); }   }
+        PetAssetName = _buf.GetProperty("PetAssetName").GetString();
     }
 
     public static CfgPet DeserializeCfgPet(JsonElement _buf)
@@ -49,12 +50,17 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// 属性
     /// </summary>
     public readonly System.Collections.Generic.List<string> AbilityIdList;
+    /// <summary>
+    /// 宠物资源名
+    /// </summary>
+    public readonly string PetAssetName;
    
     public const int __ID__ = 2015500859;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
         
         
         
@@ -70,6 +76,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         + "Rarity:" + Rarity + ","
         + "Stamina:" + Stamina + ","
         + "AbilityIdList:" + Luban.StringUtil.CollectionToString(AbilityIdList) + ","
+        + "PetAssetName:" + PetAssetName + ","
         + "}";
     }
 }

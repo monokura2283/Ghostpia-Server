@@ -69,7 +69,7 @@ public class TestHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var mapData = MapLoader.GetTravelMap();
+        var mapData = MapLoader.GetTravelMap("Area_001", log);
         return mapData;
     }
 

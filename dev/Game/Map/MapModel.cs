@@ -5,8 +5,6 @@ namespace Uholumin.Ghostmon.Map;
 
 // this class file should sync with the map design editor classes
 
-
-[Serializable]
 public class TravelMapDataModel
 {
     /// <summary>

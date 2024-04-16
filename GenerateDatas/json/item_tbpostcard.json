@@ -3,7 +3,18 @@
     "PostcardId": "300001",
     "Frame": "CommonFrame",
     "Photo": "Eiffel Tower",
-    "PostcardInfo": "I see the eiffel tower!",
-    "DateTimeFormat": "yyyy.MM.dd   HH:mm:ss"
+    "PostcardInfo": "I see the eiffel tower!"
+  },
+  {
+    "PostcardId": "300002",
+    "Frame": "CommonFrame",
+    "Photo": "Monet's Gardens",
+    "PostcardInfo": "I see the monet's gardens!"
+  },
+  {
+    "PostcardId": "300003",
+    "Frame": "CommonFrame",
+    "Photo": "Snow on Mount Fuji",
+    "PostcardInfo": "I see the snow on mount fuji!"
   }
 ]
