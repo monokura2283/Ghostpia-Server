@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using cfg;
+using dev.Utils;
 using Microsoft.Extensions.Logging;
 using Uholumin.Ghostmon.Map;
 using Uholumin.Models;
@@ -24,18 +25,22 @@ public class TravelUtil
     {
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
-        /* ----------- start of simulate travel to get waypoints --------------- */
+        var suitcaseLookUp = teamData.GetSuitcaseTravelLookups();
 
+        /* ----------- start of simulate travel to get waypoints --------------- */
         // 1. get total Stamina (to consume stamina)
         var totalStamina = teamData.GetTotalStamina();
         // 2. simulate travel to get waypoints
-        MoveNextStep(StartAreaId, totalStamina, 0, map, routeData);
+        MoveNextStep(StartAreaId, totalStamina, 0, map, routeData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
 
+        GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount);
 
         return routeData;
     }
+
+    #region simulation
 
     /// <summary>
     ///  move to next area
@@ -45,26 +50,35 @@ public class TravelUtil
     /// <param name="passedTime"></param>
     /// <param name="map"></param>
     /// <param name="routeData"></param>
+    /// <param name="log"></param>
     private static void MoveNextStep(string inWhichAreaId, float stamina, float passedTime, TravelMapDataModel map,
-        TravelRouteData routeData)
+        TravelRouteData routeData, ILogger log)
     {
         // add current stand area node to waypoints
         var areaTable = ConfigHandler.Tables.TbNode;
+        var rewardTable = ConfigHandler.Tables.TbTravelReward;
         var areaData = areaTable.GetOrDefault(inWhichAreaId);
         if (areaData == null) return; // area id not found
+        // add current area node to waypoints
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId));
 
         // if the area node contains reward, then add to rewardRecords
         if (areaData.RewardIdList is { Count: > 0 })
         {
-            routeData.TravelRewardRecord.Add(new TravelRewardRecord()
+            var claimTime = passedTime;
+            var rewardId = areaData.RewardIdList.FirstOrDefault();
+            var rewardData = rewardTable.GetOrDefault(rewardId);
+            if (rewardData == null) return;
+
+            routeData.RewardItemPool.Add(new RewardItemRecord
             {
-                PassedTime = passedTime,
-                TravelRewardId = areaData.RewardIdList.FirstOrDefault(),
+                PassedTime = claimTime,
+                TravelRewardId = rewardId,
+                RewardData = rewardData
             });
         }
 
-        /* find path node */
+        /* find next path node */
         map.AreaDataDictionary.TryGetValue(inWhichAreaId, out var standArea);
         if (standArea == null) return;
         var inWhichPath = standArea.FirstOrDefault();
@@ -74,18 +88,31 @@ public class TravelUtil
         var pathTable = ConfigHandler.Tables.TbPath;
         var pathData = pathTable.GetOrDefault(inWhichPath.Key);
         if (pathData == null) return; // path id not found
-        var toConsumeStamina = GetConsumedTeamStamina(pathData.Length, pathData.PathType);
-        if (toConsumeStamina > stamina) return; // not enough stamina to move to next area -> End
+
+        log?.LogInformation($"Calculate path properties: {pathData.PathType} : {pathData.Length}");
+        // calculate properties
+        var pathType = (ETerrainType)pathData.PathType;
+        var pathLength = pathData.Length;
+        var timeSpentInThePath = GetTimeSpentInThePath(pathLength, pathType);
+        // TODO - now stamina is the same as time
+        var staminaSpentInThePath = timeSpentInThePath;
+        if (timeSpentInThePath > stamina) return; // not enough stamina to move to next area -> End
+
         // update team data
-        stamina -= toConsumeStamina;
-        passedTime += toConsumeStamina; // TODO - now stamina is the same as time
+        stamina -= staminaSpentInThePath;
+        passedTime += timeSpentInThePath;
+
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPath.Key));
-        var pathGain = CalculatePathGoldCoin(pathData);
-        routeData.CompleteTravelRewardBundle.GhostCoin += (int)pathGain;
-        routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)toConsumeStamina;
+        var goldCoin = CalculatePathGoldCoin(pathData);
+        routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
+        routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
         // start next iteration
-        MoveNextStep(pathData.EndNodeId, stamina, passedTime, map, routeData);
+        MoveNextStep(pathData.EndNodeId, stamina, passedTime, map, routeData, log);
     }
+
+    #endregion
+
+    #region calculation
 
     /// <summary>
     /// todo add modifiers
@@ -97,7 +124,10 @@ public class TravelUtil
         return pathData.Length * 1 / 5.0f;
     }
 
-    
+    private static float CalculatePathSpp(float timeSpent)
+    {
+        return timeSpent / 12.0f;
+    }
 
 
     /// <summary>
@@ -106,11 +136,83 @@ public class TravelUtil
     /// <param name="pathLength"></param>
     /// <param name="pathType"></param>
     /// <returns></returns>
-    public static float GetConsumedTeamStamina(float pathLength, int pathType)
+    public static float GetTimeSpentInThePath(float pathLength, ETerrainType pathType)
     {
-        return pathLength / GetTeamSpeed((ETerrainType)pathType);
+        return pathLength / GetTeamSpeed(pathType);
     }
 
+    #endregion
+
+    #region generate rewards
+
+    /// <summary>
+    ///  write the item reward to the TravelRouteData
+    /// </summary>
+    /// <param name="routeData"></param>
+    /// <param name="suitcaseItemAmount"></param>
+    private static void GenerateCompleteRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount)
+    {
+        List<RewardItemRecord> filteredRewardItemPool = new();
+        List<RewardItemRecord> priorityRewardItemPool = new();
+
+        // create reward pools for later random pick
+        routeData.RewardItemPool.ForEach(reward =>
+        {
+            var rewardData = reward.RewardData;
+            if (rewardData == null) return;
+
+            // check if the reward has priority
+            var priorityRequired = rewardData.TravelItemRequiedId.Count;
+            if (priorityRequired > 0)
+            {
+                // check if the team has enough item to claim the priority reward
+                for (int i = 0; i < rewardData.TravelItemRequiedId.Count; i++)
+                {
+                    // if find a required item in the suitcase, then add to priority reward pool, skip the rest
+                    var rId = rewardData.TravelItemRequiedId[i];
+                    if (!suitcaseItemAmount.ContainsKey(rId) || suitcaseItemAmount[rId] <= 0) continue;
+                    priorityRewardItemPool.Add(reward);
+                    return;
+                }
+            }
+            else
+            {
+                // normal 
+                filteredRewardItemPool.Add(reward);
+            }
+        });
+
+        /* ---------------------------generate complete reward--------------------- */
+
+        RewardItemRecord rewardItemRecord = null;
+        // if priority reward pool is not empty, random pick a reward from the pool
+        if (priorityRewardItemPool.Count > 0)
+        {
+            rewardItemRecord = priorityRewardItemPool.GetRandomItem();
+        }
+        else
+        {
+            rewardItemRecord = filteredRewardItemPool.GetRandomItem();
+        }
+
+        // add the reward to the complete reward bundle
+        if (rewardItemRecord != null)
+        {
+            for (int i = 0; i < rewardItemRecord.RewardData.ResGroupCount; i++)
+            {
+                var rewardItem = rewardItemRecord.RewardData.ResItemId[i];
+                var rewardCount = rewardItemRecord.RewardData.ResCount[i];
+                var rewardType = rewardItemRecord.RewardData.ResType[i];
+                routeData.CompleteTravelRewardBundle.RewardItems.Add(new RewardResDataObject(
+                    (ERewardItemType)rewardType,
+                    rewardItem, rewardCount));
+            }
+        }
+    }
+
+    #endregion
+
+    #region helper
 
     /// <summary>
     ///  get the speed of the team on the terrain
@@ -140,4 +242,11 @@ public class TravelUtil
                 throw new ArgumentException("Unknown terrain type");
         }
     }
+
+    #endregion
+}
+
+public enum ESuitcaseLookupType
+{
+    SpeedModifier
 }

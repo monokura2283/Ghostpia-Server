@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using cfg;
 using Microsoft.Extensions.Logging;
 using Uholumin.Ghostmon.Map;
 using Uholumin.Models;
@@ -8,9 +9,14 @@ namespace Uholumin.Ghostmon.Travel;
 public class TravelRouteData
 {
     public List<TravelWaypoint> WayPoints { get; set; } = new();
-    public List<TravelRewardRecord> TravelRewardRecord { get; set; } = new();
-
     public CompleteTravelRewardBundle CompleteTravelRewardBundle { get; set; } = new();
+
+    
+    /// <summary>
+    ///  cached data during moving in map area
+    /// </summary>
+    public List<RewardItemRecord> RewardItemPool { get; set; } = new();
+
 }
 
 public class TravelWaypoint
@@ -28,15 +34,14 @@ public class TravelWaypoint
     }
 }
 
-public class TravelRewardRecord
+public class RewardItemRecord
 {
     /// <summary>
     ///  in minutes
     /// </summary>
     public float PassedTime { get; set; }
-
     public string TravelRewardId { get; set; }
-    public string PostcardRewardId { get; set; }
+    public CfgTravelReward RewardData { get; set; }
 }
 
 /// <summary>
@@ -65,5 +70,5 @@ public class CompleteTravelRewardBundle
     /// 1. https://hh4d016s6v.larksuite.com/wiki/MrB6wHxDAimpRek4mZWu49pbsuX
     /// 2. https://hh4d016s6v.larksuite.com/wiki/O50CwU9oiiJEQ3khgYFupA8Ts0g
     /// </summary>
-    public List<RewardResDataObject> RewardItems;
+    public List<RewardResDataObject> RewardItems = new();
 }
