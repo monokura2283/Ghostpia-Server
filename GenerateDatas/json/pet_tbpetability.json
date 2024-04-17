@@ -9,7 +9,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        0,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        0,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101002",
@@ -21,7 +34,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        1,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        1,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101003",
@@ -33,7 +59,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        2,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        2,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101004",
@@ -45,7 +84,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        3,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        3,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101005",
@@ -57,7 +109,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        4,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        4,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101006",
@@ -69,7 +134,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        5,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        5,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101007",
@@ -81,7 +159,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        6,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        6,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101008",
@@ -93,7 +184,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        7,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        7,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101009",
@@ -105,7 +209,20 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        8,
+        0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        8,
+        1
+      ]
+    ]
   },
   {
     "AbilityId": "101010",
@@ -117,7 +234,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        6,
+        -0.5
+      ]
+    ],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102001",
@@ -129,7 +254,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        0,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102002",
@@ -141,7 +274,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        1,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102003",
@@ -153,7 +294,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        2,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102004",
@@ -165,7 +314,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        3,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102005",
@@ -177,7 +334,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        4,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102006",
@@ -189,7 +354,15 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        5,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102007",
@@ -201,22 +374,18 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        6,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "102008",
-    "AbilityName": "Snowfiel Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
-  },
-  {
-    "AbilityId": "102009",
     "AbilityName": "Ruin Native",
     "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
@@ -225,7 +394,35 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        7,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
+  },
+  {
+    "AbilityId": "102009",
+    "AbilityName": "Snowfiel Native",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "CoinProbabilityModifier": 0,
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.5
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "103001",
@@ -237,7 +434,10 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "103002",
@@ -249,7 +449,10 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "104001",
@@ -261,7 +464,10 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "104002",
@@ -273,7 +479,10 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "105001",
@@ -285,7 +494,10 @@
     "PostcardProbabilityR": 0.05,
     "PostcardProbabilitySR": 0.02,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "106001",
@@ -297,7 +509,10 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   },
   {
     "AbilityId": "107001",
@@ -309,6 +524,9 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0
+    "ItemProbabilityModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": []
   }
 ]

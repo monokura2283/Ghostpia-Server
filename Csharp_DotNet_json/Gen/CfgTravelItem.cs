@@ -23,16 +23,7 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
         Price = _buf.GetProperty("Price").GetInt32();
         StaminaModifier = _buf.GetProperty("StaminaModifier").GetInt32();
         DestinationId = _buf.GetProperty("DestinationId").GetInt32();
-        Plain = _buf.GetProperty("Plain").GetSingle();
-        Lake = _buf.GetProperty("Lake").GetSingle();
-        Mountain = _buf.GetProperty("Mountain").GetSingle();
-        Cave = _buf.GetProperty("Cave").GetSingle();
-        Forest = _buf.GetProperty("Forest").GetSingle();
-        Desert = _buf.GetProperty("Desert").GetSingle();
-        City = _buf.GetProperty("City").GetSingle();
-        Ruin = _buf.GetProperty("Ruin").GetSingle();
-        Snowfield = _buf.GetProperty("Snowfield").GetSingle();
-        BusLane = _buf.GetProperty("BusLane").GetSingle();
+        { var __json0 = _buf.GetProperty("TeamSpeedModifier"); TeamSpeedModifier = new System.Collections.Generic.Dictionary<int, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int _k0;  _k0 = __e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamSpeedModifier.Add(_k0, _v0); }   }
     }
 
     public static CfgTravelItem DeserializeCfgTravelItem(JsonElement _buf)
@@ -64,31 +55,16 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
     /// 目的地Id
     /// </summary>
     public readonly int DestinationId;
-    public readonly float Plain;
-    public readonly float Lake;
-    public readonly float Mountain;
-    public readonly float Cave;
-    public readonly float Forest;
-    public readonly float Desert;
-    public readonly float City;
-    public readonly float Ruin;
-    public readonly float Snowfield;
-    public readonly float BusLane;
+    /// <summary>
+    /// 对不同地貌中旅行速度的影响
+    /// </summary>
+    public readonly System.Collections.Generic.Dictionary<int, float> TeamSpeedModifier;
    
     public const int __ID__ = 76066993;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
-        
-        
-        
-        
-        
-        
-        
-        
-        
         
         
         
@@ -107,16 +83,7 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
         + "Price:" + Price + ","
         + "StaminaModifier:" + StaminaModifier + ","
         + "DestinationId:" + DestinationId + ","
-        + "Plain:" + Plain + ","
-        + "Lake:" + Lake + ","
-        + "Mountain:" + Mountain + ","
-        + "Cave:" + Cave + ","
-        + "Forest:" + Forest + ","
-        + "Desert:" + Desert + ","
-        + "City:" + City + ","
-        + "Ruin:" + Ruin + ","
-        + "Snowfield:" + Snowfield + ","
-        + "BusLane:" + BusLane + ","
+        + "TeamSpeedModifier:" + Luban.StringUtil.CollectionToString(TeamSpeedModifier) + ","
         + "}";
     }
 }

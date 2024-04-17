@@ -70,54 +70,12 @@ namespace Uholumin.Models
         {
             var lookup = new Dictionary<ETerrainType, float>();
 
-            if (data.Plain > 0)
+            foreach (var speedModifier in data.TeamSpeedModifier)
             {
-                lookup.Add(ETerrainType.Plain, data.Plain);
-            }
-
-            if (data.Lake > 0)
-            {
-                lookup.Add(ETerrainType.Lake, data.Lake);
-            }
-
-            if (data.Mountain > 0)
-            {
-                lookup.Add(ETerrainType.Mountain, data.Mountain);
-            }
-
-            if (data.Cave > 0)
-            {
-                lookup.Add(ETerrainType.Cave, data.Cave);
-            }
-
-            if (data.Forest > 0)
-            {
-                lookup.Add(ETerrainType.Forest, data.Forest);
-            }
-
-            if (data.Desert > 0)
-            {
-                lookup.Add(ETerrainType.Desert, data.Desert);
-            }
-
-            if (data.City > 0)
-            {
-                lookup.Add(ETerrainType.City, data.City);
-            }
-
-            if (data.Ruin > 0)
-            {
-                lookup.Add(ETerrainType.Ruin, data.Ruin);
-            }
-
-            if (data.Snowfield > 0)
-            {
-                lookup.Add(ETerrainType.Snowfield, data.Snowfield);
-            }
-
-            if (data.BusLane > 0)
-            {
-                lookup.Add(ETerrainType.BusLane, data.BusLane);
+                if (speedModifier.Value > 0)
+                {
+                    lookup.Add((ETerrainType)speedModifier.Key, speedModifier.Value);
+                }
             }
 
             return lookup;

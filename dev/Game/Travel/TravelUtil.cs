@@ -12,6 +12,13 @@ namespace Uholumin.Ghostmon.Travel;
 public class TravelUtil
 {
     private const string StartAreaId = "100001";
+    private static Random _random;
+
+    public TravelUtil()
+    {
+        _random = new Random();
+    }
+
 
     /// <summary>
     ///  https://hh4d016s6v.larksuite.com/wiki/LPJSw2PK6i4FhKk3jN3uKjBqsqj
@@ -81,12 +88,14 @@ public class TravelUtil
         /* find next path node */
         map.AreaDataDictionary.TryGetValue(inWhichAreaId, out var standArea);
         if (standArea == null) return;
-        var inWhichPath = standArea.FirstOrDefault();
+        var inWhichPathKey = ChoosePath(standArea);
+        if (inWhichPathKey.IsNullOrEmpty()) return; // no path to go
 
         // if inWhichPath is null, then it means the team is in the last area
-        if (inWhichPath.Value == null) return;
+        map.PathDataDictionary.TryGetValue(inWhichPathKey, out var inWhichPath);
+        if (inWhichPath == null) return;
         var pathTable = ConfigHandler.Tables.TbPath;
-        var pathData = pathTable.GetOrDefault(inWhichPath.Key);
+        var pathData = pathTable.GetOrDefault(inWhichPathKey);
         if (pathData == null) return; // path id not found
 
         log?.LogInformation($"Calculate path properties: {pathData.PathType} : {pathData.Length}");
@@ -102,7 +111,7 @@ public class TravelUtil
         stamina -= staminaSpentInThePath;
         passedTime += timeSpentInThePath;
 
-        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPath.Key));
+        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey));
         var goldCoin = CalculatePathGoldCoin(pathData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
@@ -139,6 +148,40 @@ public class TravelUtil
     public static float GetTimeSpentInThePath(float pathLength, ETerrainType pathType)
     {
         return pathLength / GetTeamSpeed(pathType);
+    }
+
+    #endregion
+
+    #region choose bias
+
+    /// <summary>
+    /// 一些物品与宠物特性会对权重产生影响，最后决定了往哪个方向走。
+    /// 比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
+    /// </summary>
+    /// <returns></returns>
+    public static string ChoosePath(Dictionary<string, AreaDataDictionary> areaDatas)
+    {
+        if (areaDatas == null || areaDatas.Count == 0) return string.Empty;
+        var denominator = 0.0f;
+        var ranges = new List<float>();
+        var keys = areaDatas.Keys.ToList();
+        foreach (var areaData in areaDatas)
+        {
+            var tableData = areaData.Value.AreaData;
+            if (tableData == null) continue;
+            var pathType = (ETerrainType)tableData.NodeType;
+            var choiceBias = GetChoiceBias(pathType);
+            denominator += choiceBias;
+            ranges.Add(choiceBias);
+        }
+        
+        //比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
+        denominator *= 100;
+        ranges = ranges.Select(r => r * 100).ToList();
+        var picked = _random.Next(0, (int)denominator);
+        var index = ranges.FindIndex(a => a < picked) - 1;
+        if (index < 0) index = 0;
+        return keys[index];
     }
 
     #endregion
@@ -238,6 +281,35 @@ public class TravelUtil
                 return 0.5f;
             case ETerrainType.BusLane:
                 return 5.0f;
+            default:
+                throw new ArgumentException("Unknown terrain type");
+        }
+    }
+
+    /// <summary>
+    /// https://hh4d016s6v.larksuite.com/wiki/LPJSw2PK6i4FhKk3jN3uKjBqsqj#Enfpdwbc9ot6z1xv3HFu5XCXsTN
+    /// </summary>
+    /// <param name="eTerrain"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static float GetChoiceBias(ETerrainType eTerrain)
+    {
+        switch (eTerrain)
+        {
+            case ETerrainType.Plain:
+                return 1.5f;
+            case ETerrainType.Lake:
+            case ETerrainType.Mountain:
+            case ETerrainType.City:
+                return 1.0f;
+            case ETerrainType.Cave:
+            case ETerrainType.Forest:
+            case ETerrainType.Desert:
+            case ETerrainType.Ruin:
+            case ETerrainType.Snowfield:
+                return 0.5f;
+            case ETerrainType.BusLane:
+                return 0.0f;
             default:
                 throw new ArgumentException("Unknown terrain type");
         }

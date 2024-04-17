@@ -6,16 +6,7 @@
     "Price": 200,
     "StaminaModifier": 100,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "100002",
@@ -24,16 +15,7 @@
     "Price": 260,
     "StaminaModifier": 150,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "100003",
@@ -42,16 +24,7 @@
     "Price": 400,
     "StaminaModifier": 250,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "100004",
@@ -60,16 +33,7 @@
     "Price": 550,
     "StaminaModifier": 300,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "200001",
@@ -78,16 +42,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0.2,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        1,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200002",
@@ -96,16 +56,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0.2,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        2,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200003",
@@ -114,16 +70,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0.2,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        3,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200004",
@@ -132,16 +84,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0.2,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        4,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200005",
@@ -150,16 +98,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0.2,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        5,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200006",
@@ -168,16 +112,16 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0.2,
-    "Ruin": 0.2,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        6,
+        0.2
+      ],
+      [
+        7,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "200007",
@@ -186,16 +130,12 @@
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0.2,
-    "BusLane": 0
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "300001",
@@ -204,16 +144,12 @@
     "Price": 300,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 10
+    "TeamSpeedModifier": [
+      [
+        9,
+        10
+      ]
+    ]
   },
   {
     "TravelItemId": "400001",
@@ -222,16 +158,7 @@
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100014,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "400002",
@@ -240,16 +167,7 @@
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100018,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "400003",
@@ -258,16 +176,7 @@
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100020,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "400004",
@@ -276,16 +185,7 @@
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100026,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "800001",
@@ -294,16 +194,7 @@
     "Price": 300,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "800002",
@@ -312,16 +203,7 @@
     "Price": 400,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "800003",
@@ -330,16 +212,7 @@
     "Price": 350,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   },
   {
     "TravelItemId": "800004",
@@ -348,15 +221,6 @@
     "Price": 420,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "Plain": 0,
-    "Lake": 0,
-    "Mountain": 0,
-    "Cave": 0,
-    "Forest": 0,
-    "Desert": 0,
-    "City": 0,
-    "Ruin": 0,
-    "Snowfield": 0,
-    "BusLane": 0
+    "TeamSpeedModifier": []
   }
 ]

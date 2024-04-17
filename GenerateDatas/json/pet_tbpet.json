@@ -48,5 +48,83 @@
       "101010"
     ],
     "PetAssetName": "unicorn"
+  },
+  {
+    "PetId": "100005",
+    "PetName": "Chiken",
+    "Rarity": 1,
+    "Stamina": 280,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "chiken"
+  },
+  {
+    "PetId": "100006",
+    "PetName": "Frog",
+    "Rarity": 1,
+    "Stamina": 280,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "frog"
+  },
+  {
+    "PetId": "100007",
+    "PetName": "Ghost",
+    "Rarity": 1,
+    "Stamina": 280,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "ghost"
+  },
+  {
+    "PetId": "100008",
+    "PetName": "Hamster",
+    "Rarity": 2,
+    "Stamina": 320,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "hamster"
+  },
+  {
+    "PetId": "100009",
+    "PetName": "Turtle",
+    "Rarity": 2,
+    "Stamina": 320,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "turtle"
+  },
+  {
+    "PetId": "100010",
+    "PetName": "Snake",
+    "Rarity": 2,
+    "Stamina": 320,
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ],
+    "PetAssetName": "snake"
   }
 ]

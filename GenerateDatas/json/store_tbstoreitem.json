@@ -7,21 +7,13 @@
     "ResItemTableId": "100001",
     "Discounts": [
       [
-        "GhostCoin",
-        100
-      ],
-      [
-        "SpiritualPower",
-        100
+        "Currency_GhostCoin",
+        90
       ]
     ],
     "Prices": [
       [
-        "GhostCoin",
-        100
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         100
       ]
     ],
@@ -38,21 +30,13 @@
     "ResItemTableId": "100002",
     "Discounts": [
       [
-        "GhostCoin",
-        90
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         90
       ]
     ],
     "Prices": [
       [
-        "GhostCoin",
-        90
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         90
       ]
     ],
@@ -69,21 +53,13 @@
     "ResItemTableId": "200001",
     "Discounts": [
       [
-        "GhostCoin",
-        100
-      ],
-      [
-        "SpiritualPower",
-        100
+        "Currency_GhostCoin",
+        90
       ]
     ],
     "Prices": [
       [
-        "GhostCoin",
-        100
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         100
       ]
     ],
@@ -99,21 +75,13 @@
     "ResItemTableId": "200002",
     "Discounts": [
       [
-        "GhostCoin",
-        90
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         90
       ]
     ],
     "Prices": [
       [
-        "GhostCoin",
-        90
-      ],
-      [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         90
       ]
     ],
@@ -130,7 +98,7 @@
     "Discounts": [],
     "Prices": [
       [
-        "GhostCoin",
+        "Currency_GhostCoin",
         500
       ]
     ],
@@ -147,7 +115,7 @@
     "Discounts": [],
     "Prices": [
       [
-        "SpiritualPower",
+        "Currency_GhostCoin",
         999
       ]
     ],
@@ -164,8 +132,8 @@
     "Discounts": [],
     "Prices": [
       [
-        "GhostCoin",
-        20
+        "Currency_GhostCoin",
+        2000
       ]
     ],
     "HasQuantityLimit": false,
@@ -181,8 +149,8 @@
     "Discounts": [],
     "Prices": [
       [
-        "SpiritualPower",
-        50
+        "Currency_GhostCoin",
+        5000
       ]
     ],
     "HasQuantityLimit": false,
@@ -198,7 +166,7 @@
     "Discounts": [],
     "Prices": [
       [
-        "GhostCoin",
+        "Currency_GhostCoin",
         20000
       ]
     ],
