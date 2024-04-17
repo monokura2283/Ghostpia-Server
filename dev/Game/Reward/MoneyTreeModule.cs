@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
@@ -92,6 +93,7 @@ namespace Uholumin.Ghostmon.Reward
 
             if (status.Error != null)
             {
+                // if the data is empty, just return null
                 if (status.Error.NetworkErrorCode == NetworkErrorCode.TitleDataNotFound)
                 {
                     return emptyResult;
@@ -100,7 +102,15 @@ namespace Uholumin.Ghostmon.Reward
                 return ErrorHandler.ThrowError<AzfMoneyTreeStatusResult>(status.Error);
             }
 
-
+            // update current info
+            status.Result.ToClaimAmount = (int)((ServerTimeUtc - status.Result.MoneyTreeStartTime).TotalHours *
+                                                GameConstants.CoinPerHour);
+            status.Result.ToClaimAmount = Math.Clamp(status.Result.ToClaimAmount, 0, GameConstants.MaxMoneyTreeReward);
+            status.Result.IsFull = status.Result.ToClaimAmount >= GameConstants.MaxMoneyTreeReward;
+            // write new data 
+            await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+                PlayerDataUtil.CreatePlayerDataObject(MoneyTreeInternalDataInfo, status.Result));
+            
             return new AzfMoneyTreeStatusResult()
             {
                 Info = status.Result
