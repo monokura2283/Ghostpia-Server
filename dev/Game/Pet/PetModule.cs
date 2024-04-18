@@ -73,7 +73,7 @@ public class PetModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.GetRequest<AzfUsePetItemRequestRequest>();
+        var request = context.GetRequest<AzfUsePetItemRequest>();
 
         var entityProfile = context.CallerEntityProfile;
         var entityToken = context.TitleAuthenticationContext.EntityToken;
