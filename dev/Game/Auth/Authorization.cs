@@ -94,7 +94,6 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
-
             #region pet
 
             log.LogInformation($"Get Pet -- {request.ProfileId}");
@@ -184,8 +183,6 @@ namespace Uholumin.Ghostmon
 
         #region server side
 
-        
-
         #endregion
 
         #region create new account
@@ -224,7 +221,7 @@ namespace Uholumin.Ghostmon
                     result.Error.Message);
             }
 
-            // //new a profile data
+            // new a profile data
             // var profileData = ProfileTeamDataInfo.Build();
             //
             // // TODO Replace MID Data
@@ -239,11 +236,10 @@ namespace Uholumin.Ghostmon
             //     };
             //     profileData.Team.TeamPlayers.Add(travelPlayer);
             // }
-            //
-            // // write profile data
-            // var profileResult =
-            //     await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-            //         PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.TravelTeamInternalDataKey, profileData));
+
+            // write profile data
+            await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+                PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.MoneyTreeInternalDataInfo, new MoneyTreeDataInfo()));
 
             return new OkResult();
         }

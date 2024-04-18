@@ -88,6 +88,13 @@ public class RewardHandler : BaseAzureModule
                     ERewardItemType = ERewardItemType.TravelItem,
                     Amount = 1
                 },
+                
+                new RewardResDataObject()
+                {
+                    ResTableId = "100003",
+                    ERewardItemType = ERewardItemType.PetItem,
+                    Amount = 1
+                },
             }
         }, profileId, entityKey, log);
         return result;
