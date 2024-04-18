@@ -8,7 +8,6 @@ namespace Uholumin.Ghostmon
 {
     public class CurrencyHandler : BaseAzureModule
     {
-
         #region operation
 
         /// <summary>

@@ -18,6 +18,10 @@ namespace Uholumin.Ghostmon
         // money tree
         public const int MaxMoneyTreeReward = 200;
         public const int CoinPerHour = 20;
+        
+        // store count
+        public const int MaxDailyFurnitureStoreCount = 6;
+        public const int MaxDailyTravelItemCount = 3;
     }
 
     public class StaticsConstants
