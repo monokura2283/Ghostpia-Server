@@ -31,7 +31,7 @@ public class PetModule : BaseAzureModule
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var request = context.GetRequest<AzfBaseRequest>();
+        var request = context.GetRequest<AzfProfileIdRequest>();
 
         var entityProfile = context.CallerEntityProfile;
         var entityToken = context.TitleAuthenticationContext.EntityToken;
@@ -46,11 +46,12 @@ public class PetModule : BaseAzureModule
 
         if (executeResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error);
         }
 
         var pets = executeResult.Result?.Pets;
+        log.LogInformation($" Received pets: {pets?.Count}");
+
         var petEntityObjects = new List<PetEntityObject>();
 
         pets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
@@ -161,6 +162,8 @@ public class PetModule : BaseAzureModule
             return ErrorHandler.ThrowError<AzfUsePetItemResult>(setResult.Error);
         }
 
+        log?.LogInformation($"Pet Item Used Successfully. {pet.ToClientObject().PetBond}");
+
         return new AzfExecuteResult<AzfUsePetItemResult>()
         {
             Result = new AzfUsePetItemResult()
@@ -183,9 +186,16 @@ public class PetModule : BaseAzureModule
     public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
         string playFabId, ILogger log)
     {
+        log?.LogInformation("Get All Pets From User");
         var executeResult =
             await PlayerDataHandler.GetUserInternalDataByKey<PetPlayerDataInfo>(playFabId,
                 PlayerDataConstants.UserPetsInternalDataInfo);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
 
         return executeResult;
     }
