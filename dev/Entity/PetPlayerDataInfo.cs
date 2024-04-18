@@ -22,10 +22,12 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// </summary>
     public string PetTableId;
 
+
     public int Exp; // experience
     public bool IsInTeam; // is in travel
-    public List<string> Abilities = new();
+    public bool IsLockedInGame; // is locked
     public float Bound;
+    public List<string> Abilities = new();
 
 
     //-- used in server

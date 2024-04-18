@@ -199,16 +199,7 @@ namespace Uholumin.Ghostmon
             // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GhostCoin, 100);
             // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GameSpiritualPower, 1);
 
-            // write pets data
-            var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
-            var pets = petDataTableRows.Select(tbPet => new PetServerEntity()
-            {
-                // guid id
-                PetGameId = ProfileNameHelper.GenerateNewGuid(),
-                PetTableId = tbPet.PetId,
-                Exp = 0,
-            }).ToList();
-
+           
             await PetModule.SetPetPlayerDataAsync(profileId, new PetPlayerDataInfo() { Pets = pets });
 
             // write house data

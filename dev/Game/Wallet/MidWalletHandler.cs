@@ -10,6 +10,7 @@ namespace Uholumin.Ghostmon.Wallet;
 
 public class MidWalletHandler : BaseAzureModule
 {
+    
     /// <summary>
     ///  send fill food wallet request
     ///  write data into player data 
@@ -160,6 +161,7 @@ public class MidWalletHandler : BaseAzureModule
         return executeRes;
     }
 
+    
     public class PetRewardData
     {
         public int UnitReward { get; set; }
