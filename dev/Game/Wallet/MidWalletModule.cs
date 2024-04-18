@@ -38,60 +38,62 @@ namespace Uholumin.Ghostmon.Wallet
             // log.LogInformation($"objResult Data string is null: {objResult.EscapedDataObject}");
             // log.LogInformation($"profileEntity Data string is null: {profileEntity == null}");
 
-            // write pets data
-            var getResult = await PetModule.GetAllPetsFromUser(request.ProfileId, log);
+            // ---- simulation wallet data
+
+            var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
+            var walletPets = petDataTableRows.Select(tbPet => new WalletPetEntity()
+            {
+                // guid id
+                PetWalletId = tbPet.PetId,
+                PetTableId = tbPet.PetId,
+                IsLockedInGame = false
+            }).ToList();
+
+            // ----
+
+
+            var getResult = await PetModule.GetWalletPetsDataFromUser(request.ProfileId, log);
 
             if (getResult.Error != null)
             {
                 return ErrorHandler.ThrowError<AzfWalletPetsResult>(getResult.Error);
             }
 
-            var cachedSyncPets = getResult.Result?.Pets;
-            var lookup = new Dictionary<string, PetServerEntity>();
-            cachedSyncPets?.ForEach(pet => { lookup[pet.PetTableId] = pet; });
+            var cachedSyncPets = getResult.Result?.WalletPets;
+            var lookup = cachedSyncPets?.ToDictionary(k => k.PetWalletId, v => v);
 
-
-            var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
-            var walletPets = petDataTableRows.Select(tbPet => new PetServerEntity()
+            if (lookup is {Count: > 0})
             {
-                // guid id
-                PetGameId = ProfileNameHelper.GenerateNewGuid(),
-                PetTableId = tbPet.PetId,
-                Exp = 0,
-            }).ToList();
-
-            for (var i = 0; i < walletPets.Count; i++)
-            {
-                if (lookup.ContainsKey(walletPets[i].PetTableId))
+                for (var i = 0; i < walletPets.Count; i++)
                 {
-                    walletPets[i] = lookup[walletPets[i].PetTableId];
+                    if (lookup.ContainsKey(walletPets[i].PetWalletId))
+                    {
+                        walletPets[i] = lookup[walletPets[i].PetWalletId];
+                    }
                 }
             }
 
+            getResult.Result ??= new WalletPetDataInfo();
+            getResult.Result.WalletPets = walletPets;
 
-            var executeResult = await PetModule.SetPetPlayerDataAsync(request.ProfileId,
-                dataInfoObject: new PetPlayerDataInfo
-                {
-                    Pets = walletPets
-                });
+            // cache data
+            var executeResult =
+                await PetModule.SetWalletPetsAsync(request.ProfileId, new WalletPetDataInfo(walletPets), log);
 
             if (executeResult.Error != null)
             {
                 return ErrorHandler.ThrowError<AzfWalletPetsResult>(executeResult.Error);
             }
 
-
             log.LogInformation($" Received wallet pets: {walletPets?.Count}");
 
-            var petEntityObjects = new List<PetEntityObject>();
-
-            walletPets?.ForEach(pet => { petEntityObjects.Add(pet.ToClientObject()); });
 
             var result = new AzfWalletPetsResult()
             {
                 ProfileId = request.ProfileId,
-                Pets = petEntityObjects
+                WalletPetDataInfo = getResult.Result
             };
+
             return result;
         }
 
@@ -110,8 +112,33 @@ namespace Uholumin.Ghostmon.Wallet
             var entityToken = context.TitleAuthenticationContext.EntityToken;
             var entityKey = entityProfile.Entity;
             var titleId = context.TitleAuthenticationContext.Id;
-            
-            
+
+            // get wallet pets from fab server
+            var walletPetData = await PetModule.GetWalletPetsDataFromUser(request.ProfileId, log);
+
+            if (walletPetData.Error != null)
+            {
+                return ErrorHandler.ThrowError<WalletPetDataInfo>(walletPetData.Error);
+            }
+
+            var walletPetDic = walletPetData.Result?.WalletPets?.ToDictionary(k => k.PetWalletId, v => v);
+
+            if (walletPetDic == null || !walletPetDic.TryGetValue(request.WalletPetId, out var updatePet))
+            {
+                return ErrorHandler.PetNotFound<WalletPetDataInfo>();
+            }
+
+            updatePet.IsLockedInGame = request.Locked;
+            walletPetDic[request.WalletPetId] = updatePet;
+            walletPetData.Result.WalletPets = walletPetDic.Values.ToList();
+            var updateOperation = await PetModule.SetWalletPetsAsync(request.ProfileId, walletPetData.Result, log);
+
+            if (updateOperation.Error != null)
+            {
+                return ErrorHandler.ThrowError<WalletPetDataInfo>(updateOperation.Error);
+            }
+
+            return walletPetData.Result; // return updated wallet pet data
         }
     }
 

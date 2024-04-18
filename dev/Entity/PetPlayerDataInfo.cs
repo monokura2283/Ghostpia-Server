@@ -7,8 +7,10 @@ namespace Uholumin.Ghostmon;
 
 public class PetPlayerDataInfo
 {
-    public List<PetServerEntity> Pets;
+    public List<PetServerEntity> Pets = new();
 }
+
+
 
 public class PetServerEntity : IToClientObject<PetEntityObject>
 {
@@ -23,8 +25,8 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     public string PetTableId;
 
 
-    public int Exp; // experience
-    public bool IsInTeam; // is in travel
+    public int Exp;             // experience
+    public bool IsInTeam;       // is in travel
     public bool IsLockedInGame; // is locked
     public float Bound;
     public List<string> Abilities = new();

@@ -49,6 +49,7 @@ namespace Uholumin.Ghostmon
         public const string MoneyTreeInternalDataInfo = "MoneyTreeDataInfo";
         public const string FoodHubInternalDataInfo = "FoodHubDataInfo";
         public const string UserPetsInternalDataInfo = "UserPetsDataInfo";
+        public const string WalletPetsInternalDataInfo = "WalletPetsDataInfo";
 
         public const string TravelRewardInternalDataKey = "TravelRewardDataInfo";
         public const string TravelTeamInternalDataKey = "TravelTeamDataInfo";

@@ -199,8 +199,9 @@ namespace Uholumin.Ghostmon
             // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GhostCoin, 100);
             // await CurrencyHandler.AddCurrencyAsync(profileId, entityKey, EGameFabResType.GameSpiritualPower, 1);
 
-           
-            await PetModule.SetPetPlayerDataAsync(profileId, new PetPlayerDataInfo() { Pets = pets });
+            // write pet info
+            await PetModule.SetWalletPetsAsync(profileId, new WalletPetDataInfo(), null);
+            await PetModule.SetGamePetsAsync(profileId, new PetPlayerDataInfo());
 
             // write house data
             var houseData = HouseServerDataInfo.CreateDefault();
@@ -212,23 +213,7 @@ namespace Uholumin.Ghostmon
                     result.Error.Message);
             }
 
-            // new a profile data
-            // var profileData = ProfileTeamDataInfo.Build();
-            //
-            // // TODO Replace MID Data
-            // for (var i = 0; i < pets.Count; i++)
-            // {
-            //     var pet = pets[i];
-            //     var travelPlayer = new TravelPlayerEntityObject()
-            //     {
-            //         PetGameId = pet.PetGameId,
-            //         PetDataTableId = pet.PetTableId,
-            //         TeamSlotIndex = (uint)i
-            //     };
-            //     profileData.Team.TeamPlayers.Add(travelPlayer);
-            // }
-
-            // write profile data
+            // write money tree data
             await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
                 PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.MoneyTreeInternalDataInfo, new MoneyTreeDataInfo()));
 

@@ -92,7 +92,7 @@ public class TravelTeamModule : BaseAzureModule
         }
 
         // write player data
-        await PetModule.SetPetPlayerDataAsync(request.ProfileId, petPlayerDataInfo);
+        await PetModule.SetGamePetsAsync(request.ProfileId, petPlayerDataInfo);
 
         #region team data object
 

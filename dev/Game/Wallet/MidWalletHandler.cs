@@ -84,7 +84,7 @@ public class MidWalletHandler : BaseAzureModule
             return ErrorHandler.FoodHubRewardAlreadyClaimed<BundledRewardDataObject>();
         }
 
-        // generate reward
+        // generate reward todo
         var walletPetReward = new List<PetRewardData>()
         {
             new()

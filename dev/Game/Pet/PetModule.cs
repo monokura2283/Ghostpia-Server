@@ -125,10 +125,12 @@ public class PetModule : BaseAzureModule
 
         // consume item
         var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-            new InventoryItemReference()
-            {
-                AlternateId = EconomicSystemConstants.GetAlternateId(request.ItemFriendlyId)
-            }, request.Amount);
+                                                                   new InventoryItemReference()
+                                                                   {
+                                                                       AlternateId =
+                                                                           EconomicSystemConstants.GetAlternateId(
+                                                                               request.ItemFriendlyId)
+                                                                   }, request.Amount);
 
         // execute the operation
         var operationResult =
@@ -156,7 +158,7 @@ public class PetModule : BaseAzureModule
         pet.Bound += petItemData.BondIncrease;
         pets[pet.PetGameId] = pet;
         executeResult.Result.Pets = pets.Values.ToList();
-        var setResult = await SetPetPlayerDataAsync(request.ProfileId, executeResult.Result);
+        var setResult = await SetGamePetsAsync(request.ProfileId, executeResult.Result);
         if (setResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfUsePetItemResult>(setResult.Error);
@@ -194,7 +196,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+                                                              executeResult.Error.Message);
         }
 
         return executeResult;
@@ -213,7 +215,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<List<PetEntityObject>>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+                                                                  executeResult.Error.Message);
         }
 
         var pets = executeResult.Result?.Pets;
@@ -228,17 +230,60 @@ public class PetModule : BaseAzureModule
     }
 
 
+    #region wallet pet
+
+    /// <summary>
+    ///  get pet infos from user player data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="log"></param>
+    /// <returns></returns>
+    public static async Task<AzfExecuteResult<WalletPetDataInfo>> GetWalletPetsDataFromUser(
+        string playFabId, ILogger log)
+    {
+        log?.LogInformation("Get wallet pet ");
+        var executeResult =
+            await PlayerDataHandler.GetUserInternalDataByKey<WalletPetDataInfo>(playFabId,
+                PlayerDataConstants.WalletPetsInternalDataInfo);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<WalletPetDataInfo>(executeResult.Error);
+        }
+
+        return executeResult;
+    }
+
+  
+
+    #endregion
+
+
     /// <summary>
     ///  Set pet data to player internal data
     /// </summary>
     /// <param name="profileId"></param>
     /// <param name="dataInfoObject"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetPetPlayerDataAsync(
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetGamePetsAsync(
         string profileId, PetPlayerDataInfo dataInfoObject)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-            PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.UserPetsInternalDataInfo, dataInfoObject));
+                                                                             PlayerDataUtil.CreatePlayerDataObject(
+                                                                                 PlayerDataConstants
+                                                                                     .UserPetsInternalDataInfo,
+                                                                                 dataInfoObject));
         return executeRes;
-    }  
+    }
+
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetWalletPetsAsync(
+        string profileId, WalletPetDataInfo dataInfoObject, ILogger logger)
+    {
+        var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
+                                                                             PlayerDataUtil.CreatePlayerDataObject(
+                                                                                 PlayerDataConstants
+                                                                                     .UserPetsInternalDataInfo,
+                                                                                 dataInfoObject));
+        return executeRes;
+    }
 }
