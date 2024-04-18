@@ -29,7 +29,7 @@ namespace Uholumin.Ghostmon
                                                            new InventoryItemReference
                                                            {
                                                                AlternateId =
-                                                                   EconomicSystemConstants.GetAlternateId(currencyType)
+                                                                   EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
                                                            }, amount), null);
         
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
@@ -55,7 +55,7 @@ namespace Uholumin.Ghostmon
                                                            new InventoryItemReference()
                                                            {
                                                                AlternateId =
-                                                                   EconomicSystemConstants.GetAlternateId(currencyType)
+                                                                   EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
                                                            }, amount), null);
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                                                                            StaticsConstants.GetStatisticName(

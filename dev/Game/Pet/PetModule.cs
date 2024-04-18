@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
 using dev.Utils;
@@ -9,14 +10,18 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.DataModels;
+using PlayFab.EconomyModels;
 using PlayFab.ServerModels;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
+using EntityKey = PlayFab.EconomyModels.EntityKey;
 
 namespace Uholumin.Ghostmon.Pet;
 
 public class PetModule : BaseAzureModule
 {
+    #region triggers
+
     [FunctionName(AFunctions.GetAllUsersPets)]
     public static async Task<dynamic> GetAllUsersPetsTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -57,6 +62,117 @@ public class PetModule : BaseAzureModule
         };
         return result;
     }
+
+
+    [FunctionName(AFunctions.UsePetItemMethod)]
+    public static async Task<dynamic> UsePetItemToPetTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfUsePetItemRequestRequest>();
+
+        var entityProfile = context.CallerEntityProfile;
+        var entityToken = context.TitleAuthenticationContext.EntityToken;
+        var entityKey = entityProfile.Entity;
+        var titleId = context.TitleAuthenticationContext.Id;
+
+        #region prepare data
+
+        // --- check request
+        if (request.ItemFriendlyId.IsNullOrEmpty())
+        {
+            return ErrorHandler.InvalidRequest<AzfUsePetItemResult>();
+        }
+
+        if (request.Amount <= 0)
+        {
+            return ErrorHandler.InvalidRequest<AzfUsePetItemResult>();
+        }
+
+        if (request.PetGameId.IsNullOrEmpty())
+        {
+            return ErrorHandler.InvalidRequest<AzfUsePetItemResult>();
+        }
+
+        if (ItemLookupDatabase.TryGetValue(request.ItemFriendlyId, out var itemData) == false)
+        {
+            return ErrorHandler.ItemNotFound<AzfUsePetItemResult>();
+        }
+
+        // get users pet data
+        var executeResult = await GetAllPetsFromUser(request.ProfileId, log);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfAllUserPetsResult>(executeResult.Error);
+        }
+
+        var pets = executeResult.Result?.Pets.ToDictionary(k => k.PetGameId, v => v);
+
+        if (pets == null || pets.TryGetValue(request.PetGameId, out var pet) == false)
+        {
+            return ErrorHandler.PetNotFound<AzfUsePetItemResult>();
+        }
+
+        #endregion
+
+        // --- use item
+
+        // consume item
+        var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
+            new InventoryItemReference()
+            {
+                AlternateId = EconomicSystemConstants.GetAlternateId(request.ItemFriendlyId)
+            }, request.Amount);
+
+        // execute the operation
+        var operationResult =
+            await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
+            {
+                Id = entityProfile.Entity.Id,
+                Type = entityProfile.Entity.Type
+            }, operation, log);
+
+        if (operationResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(operationResult.Error);
+        }
+
+        // add item function to pet
+
+        var tableId = request.ItemFriendlyId.Split("_")[1];
+        var petItemData = ConfigHandler.Tables.TbPetItem.GetOrDefault(tableId);
+
+        if (petItemData == null)
+        {
+            return ErrorHandler.DataTableNotFound<AzfUsePetItemResult>();
+        }
+
+        pet.Bound += petItemData.BondIncrease;
+        pets[pet.PetGameId] = pet;
+        executeResult.Result.Pets = pets.Values.ToList();
+        var setResult = await SetPetPlayerDataAsync(request.ProfileId, executeResult.Result);
+        if (setResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(setResult.Error);
+        }
+
+        return new AzfExecuteResult<AzfUsePetItemResult>()
+        {
+            Result = new AzfUsePetItemResult()
+            {
+                IsSuccess = true,
+                UpdatedPetInfo = pet.ToClientObject()
+            }
+        };
+    }
+
+    #endregion
+
 
     /// <summary>
     ///  get pet infos from user player data

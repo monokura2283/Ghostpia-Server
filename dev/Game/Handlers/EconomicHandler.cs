@@ -67,7 +67,6 @@ public class EconomicHandler : BaseAzureModule
 
     #endregion
 
-
     #region Triggers
 
     [FunctionName(AFunctions.GetInventoryMethod)]

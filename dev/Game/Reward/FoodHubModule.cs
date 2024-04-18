@@ -135,7 +135,7 @@ namespace Uholumin.Ghostmon.Reward
                 new InventoryItemReference()
                 {
                     AlternateId =
-                        EconomicSystemConstants.GetAlternateId(
+                        EconomicSystemConstants.GetCurrencyAlternateId(
                             EGameFabResType.GhostCoin)
                 }, toConsumeGhostCoin);
 

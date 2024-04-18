@@ -94,6 +94,11 @@ public static class ErrorHandler
     public static AzfExecuteResult<TErrorType> NoPetInUser<TErrorType>() where TErrorType : class
     {
         return ThrowError<TErrorType>(NetworkErrorCode.NoPetInUser);
+    } 
+    
+    public static AzfExecuteResult<TErrorType> PetNotFound<TErrorType>() where TErrorType : class
+    {
+        return ThrowError<TErrorType>(NetworkErrorCode.PetNotFound);
     }
 
     public static AzfExecuteResult<TErrorType> TaskAlreadyRunning<TErrorType>() where TErrorType : class
@@ -124,6 +129,11 @@ public static class ErrorHandler
     public static AzfExecuteResult<T> ItemNotFound<T>() where T : class
     {
         return ThrowError<T>(NetworkErrorCode.ItemNotFound);
+    }
+    
+    public static AzfExecuteResult<T> DataTableNotFound<T>() where T : class
+    {
+        return ThrowError<T>(NetworkErrorCode.DataTableNotFound);
     }
 
     public static AzfExecuteResult<T> FoodHubHasReward<T>() where T : class

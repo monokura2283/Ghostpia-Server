@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "PetItemId": "100001",
+    "ItemName": "Small Pet Gift",
+    "Description": "Pet Item",
+    "Price": 150,
+    "BondIncrease": 5
+  },
+  {
+    "PetItemId": "100002",
+    "ItemName": "Midian Pet Gift",
+    "Description": "Pet Item",
+    "Price": 300,
+    "BondIncrease": 10
+  },
+  {
+    "PetItemId": "100003",
+    "ItemName": "Large Pet Gift",
+    "Description": "Pet Item",
+    "Price": 600,
+    "BondIncrease": 20
+  }
+]

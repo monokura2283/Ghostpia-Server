@@ -63,6 +63,24 @@ namespace Uholumin.Ghostmon
         public const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
         public const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
 
+        
+        public static AlternateId GetCurrencyAlternateId(EGameFabResType eCurrencyType)
+        {
+            return new AlternateId()
+            {
+                Type = FriendlyId,
+                Value = GetCurrencyFriendlyName(eCurrencyType)
+            };
+        }
+        
+        public static AlternateId GetAlternateId(string itemFriendlyId)
+        {
+            return new AlternateId()
+            {
+                Type = FriendlyId,
+                Value = itemFriendlyId
+            };
+        }
         public static string GetCurrencyFriendlyName(EGameFabResType eCurrencyType)
         {
             switch (eCurrencyType)
@@ -76,14 +94,7 @@ namespace Uholumin.Ghostmon
             }
         }
 
-        public static AlternateId GetAlternateId(EGameFabResType eCurrencyType)
-        {
-            return new AlternateId()
-            {
-                Type = FriendlyId,
-                Value = GetCurrencyFriendlyName(eCurrencyType)
-            };
-        }
+       
 
         public static EGameFabResType GetCurrencyTypeByFriendlyName(string currencyFriendlyName)
         {
