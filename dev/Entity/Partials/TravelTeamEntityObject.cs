@@ -75,9 +75,9 @@ namespace Uholumin.Models
                 if (speedModifier.Value > 0)
                 {
                     lookup.Add((ETerrainType)speedModifier.Key, speedModifier.Value);
+
                 }
             }
-
             return lookup;
         }
     }
