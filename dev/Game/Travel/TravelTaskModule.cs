@@ -33,9 +33,8 @@ public class TravelTaskModule : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
-        // var travelId = ChoosePathId(request.DevTestTravelEventId);
 
-        var newTeamResult = await StartTravelAsync(request.ProfileId, entityProfile.Entity, log);
+        var newTeamResult = await StartTravelAsync(request.ProfileId, false, log);
 
         if (newTeamResult.Error != null)
         {
@@ -49,6 +48,31 @@ public class TravelTaskModule : BaseAzureModule
         };
     }
 
+
+    [FunctionName("NewTravel")]
+    public static async Task<dynamic> NewTravelTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfStartTravelRequest>();
+
+
+        var newTeamResult = await StartTravelAsync(request.ProfileId, true, log);
+        if (newTeamResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfTravelResult>(newTeamResult.Error.NetworkErrorCode,
+                newTeamResult.Error.Message);
+        }
+
+        return new AzfTravelResult()
+        {
+            Team = newTeamResult.Result
+        };
+    }
 
     [FunctionName(AFunctions.ClaimTravelMethod)]
     public static async Task<dynamic> ClaimTravelTrigger(
@@ -167,14 +191,13 @@ public class TravelTaskModule : BaseAzureModule
     ///  Start the travel for the team, also write the reward to the user
     /// </summary>
     /// <param name="playerFabId"></param>
-    /// <param name="entityKey"></param>
+    /// <param name="isUseRealRoute"></param>
     /// <returns></returns>
     private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
-        EntityKey entityKey, ILogger log)
+        bool isUseRealRoute,
+        ILogger log)
     {
-        var executedResult =
-            await PlayerDataHandler.GetUserInternalDataByKey<ProfileTeamDataInfo>(playerFabId,
-                PlayerDataConstants.TravelTeamInternalDataKey);
+        var executedResult = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
 
         if (executedResult.Error != null)
         {
@@ -193,15 +216,19 @@ public class TravelTaskModule : BaseAzureModule
 
         // 3. Start the travel and update the team data
         var teamData = profileTeam.Team;
-        var mapData = MapLoader.GetTravelMap();
         // get travel route data
-        var routeData =  TravelUtil.GenerateTravelRoute(mapData, teamData, log);
-
-        teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
-        teamData.LastBeginTravelTime = ServerTimeUtc;
-        teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
-        profileTeam.Team = teamData;
-
+        if (isUseRealRoute)
+        {
+            var mapData = MapLoader.GetTravelMap();
+            var routeData = TravelUtil.GenerateTravelRoute(mapData, teamData, log);
+        }
+        else
+        {
+            teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
+            teamData.LastBeginTravelTime = ServerTimeUtc;
+            teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
+            profileTeam.Team = teamData;
+        }
 
         log.LogInformation($"Start generate reward for {playerFabId}");
 

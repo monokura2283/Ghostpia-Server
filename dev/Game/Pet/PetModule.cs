@@ -396,8 +396,7 @@ public class PetModule : BaseAzureModule
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
             PlayerDataUtil.CreatePlayerDataObject(
-                PlayerDataConstants
-                    .UserPetsInternalDataInfo,
+                PlayerDataConstants.WalletPetsInternalDataInfo,
                 dataInfoObject));
         return executeRes;
     }

@@ -173,5 +173,59 @@
     "HasQuantityLimit": false,
     "LimitPeriodType": 0,
     "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "1000010",
+    "DisplayName": "Small Pet Gift",
+    "Description": "Pet Item",
+    "ItemType": 0,
+    "ResItemTableId": "100001",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        150
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 5,
+    "ResetLimitDate": 1712768400
+  },
+  {
+    "StoreItemId": "1000011",
+    "DisplayName": "Midian Pet Gift",
+    "Description": "Pet Item",
+    "ItemType": 0,
+    "ResItemTableId": "100002",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        300
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 3,
+    "ResetLimitDate": 1712768400
+  },
+  {
+    "StoreItemId": "1000012",
+    "DisplayName": "Large Pet Gift",
+    "Description": "Pet Item",
+    "ItemType": 0,
+    "ResItemTableId": "100003",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        600
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 2,
+    "ResetLimitDate": 1712768400
   }
 ]

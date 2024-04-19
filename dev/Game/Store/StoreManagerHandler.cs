@@ -68,7 +68,10 @@ public class StoreManagerHandler : StoreHandlerModule
                     furnitureItems.Add(storeItemData);
                     break;
                 case EShopItemType.TravelItem:
-                    travelItems.Add(storeItemData);
+                    if (!storeItemData.StoreItemId.StartsWith("4"))
+                    {
+                        travelItems.Add(storeItemData);
+                    }
                     break;
             }
         }

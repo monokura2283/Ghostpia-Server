@@ -168,5 +168,15 @@
     "Depth": 2,
     "IsTableTopItem": false,
     "IsHavePetSlots": false
+  },
+  {
+    "FurnitureId": "200001",
+    "FurnitureName": "Food hub",
+    "Description": "",
+    "Price": 0,
+    "Width": 1,
+    "Depth": 1,
+    "IsTableTopItem": false,
+    "IsHavePetSlots": false
   }
 ]
