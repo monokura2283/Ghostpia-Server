@@ -23,11 +23,13 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// data table id
     /// </summary>
     public string PetTableId;
-
+    /// <summary>
+    ///  read from wallet request
+    /// </summary>
+    public string BoundWalletPetId;
 
     public int Exp;             // experience
     public bool IsInTeam;       // is in travel
-    public bool IsLockedInGame; // is locked
     public float Bound;
     public List<string> Abilities = new();
 

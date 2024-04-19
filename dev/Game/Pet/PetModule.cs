@@ -125,12 +125,12 @@ public class PetModule : BaseAzureModule
 
         // consume item
         var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-                                                                   new InventoryItemReference()
-                                                                   {
-                                                                       AlternateId =
-                                                                           EconomicSystemConstants.GetAlternateId(
-                                                                               request.ItemFriendlyId)
-                                                                   }, request.Amount);
+            new InventoryItemReference()
+            {
+                AlternateId =
+                    EconomicSystemConstants.GetAlternateId(
+                        request.ItemFriendlyId)
+            }, request.Amount);
 
         // execute the operation
         var operationResult =
@@ -196,7 +196,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
-                                                              executeResult.Error.Message);
+                executeResult.Error.Message);
         }
 
         return executeResult;
@@ -215,7 +215,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<List<PetEntityObject>>(executeResult.Error.NetworkErrorCode,
-                                                                  executeResult.Error.Message);
+                executeResult.Error.Message);
         }
 
         var pets = executeResult.Result?.Pets;
@@ -254,7 +254,122 @@ public class PetModule : BaseAzureModule
         return executeResult;
     }
 
-  
+
+    /// <summary>
+    ///  write wallet pet data to player data
+    ///  add locked pets to game pets
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="walletPetDataInfo"></param>
+    /// <param name="logger"></param>
+    /// <returns></returns>
+    public static async Task<AzfExecuteResult<PetPlayerDataInfo>> UpdateWalletToGamePets(string playFabId,
+        WalletPetDataInfo walletPetDataInfo, ILogger logger)
+    {
+        if (walletPetDataInfo == null || walletPetDataInfo.WalletPets.IsNullOrEmpty())
+        {
+            return new AzfExecuteResult<PetPlayerDataInfo>();
+        }
+
+        var getGamePets = await GetAllPetsFromUser(playFabId, logger);
+
+        if (getGamePets.Error != null)
+        {
+            return ErrorHandler.ThrowError<PetPlayerDataInfo>(getGamePets.Error);
+        }
+
+        var walletPets = walletPetDataInfo.WalletPets ?? new List<WalletPetEntity>();
+        // check if the game pets is null
+        getGamePets.Result ??= new PetPlayerDataInfo();
+        getGamePets.Result.Pets ??= new List<PetServerEntity>();
+        // all locked pets can be put into game pets
+        // check if the pet is already in the game pets
+        var gamePetsBondIdDic = getGamePets.Result.Pets.ToDictionary(k => k.BoundWalletPetId, v => v);
+        // update new locked wallet pets to game pets
+        for (int i = 0; i < walletPets.Count; i++)
+        {
+            var walletPet = walletPets[i];
+
+            // if it is a locked pet, add it to game pets
+            if (walletPet.IsLockedInGame && !gamePetsBondIdDic.ContainsKey(walletPet.PetWalletId))
+            {
+                gamePetsBondIdDic.Add(walletPet.PetWalletId, new()
+                {
+                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
+                    PetTableId = walletPet.PetTableId,
+                    BoundWalletPetId = walletPet.PetWalletId,
+                    Bound = 0,
+                    IsInTeam = false
+                });
+            }
+            // if it is not a locked pet, remove it from game pets
+            else if (!walletPet.IsLockedInGame && gamePetsBondIdDic.ContainsKey(walletPet.PetWalletId))
+            {
+                gamePetsBondIdDic.Remove(walletPet.PetWalletId);
+            }
+        }
+
+        // write game pet info to player data
+        getGamePets.Result.Pets = gamePetsBondIdDic.Values.ToList();
+        var setGamePets = await SetGamePetsAsync(playFabId, getGamePets.Result);
+        if (setGamePets.Error != null)
+        {
+            return ErrorHandler.ThrowError<WalletPetDataInfo>(setGamePets.Error);
+        }
+
+        return new AzfExecuteResult<PetPlayerDataInfo>()
+        {
+            Result = getGamePets.Result
+        };
+    }
+
+
+    [FunctionName(AFunctions.LookWalletPetToGame)]
+    public static async Task<dynamic> LockWalletPetTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfLockWalletPetRequest>();
+
+        var entityProfile = context.CallerEntityProfile;
+        var entityToken = context.TitleAuthenticationContext.EntityToken;
+        var entityKey = entityProfile.Entity;
+        var titleId = context.TitleAuthenticationContext.Id;
+
+        // get wallet pets from fab server
+        var walletPetData = await GetWalletPetsDataFromUser(request.ProfileId, log);
+
+        if (walletPetData.Error != null)
+        {
+            return ErrorHandler.ThrowError<WalletPetDataInfo>(walletPetData.Error);
+        }
+
+        var walletPetDic = walletPetData.Result?.WalletPets?.ToDictionary(k => k.PetWalletId, v => v);
+
+        if (walletPetDic == null || !walletPetDic.TryGetValue(request.WalletPetId, out var updatePet))
+        {
+            return ErrorHandler.PetNotFound<WalletPetDataInfo>();
+        }
+        //todo add other conditions for lock and unlock
+
+        updatePet.IsLockedInGame = request.Locked;
+        walletPetDic[request.WalletPetId] = updatePet;
+        walletPetData.Result.WalletPets = walletPetDic.Values.ToList();
+        var updateOperation = await PetModule.SetWalletPetsAsync(request.ProfileId, walletPetData.Result, log);
+
+        if (updateOperation.Error != null)
+        {
+            return ErrorHandler.ThrowError<WalletPetDataInfo>(updateOperation.Error);
+        }
+
+        await UpdateWalletToGamePets(request.ProfileId, walletPetData.Result, log);
+
+        return walletPetData.Result; // return updated wallet pet data
+    }
 
     #endregion
 
@@ -269,10 +384,10 @@ public class PetModule : BaseAzureModule
         string profileId, PetPlayerDataInfo dataInfoObject)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                                                                             PlayerDataUtil.CreatePlayerDataObject(
-                                                                                 PlayerDataConstants
-                                                                                     .UserPetsInternalDataInfo,
-                                                                                 dataInfoObject));
+            PlayerDataUtil.CreatePlayerDataObject(
+                PlayerDataConstants
+                    .UserPetsInternalDataInfo,
+                dataInfoObject));
         return executeRes;
     }
 
@@ -280,10 +395,10 @@ public class PetModule : BaseAzureModule
         string profileId, WalletPetDataInfo dataInfoObject, ILogger logger)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                                                                             PlayerDataUtil.CreatePlayerDataObject(
-                                                                                 PlayerDataConstants
-                                                                                     .UserPetsInternalDataInfo,
-                                                                                 dataInfoObject));
+            PlayerDataUtil.CreatePlayerDataObject(
+                PlayerDataConstants
+                    .UserPetsInternalDataInfo,
+                dataInfoObject));
         return executeRes;
     }
 }

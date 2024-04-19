@@ -38,6 +38,8 @@ namespace Uholumin.Ghostmon.Wallet
             // log.LogInformation($"objResult Data string is null: {objResult.EscapedDataObject}");
             // log.LogInformation($"profileEntity Data string is null: {profileEntity == null}");
 
+            #region simulation wallet data
+
             // ---- simulation wallet data
 
             var petDataTableRows = ConfigHandler.Tables.TbPet.DataList;
@@ -48,9 +50,8 @@ namespace Uholumin.Ghostmon.Wallet
                 PetTableId = tbPet.PetId,
                 IsLockedInGame = false
             }).ToList();
-
-            // ----
-
+            
+            #endregion
 
             var getResult = await PetModule.GetWalletPetsDataFromUser(request.ProfileId, log);
 
@@ -62,7 +63,7 @@ namespace Uholumin.Ghostmon.Wallet
             var cachedSyncPets = getResult.Result?.WalletPets;
             var lookup = cachedSyncPets?.ToDictionary(k => k.PetWalletId, v => v);
 
-            if (lookup is {Count: > 0})
+            if (lookup is { Count: > 0 })
             {
                 for (var i = 0; i < walletPets.Count; i++)
                 {
@@ -97,49 +98,6 @@ namespace Uholumin.Ghostmon.Wallet
             return result;
         }
 
-        [FunctionName(AFunctions.LookWalletPetToGame)]
-        public static async Task<dynamic> LockWalletPetTrigger(
-            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
-            HttpRequest req,
-            ILogger log)
-        {
-            var context =
-                JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
-                    await req.ReadAsStringAsync());
-            var request = context.GetRequest<AzfLockWalletPetRequest>();
-
-            var entityProfile = context.CallerEntityProfile;
-            var entityToken = context.TitleAuthenticationContext.EntityToken;
-            var entityKey = entityProfile.Entity;
-            var titleId = context.TitleAuthenticationContext.Id;
-
-            // get wallet pets from fab server
-            var walletPetData = await PetModule.GetWalletPetsDataFromUser(request.ProfileId, log);
-
-            if (walletPetData.Error != null)
-            {
-                return ErrorHandler.ThrowError<WalletPetDataInfo>(walletPetData.Error);
-            }
-
-            var walletPetDic = walletPetData.Result?.WalletPets?.ToDictionary(k => k.PetWalletId, v => v);
-
-            if (walletPetDic == null || !walletPetDic.TryGetValue(request.WalletPetId, out var updatePet))
-            {
-                return ErrorHandler.PetNotFound<WalletPetDataInfo>();
-            }
-
-            updatePet.IsLockedInGame = request.Locked;
-            walletPetDic[request.WalletPetId] = updatePet;
-            walletPetData.Result.WalletPets = walletPetDic.Values.ToList();
-            var updateOperation = await PetModule.SetWalletPetsAsync(request.ProfileId, walletPetData.Result, log);
-
-            if (updateOperation.Error != null)
-            {
-                return ErrorHandler.ThrowError<WalletPetDataInfo>(updateOperation.Error);
-            }
-
-            return walletPetData.Result; // return updated wallet pet data
-        }
     }
 
     #endregion
