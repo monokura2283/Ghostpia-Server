@@ -164,7 +164,13 @@ public class MidWalletHandler : BaseAzureModule
     
     public class PetRewardData
     {
+        /// <summary>
+        ///  the reward per rank pet amount
+        /// </summary>
         public int UnitReward { get; set; }
+        /// <summary>
+        ///  the rank pet amount
+        /// </summary>
         public int RankPetAmount { get; set; }
     }
 }

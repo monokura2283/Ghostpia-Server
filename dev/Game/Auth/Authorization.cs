@@ -71,7 +71,7 @@ namespace Uholumin.Ghostmon
 
             #region new account info
 
-            log.LogInformation($"New Account -- {request.ProfileId}");
+            // log.LogInformation($"New Account -- {request.ProfileId}");
             // create new profile data  
             if (request.NewlyCreated || displayName.IsNullOrEmpty())
             {
@@ -96,7 +96,7 @@ namespace Uholumin.Ghostmon
 
             #region pet
 
-            log.LogInformation($"Get Pet -- {request.ProfileId}");
+            // log.LogInformation($"Get Pet -- {request.ProfileId}");
             // pet data
             var petResult = await PetModule.GetClientPetObjectsAsync(request.ProfileId, log);
 
@@ -121,7 +121,7 @@ namespace Uholumin.Ghostmon
 
             #region reward
 
-            log.LogInformation($"Get Login Reward -- {request.ProfileId}");
+            // log.LogInformation($"Get Login Reward -- {request.ProfileId}");
             var res = await RewardHandler.GrantLoginRewardAsync(request.ProfileId, entityKey, log);
 
             #endregion

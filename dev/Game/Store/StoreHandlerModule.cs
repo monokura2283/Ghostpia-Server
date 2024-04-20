@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using dev.Modules;
 using dev.Server.StorageTable;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using PlayFab.EconomyModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -16,6 +18,29 @@ namespace Uholumin.Ghostmon.Store
 {
     public class StoreHandlerModule : BaseAzureModule
     {
+        private static List<FabStore> _fabStores;
+
+        public static async Task<List<FabStore>> GetFabStores()
+        {
+            if (_fabStores == null)
+            {
+                var getResult = await TitleDataModule.GetInternalTitleDataAsObjectAsync<List<FabStore>>(
+                    GameStoreTitleDataKey);
+                if (getResult.Error != null)
+                {
+                    return new List<FabStore>();
+                }
+
+                _fabStores = getResult.Result;
+            }
+
+            return _fabStores;
+        }
+
+
+        public const string GameStoreTitleDataKey = "GameStoreData";
+
+
         #region Trigger
 
         [FunctionName(AFunctions.GetAllStoresMethod)]
@@ -47,25 +72,118 @@ namespace Uholumin.Ghostmon.Store
             // }
 
             log.LogInformation("Get Stores");
-            // var profileDetail = profileResult.Result;
-            // get stores
-            var storeDatas = ConfigHandler.Tables.TbStore.DataList;
-            var storeIDs = storeDatas.Select(x => x.StoreId).ToList();
 
-            var taskList = new List<Task<AzfExecuteResult<StoreObject>>>();
-            var stores = new List<StoreObject>();
-            // generate store data with user profile limits
-            foreach (var id in storeIDs)
+            var api = await PFabEconomyInstanceApi();
+            var getResult = await api.SearchItemsAsync(new SearchItemsRequest()
             {
-                var storeTask = GetStoreWithProfileLimitsAsync(null, id, log);
-                taskList.Add(storeTask);
+                Filter = "type eq 'store'"
+            });
+
+            if (getResult.Error != null)
+            {
+                return ErrorHandler.ThrowError<GhsStoresResult>(getResult.Error);
             }
 
-            if (taskList.Count > 0)
+            // print all store id
+            foreach (var storeItem in getResult.Result.Items)
             {
-                var storeResult = await Task.WhenAll(taskList);
-                stores = storeResult.Where(x => x.Error == null).Select(x => x.Result).ToList();
+                log.LogInformation($"Store ID: {storeItem.DisplayProperties}");
+                log.LogInformation($"The Store has {storeItem.ItemReferences.Count} items");
             }
+
+            #region old code
+
+            // // var profileDetail = profileResult.Result;
+            // // get stores
+            // var storeDatas = ConfigHandler.Tables.TbStore.DataList;
+            // var storeIDs = storeDatas.Select(x => x.StoreId).ToList();
+            //
+            // var taskList = new List<Task<AzfExecuteResult<StoreObject>>>();
+            // var stores = new List<StoreObject>();
+            // // generate store data with user profile limits
+            // foreach (var id in storeIDs)
+            // {
+            //     var storeTask = GetStoreWithProfileLimitsAsync(null, id, log);
+            //     taskList.Add(storeTask);
+            // }
+            //
+            // if (taskList.Count > 0)
+            // {
+            //     var storeResult = await Task.WhenAll(taskList);
+            //     stores = storeResult.Where(x => x.Error == null).Select(x => x.Result).ToList();
+            // }
+
+            #endregion
+
+
+            // for (int i = 0; i < getResult.Result.Items.Count; i++)
+            // {
+            //     var storeItem = getResult.Result.Items[i];
+            //     var storeId = storeItem.DisplayProperties;
+            //     var storeObject = new StoreObject()
+            //     {
+            //         StoreType = i,
+            //         Items = new List<StoreItemObject>()
+            //     };
+            //
+            //     for (int j = 0; j < storeItem.ItemReferences.Count; j++)
+            //     {
+            //         var itemReference = storeItem.ItemReferences[j];
+            //         var storeItemObject = new StoreItemObject()
+            //         {
+            //             StoreItemId = itemReference.Id,
+            //             PriceInfos = itemReference.PriceOptions?.Prices?.First()?.Amounts?.ToDictionary(k => k.ItemId,
+            //                 v =>
+            //                     new PriceInfo
+            //                     {
+            //                         PriceItemId = v.ItemId,
+            //                         Amount = v.Amount
+            //                     })
+            //         };
+            //         storeObject.Items.Add(storeItemObject);
+            //     }
+            //
+            //     stores.Add(storeObject);
+            // }
+
+            List<StoreObject> stores = new List<StoreObject>();
+
+            var fabStores = await GetFabStores();
+
+            fabStores.ForEach(fabStore =>
+            {
+                StoreObject newStoreObject = new StoreObject
+                {
+                    StoreType = 0,
+                    StoreName = fabStore.Title?.Values?.First()?.ToString(),
+                    Items = fabStore.FabShopItems.ConvertAll(fItem =>
+                    {
+                        var splits = fItem.FriendlyName.Split("_");
+
+                        var newObject = new StoreItemObject
+                        {
+                            StoreId = fabStore.StoreFabId,
+                            StoreItemId = fItem.FabItemId,
+                            StoreDisplayName = null,
+                            StoreDescription = null,
+                            ItemTypeValue = splits[0],
+                            ResItemTableId = splits[1],
+                            HasQuantityLimit = false,
+                            LimitInfo = null,
+                            Discounts = null,
+                        };
+                        var priceOptions = fItem.Prices;
+                        newObject.PriceInfos = priceOptions.ToDictionary(k => k.Key, v => new PriceInfo
+                        {
+                            PriceItemId = v.Value.ItemId,
+                            Amount = v.Value.Amount
+                        });
+                        return newObject;
+                    })
+                };
+                stores.Add(newStoreObject);
+            });
+
 
             return new AzfExecuteResult<GhsStoresResult>()
             {
@@ -141,6 +259,19 @@ namespace Uholumin.Ghostmon.Store
                     Items = storeItemObjects
                 }
             };
+        }
+
+
+        public static async void UpdateGameStores(List<FabStore> fabStores)
+        {
+            await TitleDataModule.SaveInternalTitleDataAsync(GameStoreTitleDataKey,
+                JsonConvert.SerializeObject(fabStores));
+            _fabStores = fabStores;
+        }
+
+        public static void CleanCache()
+        {
+            _fabStores = null;
         }
     }
 }

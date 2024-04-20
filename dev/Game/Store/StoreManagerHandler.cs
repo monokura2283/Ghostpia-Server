@@ -29,8 +29,10 @@ public class StoreManagerHandler : StoreHandlerModule
     {
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        CleanCache();
         var database = CreateFabStoreDatabase(log);
-        AddStore(0, database, log);
+        await AddStore(0, database, log);
+        UpdateGameStores(database);
         return new OkResult();
     }
 
@@ -68,10 +70,11 @@ public class StoreManagerHandler : StoreHandlerModule
                     furnitureItems.Add(storeItemData);
                     break;
                 case EShopItemType.TravelItem:
-                    if (!storeItemData.StoreItemId.StartsWith("4"))
+                    if (!storeItemData.StoreItemId.StartsWith("4")) // skip map items
                     {
                         travelItems.Add(storeItemData);
                     }
+
                     break;
             }
         }
@@ -111,7 +114,7 @@ public class StoreManagerHandler : StoreHandlerModule
     }
 
 
-    private static async void AddStore(int index, List<FabStore> fabStores, ILogger logger)
+    private static async Task<dynamic> AddStore(int index, List<FabStore> fabStores, ILogger logger)
     {
         var fabStoresCount = fabStores.Count;
 
@@ -141,11 +144,10 @@ public class StoreManagerHandler : StoreHandlerModule
                 {
                     itemRef.PriceOptions.Prices.Add(new CatalogPrice()
                     {
-                        Amounts = priceOption.ConvertAll(x => new CatalogPriceAmount()
+                        Amounts = new List<CatalogPriceAmount>()
                         {
-                            Amount = x.Amount,
-                            ItemId = x.ItemId
-                        })
+                            new() { Amount = priceOption.Value.Amount, ItemId = priceOption.Value.ItemId }
+                        }
                     });
                 }
 
@@ -178,9 +180,13 @@ public class StoreManagerHandler : StoreHandlerModule
                     logger?.LogError($"Error Adding {index}");
                     logger?.LogError($"{executeResult.Error.GenerateErrorReport()}");
                 }
+                else
+                {
+                    fabStores[index].StoreFabId = executeResult.Result.Item.Id;
+                }
             }
 
-            AddStore(index + 1, fabStores, logger);
+            await AddStore(index + 1, fabStores, logger);
         }
 
         //     response =>
@@ -195,5 +201,6 @@ public class StoreManagerHandler : StoreHandlerModule
         //         EditorUtility.DisplayDialog("Add Store Error", $"Error Adding {index}", "OK");
         //     });
         // }
+        return new OkResult();
     }
 }

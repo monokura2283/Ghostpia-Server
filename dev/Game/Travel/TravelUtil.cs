@@ -14,7 +14,7 @@ public class TravelUtil
     private const string StartAreaId = "100001";
     private static Random _random;
 
-    public TravelUtil()
+    static TravelUtil()
     {
         _random = new Random();
     }
@@ -33,6 +33,7 @@ public class TravelUtil
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
         var suitcaseLookUp = teamData.GetSuitcaseTravelLookups();
+        log?.LogInformation($"finish generating suitcase -> {suitcaseLookUp.SuitcaseItemAmount.Count}");
 
         /* ----------- start of simulate travel to get waypoints --------------- */
         // 1. get total Stamina (to consume stamina)
@@ -42,7 +43,8 @@ public class TravelUtil
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
 
-        GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount);
+        // 3. generate complete rewards
+        GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
 
         return routeData;
     }
@@ -61,6 +63,8 @@ public class TravelUtil
     private static void MoveNextStep(string inWhichAreaId, float stamina, float passedTime, TravelMapDataModel map,
         TravelRouteData routeData, ILogger log)
     {
+        log?.LogInformation("MoveNextStep -> " + inWhichAreaId + " | " + stamina + " | " + passedTime);
+
         // add current stand area node to waypoints
         var areaTable = ConfigHandler.Tables.TbNode;
         var rewardTable = ConfigHandler.Tables.TbTravelReward;
@@ -68,6 +72,7 @@ public class TravelUtil
         if (areaData == null) return; // area id not found
         // add current area node to waypoints
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId));
+
 
         // if the area node contains reward, then add to rewardRecords
         if (areaData.RewardIdList is { Count: > 0 })
@@ -87,8 +92,9 @@ public class TravelUtil
 
         /* find next path node */
         map.AreaDataDictionary.TryGetValue(inWhichAreaId, out var standArea);
+        log?.LogInformation("find next node child count:  " + standArea?.Count);
         if (standArea == null) return;
-        var inWhichPathKey = ChoosePath(standArea);
+        var inWhichPathKey = ChoosePath(standArea, log);
         if (inWhichPathKey.IsNullOrEmpty()) return; // no path to go
 
         // if inWhichPath is null, then it means the team is in the last area
@@ -115,6 +121,7 @@ public class TravelUtil
         var goldCoin = CalculatePathGoldCoin(pathData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
+        routeData.DurationTime += TimeSpan.FromMinutes(passedTime);
         // start next iteration
         MoveNextStep(pathData.EndNodeId, stamina, passedTime, map, routeData, log);
     }
@@ -159,8 +166,9 @@ public class TravelUtil
     /// 比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
     /// </summary>
     /// <returns></returns>
-    public static string ChoosePath(Dictionary<string, AreaDataDictionary> areaDatas)
+    public static string ChoosePath(Dictionary<string, AreaDataDictionary> areaDatas, ILogger logger)
     {
+        logger?.LogInformation("Start choose path...");
         if (areaDatas == null || areaDatas.Count == 0) return string.Empty;
         var denominator = 0.0f;
         var ranges = new List<float>();
@@ -174,13 +182,17 @@ public class TravelUtil
             denominator += choiceBias;
             ranges.Add(choiceBias);
         }
-        
+
+        logger?.LogInformation($"The Path Selection's denominator :{denominator}");
         //比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
         denominator *= 100;
         ranges = ranges.Select(r => r * 100).ToList();
+        logger?.LogInformation($"ranges -> {string.Join(",", ranges)}");
         var picked = _random.Next(0, (int)denominator);
         var index = ranges.FindIndex(a => a < picked) - 1;
+        logger?.LogInformation($"The Path Selection's picked :{picked} | index: {index}");
         if (index < 0) index = 0;
+        logger?.LogInformation($"path-id -> {keys[index]}");
         return keys[index];
     }
 
@@ -193,8 +205,11 @@ public class TravelUtil
     /// </summary>
     /// <param name="routeData"></param>
     /// <param name="suitcaseItemAmount"></param>
-    private static void GenerateCompleteRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount)
+    /// <param name="log"></param>
+    private static void GenerateCompleteRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+        ILogger log)
     {
+        log?.LogInformation("Generate Reward Cache Pool......");
         List<RewardItemRecord> filteredRewardItemPool = new();
         List<RewardItemRecord> priorityRewardItemPool = new();
 
@@ -205,9 +220,10 @@ public class TravelUtil
             if (rewardData == null) return;
 
             // check if the reward has priority
-            var priorityRequired = rewardData.TravelItemRequiedId.Count;
-            if (priorityRequired > 0)
+            var priorityRequired = rewardData.TravelItemRequiedId?.Count;
+            if (priorityRequired is > 0)
             {
+                log?.LogInformation("Try get priority reward  -> " + reward.TravelRewardId);
                 // check if the team has enough item to claim the priority reward
                 for (int i = 0; i < rewardData.TravelItemRequiedId.Count; i++)
                 {
@@ -218,26 +234,30 @@ public class TravelUtil
                     return;
                 }
             }
-            else
+
+            // add to normal reward item
             {
+                log?.LogInformation("get normal reward-->" + reward.TravelRewardId);
                 // normal 
                 filteredRewardItemPool.Add(reward);
             }
         });
 
         /* ---------------------------generate complete reward--------------------- */
-
+        log?.LogInformation(
+            $"Generate RewardItemRecord from Priority Pool {priorityRewardItemPool.Count} and Filtered Pool {filteredRewardItemPool.Count}");
         RewardItemRecord rewardItemRecord = null;
         // if priority reward pool is not empty, random pick a reward from the pool
         if (priorityRewardItemPool.Count > 0)
         {
             rewardItemRecord = priorityRewardItemPool.GetRandomItem();
         }
-        else
+        else if (filteredRewardItemPool.Count > 0)
         {
             rewardItemRecord = filteredRewardItemPool.GetRandomItem();
         }
 
+        log?.LogInformation("The RewardItemRecord is " + rewardItemRecord?.TravelRewardId);
         // add the reward to the complete reward bundle
         if (rewardItemRecord != null)
         {

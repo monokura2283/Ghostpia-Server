@@ -1,7 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using cfg;
-using Microsoft.Extensions.Logging;
-using Uholumin.Ghostmon.Map;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
@@ -10,13 +9,19 @@ public class TravelRouteData
 {
     public List<TravelWaypoint> WayPoints { get; set; } = new();
     public CompleteTravelRewardBundle CompleteTravelRewardBundle { get; set; } = new();
+    public TimeSpan DurationTime { get; set; }
 
-    
     /// <summary>
     ///  cached data during moving in map area
     /// </summary>
     public List<RewardItemRecord> RewardItemPool { get; set; } = new();
 
+    public string Info()
+    {
+        return
+            $"WayPoints: {WayPoints.Count} | RewardItemPool: {RewardItemPool.Count} | " +
+            $"Reward Coin: {CompleteTravelRewardBundle.GhostCoin} | duration : {DurationTime} ";
+    }
 }
 
 public class TravelWaypoint
@@ -40,6 +45,7 @@ public class RewardItemRecord
     ///  in minutes
     /// </summary>
     public float PassedTime { get; set; }
+
     public string TravelRewardId { get; set; }
     public CfgTravelReward RewardData { get; set; }
 }
@@ -71,4 +77,9 @@ public class CompleteTravelRewardBundle
     /// 2. https://hh4d016s6v.larksuite.com/wiki/O50CwU9oiiJEQ3khgYFupA8Ts0g
     /// </summary>
     public List<RewardResDataObject> RewardItems = new();
+
+    public override string ToString()
+    {
+        return $"GhostCoin: {GhostCoin} | GameSpiritualPower: {GameSpiritualPower} | RewardItems: {RewardItems.Count}";
+    }
 }

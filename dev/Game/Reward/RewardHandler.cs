@@ -6,6 +6,7 @@ using dev.Entity.Reward;
 using Microsoft.Extensions.Logging;
 using PlayFab.EconomyModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
+using Uholumin.Ghostmon.Travel;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Reward;
@@ -88,7 +89,7 @@ public class RewardHandler : BaseAzureModule
                     ERewardItemType = ERewardItemType.TravelItem,
                     Amount = 1
                 },
-                
+
                 new RewardResDataObject()
                 {
                     ResTableId = "100003",
@@ -128,7 +129,7 @@ public class RewardHandler : BaseAzureModule
             {
                 foreach (var rItem in rewardItems)
                 {
-                    log.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
+                    // log?.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
 
                     var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
                         new InventoryItemReference()
@@ -158,7 +159,7 @@ public class RewardHandler : BaseAzureModule
             {
                 foreach (var currency in currencies)
                 {
-                    log.LogInformation($"grant currency: {currency.CurrencyType}");
+                    // log?.LogInformation($"grant currency: {currency.CurrencyType}");
 
                     var val = currency.Amount;
                     await CurrencyHandler.AddCurrencyAsync(profileId,
@@ -221,65 +222,26 @@ public class RewardHandler : BaseAzureModule
     /// <param name="endTime"></param>
     /// <returns></returns>
     public static TravelRewardUserEntityDataObject GenerateTravelRewardData(string profileId,
-        string travelRewardId,
+        CompleteTravelRewardBundle bundle,
         TravelTeamEntityObject travelTeamEntity,
         DateTime beginTime, DateTime endTime,
         ILogger log)
     {
-        #region prepare team reward data
-
-        var tableReward = ConfigHandler.Tables.TbTravelReward;
-        var rewardDataRow = tableReward.Get(travelRewardId);
-        if (rewardDataRow == null || travelTeamEntity == null)
+        // if the bundle is null, then return empty data
+        if (bundle == null)
         {
-            return null;
+            return new TravelRewardUserEntityDataObject();
         }
 
-        log.LogInformation($"GenerateTravelRewardData: {profileId} - {travelRewardId} - {beginTime} - {endTime}");
+        var rewardGameId = $"{profileId}_{beginTime}_{endTime}";
+        log.LogInformation("Build Reward Object" + rewardGameId);
+        return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, bundle?.RewardItems,
+            ClaimStatus.Unrewarded);
 
-        var teamTravelTools = new Dictionary<string, TravelItemObject>();
-        foreach (var travelItem in travelTeamEntity.TravelItems)
-        {
-            if (travelItem == null) continue;
-            teamTravelTools[travelItem.TableId] = travelItem;
-        }
-
-        log.LogInformation("teamTravelTools count: " + teamTravelTools.Count);
-
-        #endregion
 
         // generate reward item data 
         // var totalPercent = rewardDataRow.ResItemPercentage.Sum();
         // var targetPick = _random.Next(0, (int)totalPercent * 100);
-
-        var rewardResList = new List<RewardResDataObject>();
-
-        for (int i = 0; i < rewardDataRow.ResGroupCount; i++)
-        {
-            log.LogInformation("data item index" + i);
-            var rewardPercent = rewardDataRow.ResItemPercentage[i];
-            var itemTableId = rewardDataRow.ResItemId[i];
-            var resType = rewardDataRow.ResType[i];
-            var amount = rewardDataRow.ResCount[i];
-            // optional data
-            var requiredItemId = string.Empty;
-            if (rewardDataRow.TravelItemRequiedId.Count > i)
-            {
-                requiredItemId = rewardDataRow.TravelItemRequiedId[i];
-            }
-
-            var rewardItem = CreateRewardRes(itemTableId,
-                requiredItemId, teamTravelTools, rewardPercent, amount, resType);
-            if (rewardItem != null)
-            {
-                rewardResList.Add(rewardItem);
-            }
-        }
-
-        var rewardGameId = $"{profileId}_{travelRewardId}_{beginTime}_{endTime}";
-        log.LogInformation("Build Reward Object" + rewardGameId);
-        return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, rewardResList,
-            ClaimStatus.Unrewarded);
     }
 
     #endregion

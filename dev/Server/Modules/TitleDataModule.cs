@@ -124,4 +124,29 @@ public class TitleDataModule : BaseAzureModule
             Result = JsonConvert.DeserializeObject<T>(rawData)
         };
     }
+
+
+    public static async Task<AzfExecuteResult<SetTitleDataResult>> SaveInternalTitleDataAsync(string dataKey,
+        string dataValue)
+    {
+        var playerData = new Dictionary<string, string>();
+        playerData[dataKey] = dataValue;
+
+        var updateDataRequest = new SetTitleDataRequest
+        {
+            Key = dataKey,
+            Value = dataValue
+        };
+
+        var updateResult = await PFabServerApi.SetTitleInternalDataAsync(updateDataRequest);
+        if (updateResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<SetTitleDataResult>(updateResult.Error);
+        }
+
+        return new AzfExecuteResult<SetTitleDataResult>
+        {
+            Result = updateResult.Result
+        };
+    }
 }

@@ -1,8 +1,9 @@
-﻿using Uholumin.Ghostmon;
+﻿using Newtonsoft.Json;
+using Uholumin.Ghostmon;
 
 namespace Uholumin.Models;
 
 public partial class TravelPlayerEntityObject
 {
-    public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetDataTableId);
+    [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetDataTableId);
 }

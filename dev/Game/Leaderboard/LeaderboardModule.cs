@@ -42,28 +42,28 @@ public class LeaderboardModule : BaseAzureModule
         {
             Leaderboard = new List<ProfileLeaderboardEntryObject>()
             {
-                new ProfileLeaderboardEntryObject()
+                new()
                 {
                     ProfileId = "1",
                     DisplayName = "Test",
                     LeaderboardPosition = 1,
                     LeaderboardValue = 100
                 },
-                new ProfileLeaderboardEntryObject()
+                new()
                 {
                     ProfileId = "2",
                     DisplayName = "Test2",
                     LeaderboardPosition = 2,
                     LeaderboardValue = 90
                 },
-                new ProfileLeaderboardEntryObject()
+                new()
                 {
                     ProfileId = "3",
                     DisplayName = "Test3",
                     LeaderboardPosition = 3,
                     LeaderboardValue = 80
                 },
-                new ProfileLeaderboardEntryObject()
+                new()
                 {
                     ProfileId = "4",
                     DisplayName = "Test4",

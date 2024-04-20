@@ -11,6 +11,7 @@ public class FabStore
     public Dictionary<string, string> Title;
     public List<FabShopItem> FabShopItems;
     public string FriendlyName;
+    public string StoreFabId;
 
     public void AddItems(CfgStoreItem storeItemData, Dictionary<string, string> itemIdLookups, bool useDiscount,
         ILogger logger)
@@ -22,7 +23,7 @@ public class FabStore
         {
             logger?.LogInformation($"add item reference -> {fabItemName}：{itemId}");
             var priceKeys = storeItemData.Prices.Keys;
-            var prices = new List<List<PriceAmount>>();
+            var prices = new Dictionary<string, PriceAmount>();
 
             foreach (var key in priceKeys)
             {
@@ -42,7 +43,7 @@ public class FabStore
                     ItemId = id,
                     Amount = price
                 };
-                prices.Add(new List<PriceAmount>() { priceAmount });
+                prices[key] = priceAmount;
             }
 
 
@@ -52,7 +53,8 @@ public class FabStore
             {
                 Amount = 1,
                 FabItemId = itemId,
-                Prices = prices
+                Prices = prices,
+                FriendlyName = $"{fabItemName}"
             });
         }
     }
@@ -92,8 +94,10 @@ public class FabStore
 public class FabShopItem
 {
     public string FabItemId { get; set; }
-    public List<List<PriceAmount>> Prices { get; set; }
+    public Dictionary<string, PriceAmount> Prices { get; set; }
     public int? Amount { get; set; }
+
+    public string FriendlyName;
 }
 
 public class PriceAmount
