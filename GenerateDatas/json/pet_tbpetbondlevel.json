@@ -1,0 +1,98 @@
+[
+  {
+    "BondLevelId": "100001",
+    "RequiredBond": 0
+  },
+  {
+    "BondLevelId": "100002",
+    "RequiredBond": 50
+  },
+  {
+    "BondLevelId": "100003",
+    "RequiredBond": 110
+  },
+  {
+    "BondLevelId": "100004",
+    "RequiredBond": 180
+  },
+  {
+    "BondLevelId": "100005",
+    "RequiredBond": 260
+  },
+  {
+    "BondLevelId": "100006",
+    "RequiredBond": 350
+  },
+  {
+    "BondLevelId": "200001",
+    "RequiredBond": 0
+  },
+  {
+    "BondLevelId": "200002",
+    "RequiredBond": 55
+  },
+  {
+    "BondLevelId": "200003",
+    "RequiredBond": 125
+  },
+  {
+    "BondLevelId": "200004",
+    "RequiredBond": 205
+  },
+  {
+    "BondLevelId": "200005",
+    "RequiredBond": 295
+  },
+  {
+    "BondLevelId": "200006",
+    "RequiredBond": 400
+  },
+  {
+    "BondLevelId": "300001",
+    "RequiredBond": 0
+  },
+  {
+    "BondLevelId": "300002",
+    "RequiredBond": 60
+  },
+  {
+    "BondLevelId": "300003",
+    "RequiredBond": 130
+  },
+  {
+    "BondLevelId": "300004",
+    "RequiredBond": 215
+  },
+  {
+    "BondLevelId": "300005",
+    "RequiredBond": 315
+  },
+  {
+    "BondLevelId": "300006",
+    "RequiredBond": 450
+  },
+  {
+    "BondLevelId": "400001",
+    "RequiredBond": 0
+  },
+  {
+    "BondLevelId": "400002",
+    "RequiredBond": 65
+  },
+  {
+    "BondLevelId": "400003",
+    "RequiredBond": 145
+  },
+  {
+    "BondLevelId": "400004",
+    "RequiredBond": 235
+  },
+  {
+    "BondLevelId": "400005",
+    "RequiredBond": 350
+  },
+  {
+    "BondLevelId": "400006",
+    "RequiredBond": 500
+  }
+]

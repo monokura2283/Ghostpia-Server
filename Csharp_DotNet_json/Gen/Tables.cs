@@ -24,6 +24,8 @@ public partial class Tables
     public Travel.Event.TbTravelReward TbTravelReward {get; }
     public Pet.TbPet TbPet {get; }
     public Pet.TbPetAbility TbPetAbility {get; }
+    public Pet.TbPetBondLevel TbPetBondLevel {get; }
+    public Pet.TbPetUnlockAbility TbPetUnlockAbility {get; }
     public Store.TbStore TbStore {get; }
     public Store.TbStoreItem TbStoreItem {get; }
 
@@ -39,6 +41,8 @@ public partial class Tables
         TbTravelReward = new Travel.Event.TbTravelReward(loader("travel_event_tbtravelreward"));
         TbPet = new Pet.TbPet(loader("pet_tbpet"));
         TbPetAbility = new Pet.TbPetAbility(loader("pet_tbpetability"));
+        TbPetBondLevel = new Pet.TbPetBondLevel(loader("pet_tbpetbondlevel"));
+        TbPetUnlockAbility = new Pet.TbPetUnlockAbility(loader("pet_tbpetunlockability"));
         TbStore = new Store.TbStore(loader("store_tbstore"));
         TbStoreItem = new Store.TbStoreItem(loader("store_tbstoreitem"));
         ResolveRef();
@@ -56,6 +60,8 @@ public partial class Tables
         TbTravelReward.ResolveRef(this);
         TbPet.ResolveRef(this);
         TbPetAbility.ResolveRef(this);
+        TbPetBondLevel.ResolveRef(this);
+        TbPetUnlockAbility.ResolveRef(this);
         TbStore.ResolveRef(this);
         TbStoreItem.ResolveRef(this);
     }

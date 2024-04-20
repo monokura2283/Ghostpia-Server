@@ -1,0 +1,97 @@
+[
+  {
+    "UnlockAbilityId": "100001",
+    "AbilityIdList": [
+      "103001",
+      "101001"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100002",
+    "AbilityIdList": [
+      "103001",
+      "101001",
+      "104002"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100003",
+    "AbilityIdList": [
+      "101005",
+      "102005"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100004",
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100005",
+    "AbilityIdList": [
+      "101003",
+      "102007"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100006",
+    "AbilityIdList": [
+      "101003",
+      "102007",
+      "104001",
+      "103002"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100007",
+    "AbilityIdList": [
+      "106001",
+      "105001"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100008",
+    "AbilityIdList": [
+      "106001",
+      "105001",
+      "102005"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100009",
+    "AbilityIdList": [
+      "106001",
+      "105001",
+      "102005",
+      "101010"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100010",
+    "AbilityIdList": [
+      "101005",
+      "102005"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100011",
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003"
+    ]
+  },
+  {
+    "UnlockAbilityId": "100012",
+    "AbilityIdList": [
+      "101005",
+      "102005",
+      "102003",
+      "104002"
+    ]
+  }
+]

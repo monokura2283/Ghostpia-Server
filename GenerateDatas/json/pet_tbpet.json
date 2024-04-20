@@ -4,9 +4,35 @@
     "PetName": "Piggy",
     "Rarity": 0,
     "Stamina": 260,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "103001",
       "101001"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100001"
+      ],
+      [
+        2,
+        "100001"
+      ],
+      [
+        3,
+        "100001"
+      ],
+      [
+        4,
+        "100001"
+      ],
+      [
+        5,
+        "100001"
+      ],
+      [
+        6,
+        "100002"
+      ]
     ],
     "PetAssetName": "shark"
   },
@@ -15,11 +41,35 @@
     "PetName": "Catty",
     "Rarity": 1,
     "Stamina": 280,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100003"
+      ],
+      [
+        2,
+        "100003"
+      ],
+      [
+        3,
+        "100003"
+      ],
+      [
+        4,
+        "100004"
+      ],
+      [
+        5,
+        "100004"
+      ],
+      [
+        6,
+        "100004"
+      ]
     ],
     "PetAssetName": "cat"
   },
@@ -28,11 +78,35 @@
     "PetName": "Doggy",
     "Rarity": 1,
     "Stamina": 320,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101003",
-      "102007",
-      "104001",
-      "103002"
+      "102007"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100005"
+      ],
+      [
+        2,
+        "100005"
+      ],
+      [
+        3,
+        "100005"
+      ],
+      [
+        4,
+        "100006"
+      ],
+      [
+        5,
+        "100006"
+      ],
+      [
+        6,
+        "100006"
+      ]
     ],
     "PetAssetName": "lizard"
   },
@@ -41,11 +115,35 @@
     "PetName": "Unicorn",
     "Rarity": 2,
     "Stamina": 450,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "106001",
-      "105001",
-      "102005",
-      "101010"
+      "105001"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100007"
+      ],
+      [
+        2,
+        "100007"
+      ],
+      [
+        3,
+        "100008"
+      ],
+      [
+        4,
+        "100008"
+      ],
+      [
+        5,
+        "100009"
+      ],
+      [
+        6,
+        "100009"
+      ]
     ],
     "PetAssetName": "unicorn"
   },
@@ -54,11 +152,35 @@
     "PetName": "Chiken",
     "Rarity": 1,
     "Stamina": 280,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "chiken"
   },
@@ -67,11 +189,35 @@
     "PetName": "Frog",
     "Rarity": 1,
     "Stamina": 280,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "frog"
   },
@@ -80,11 +226,35 @@
     "PetName": "Ghost",
     "Rarity": 1,
     "Stamina": 280,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "ghost"
   },
@@ -93,11 +263,35 @@
     "PetName": "Hamster",
     "Rarity": 2,
     "Stamina": 320,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "hamster"
   },
@@ -106,11 +300,35 @@
     "PetName": "Turtle",
     "Rarity": 2,
     "Stamina": 320,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "turtle"
   },
@@ -119,11 +337,35 @@
     "PetName": "Snake",
     "Rarity": 2,
     "Stamina": 320,
-    "AbilityIdList": [
+    "BornAbilityIdList": [
       "101005",
-      "102005",
-      "102003",
-      "104002"
+      "102005"
+    ],
+    "UnlockAbilityIdList": [
+      [
+        1,
+        "100010"
+      ],
+      [
+        2,
+        "100010"
+      ],
+      [
+        3,
+        "100011"
+      ],
+      [
+        4,
+        "100011"
+      ],
+      [
+        5,
+        "100011"
+      ],
+      [
+        6,
+        "100012"
+      ]
     ],
     "PetAssetName": "snake"
   }

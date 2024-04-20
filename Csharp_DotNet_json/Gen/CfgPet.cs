@@ -21,7 +21,8 @@ public sealed partial class CfgPet : Luban.BeanBase
         PetName = _buf.GetProperty("PetName").GetString();
         Rarity = _buf.GetProperty("Rarity").GetInt32();
         Stamina = _buf.GetProperty("Stamina").GetInt32();
-        { var __json0 = _buf.GetProperty("AbilityIdList"); AbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  AbilityIdList.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("BornAbilityIdList"); BornAbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  BornAbilityIdList.Add(__v0); }   }
+        { var __json0 = _buf.GetProperty("UnlockAbilityIdList"); UnlockAbilityIdList = new System.Collections.Generic.Dictionary<int, string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int _k0;  _k0 = __e0[0].GetInt32(); string _v0;  _v0 = __e0[1].GetString();  UnlockAbilityIdList.Add(_k0, _v0); }   }
         PetAssetName = _buf.GetProperty("PetAssetName").GetString();
     }
 
@@ -47,9 +48,13 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// </summary>
     public readonly int Stamina;
     /// <summary>
-    /// 属性
+    /// 初始属性
     /// </summary>
-    public readonly System.Collections.Generic.List<string> AbilityIdList;
+    public readonly System.Collections.Generic.List<string> BornAbilityIdList;
+    /// <summary>
+    /// 羁绊等级对应解锁的能力
+    /// </summary>
+    public readonly System.Collections.Generic.Dictionary<int, string> UnlockAbilityIdList;
     /// <summary>
     /// 宠物资源名
     /// </summary>
@@ -66,6 +71,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
@@ -75,7 +81,8 @@ public sealed partial class CfgPet : Luban.BeanBase
         + "PetName:" + PetName + ","
         + "Rarity:" + Rarity + ","
         + "Stamina:" + Stamina + ","
-        + "AbilityIdList:" + Luban.StringUtil.CollectionToString(AbilityIdList) + ","
+        + "BornAbilityIdList:" + Luban.StringUtil.CollectionToString(BornAbilityIdList) + ","
+        + "UnlockAbilityIdList:" + Luban.StringUtil.CollectionToString(UnlockAbilityIdList) + ","
         + "PetAssetName:" + PetAssetName + ","
         + "}";
     }
