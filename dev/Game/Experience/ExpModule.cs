@@ -47,27 +47,28 @@ public class ExpModule : BaseAzureModule
 
 
     /// <summary>
-    ///  
+    ///   add exp to entity
     /// </summary>
+    /// <param name="playFabId"></param>
     /// <param name="type"></param>
     /// <param name="gameEntityId"></param>
     /// <param name="expToAdd"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<TRes>> AddExpToEntityAsync<TRes>(string playFabId,
-                                                                               EGhsEntityType type, string gameEntityId,
-                                                                               int expToAdd)
-        where TRes : AzfAddExpResult
+    public static async Task<AzfExecuteResult<TAzfAddExpResult>> AddExpToEntityAsync<TAzfAddExpResult>(string playFabId,
+        EGhsEntityType type, string gameEntityId,
+        int expToAdd)
+        where TAzfAddExpResult : AzfAddExpResult
     {
         switch (type)
         {
             case EGhsEntityType.Player:
-                return new AzfExecuteResult<TRes>();
+                return new AzfExecuteResult<TAzfAddExpResult>(); // todo add player section in next version 
                 break;
             case EGhsEntityType.Pet:
                 var petEntityResult = await PetModule.GetAllPetsFromUser(playFabId);
                 if (petEntityResult.Error != null)
                 {
-                    return ErrorHandler.ThrowError<TRes>(petEntityResult.Error);
+                    return ErrorHandler.ThrowError<TAzfAddExpResult>(petEntityResult.Error);
                 }
 
                 var gamePetDict = petEntityResult.Result.GetDictionary();
@@ -80,13 +81,27 @@ public class ExpModule : BaseAzureModule
 
                     if (unlockInfo == null)
                     {
-                        return ErrorHandler.ThrowError<TRes>(NetworkErrorCode.DataTableNotFound);
+                        return ErrorHandler.ThrowError<TAzfAddExpResult>(NetworkErrorCode.DataTableNotFound);
                     }
 
                     var result = LevelInfo.Create(unlockInfo, resultValue, gameEntityId);
                     var updatedLevel = result.CurrentLevel;
                     var reachNewLevel = updatedLevel > prevLevel;
 
+                    // update user pets data
+                    pet.Bound = resultValue;
+                    pet.CurrentLevel = updatedLevel;
+                    gamePetDict[pet.PetGameId] = pet;
+                    petEntityResult.Result.Pets = gamePetDict.Values.ToList();
+
+                    var setResult = await PetModule.SetGamePetsAsync(playFabId, petEntityResult.Result);
+
+                    if (setResult.Error != null)
+                    {
+                        return ErrorHandler.ThrowError<TAzfAddExpResult>(setResult.Error);
+                    }
+
+                    // if unlock a new level, assign new level reward ( currently no data)
                     if (reachNewLevel)
                     {
                         // var rewardedObjectResult =
@@ -97,33 +112,23 @@ public class ExpModule : BaseAzureModule
                         //     return ErrorHandler.ThrowError<TRes>(rewardedObjectResult.Error);
                         // }
 
-                        var rewardResult = new  BundledRewardDataObject();
-                        return new AzfExecuteResult<TRes>()
-                        {
-                            Result = result.ConvertToAzfAddExpResult(reachNewLevel) as TRes
-                        };
+                        var rewardResult = new BundledRewardDataObject();
                     }
 
+                    // get return value 
+                    var addExpResult = result.ConvertToAzfAddExpResult<AzfAddPetBondExpResult>(reachNewLevel);
+                    if (addExpResult != null) addExpResult.UpdatedPetInfo = pet.ToClientObject();
 
-                    pet.Bound = resultValue;
-                    gamePetDict[pet.PetGameId] = pet;
-                    petEntityResult.Result.Pets = gamePetDict.Values.ToList();
-
-                    var setResult = await PetModule.SetGamePetsAsync(playFabId, petEntityResult.Result);
-                    if (setResult.Error != null)
+                    return new AzfExecuteResult<TAzfAddExpResult>()
                     {
-                        return ErrorHandler.ThrowError<AzfUsePetItemResult>(setResult.Error);
-                    }
-                }
-                else
-                {
-                    ErrorHandler.PetNotFound<TRes>();
+                        Result = addExpResult as TAzfAddExpResult
+                    };
                 }
 
-                break;
+                return ErrorHandler.PetNotFound<TAzfAddExpResult>();
         }
 
-        return new AzfExecuteResult<TRes>();
+        return new AzfExecuteResult<TAzfAddExpResult>();
     }
 
     // private static async Task<ExecuteResult<GrantRewardResult>> AssignNewLevelResult(

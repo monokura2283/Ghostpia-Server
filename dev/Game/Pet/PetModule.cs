@@ -12,6 +12,7 @@ using PlayFab;
 using PlayFab.DataModels;
 using PlayFab.EconomyModels;
 using PlayFab.ServerModels;
+using Uholumin.Ghostmon.Experience;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 using EntityKey = PlayFab.EconomyModels.EntityKey;
@@ -155,15 +156,14 @@ public class PetModule : BaseAzureModule
             return ErrorHandler.DataTableNotFound<AzfUsePetItemResult>();
         }
 
-        pet.Bound += petItemData.BondIncrease;
-        pets[pet.PetGameId] = pet;
-        executeResult.Result.Pets = pets.Values.ToList();
-        var setResult = await SetGamePetsAsync(request.ProfileId, executeResult.Result);
-        if (setResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfUsePetItemResult>(setResult.Error);
-        }
+        var  levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(request.ProfileId, EGhsEntityType.Pet,
+            pet.PetGameId, petItemData.BondIncrease);
 
+        if (levelInfo.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(levelInfo.Error);
+        }
+        
         log?.LogInformation($"Pet Item Used Successfully. {pet.ToClientObject().PetBond}");
 
         return new AzfExecuteResult<AzfUsePetItemResult>()
@@ -171,7 +171,8 @@ public class PetModule : BaseAzureModule
             Result = new AzfUsePetItemResult()
             {
                 IsSuccess = true,
-                UpdatedPetInfo = pet.ToClientObject()
+                UpdatedPetInfo = levelInfo?.Result?.UpdatedPetInfo,
+                AddPetBondExpResult = levelInfo.Result
             }
         };
     }

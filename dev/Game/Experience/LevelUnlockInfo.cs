@@ -46,9 +46,9 @@ public class LevelInfo
 
     public bool ReachMaxLevel => CurrentExp >= NextLevelExp && CurrentExp != 0;
 
-    public AzfAddExpResult ConvertToAzfAddExpResult(bool newLevelReached)
+    public TExpResult ConvertToAzfAddExpResult<TExpResult>(bool newLevelReached) where TExpResult : AzfAddExpResult, new()
     {
-        return new AzfAddExpResult
+        return new TExpResult
         {
             NewLevelReached = newLevelReached,
             LevelInfo = this
