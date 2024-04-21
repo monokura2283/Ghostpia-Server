@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using dev.Entity.TeamBuff;
 using Uholumin.Ghostmon;
 using Uholumin.Ghostmon.Map;
+using Uholumin.Ghostmon.Travel;
 
 namespace Uholumin.Models
 {
@@ -33,6 +35,12 @@ namespace Uholumin.Models
             return 1;
         }
 
+        public List<TravelTeamBuff> GetTeamBuff()
+        {
+            var elements = new List<EPetElementType>()
+                {EPetElementType.Fire, EPetElementType.Fire, EPetElementType.Fire};
+            return TeamBuffHandler.GetTeamBuffs(elements);
+        }
 
         /// <summary>
         ///  get the suitcase speed modifiers lookup
@@ -74,10 +82,10 @@ namespace Uholumin.Models
             {
                 if (speedModifier.Value > 0)
                 {
-                    lookup.Add((ETerrainType)speedModifier.Key, speedModifier.Value);
-
+                    lookup.Add((ETerrainType) speedModifier.Key, speedModifier.Value);
                 }
             }
+
             return lookup;
         }
     }

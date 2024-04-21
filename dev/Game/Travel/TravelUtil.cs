@@ -36,8 +36,13 @@ public class TravelUtil
         log?.LogInformation($"finish generating suitcase -> {suitcaseLookUp.SuitcaseItemAmount.Count}");
 
         /* ----------- start of simulate travel to get waypoints --------------- */
+        
+        
         // 1. get total Stamina (to consume stamina)
         var totalStamina = teamData.GetTotalStamina();
+        var teamBuffs = teamData.GetTeamBuff(); // todo add buff logics
+        
+        log?.LogInformation( $"Team Buffs: {string.Join(",", teamBuffs.Select(b => b.Type))}");
         // 2. simulate travel to get waypoints
         MoveNextStep(StartAreaId, totalStamina, 0, map, routeData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");

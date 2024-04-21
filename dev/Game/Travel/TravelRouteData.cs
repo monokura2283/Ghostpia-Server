@@ -15,7 +15,7 @@ public class TravelRouteData
     ///  cached data during moving in map area
     /// </summary>
     public List<RewardItemRecord> RewardItemPool { get; set; } = new();
-
+    
     public string Info()
     {
         return
