@@ -268,7 +268,7 @@ public class TravelTaskModule : BaseAzureModule
             profileTeam.Team = teamData;
         }
 
-        log.LogInformation($"Start generate reward for {playerFabId}");
+        log?.LogInformation($"Start generate reward for {playerFabId}");
 
         //4. generate reward and cache 
         var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
@@ -276,7 +276,7 @@ public class TravelTaskModule : BaseAzureModule
             profileTeam.Team,
             teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
 
-        log.LogInformation($"reward data item count {rewardData?.RewardItems.Count}");
+        log?.LogInformation($"reward data item count {rewardData?.RewardItems.Count}");
 
         // write profile entity data - update status
         var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);

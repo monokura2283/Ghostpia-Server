@@ -9,6 +9,9 @@ public class TravelRouteData
 {
     public List<TravelWaypoint> WayPoints { get; set; } = new();
     public CompleteTravelRewardBundle CompleteTravelRewardBundle { get; set; } = new();
+    
+    public InTravelRewardBundle InTravelRewardBundle { get; set; } = new();
+
     public TimeSpan DurationTime { get; set; }
 
     /// <summary>

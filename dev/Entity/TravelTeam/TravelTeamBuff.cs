@@ -14,10 +14,11 @@ public class ElementBuff : TravelTeamBuff
     public ETeamBuffType ETeamBuffType;
 }
 
+
 public class BuffDataWorker
 {
     public Dictionary<ETeamBuffType, float> BuffParameters { get; } = new();
-
+    
     public static BuffDataWorker Create(List<TravelTeamBuff> buffs)
     {
         var worker = new BuffDataWorker();

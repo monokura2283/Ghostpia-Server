@@ -37,7 +37,6 @@ public class TravelUtil
 
         /* ----------- start of simulate travel to get waypoints --------------- */
         
-        
         // 1. get total Stamina (to consume stamina)
         var totalStamina = teamData.GetTotalStamina();
         var teamBuffs = teamData.GetTeamBuff(); // todo add buff logics
@@ -47,12 +46,17 @@ public class TravelUtil
         MoveNextStep(StartAreaId, totalStamina, 0, map, routeData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
-
+        
         // 3. generate complete rewards
         GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
 
+        //4. generate in travel rewards
+        GenerateInTravelRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
+        
         return routeData;
     }
+
+    
 
     #region simulation
 
@@ -276,6 +280,70 @@ public class TravelUtil
                     rewardItem, rewardCount));
             }
         }
+    }
+
+    #endregion
+
+    #region postcard reward
+
+    private void GenerateInTravelRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+        ILogger log)
+    {
+        log?.LogInformation("Generate InTravelRewardBundle......");
+        var postcardReward = new InTravelRewardBundle();
+        var postcardList = new List<PostcardInfo>();
+        var postcardTable = ConfigHandler.Tables.TbPostcard;
+        var postcardRewardTable = ConfigHandler.Tables.TbTravelReward;
+        var postcardRewardData = postcardRewardTable.GetOrDefault("100001");
+        if (postcardRewardData == null) return;
+        
+        // to add postcard to the postcard list
+        
+        // 定义路径数量与所需选择路径数量的映射
+        Dictionary<int, int> pathCountToPathsToSelectMap = new Dictionary<int, int>
+        {
+            {5, 1},
+            {10, 2},
+            {15, 3},
+            {20, 4}
+            // 如果有其他情况，可以继续添加
+        };
+
+        // 获取路径点数
+        var pathCount = routeData.WayPoints.Count(wp => wp.NodeType == EMapNodeType.PathNode);
+
+        // 查找需要选择的路径数量
+        var numberOfPathsToSelect = 0;
+        
+        foreach (var kvp in pathCountToPathsToSelectMap.OrderByDescending(kv => kv.Key))
+        {
+            if (pathCount >= kvp.Key)
+            {
+                numberOfPathsToSelect = kvp.Value;
+                break;
+            }
+        }
+        
+        // 根据需要选择的路径数量随机选取路径事件
+        var selectedEvents = routeData.WayPoints
+                                      .Where(wp => wp.NodeType == EMapNodeType.PathNode)
+                                      .OrderBy(wp => Guid.NewGuid()) // 随机排序
+                                      .Take(numberOfPathsToSelect)
+                                      .ToList();
+
+        // 将选取的路径事件添加到奖励中
+        foreach (var waypoint in selectedEvents)
+        {
+            // 添加对应的奖励
+            // 这里假设使用 postcardRewardData 中的信息来创建 PostcardInfo 对象
+            var postcardInfo = new PostcardInfo(postcardRewardData.RewardId, postcardRewardData.);
+            postcardList.Add(postcardInfo);
+        }
+
+        // 将奖励添加到 InTravelRewardBundle 中
+        postcardReward.Postcards = postcardList;
+    
+        routeData.InTravelRewardBundle = postcardReward;
     }
 
     #endregion
