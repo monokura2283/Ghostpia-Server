@@ -134,8 +134,7 @@ public static class ListExtensions
     }
 
     #endregion
-
-
+    
     #region IsNullOrEmpty and NotNullOrEmpty
 
     /// <summary>
@@ -169,4 +168,27 @@ public static class ListExtensions
     public static bool NotNullOrEmpty<T>(this IEnumerable<T> collection) => !collection.IsNullOrEmpty();
 
     #endregion
+    
+    /// <summary>
+    ///   Find the index of the first element that is greater than or equal to the target value.
+    /// </summary>
+    /// <param name="sortedList"></param>
+    /// <param name="target">if not in [min,max],  return -1 </param>
+    /// <returns></returns>
+    public static int FindRangeStartIndex(this List<int> sortedList, int target)
+    {
+        int start = -1;
+
+        // 寻找起始索引
+        for (int i = 0; i < sortedList.Count; i++)
+        {
+            if (target <= sortedList[i])
+            {
+                start = i;
+                break;
+            }
+        }
+
+        return start;
+    }
 }

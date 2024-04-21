@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using dev.Entity;
 using dev.Interface;
+using Newtonsoft.Json;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
@@ -8,9 +9,22 @@ namespace Uholumin.Ghostmon;
 public class PetPlayerDataInfo
 {
     public List<PetServerEntity> Pets = new();
+
+    /// <summary>
+    ///  get pet by pet game id dictionary
+    /// </summary>
+    /// <returns></returns>
+    public Dictionary<string, PetServerEntity> GetDictionary()
+    {
+        var dict = new Dictionary<string, PetServerEntity>();
+        foreach (var pet in Pets)
+        {
+            dict[pet.PetGameId] = pet;
+        }
+
+        return dict;
+    }
 }
-
-
 
 public class PetServerEntity : IToClientObject<PetEntityObject>
 {
@@ -23,16 +37,15 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// data table id
     /// </summary>
     public string PetTableId;
+
     /// <summary>
     ///  read from wallet request
     /// </summary>
     public string BoundWalletPetId;
 
-    public int Exp;             // experience
-    public bool IsInTeam;       // is in travel
+    public bool IsInTeam; // is in travel
     public float Bound;
-    public List<string> Abilities = new();
-
+    public int CurrentLevel;
 
     //-- used in server
     public string WalletAddress;
@@ -43,9 +56,12 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
         {
             PetGameId = PetGameId,
             PetTableId = PetTableId,
-            PetExp = Exp,
             IsInTeam = IsInTeam,
             PetBond = Bound,
+            BondLevel = CurrentLevel
         };
     }
+    
+    [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetTableId);
+
 }

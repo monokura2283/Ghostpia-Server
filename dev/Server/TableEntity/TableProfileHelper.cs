@@ -19,7 +19,7 @@ public class TableProfileHelper
     public static readonly string DisplayNameKey = "DisplayName";
     private static readonly string RowKey = "RowKey";
 
-    private static readonly string LevelKey = "Level";
+    private static readonly string LevelKey = "CurrentLevel";
     private static readonly string ExpirienceKey = "Experience";
     private static readonly string AvatarUrlKey = "AvatarUrl";
     private static readonly string AvatarIDKey = "AvatarID";

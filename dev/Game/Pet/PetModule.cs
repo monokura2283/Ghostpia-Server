@@ -186,7 +186,7 @@ public class PetModule : BaseAzureModule
     /// <param name="log"></param>
     /// <returns></returns>
     public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
-        string playFabId, ILogger log)
+        string playFabId, ILogger log =null)
     {
         log?.LogInformation("Get All Pets From User");
         var executeResult =
