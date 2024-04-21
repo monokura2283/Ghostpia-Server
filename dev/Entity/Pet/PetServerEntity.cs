@@ -1,30 +1,10 @@
-﻿using System.Collections.Generic;
-using dev.Entity;
+using System.Collections.Generic;
+using cfg;
 using dev.Interface;
 using Newtonsoft.Json;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon;
-
-public class PetPlayerDataInfo
-{
-    public List<PetServerEntity> Pets = new();
-
-    /// <summary>
-    ///  get pet by pet game id dictionary
-    /// </summary>
-    /// <returns></returns>
-    public Dictionary<string, PetServerEntity> GetDictionary()
-    {
-        var dict = new Dictionary<string, PetServerEntity>();
-        foreach (var pet in Pets)
-        {
-            dict[pet.PetGameId] = pet;
-        }
-
-        return dict;
-    }
-}
 
 public class PetServerEntity : IToClientObject<PetEntityObject>
 {
@@ -61,7 +41,28 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
             BondLevel = CurrentLevel
         };
     }
+
+    /// <summary>
+    ///  the ability of the pet in its current level
+    /// </summary>
+    /// <returns></returns>
+    public Dictionary<string, CfgPetAbility> GetPetAbilities()
+    {
+        if(PetData == null) return new Dictionary<string, CfgPetAbility>();
+        
+        var abilities = new Dictionary<string, CfgPetAbility>();
+       
+        foreach (var abilityIdPair in PetData.UnlockAbilityIdList)
+        {
+            var abilityId = abilityIdPair.Value;
+            var ability = ConfigHandler.Tables.TbPetAbility.GetOrDefault(abilityId);
+            if (ability == null) continue;
+            abilities[abilityId] = ability;
+        }
+
+        return abilities;
+    }
     
     [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetTableId);
-
+    [JsonIgnore] public int Rarity => PetData?.Rarity?? -1;
 }
