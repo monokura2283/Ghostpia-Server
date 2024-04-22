@@ -10,9 +10,7 @@ public class TravelRouteData
 {
     public List<TravelWaypoint> WayPoints { get; set; } = new();
     public CompleteTravelRewardBundle CompleteTravelRewardBundle { get; set; } = new();
-
     public InTravelRewardBundle InTravelRewardBundle { get; set; } = new();
-
     public TimeSpan DurationTime { get; set; }
 
     /// <summary>
@@ -68,15 +66,15 @@ public class RewardItemRecord
 /// </summary>
 public class InTravelRewardBundle
 {
-    public List<PostcardRewardTimePair> PostcardRewardTimePairs { get; set; } = new();
+    public List<PostcardRewardRecord> PostcardRewardTimePairs { get; set; } = new();
 }
 
-public class PostcardRewardTimePair
+public class PostcardRewardRecord
 {
     public DateTime CreateTime { get; set; }
     public string PostcardTableId { get; set; }
 
-    public PostcardRewardTimePair(DateTime createTime, string postcardTableId)
+    public PostcardRewardRecord(DateTime createTime, string postcardTableId)
     {
         CreateTime = createTime;
         PostcardTableId = postcardTableId;
@@ -96,6 +94,11 @@ public class CompleteTravelRewardBundle
     public int GameSpiritualPower;
 
     /// <summary>
+    ///  https://hh4d016s6v.larksuite.com/wiki/BCgjwV3gWigX7HkTbxzuOXLrsKe
+    /// </summary>
+    public float AddBoundValue;
+
+    /// <summary>
     /// 1. https://hh4d016s6v.larksuite.com/wiki/MrB6wHxDAimpRek4mZWu49pbsuX
     /// 2. https://hh4d016s6v.larksuite.com/wiki/O50CwU9oiiJEQ3khgYFupA8Ts0g
     /// </summary>
@@ -103,6 +106,7 @@ public class CompleteTravelRewardBundle
 
     public override string ToString()
     {
-        return $"GhostCoin: {GhostCoin} | GameSpiritualPower: {GameSpiritualPower} | RewardItems: {RewardItems.Count}";
+        return
+            $"GhostCoin: {GhostCoin} | SSPower: {GameSpiritualPower} | BondValue:{AddBoundValue} | RewardItems: {RewardItems.Count}";
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using cfg;
+using dev.Entity.TeamBuff;
 using dev.Utils;
 using Microsoft.Extensions.Logging;
 using Uholumin.Ghostmon.Map;
@@ -11,7 +12,6 @@ namespace Uholumin.Ghostmon.Travel;
 
 public class TravelUtil
 {
-    private const string StartAreaId = "100001";
     private static Random _random;
 
     static TravelUtil()
@@ -33,26 +33,25 @@ public class TravelUtil
     {
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
-        var suitcaseLookUp = teamData.GetSuitcaseTravelLookups();
-        log?.LogInformation($"finish generating suitcase -> {suitcaseLookUp.SuitcaseItemAmount.Count}");
+        var travelTeamData = teamData.GenerateTravelDataInfo();
+        log?.LogInformation($"finish generating suitcase -> {travelTeamData.SuitcaseItemAmount.Count}");
 
         /* ----------- start of simulate travel to get waypoints --------------- */
 
-        // 1. get total Stamina (to consume stamina)
-        var totalStamina = teamData.GetTotalStamina();
-        var teamBuffs = teamData.GetTeamBuff(); // todo add buff logics
-
-        log?.LogInformation($"Team Buffs: {string.Join(",", teamBuffs.Select(b => b.Type))}");
+        // 1. get total Stamina 
+        var totalStamina = travelTeamData.GetTravelTotalStamina();
+            
+        log?.LogInformation($"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.Type))}");
         // 2. simulate travel to get waypoints
-        MoveNextStep(StartAreaId, totalStamina, beginTripDateTime, 0, map, routeData, log);
+        MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
 
         // 3. generate complete rewards
-        GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
+        GenerateCompleteRewards(routeData, travelTeamData, log);
 
         //4. generate in travel rewards
-        GenerateInTravelRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
+        GenerateInTravelRewards(routeData, travelTeamData.SuitcaseItemAmount, log);
 
         return routeData;
     }
@@ -132,6 +131,7 @@ public class TravelUtil
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey,
             GetTripDateTime(beginTripDateTime, passedTime)));
 
+        // Final Gold Coin 
         var goldCoin = CalculatePathGoldCoin(pathData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
@@ -168,6 +168,16 @@ public class TravelUtil
     private static float CalculatePathSpp(float timeSpent)
     {
         return timeSpent / 12.0f;
+    }
+
+    /// <summary>
+    /// 每次旅行 +25 * OutsideBondModifier。
+    /// </summary>
+    /// <param name="pathData"></param>
+    /// <returns></returns>
+    private static float CalculateBond(CfgPath pathData)
+    {
+        return pathData.Length * 1 / 5.0f;
     }
 
 
@@ -229,9 +239,9 @@ public class TravelUtil
     ///  write the item reward to the TravelRouteData
     /// </summary>
     /// <param name="routeData"></param>
-    /// <param name="suitcaseItemAmount"></param>
+    /// <param name="travelDataInfo"></param>
     /// <param name="log"></param>
-    private static void GenerateCompleteRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+    private static void GenerateCompleteRewards(TravelRouteData routeData, TravelDataInfo travelDataInfo,
         ILogger log)
     {
         log?.LogInformation("Generate Reward Cache Pool......");
@@ -254,7 +264,8 @@ public class TravelUtil
                 {
                     // if find a required item in the suitcase, then add to priority reward pool, skip the rest
                     var rId = rewardData.TravelItemRequiedId[i];
-                    if (!suitcaseItemAmount.ContainsKey(rId) || suitcaseItemAmount[rId] <= 0) continue;
+                    if (!travelDataInfo.SuitcaseItemAmount.ContainsKey(rId) ||
+                        travelDataInfo.SuitcaseItemAmount[rId] <= 0) continue;
                     priorityRewardItemPool.Add(reward);
                     return;
                 }
@@ -342,7 +353,7 @@ public class TravelUtil
             // 添加对应的奖励
             // 这里假设使用 postcardRewardData 中的信息来创建 PostcardInfo 对象
             if (waypoint.PathData == null) continue;
-            var pair = new PostcardRewardTimePair(waypoint.ArriveTime, waypoint.PathData.PostcardRewardIdList.First());
+            var pair = new PostcardRewardRecord(waypoint.ArriveTime, waypoint.PathData.PostcardRewardIdList.First());
             routeData.InTravelRewardBundle.PostcardRewardTimePairs.Add(pair);
         }
 

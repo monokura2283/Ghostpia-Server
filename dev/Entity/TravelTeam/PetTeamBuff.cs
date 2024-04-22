@@ -3,13 +3,13 @@ using Uholumin.Models;
 
 namespace dev.Entity.TeamBuff;
 
-public class TravelTeamBuff
+public class PetTeamBuff
 {
     public ETeamBuffType Type;
     public float BuffValue;
 }
 
-public class ElementBuff : TravelTeamBuff
+public class ElementBuff : PetTeamBuff
 {
     public ETeamBuffType ETeamBuffType;
 }
@@ -19,7 +19,7 @@ public class BuffDataWorker
 {
     public Dictionary<ETeamBuffType, float> BuffParameters { get; } = new();
     
-    public static BuffDataWorker Create(List<TravelTeamBuff> buffs)
+    public static BuffDataWorker Create(List<PetTeamBuff> buffs)
     {
         var worker = new BuffDataWorker();
 

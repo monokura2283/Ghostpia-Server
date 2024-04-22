@@ -27,6 +27,7 @@ namespace Uholumin.Ghostmon
         // pet count
         public const int MAX_PET_LEVEL = 6;
 
+        public const string START_AREA_ID = "100001";
 
         public static readonly Dictionary<int, int> PathCountToPathsToSelectMap = new()
         {

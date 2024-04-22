@@ -7,16 +7,16 @@ namespace Uholumin.Ghostmon.Travel;
 
 public class TeamBuffHandler
 {
-    public static List<TravelTeamBuff> GetTeamBuffs(List<EPetElementType> elements)
+    public static List<PetTeamBuff> GetTeamBuffs(List<EPetElementType> elements)
     {
-        var teamBuffs = new List<TravelTeamBuff>();
+        var teamBuffs = new List<PetTeamBuff>();
         var buffId = FindMatchingKey(elements, null); //todo update dictionary data
         return teamBuffs;
     }
 
 
     public static string FindMatchingKey(List<EPetElementType> elements,
-                                         Dictionary<string, List<EPetElementType>> ruleDictionary)
+        Dictionary<string, List<EPetElementType>> ruleDictionary)
     {
         if (ruleDictionary == null)
             return null;
