@@ -5,33 +5,12 @@ namespace dev.Entity.TeamBuff;
 
 public class PetTeamBuff
 {
-    public ETeamBuffType Type;
+    public ETeamBuffType ElementBuffType;
     public float BuffValue;
 }
 
 public class ElementBuff : PetTeamBuff
 {
-    public ETeamBuffType ETeamBuffType;
+    public cfg.Pet.EPetElementType EPetDeBuffType;
 }
 
-public class BuffDataWorker
-{
-    public Dictionary<ETeamBuffType, float> BuffParameters { get; } = new();
-
-    public static BuffDataWorker Create(List<PetTeamBuff> buffs)
-    {
-        var worker = new BuffDataWorker();
-
-        foreach (var buff in buffs)
-        {
-            worker.BuffParameters[buff.Type] += buff.BuffValue;
-        }
-
-        return worker;
-    }
-
-    public float GetBuffValue(ETeamBuffType type)
-    {
-        return BuffParameters.TryGetValue(type, out var value) ? value : 0;
-    }
-}

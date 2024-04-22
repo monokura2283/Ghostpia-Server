@@ -46,6 +46,12 @@ namespace dev.Entity.TeamBuff
 
         #endregion
 
+        #region worker
+
+        private BuffDataWorker _buffDataWorker = null;
+
+        #endregion
+
         public TravelDataInfo Build(List<TravelItemObject> travelItems)
         {
             for (int i = 0; i < travelItems.Count; i++)
@@ -77,11 +83,9 @@ namespace dev.Entity.TeamBuff
 
         public TravelDataInfo Build(List<TravelPlayerEntityObject> teamPets)
         {
-            var elements = new List<EPetElementType>()
-                { EPetElementType.Fire, EPetElementType.Fire, EPetElementType.Fire };
-
+            var petElements = teamPets.Select(pet => pet.PetData.ElementType).ToList();
             // get team buffs
-            PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(elements);
+            PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(petElements);
 
             teamPets.ForEach(pet =>
             {
@@ -124,6 +128,9 @@ namespace dev.Entity.TeamBuff
                     }
                 }
             }
+            
+            // data worker
+            _buffDataWorker = BuffDataWorker.Create(PetTeamBuffs);
 
             return this;
         }
@@ -137,7 +144,7 @@ namespace dev.Entity.TeamBuff
         public float GetTravelTotalStamina()
         {
             // 计算队伍属性Buff所影响的体力加成倍数
-            var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.Type == ETeamBuffType.StaminaBoost)
+            var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
                 .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
             return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * totalStaminaModifier;

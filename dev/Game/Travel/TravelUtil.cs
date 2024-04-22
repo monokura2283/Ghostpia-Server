@@ -41,7 +41,7 @@ public class TravelUtil
         // 1. get total Stamina 
         var totalStamina = travelTeamData.GetTravelTotalStamina();
 
-        log?.LogInformation($"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.Type))}");
+        log?.LogInformation($"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
         // 2. simulate travel to get waypoints
         MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, travelTeamData,
             log);

@@ -1,16 +1,63 @@
 using System.Collections.Generic;
 using System.Linq;
 using cfg.Pet;
+using cfg.Travel;
 using dev.Entity.TeamBuff;
+using dev.Utils;
 
 namespace Uholumin.Ghostmon.Travel;
 
 public class TeamBuffHandler
 {
+    private static Dictionary<string, List<EPetElementType>> _ruleDictionary = new();
+
+    private static Dictionary<string, List<EPetElementType>> RuleDictionary
+    {
+        get
+        {
+            _ruleDictionary ??= LoadTeamBuffRule();
+            return _ruleDictionary;
+        }
+    }
+
+    private static Dictionary<string, List<EPetElementType>> LoadTeamBuffRule()
+    {
+        var ruleTable = ConfigHandler.Tables.TbTeamBuffRule;
+
+        var ruleDictionary = new Dictionary<string, List<EPetElementType>>();
+
+        foreach (var rule in ruleTable.DataList)
+        {
+            ruleDictionary[rule.TeamTypeBuffId] = rule.RequiedTypeList;
+        }
+
+        return ruleDictionary;
+    }
+
+
     public static List<PetTeamBuff> GetTeamBuffs(List<EPetElementType> elements)
     {
+        var ruleTable = ConfigHandler.Tables.TbTeamBuffRule;
+        var buffTable = ConfigHandler.Tables.TbTeamBuff;
         var teamBuffs = new List<PetTeamBuff>();
-        var buffId = FindMatchingKey(elements, null); //todo update dictionary data
+        var ruleId = FindMatchingKey(elements, RuleDictionary); //todo update dictionary data
+
+        if (ruleId.IsNullOrEmpty()) return new List<PetTeamBuff>();
+        var rule = ruleTable.GetOrDefault(ruleId);
+        if (rule == null) return new List<PetTeamBuff>();
+
+        foreach (var buffId in rule.TeamBuffType)
+        {
+            var buff = buffTable.GetOrDefault(buffId);
+            if (buff == null) continue;
+            teamBuffs.Add(new ElementBuff
+            {
+                ElementBuffType = buff.TeamBuffType,
+                BuffValue = buff.BuffValue,
+                EPetDeBuffType = buff.DebuffElement
+            });
+        }
+
         return teamBuffs;
     }
 
