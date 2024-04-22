@@ -21,9 +21,10 @@ public sealed partial class CfgPet : Luban.BeanBase
         PetName = _buf.GetProperty("PetName").GetString();
         Rarity = _buf.GetProperty("Rarity").GetInt32();
         ElementType = (Pet.EPetElementType)_buf.GetProperty("ElementType").GetInt32();
-        Stamina = _buf.GetProperty("Stamina").GetInt32();
+        InitialStamina = _buf.GetProperty("InitialStamina").GetInt32();
         { var __json0 = _buf.GetProperty("BornAbilityIdList"); BornAbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  BornAbilityIdList.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("UnlockAbilityIdList"); UnlockAbilityIdList = new System.Collections.Generic.Dictionary<int, string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int _k0;  _k0 = __e0[0].GetInt32(); string _v0;  _v0 = __e0[1].GetString();  UnlockAbilityIdList.Add(_k0, _v0); }   }
+        { var __json0 = _buf.GetProperty("UnlockStaminaList"); UnlockStaminaList = new System.Collections.Generic.Dictionary<int, int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int _k0;  _k0 = __e0[0].GetInt32(); int _v0;  _v0 = __e0[1].GetInt32();  UnlockStaminaList.Add(_k0, _v0); }   }
         PetAssetName = _buf.GetProperty("PetAssetName").GetString();
     }
 
@@ -49,9 +50,9 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// </summary>
     public readonly Pet.EPetElementType ElementType;
     /// <summary>
-    /// 体能
+    /// 初始体力
     /// </summary>
-    public readonly int Stamina;
+    public readonly int InitialStamina;
     /// <summary>
     /// 初始能力
     /// </summary>
@@ -60,6 +61,10 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// 羁绊等级对应解锁的能力
     /// </summary>
     public readonly System.Collections.Generic.Dictionary<int, string> UnlockAbilityIdList;
+    /// <summary>
+    /// 羁绊等级对的最大体力
+    /// </summary>
+    public readonly System.Collections.Generic.Dictionary<int, int> UnlockStaminaList;
     /// <summary>
     /// 宠物资源名
     /// </summary>
@@ -78,6 +83,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
@@ -87,9 +93,10 @@ public sealed partial class CfgPet : Luban.BeanBase
         + "PetName:" + PetName + ","
         + "Rarity:" + Rarity + ","
         + "ElementType:" + ElementType + ","
-        + "Stamina:" + Stamina + ","
+        + "InitialStamina:" + InitialStamina + ","
         + "BornAbilityIdList:" + Luban.StringUtil.CollectionToString(BornAbilityIdList) + ","
         + "UnlockAbilityIdList:" + Luban.StringUtil.CollectionToString(UnlockAbilityIdList) + ","
+        + "UnlockStaminaList:" + Luban.StringUtil.CollectionToString(UnlockStaminaList) + ","
         + "PetAssetName:" + PetAssetName + ","
         + "}";
     }

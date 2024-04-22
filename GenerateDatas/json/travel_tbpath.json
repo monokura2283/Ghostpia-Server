@@ -39,7 +39,7 @@
     "PathId": "100005",
     "StartNodeId": "100005",
     "EndNodeId": "100006",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 60,
     "PostcardRewardIdList": [
       "100003"
@@ -49,7 +49,7 @@
     "PathId": "100006",
     "StartNodeId": "100006",
     "EndNodeId": "100007",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 60,
     "PostcardRewardIdList": [
       "100004"
@@ -59,7 +59,7 @@
     "PathId": "100007",
     "StartNodeId": "100005",
     "EndNodeId": "100016",
-    "PathType": 3,
+    "PathType": 4,
     "Length": 60,
     "PostcardRewardIdList": []
   },
@@ -67,7 +67,7 @@
     "PathId": "100008",
     "StartNodeId": "100016",
     "EndNodeId": "100017",
-    "PathType": 3,
+    "PathType": 4,
     "Length": 60,
     "PostcardRewardIdList": [
       "100007"
@@ -77,7 +77,7 @@
     "PathId": "100009",
     "StartNodeId": "100004",
     "EndNodeId": "100017",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 60,
     "PostcardRewardIdList": [
       "100008"
@@ -87,7 +87,7 @@
     "PathId": "100010",
     "StartNodeId": "100017",
     "EndNodeId": "100018",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 30,
     "PostcardRewardIdList": [
       "100009"
@@ -97,7 +97,7 @@
     "PathId": "100011",
     "StartNodeId": "100018",
     "EndNodeId": "100019",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 120,
     "PostcardRewardIdList": []
   },
@@ -121,7 +121,7 @@
     "PathId": "100014",
     "StartNodeId": "100008",
     "EndNodeId": "100009",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 120,
     "PostcardRewardIdList": [
       "100013"
@@ -131,7 +131,7 @@
     "PathId": "100015",
     "StartNodeId": "100009",
     "EndNodeId": "100010",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 60,
     "PostcardRewardIdList": [
       "100014"
@@ -141,7 +141,7 @@
     "PathId": "100016",
     "StartNodeId": "100010",
     "EndNodeId": "100011",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 60,
     "PostcardRewardIdList": [
       "100015"
@@ -161,7 +161,7 @@
     "PathId": "100018",
     "StartNodeId": "100011",
     "EndNodeId": "100037",
-    "PathType": 6,
+    "PathType": 5,
     "Length": 90,
     "PostcardRewardIdList": []
   },
@@ -169,7 +169,7 @@
     "PathId": "100019",
     "StartNodeId": "100038",
     "EndNodeId": "100037",
-    "PathType": 6,
+    "PathType": 5,
     "Length": 120,
     "PostcardRewardIdList": [
       "100010"
@@ -189,7 +189,7 @@
     "PathId": "100021",
     "StartNodeId": "100040",
     "EndNodeId": "100041",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 60,
     "PostcardRewardIdList": [
       "100012"
@@ -199,7 +199,7 @@
     "PathId": "100022",
     "StartNodeId": "100042",
     "EndNodeId": "100043",
-    "PathType": 6,
+    "PathType": 5,
     "Length": 120,
     "PostcardRewardIdList": []
   },
@@ -207,7 +207,7 @@
     "PathId": "100023",
     "StartNodeId": "100043",
     "EndNodeId": "100044",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 120,
     "PostcardRewardIdList": [
       "100017"
@@ -217,7 +217,7 @@
     "PathId": "100024",
     "StartNodeId": "100044",
     "EndNodeId": "100045",
-    "PathType": 6,
+    "PathType": 5,
     "Length": 240,
     "PostcardRewardIdList": [
       "100018"
@@ -227,7 +227,7 @@
     "PathId": "100025",
     "StartNodeId": "100018",
     "EndNodeId": "100015",
-    "PathType": 3,
+    "PathType": 4,
     "Length": 180,
     "PostcardRewardIdList": [
       "100019"
@@ -237,7 +237,7 @@
     "PathId": "100026",
     "StartNodeId": "100013",
     "EndNodeId": "100015",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 90,
     "PostcardRewardIdList": [
       "100020"
@@ -247,7 +247,7 @@
     "PathId": "100027",
     "StartNodeId": "100015",
     "EndNodeId": "100021",
-    "PathType": 3,
+    "PathType": 4,
     "Length": 90,
     "PostcardRewardIdList": []
   },
@@ -255,7 +255,7 @@
     "PathId": "100028",
     "StartNodeId": "100021",
     "EndNodeId": "100022",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 60,
     "PostcardRewardIdList": [
       "100021"
@@ -283,7 +283,7 @@
     "PathId": "100031",
     "StartNodeId": "100023",
     "EndNodeId": "100024",
-    "PathType": 3,
+    "PathType": 4,
     "Length": 90,
     "PostcardRewardIdList": []
   },
@@ -301,7 +301,7 @@
     "PathId": "100033",
     "StartNodeId": "100025",
     "EndNodeId": "100027",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 60,
     "PostcardRewardIdList": [
       "100029"
@@ -311,7 +311,7 @@
     "PathId": "100034",
     "StartNodeId": "100008",
     "EndNodeId": "100012",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 60,
     "PostcardRewardIdList": [
       "100030"
@@ -321,7 +321,7 @@
     "PathId": "100035",
     "StartNodeId": "100012",
     "EndNodeId": "100013",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 120,
     "PostcardRewardIdList": []
   },
@@ -339,7 +339,7 @@
     "PathId": "100037",
     "StartNodeId": "100038",
     "EndNodeId": "100039",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 60,
     "PostcardRewardIdList": [
       "100006"
@@ -357,7 +357,7 @@
     "PathId": "100039",
     "StartNodeId": "100046",
     "EndNodeId": "100014",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 120,
     "PostcardRewardIdList": [
       "100023"
@@ -367,7 +367,7 @@
     "PathId": "100040",
     "StartNodeId": "100013",
     "EndNodeId": "100014",
-    "PathType": 5,
+    "PathType": 2,
     "Length": 120,
     "PostcardRewardIdList": [
       "100024"
@@ -377,7 +377,7 @@
     "PathId": "100041",
     "StartNodeId": "100028",
     "EndNodeId": "100029",
-    "PathType": 4,
+    "PathType": 6,
     "Length": 120,
     "PostcardRewardIdList": []
   },
@@ -431,7 +431,7 @@
     "PathId": "100047",
     "StartNodeId": "100033",
     "EndNodeId": "100031",
-    "PathType": 2,
+    "PathType": 3,
     "Length": 90,
     "PostcardRewardIdList": []
   },
@@ -473,6 +473,14 @@
     "EndNodeId": "100028",
     "PathType": 9,
     "Length": 240,
+    "PostcardRewardIdList": []
+  },
+  {
+    "PathId": "100053",
+    "StartNodeId": "100034",
+    "EndNodeId": "100035",
+    "PathType": 2,
+    "Length": 60,
     "PostcardRewardIdList": []
   }
 ]

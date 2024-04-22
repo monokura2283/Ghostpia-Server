@@ -164,5 +164,293 @@
     "PetPoolId": [
       "100007"
     ]
+  },
+  {
+    "RewardId": "120001",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200001"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120002",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200002"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120003",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200003"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120004",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200004"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120005",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200005"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120006",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200006"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "120007",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "200007"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.25
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "110001",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100001"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.15
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "110002",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100002"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.15
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "110003",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100003"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.15
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "110004",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100004"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      2
+    ],
+    "ResItemPercentage": [
+      0.15
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "300001",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100001"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "300002",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100002"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "300003",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100003"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "300004",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100004"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
+  },
+  {
+    "RewardId": "300005",
+    "ResGroupCount": 1,
+    "ResItemId": [
+      "100005"
+    ],
+    "ResCount": [
+      1
+    ],
+    "ResType": [
+      1
+    ],
+    "ResItemPercentage": [
+      0.05
+    ],
+    "TravelItemRequiedId": [],
+    "PetPoolId": []
   }
 ]
