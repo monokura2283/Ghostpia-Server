@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Uholumin.Models;
+using cfg.Travel;
 
 namespace dev.Entity.TeamBuff;
 
@@ -14,11 +14,10 @@ public class ElementBuff : PetTeamBuff
     public ETeamBuffType ETeamBuffType;
 }
 
-
 public class BuffDataWorker
 {
     public Dictionary<ETeamBuffType, float> BuffParameters { get; } = new();
-    
+
     public static BuffDataWorker Create(List<PetTeamBuff> buffs)
     {
         var worker = new BuffDataWorker();

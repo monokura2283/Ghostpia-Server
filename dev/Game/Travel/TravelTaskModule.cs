@@ -321,6 +321,21 @@ public class TravelTaskModule : BaseAzureModule
             return NetworkErrorCode.TeamDataNotFound;
         }
 
+        if (profileEntity.Team.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
+        {
+            return NetworkErrorCode.TravelTeamCountNotEnough;
+        }
+
+        if (profileEntity.Team.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE)
+        {
+            return NetworkErrorCode.TeamMemberOutOfMax;
+        }
+
+        if (profileEntity.Team.TravelItems.Count > GameConstants.SUITCASE_MAX_SIZE)
+        {
+            return NetworkErrorCode.SuitcaseOutOfMax;
+        }
+
         if (profileEntity.Team.ETeamTravelStatus == ETeamTravelStatus.Arrived)
         {
             return NetworkErrorCode.TeamAlreadyArrived;
@@ -331,15 +346,6 @@ public class TravelTaskModule : BaseAzureModule
             return NetworkErrorCode.TeamAlreadyInTravel;
         }
 
-        if (profileEntity.Team.TeamPlayers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
-        {
-            return NetworkErrorCode.TravelTeamCountNotEnough;
-        }
-
-        if (profileEntity.Team.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE)
-        {
-            return NetworkErrorCode.TeamMemberOutOfMax;
-        }
 
         return NetworkErrorCode.None;
     }

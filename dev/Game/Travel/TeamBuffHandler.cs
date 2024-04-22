@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using cfg.Pet;
 using dev.Entity.TeamBuff;
-using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
 

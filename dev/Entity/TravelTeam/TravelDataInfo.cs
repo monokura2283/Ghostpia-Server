@@ -1,11 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using cfg;
+using cfg.Pet;
+using cfg.Travel;
 using dev.Game.Pet;
 using dev.Utils;
 using Uholumin.Ghostmon;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Models;
+using ETerrainType = Uholumin.Models.ETerrainType;
 
 namespace dev.Entity.TeamBuff
 {
