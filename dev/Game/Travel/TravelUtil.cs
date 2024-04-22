@@ -48,13 +48,19 @@ public class TravelUtil
         /* ----------- end of simulate travel to get waypoints --------------- */
 
         // 3. generate complete rewards
-        GenerateCompleteRewards(routeData, travelTeamData, log);
+        GenerateCompleteRewardsItems(routeData, travelTeamData, log);
 
+        // 3.1 generate bond
+        routeData.CompleteTravelRewardBundle.AddBoundValue += CalculateBond(travelTeamData);
+        
+        
         //4. generate in travel rewards
-        GenerateInTravelRewards(routeData, travelTeamData.SuitcaseItemAmount, log);
+        GenerateInTravelPostcards(routeData, travelTeamData.SuitcaseItemAmount, log);
 
         return routeData;
     }
+
+   
 
 
     #region simulation
@@ -131,11 +137,14 @@ public class TravelUtil
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey,
             GetTripDateTime(beginTripDateTime, passedTime)));
 
-        // Final Gold Coin 
+        // update gold coin and spp 
         var goldCoin = CalculatePathGoldCoin(pathData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
+        // update time
         routeData.DurationTime += TimeSpan.FromMinutes(passedTime); // todo use real data 
+       
+        
         // start next iteration
         MoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, log);
     }
@@ -175,9 +184,9 @@ public class TravelUtil
     /// </summary>
     /// <param name="pathData"></param>
     /// <returns></returns>
-    private static float CalculateBond(CfgPath pathData)
+    private static float CalculateBond(TravelDataInfo travelTeamData)
     {
-        return pathData.Length * 1 / 5.0f;
+        return 25 * (1 + travelTeamData.GetTravelOutsideBondModifier());
     }
 
 
@@ -241,7 +250,7 @@ public class TravelUtil
     /// <param name="routeData"></param>
     /// <param name="travelDataInfo"></param>
     /// <param name="log"></param>
-    private static void GenerateCompleteRewards(TravelRouteData routeData, TravelDataInfo travelDataInfo,
+    private static void GenerateCompleteRewardsItems(TravelRouteData routeData, TravelDataInfo travelDataInfo,
         ILogger log)
     {
         log?.LogInformation("Generate Reward Cache Pool......");
@@ -321,7 +330,7 @@ public class TravelUtil
     /// <param name="routeData"></param>
     /// <param name="suitcaseItemAmount"></param>
     /// <param name="log"></param>
-    private static void GenerateInTravelRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+    private static void GenerateInTravelPostcards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
         ILogger log)
     {
         log?.LogInformation($"Start Pick Postcards");

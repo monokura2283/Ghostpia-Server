@@ -11,7 +11,7 @@ public class ExpModule : BaseAzureModule
     private static Dictionary<int, BondLevelUnlockInfo> _petBondLevelUnlockInfos = new();
 
     /// <summary>
-    ///  get 
+    ///  create unlock rules for each rearity 
     /// </summary>
     /// <param name="eExpType"></param>
     /// <param name="rank"></param>
@@ -70,10 +70,10 @@ public class ExpModule : BaseAzureModule
                 var gamePetDict = petEntityResult.Result.GetDictionary();
                 if (gamePetDict.TryGetValue(gameEntityId, out var pet))
                 {
-                    var prevLevel = pet.CurrentLevel;
+                    var prevLevel = pet.CurrentBoundLevel;
                     var prevBondValue = pet.Bound;
                     var resultValue = prevBondValue + expToAdd;
-                    var unlockInfo = GetLevelUnlockInfo(EGhsEntityType.Pet, pet.PetData?.Rarity ?? - 1);
+                    var unlockInfo = GetLevelUnlockInfo(EGhsEntityType.Pet, pet.PetData?.Rarity ?? -1);
 
                     if (unlockInfo == null)
                     {
@@ -86,7 +86,7 @@ public class ExpModule : BaseAzureModule
 
                     // update user pets data
                     pet.Bound = resultValue;
-                    pet.CurrentLevel = updatedLevel;
+                    pet.CurrentBoundLevel = updatedLevel;
                     gamePetDict[pet.PetGameId] = pet;
                     petEntityResult.Result.Pets = gamePetDict.Values.ToList();
 

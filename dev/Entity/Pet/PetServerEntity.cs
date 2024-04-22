@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using cfg;
 using dev.Interface;
 using Newtonsoft.Json;
@@ -23,9 +24,21 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// </summary>
     public string BoundWalletPetId;
 
+    /// <summary>
+    ///  whether the pet is in the team
+    /// </summary>
     public bool IsInTeam; // is in travel
+
+    /// <summary>
+    ///  the bond value of the pet ( as exp )
+    /// </summary>
     public float Bound;
-    public int CurrentLevel;
+
+    /// <summary>
+    ///  current level
+    /// </summary>
+    public int CurrentBoundLevel;
+
 
     //-- used in server
     public string WalletAddress;
@@ -38,7 +51,7 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
             PetTableId = PetTableId,
             IsInTeam = IsInTeam,
             PetBond = Bound,
-            BondLevel = CurrentLevel
+            BondLevel = CurrentBoundLevel
         };
     }
 
@@ -48,10 +61,10 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// <returns></returns>
     public Dictionary<string, CfgPetAbility> GetPetAbilities()
     {
-        if(PetData == null) return new Dictionary<string, CfgPetAbility>();
-        
+        if (PetData == null) return new Dictionary<string, CfgPetAbility>();
+
         var abilities = new Dictionary<string, CfgPetAbility>();
-       
+
         foreach (var abilityIdPair in PetData.UnlockAbilityIdList)
         {
             var abilityId = abilityIdPair.Value;
@@ -62,7 +75,9 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
 
         return abilities;
     }
+
     
+
     [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetTableId);
-    [JsonIgnore] public int Rarity => PetData?.Rarity?? -1;
+    [JsonIgnore] public int Rarity => PetData?.Rarity ?? -1;
 }

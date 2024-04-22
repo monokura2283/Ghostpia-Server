@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using cfg;
+using dev.Game.Pet;
 using dev.Utils;
 using Uholumin.Ghostmon;
 using Uholumin.Ghostmon.Travel;
@@ -31,7 +33,11 @@ namespace dev.Entity.TeamBuff
 
         public float TeamPetTotalStamina;
 
+        public float TeamPetTotalOutsideBondModifier { get; set; }
+
         public List<PetTeamBuff> PetTeamBuffs = new();
+
+        public Dictionary<string, List<CfgPetAbility>> PetTeamAbilities = new();
 
         #endregion
 
@@ -69,8 +75,34 @@ namespace dev.Entity.TeamBuff
             var elements = new List<EPetElementType>()
                 { EPetElementType.Fire, EPetElementType.Fire, EPetElementType.Fire };
 
+            // get team buffs
             PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(elements);
-            TeamPetTotalStamina = teamPets.Sum(player => player.PetData?.Stamina ?? 0);
+
+            teamPets.ForEach(pet =>
+            {
+                var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.PetData, pet.BondLevel);
+                if (ability == null) return;
+                PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
+                PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
+            });
+
+            // get team pet total stamina 
+            TeamPetTotalStamina = teamPets.Sum(player =>
+            {
+                var stamina = 0;
+                player.PetData?.UnlockStaminaList?.TryGetValue(player.BondLevel, out stamina);
+                return stamina;
+            });
+
+            // get team pet total outside bond modifier
+            TeamPetTotalOutsideBondModifier = PetTeamAbilities.Sum(petAbilities =>
+            {
+                var outsideBondModifier = 0f;
+
+                outsideBondModifier = petAbilities.Value.Sum(data => data.OutsideBondModifier);
+
+                return outsideBondModifier;
+            });
 
             return this;
         }
@@ -91,5 +123,10 @@ namespace dev.Entity.TeamBuff
         }
 
         #endregion
+
+        public float GetTravelOutsideBondModifier()
+        {
+            return TeamPetTotalOutsideBondModifier;
+        }
     }
 }
