@@ -20,6 +20,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         PetId = _buf.GetProperty("PetId").GetString();
         PetName = _buf.GetProperty("PetName").GetString();
         Rarity = _buf.GetProperty("Rarity").GetInt32();
+        ElementType = (Pet.EPetElementType)_buf.GetProperty("ElementType").GetInt32();
         Stamina = _buf.GetProperty("Stamina").GetInt32();
         { var __json0 = _buf.GetProperty("BornAbilityIdList"); BornAbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  BornAbilityIdList.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("UnlockAbilityIdList"); UnlockAbilityIdList = new System.Collections.Generic.Dictionary<int, string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int _k0;  _k0 = __e0[0].GetInt32(); string _v0;  _v0 = __e0[1].GetString();  UnlockAbilityIdList.Add(_k0, _v0); }   }
@@ -44,11 +45,15 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// </summary>
     public readonly int Rarity;
     /// <summary>
+    /// 宠物属性
+    /// </summary>
+    public readonly Pet.EPetElementType ElementType;
+    /// <summary>
     /// 体能
     /// </summary>
     public readonly int Stamina;
     /// <summary>
-    /// 初始属性
+    /// 初始能力
     /// </summary>
     public readonly System.Collections.Generic.List<string> BornAbilityIdList;
     /// <summary>
@@ -72,6 +77,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
@@ -80,6 +86,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         + "PetId:" + PetId + ","
         + "PetName:" + PetName + ","
         + "Rarity:" + Rarity + ","
+        + "ElementType:" + ElementType + ","
         + "Stamina:" + Stamina + ","
         + "BornAbilityIdList:" + Luban.StringUtil.CollectionToString(BornAbilityIdList) + ","
         + "UnlockAbilityIdList:" + Luban.StringUtil.CollectionToString(UnlockAbilityIdList) + ","

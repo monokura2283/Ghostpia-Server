@@ -1,0 +1,250 @@
+[
+  {
+    "TeamTypeBuffId": "100001",
+    "BuffName": "Pure Fire",
+    "RequiedTypeList": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": "获得的道具几率增加。"
+  },
+  {
+    "TeamTypeBuffId": "100002",
+    "BuffName": "Pure Wind",
+    "RequiedTypeList": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "TeamBuffType": [
+      "100002"
+    ],
+    "Description": "所有地形移动速度最后X1.25"
+  },
+  {
+    "TeamTypeBuffId": "100003",
+    "BuffName": "Pure Thunder",
+    "RequiedTypeList": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "TeamBuffType": [
+      "100003"
+    ],
+    "Description": "获得明信片的几率增加。"
+  },
+  {
+    "TeamTypeBuffId": "100004",
+    "BuffName": "Pure Water",
+    "RequiedTypeList": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "TeamBuffType": [
+      "100004"
+    ],
+    "Description": "队伍的体力最后X1.25"
+  },
+  {
+    "TeamTypeBuffId": "100005",
+    "BuffName": "Pure Magic",
+    "RequiedTypeList": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "TeamBuffType": [
+      "100005"
+    ],
+    "Description": "幽灵币的奖励X2"
+  },
+  {
+    "TeamTypeBuffId": "100006",
+    "BuffName": "Pure Ghost",
+    "RequiedTypeList": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "TeamBuffType": [
+      "100006"
+    ],
+    "Description": "SP的奖励X2"
+  },
+  {
+    "TeamTypeBuffId": "100007",
+    "BuffName": "Balanced Nature",
+    "RequiedTypeList": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      4
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": "在岔路口的时候，高权重的路线权重*2。若相等则不影响。"
+  },
+  {
+    "TeamTypeBuffId": "100008",
+    "BuffName": "Attacking Fire",
+    "RequiedTypeList": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      4
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100008"
+    ],
+    "Description": "增加宠物获取几率，同时增加获得相克属性的宠物几率：PetProbabilityModifier+0.1，WindTypeProbabilityWeight = 2"
+  },
+  {
+    "TeamTypeBuffId": "100009",
+    "BuffName": "Attacking Wind",
+    "RequiedTypeList": [
+      1,
+      1,
+      1,
+      4,
+      4,
+      4
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100009"
+    ],
+    "Description": "增加宠物获取几率，同时增加获得相克属性的宠物几率：PetProbabilityModifier+0.1，ThunderTypeProbabilityWeight = 2"
+  },
+  {
+    "TeamTypeBuffId": "100010",
+    "BuffName": "Attacking Thunder",
+    "RequiedTypeList": [
+      2,
+      2,
+      2,
+      4,
+      4,
+      4
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100010"
+    ],
+    "Description": "增加宠物获取几率，同时增加获得相克属性的宠物几率：PetProbabilityModifier+0.1，WaterTypeProbabilityWeight = 2"
+  },
+  {
+    "TeamTypeBuffId": "100011",
+    "BuffName": "Attacking Water",
+    "RequiedTypeList": [
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100011"
+    ],
+    "Description": "增加宠物获取几率，同时增加获得相克属性的宠物几率：PetProbabilityModifier+0.1，FireTypeProbabilityWeight = 2"
+  },
+  {
+    "TeamTypeBuffId": "100012",
+    "BuffName": "Hidden Fire",
+    "RequiedTypeList": [
+      0,
+      0,
+      0,
+      5,
+      5,
+      5
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100012"
+    ],
+    "Description": "增加宠物获取几率，同时减少对应属性的宠物几率：PetProbabilityModifier+0.1，FireTypeProbabilityWeight = 0.5"
+  },
+  {
+    "TeamTypeBuffId": "100013",
+    "BuffName": "Hidden Wind",
+    "RequiedTypeList": [
+      1,
+      1,
+      1,
+      5,
+      5,
+      5
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100013"
+    ],
+    "Description": "增加宠物获取几率，同时减少对应属性的宠物几率：PetProbabilityModifier+0.1，WindTypeProbabilityWeight = 0.5"
+  },
+  {
+    "TeamTypeBuffId": "100014",
+    "BuffName": "Hidden Thunder",
+    "RequiedTypeList": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100014"
+    ],
+    "Description": "增加宠物获取几率，同时减少对应属性的宠物几率：PetProbabilityModifier+0.1，ThunderTypeProbabilityWeight = 0.5"
+  },
+  {
+    "TeamTypeBuffId": "100015",
+    "BuffName": "Hidden Water",
+    "RequiedTypeList": [
+      3,
+      3,
+      3,
+      5,
+      5,
+      5
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100015"
+    ],
+    "Description": "增加宠物获取几率，同时减少对应属性的宠物几率：PetProbabilityModifier+0.1，WaterTypeProbabilityWeight = 0.5"
+  }
+]

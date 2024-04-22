@@ -22,6 +22,8 @@ public partial class Tables
     public Travel.TbNode TbNode {get; }
     public Travel.Event.TbTravelPostcard TbTravelPostcard {get; }
     public Travel.Event.TbTravelReward TbTravelReward {get; }
+    public Travel.TbTeamBuff TbTeamBuff {get; }
+    public Travel.TbTeamBuffRule TbTeamBuffRule {get; }
     public Pet.TbPet TbPet {get; }
     public Pet.TbPetAbility TbPetAbility {get; }
     public Pet.TbPetBondLevel TbPetBondLevel {get; }
@@ -39,6 +41,8 @@ public partial class Tables
         TbNode = new Travel.TbNode(loader("travel_tbnode"));
         TbTravelPostcard = new Travel.Event.TbTravelPostcard(loader("travel_event_tbtravelpostcard"));
         TbTravelReward = new Travel.Event.TbTravelReward(loader("travel_event_tbtravelreward"));
+        TbTeamBuff = new Travel.TbTeamBuff(loader("travel_tbteambuff"));
+        TbTeamBuffRule = new Travel.TbTeamBuffRule(loader("travel_tbteambuffrule"));
         TbPet = new Pet.TbPet(loader("pet_tbpet"));
         TbPetAbility = new Pet.TbPetAbility(loader("pet_tbpetability"));
         TbPetBondLevel = new Pet.TbPetBondLevel(loader("pet_tbpetbondlevel"));
@@ -58,6 +62,8 @@ public partial class Tables
         TbNode.ResolveRef(this);
         TbTravelPostcard.ResolveRef(this);
         TbTravelReward.ResolveRef(this);
+        TbTeamBuff.ResolveRef(this);
+        TbTeamBuffRule.ResolveRef(this);
         TbPet.ResolveRef(this);
         TbPetAbility.ResolveRef(this);
         TbPetBondLevel.ResolveRef(this);

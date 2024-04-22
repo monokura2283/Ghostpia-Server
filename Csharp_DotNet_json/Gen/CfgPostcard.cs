@@ -18,6 +18,7 @@ public sealed partial class CfgPostcard : Luban.BeanBase
     public CfgPostcard(JsonElement _buf) 
     {
         PostcardId = _buf.GetProperty("PostcardId").GetString();
+        Rank = _buf.GetProperty("Rank").GetInt32();
         Frame = _buf.GetProperty("Frame").GetString();
         Photo = _buf.GetProperty("Photo").GetString();
         PostcardInfo = _buf.GetProperty("PostcardInfo").GetString();
@@ -32,6 +33,7 @@ public sealed partial class CfgPostcard : Luban.BeanBase
     /// 物品id
     /// </summary>
     public readonly string PostcardId;
+    public readonly int Rank;
     /// <summary>
     /// 相框
     /// </summary>
@@ -54,12 +56,14 @@ public sealed partial class CfgPostcard : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
     {
         return "{ "
         + "PostcardId:" + PostcardId + ","
+        + "Rank:" + Rank + ","
         + "Frame:" + Frame + ","
         + "Photo:" + Photo + ","
         + "PostcardInfo:" + PostcardInfo + ","

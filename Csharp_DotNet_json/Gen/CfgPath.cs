@@ -20,7 +20,7 @@ public sealed partial class CfgPath : Luban.BeanBase
         PathId = _buf.GetProperty("PathId").GetString();
         StartNodeId = _buf.GetProperty("StartNodeId").GetString();
         EndNodeId = _buf.GetProperty("EndNodeId").GetString();
-        PathType = _buf.GetProperty("PathType").GetInt32();
+        PathType = (Travel.ETerrainType)_buf.GetProperty("PathType").GetInt32();
         Length = _buf.GetProperty("Length").GetInt32();
         { var __json0 = _buf.GetProperty("PostcardRewardIdList"); PostcardRewardIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  PostcardRewardIdList.Add(__v0); }   }
     }
@@ -45,7 +45,7 @@ public sealed partial class CfgPath : Luban.BeanBase
     /// <summary>
     /// 路径类型
     /// </summary>
-    public readonly int PathType;
+    public readonly Travel.ETerrainType PathType;
     /// <summary>
     /// 路程距离
     /// </summary>

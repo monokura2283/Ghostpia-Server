@@ -9,7 +9,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -34,7 +33,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -59,7 +57,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -84,7 +81,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -109,7 +105,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -134,7 +129,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -159,7 +153,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -184,7 +177,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -209,7 +201,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -234,7 +225,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -254,7 +244,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         0,
@@ -274,7 +263,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         1,
@@ -294,7 +282,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         2,
@@ -314,7 +301,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         3,
@@ -334,7 +320,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         4,
@@ -354,7 +339,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         5,
@@ -374,7 +358,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         6,
@@ -394,7 +377,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         7,
@@ -414,7 +396,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         8,
@@ -434,7 +415,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -449,7 +429,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -464,7 +443,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -479,7 +457,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -494,7 +471,6 @@
     "PostcardProbabilityR": 0.05,
     "PostcardProbabilitySR": 0.02,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -509,7 +485,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []
@@ -524,7 +499,6 @@
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
     "CoinProbabilityModifier": 0,
-    "ItemProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": []

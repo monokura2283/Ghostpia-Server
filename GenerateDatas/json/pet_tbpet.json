@@ -3,6 +3,7 @@
     "PetId": "100001",
     "PetName": "Piggy",
     "Rarity": 1,
+    "ElementType": 0,
     "Stamina": 260,
     "BornAbilityIdList": [
       "103001",
@@ -40,6 +41,7 @@
     "PetId": "100002",
     "PetName": "Catty",
     "Rarity": 2,
+    "ElementType": 1,
     "Stamina": 280,
     "BornAbilityIdList": [
       "101005",
@@ -77,6 +79,7 @@
     "PetId": "100003",
     "PetName": "Doggy",
     "Rarity": 2,
+    "ElementType": 2,
     "Stamina": 320,
     "BornAbilityIdList": [
       "101003",
@@ -114,6 +117,7 @@
     "PetId": "100004",
     "PetName": "Unicorn",
     "Rarity": 3,
+    "ElementType": 3,
     "Stamina": 450,
     "BornAbilityIdList": [
       "106001",
@@ -151,6 +155,7 @@
     "PetId": "100005",
     "PetName": "Chiken",
     "Rarity": 2,
+    "ElementType": 4,
     "Stamina": 280,
     "BornAbilityIdList": [
       "101005",
@@ -188,6 +193,7 @@
     "PetId": "100006",
     "PetName": "Frog",
     "Rarity": 2,
+    "ElementType": 5,
     "Stamina": 280,
     "BornAbilityIdList": [
       "101005",
@@ -225,6 +231,7 @@
     "PetId": "100007",
     "PetName": "Ghost",
     "Rarity": 2,
+    "ElementType": 1,
     "Stamina": 280,
     "BornAbilityIdList": [
       "101005",
@@ -262,6 +269,7 @@
     "PetId": "100008",
     "PetName": "Hamster",
     "Rarity": 3,
+    "ElementType": 3,
     "Stamina": 320,
     "BornAbilityIdList": [
       "101005",
@@ -299,6 +307,7 @@
     "PetId": "100009",
     "PetName": "Turtle",
     "Rarity": 3,
+    "ElementType": 4,
     "Stamina": 320,
     "BornAbilityIdList": [
       "101005",
@@ -336,6 +345,7 @@
     "PetId": "100010",
     "PetName": "Snake",
     "Rarity": 3,
+    "ElementType": 0,
     "Stamina": 320,
     "BornAbilityIdList": [
       "101005",

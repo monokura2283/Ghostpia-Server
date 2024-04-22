@@ -1,0 +1,92 @@
+[
+  {
+    "BuffId": "100001",
+    "TeamBuffType": 0,
+    "DebuffElement": -1,
+    "BuffValue": 1.2
+  },
+  {
+    "BuffId": "100002",
+    "TeamBuffType": 1,
+    "DebuffElement": -1,
+    "BuffValue": 1.25
+  },
+  {
+    "BuffId": "100003",
+    "TeamBuffType": 2,
+    "DebuffElement": -1,
+    "BuffValue": 1.1
+  },
+  {
+    "BuffId": "100004",
+    "TeamBuffType": 3,
+    "DebuffElement": -1,
+    "BuffValue": 1.25
+  },
+  {
+    "BuffId": "100005",
+    "TeamBuffType": 4,
+    "DebuffElement": -1,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100006",
+    "TeamBuffType": 5,
+    "DebuffElement": -1,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100007",
+    "TeamBuffType": 6,
+    "DebuffElement": -1,
+    "BuffValue": 0.1
+  },
+  {
+    "BuffId": "100008",
+    "TeamBuffType": 7,
+    "DebuffElement": 1,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100009",
+    "TeamBuffType": 7,
+    "DebuffElement": 2,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100010",
+    "TeamBuffType": 7,
+    "DebuffElement": 3,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100011",
+    "TeamBuffType": 7,
+    "DebuffElement": 0,
+    "BuffValue": 2
+  },
+  {
+    "BuffId": "100012",
+    "TeamBuffType": 7,
+    "DebuffElement": 0,
+    "BuffValue": 0.5
+  },
+  {
+    "BuffId": "100013",
+    "TeamBuffType": 7,
+    "DebuffElement": 1,
+    "BuffValue": 0.5
+  },
+  {
+    "BuffId": "100014",
+    "TeamBuffType": 7,
+    "DebuffElement": 2,
+    "BuffValue": 0.5
+  },
+  {
+    "BuffId": "100015",
+    "TeamBuffType": 7,
+    "DebuffElement": 3,
+    "BuffValue": 0.5
+  }
+]
