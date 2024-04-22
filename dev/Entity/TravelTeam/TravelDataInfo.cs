@@ -39,6 +39,8 @@ namespace dev.Entity.TeamBuff
 
         public Dictionary<string, List<CfgPetAbility>> PetTeamAbilities = new();
 
+        public Dictionary<cfg.Travel.ETerrainType, float> PetTeamCoinModifiers = new();
+
         #endregion
 
         public TravelDataInfo Build(List<TravelItemObject> travelItems)
@@ -86,7 +88,7 @@ namespace dev.Entity.TeamBuff
                 PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
             });
 
-            // get team pet total stamina 
+            // build team pet total stamina 
             TeamPetTotalStamina = teamPets.Sum(player =>
             {
                 var stamina = 0;
@@ -94,7 +96,7 @@ namespace dev.Entity.TeamBuff
                 return stamina;
             });
 
-            // get team pet total outside bond modifier
+            // build team pet total outside bond modifier
             TeamPetTotalOutsideBondModifier = PetTeamAbilities.Sum(petAbilities =>
             {
                 var outsideBondModifier = 0f;
@@ -103,6 +105,22 @@ namespace dev.Entity.TeamBuff
 
                 return outsideBondModifier;
             });
+
+            // build team pet coin modifiers
+            foreach (var ability in PetTeamAbilities)
+            {
+                foreach (var data in ability.Value)
+                {
+                    foreach (var coinModifier in data.TeamCoinModifier)
+                    {
+                        if (coinModifier.Value > 0)
+                        {
+                            PetTeamCoinModifiers.TryAdd(coinModifier.Key, 0);
+                            PetTeamCoinModifiers[coinModifier.Key] += coinModifier.Value;
+                        }
+                    }
+                }
+            }
 
             return this;
         }
@@ -127,6 +145,16 @@ namespace dev.Entity.TeamBuff
         public float GetTravelOutsideBondModifier()
         {
             return TeamPetTotalOutsideBondModifier;
+        }
+
+        public float GetTravelTotalCoinModifiers(cfg.Travel.ETerrainType eTerrainType)
+        {
+            if (PetTeamCoinModifiers.TryGetValue(eTerrainType, out var coinModifier))
+            {
+                return coinModifier;
+            }
+
+            return 1;
         }
     }
 }

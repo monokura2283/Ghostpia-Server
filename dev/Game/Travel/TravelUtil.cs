@@ -40,10 +40,11 @@ public class TravelUtil
 
         // 1. get total Stamina 
         var totalStamina = travelTeamData.GetTravelTotalStamina();
-            
+
         log?.LogInformation($"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.Type))}");
         // 2. simulate travel to get waypoints
-        MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, log);
+        MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, travelTeamData,
+            log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
 
@@ -52,15 +53,13 @@ public class TravelUtil
 
         // 3.1 generate bond
         routeData.CompleteTravelRewardBundle.AddBoundValue += CalculateBond(travelTeamData);
-        
-        
+
+
         //4. generate in travel rewards
         GenerateInTravelPostcards(routeData, travelTeamData.SuitcaseItemAmount, log);
 
         return routeData;
     }
-
-   
 
 
     #region simulation
@@ -74,10 +73,11 @@ public class TravelUtil
     /// <param name="passedTime"></param>
     /// <param name="map"></param>
     /// <param name="routeData"></param>
+    /// <param name="travelTeamData"></param>
     /// <param name="log"></param>
     private static void MoveNextStep(string inWhichAreaId, float stamina, DateTime beginTripDateTime, float passedTime,
         TravelMapDataModel map,
-        TravelRouteData routeData, ILogger log)
+        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         log?.LogInformation("MoveNextStep -> " + inWhichAreaId + " | " + stamina + " | " + passedTime);
 
@@ -138,15 +138,15 @@ public class TravelUtil
             GetTripDateTime(beginTripDateTime, passedTime)));
 
         // update gold coin and spp 
-        var goldCoin = CalculatePathGoldCoin(pathData);
+        var goldCoin = CalculatePathGoldCoin(pathData, travelTeamData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
         // update time
         routeData.DurationTime += TimeSpan.FromMinutes(passedTime); // todo use real data 
-       
-        
+
+
         // start next iteration
-        MoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, log);
+        MoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData, log);
     }
 
     #endregion
@@ -169,9 +169,10 @@ public class TravelUtil
     /// https://hh4d016s6v.larksuite.com/wiki/PpLYwv2LViCSUxkcY1qu4tXNs3e
     /// </summary>
     /// <returns></returns>
-    private static float CalculatePathGoldCoin(CfgPath pathData)
+    private static float CalculatePathGoldCoin(CfgPath pathData, TravelDataInfo dataInfo)
     {
-        return pathData.Length * 1 / 5.0f;
+        // W = Length（Plain）* PlainCoinModifier + Length（Lake）* LakeCoinModifier + ......
+        return pathData.Length * dataInfo.GetTravelTotalCoinModifiers(pathData.PathType) / 5.0f;
     }
 
     private static float CalculatePathSpp(float timeSpent)
@@ -356,13 +357,15 @@ public class TravelUtil
             .ToList();
 
         // 将选取的路径事件添加到奖励中
-
         foreach (var waypoint in selectedEvents)
         {
             // 添加对应的奖励
-            // 这里假设使用 postcardRewardData 中的信息来创建 PostcardInfo 对象
             if (waypoint.PathData == null) continue;
-            var pair = new PostcardRewardRecord(waypoint.ArriveTime, waypoint.PathData.PostcardRewardIdList.First());
+
+            var selectedId = PostcardHandler.SelectPostcardByWeight(waypoint.PathData.PostcardRewardIdList.First());
+            // if has a postcard reward, then add to the in travel reward bundle
+            if (selectedId.IsNullOrEmpty()) continue;
+            var pair = new PostcardRewardRecord(waypoint.ArriveTime, selectedId);
             routeData.InTravelRewardBundle.PostcardRewardTimePairs.Add(pair);
         }
 

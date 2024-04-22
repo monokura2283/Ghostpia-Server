@@ -10,6 +10,7 @@ namespace Uholumin.Ghostmon
         // travel team
         public const int TRAVEL_TEAM_TASK_MIN_SIZE = 1;
         public const int TRAVEL_TEAM_MAX_SIZE = 6;
+        public const int SUITCASE_MAX_SIZE = 2;
 
         // food hub hour
         public const int MAX_FOOD_HUB_HOUR = 8;

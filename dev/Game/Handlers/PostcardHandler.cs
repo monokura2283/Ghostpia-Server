@@ -105,14 +105,9 @@ public class PostcardHandler : BaseAzureModule
         var getAllCachedPostcards =
             PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { ToClaimPostcardDataKey });
 
-        var rewardPcTable = ConfigHandler.Tables.TbTravelPostcard;
-        var lookup = teamEntityObject.TravelItems?.ConvertAll(item => item.TableId).ToHashSet();
-        var inTeamTravelItems = lookup ?? new HashSet<string>();
-
         var newPostcardList = inTravelReward.PostcardRewardTimePairs
-            .Select(element => AssignPostcardsByTableCondition(rewardPcTable, element.PostcardTableId,
-                element.CreateTime,
-                teamEntityObject, inTeamTravelItems)).Where(postCard => postCard != null).ToList();
+            .Select(element => CreatePostcard(teamEntityObject, element.CreateTime, element.PostcardTableId))
+            .Where(postCard => postCard != null).ToList();
 
         // write new postcard data to player data
         if (newPostcardList.Count > 0)
@@ -157,18 +152,18 @@ public class PostcardHandler : BaseAzureModule
         // check required travel item
         var requiredInfo = pcDataRw.RequiedTravelItemId[index];
 
-        return CreatePostcardAsync(travelTeam, dateTime, postcardTableId);
+        return CreatePostcard(travelTeam, dateTime, postcardTableId);
 
         if (requiredInfo.IsNullOrEmpty() /*|| inTeamTravelItems.Contains(requiredInfo)*/) // todo use real condition 
         {
-            return CreatePostcardAsync(travelTeam, dateTime, postcardTableId);
+            return CreatePostcard(travelTeam, dateTime, postcardTableId);
         }
 
         return null;
     }
 
 
-    public static PostcardEntityObject CreatePostcardAsync(TravelTeamEntityObject travelTeam,
+    public static PostcardEntityObject CreatePostcard(TravelTeamEntityObject travelTeam,
         DateTime dateTime, string postcardTableId)
     {
         if (travelTeam == null || postcardTableId.IsNullOrEmpty())
@@ -281,5 +276,35 @@ public class PostcardHandler : BaseAzureModule
             {
                 Result = taskResult.Result
             };
+    }
+
+
+    public static string SelectPostcardByWeight(string postcardId)
+    {
+        var postcardTable = ConfigHandler.Tables.TbTravelPostcard;
+        var postcardData = postcardTable.GetOrDefault(postcardId);
+        if (postcardData == null) return null;
+
+        // create a accumulative list of the percentage
+        var accumulativeList = new List<float>();
+        var total = 0f;
+        foreach (var percentage in postcardData.Percentage)
+        {
+            total += percentage;
+            accumulativeList.Add(total);
+        }
+
+        // get a random number between 0 and 100
+        var random = _random.NextDouble() * 100;
+        // check which range the random number falls into
+        for (int i = 0; i < accumulativeList.Count; i++)
+        {
+            if (random <= accumulativeList[i])
+            {
+                return postcardData.PostcardId[i];
+            }
+        }
+
+        return null;
     }
 }
