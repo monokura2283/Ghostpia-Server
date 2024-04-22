@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab.ServerModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
+using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 
@@ -28,7 +29,7 @@ public class PostcardHandler : BaseAzureModule
 
     public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
 
-    
+
     [FunctionName(AFunctions.TryClaimPostcardMethod)]
     public static async Task<dynamic> PostCardTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -85,32 +86,33 @@ public class PostcardHandler : BaseAzureModule
 
     #endregion
 
-
-    public static async Task<AzfExecuteResult<UpdateUserDataResult>> GenerateTravelPostcardData(string playFabId,
-        Dictionary<string, DateTime> pathIds, TravelTeamEntityObject teamEntityObject)
+    /// <summary>
+    ///  cache travel postcard data to player data 
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="inTravelReward"></param>
+    /// <param name="teamEntityObject"></param>
+    /// <returns></returns>
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> CacheTravelPostcardData(string playFabId,
+        InTravelRewardBundle inTravelReward, TravelTeamEntityObject teamEntityObject)
     {
+        // if no travel reward or team data, skip
         if (teamEntityObject == null) return new AzfExecuteResult<UpdateUserDataResult>();
+        if (inTravelReward?.PostcardRewardTimePairs == null || inTravelReward.PostcardRewardTimePairs.Count == 0)
+            return new AzfExecuteResult<UpdateUserDataResult>();
 
         // get cached postcard data from player data
         var getAllCachedPostcards =
             PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { ToClaimPostcardDataKey });
 
-        var newPostcardList = new List<PostcardEntityObject>();
-
         var rewardPcTable = ConfigHandler.Tables.TbTravelPostcard;
         var lookup = teamEntityObject.TravelItems?.ConvertAll(item => item.TableId).ToHashSet();
         var inTeamTravelItems = lookup ?? new HashSet<string>();
 
-        foreach (var element in pathIds)
-        {
-            var postCard = AssignPostcardsByTableCondition(rewardPcTable, element.Key, element.Value, teamEntityObject,
-                inTeamTravelItems);
-
-            if (postCard != null)
-            {
-                newPostcardList.Add(postCard);
-            }
-        }
+        var newPostcardList = inTravelReward.PostcardRewardTimePairs
+            .Select(element => AssignPostcardsByTableCondition(rewardPcTable, element.PostcardTableId,
+                element.CreateTime,
+                teamEntityObject, inTeamTravelItems)).Where(postCard => postCard != null).ToList();
 
         // write new postcard data to player data
         if (newPostcardList.Count > 0)

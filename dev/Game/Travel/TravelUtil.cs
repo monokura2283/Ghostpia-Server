@@ -28,6 +28,7 @@ public class TravelUtil
     /// <param name="log"></param>
     /// <returns></returns>
     public static TravelRouteData GenerateTravelRoute(TravelMapDataModel map, TravelTeamEntityObject teamData,
+        DateTime beginTripDateTime,
         ILogger log)
     {
         if (teamData == null || map == null) return null;
@@ -36,27 +37,26 @@ public class TravelUtil
         log?.LogInformation($"finish generating suitcase -> {suitcaseLookUp.SuitcaseItemAmount.Count}");
 
         /* ----------- start of simulate travel to get waypoints --------------- */
-        
+
         // 1. get total Stamina (to consume stamina)
         var totalStamina = teamData.GetTotalStamina();
         var teamBuffs = teamData.GetTeamBuff(); // todo add buff logics
-        
-        log?.LogInformation( $"Team Buffs: {string.Join(",", teamBuffs.Select(b => b.Type))}");
+
+        log?.LogInformation($"Team Buffs: {string.Join(",", teamBuffs.Select(b => b.Type))}");
         // 2. simulate travel to get waypoints
-        MoveNextStep(StartAreaId, totalStamina, 0, map, routeData, log);
+        MoveNextStep(StartAreaId, totalStamina, beginTripDateTime, 0, map, routeData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
         /* ----------- end of simulate travel to get waypoints --------------- */
-        
+
         // 3. generate complete rewards
         GenerateCompleteRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
 
         //4. generate in travel rewards
         GenerateInTravelRewards(routeData, suitcaseLookUp.SuitcaseItemAmount, log);
-        
+
         return routeData;
     }
 
-    
 
     #region simulation
 
@@ -65,11 +65,13 @@ public class TravelUtil
     /// </summary>
     /// <param name="inWhichAreaId"></param>
     /// <param name="stamina"></param>
+    /// <param name="beginTripDateTime"></param>
     /// <param name="passedTime"></param>
     /// <param name="map"></param>
     /// <param name="routeData"></param>
     /// <param name="log"></param>
-    private static void MoveNextStep(string inWhichAreaId, float stamina, float passedTime, TravelMapDataModel map,
+    private static void MoveNextStep(string inWhichAreaId, float stamina, DateTime beginTripDateTime, float passedTime,
+        TravelMapDataModel map,
         TravelRouteData routeData, ILogger log)
     {
         log?.LogInformation("MoveNextStep -> " + inWhichAreaId + " | " + stamina + " | " + passedTime);
@@ -80,7 +82,8 @@ public class TravelUtil
         var areaData = areaTable.GetOrDefault(inWhichAreaId);
         if (areaData == null) return; // area id not found
         // add current area node to waypoints
-        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId));
+        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId,
+            GetTripDateTime(beginTripDateTime, passedTime)));
 
 
         // if the area node contains reward, then add to rewardRecords
@@ -126,16 +129,29 @@ public class TravelUtil
         stamina -= staminaSpentInThePath;
         passedTime += timeSpentInThePath;
 
-        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey));
+        routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey,
+            GetTripDateTime(beginTripDateTime, passedTime)));
+
         var goldCoin = CalculatePathGoldCoin(pathData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
-        routeData.DurationTime += TimeSpan.FromMinutes(passedTime);
+        routeData.DurationTime += TimeSpan.FromMinutes(passedTime); // todo use real data 
         // start next iteration
-        MoveNextStep(pathData.EndNodeId, stamina, passedTime, map, routeData, log);
+        MoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, log);
     }
 
     #endregion
+
+    /// <summary>
+    ///  get the trip time
+    /// </summary>
+    /// <param name="tripStartTime"></param>
+    /// <param name="passedTime"></param>
+    /// <returns></returns>
+    public static DateTime GetTripDateTime(DateTime tripStartTime, float passedTime)
+    {
+        return tripStartTime.AddMinutes(passedTime);
+    }
 
     #region calculation
 
@@ -286,64 +302,52 @@ public class TravelUtil
 
     #region postcard reward
 
-    private void GenerateInTravelRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+    /// <summary>
+    ///  generate in travel rewards (postcards)
+    ///  todo add probability
+    ///  todo add SSR condition
+    /// </summary>
+    /// <param name="routeData"></param>
+    /// <param name="suitcaseItemAmount"></param>
+    /// <param name="log"></param>
+    private static void GenerateInTravelRewards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
         ILogger log)
     {
-        log?.LogInformation("Generate InTravelRewardBundle......");
-        var postcardReward = new InTravelRewardBundle();
-        var postcardList = new List<PostcardInfo>();
-        var postcardTable = ConfigHandler.Tables.TbPostcard;
-        var postcardRewardTable = ConfigHandler.Tables.TbTravelReward;
-        var postcardRewardData = postcardRewardTable.GetOrDefault("100001");
-        if (postcardRewardData == null) return;
-        
-        // to add postcard to the postcard list
-        
-        // 定义路径数量与所需选择路径数量的映射
-        Dictionary<int, int> pathCountToPathsToSelectMap = new Dictionary<int, int>
-        {
-            {5, 1},
-            {10, 2},
-            {15, 3},
-            {20, 4}
-            // 如果有其他情况，可以继续添加
-        };
+        log?.LogInformation($"Start Pick Postcards");
 
         // 获取路径点数
         var pathCount = routeData.WayPoints.Count(wp => wp.NodeType == EMapNodeType.PathNode);
 
         // 查找需要选择的路径数量
-        var numberOfPathsToSelect = 0;
-        
-        foreach (var kvp in pathCountToPathsToSelectMap.OrderByDescending(kv => kv.Key))
-        {
-            if (pathCount >= kvp.Key)
-            {
-                numberOfPathsToSelect = kvp.Value;
-                break;
-            }
-        }
-        
+        var pathCountToPathsToSelectMap = GameConstants.PathCountToPathsToSelectMap;
+        var numberOfPathsToSelect =
+            (from kvp in pathCountToPathsToSelectMap.OrderByDescending(kv => kv.Key)
+                where pathCount >= kvp.Key
+                select kvp.Value).FirstOrDefault();
+
         // 根据需要选择的路径数量随机选取路径事件
         var selectedEvents = routeData.WayPoints
-                                      .Where(wp => wp.NodeType == EMapNodeType.PathNode)
-                                      .OrderBy(wp => Guid.NewGuid()) // 随机排序
-                                      .Take(numberOfPathsToSelect)
-                                      .ToList();
+            .Where(wp => wp.NodeType == EMapNodeType.PathNode)
+            .Where(wp =>
+                wp.PathData is { PostcardRewardIdList: not null } &&
+                wp.PathData.PostcardRewardIdList.Any())
+            .OrderBy(wp => Guid.NewGuid()) // 随机排序
+            .Take(numberOfPathsToSelect)
+            .ToList();
 
         // 将选取的路径事件添加到奖励中
+
         foreach (var waypoint in selectedEvents)
         {
             // 添加对应的奖励
             // 这里假设使用 postcardRewardData 中的信息来创建 PostcardInfo 对象
-            var postcardInfo = new PostcardInfo(postcardRewardData.RewardId, postcardRewardData.);
-            postcardList.Add(postcardInfo);
+            if (waypoint.PathData == null) continue;
+            var pair = new PostcardRewardTimePair(waypoint.ArriveTime, waypoint.PathData.PostcardRewardIdList.First());
+            routeData.InTravelRewardBundle.PostcardRewardTimePairs.Add(pair);
         }
 
-        // 将奖励添加到 InTravelRewardBundle 中
-        postcardReward.Postcards = postcardList;
-    
-        routeData.InTravelRewardBundle = postcardReward;
+        log?.LogInformation(
+            $"Complete InTravelRewardBundle -> {routeData.InTravelRewardBundle.PostcardRewardTimePairs.Count}");
     }
 
     #endregion

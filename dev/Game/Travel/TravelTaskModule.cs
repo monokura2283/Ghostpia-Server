@@ -249,7 +249,7 @@ public class TravelTaskModule : BaseAzureModule
         if (isUseRealRoute)
         {
             var mapData = MapLoader.GetTravelMap();
-            travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, log);
+            travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, log);
             // print route data
             log?.LogInformation($"Route Data: {travelRouteData?.Info()}");
 
@@ -289,23 +289,10 @@ public class TravelTaskModule : BaseAzureModule
         // 5.  write cache reward to player data
         await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
 
-        // simulate postcards data
-        var takePhotoTimeSlots = new Dictionary<string, DateTime>();
-
-        #region simulation take photo time slots
-
-        int tableId = 100001;
-        for (int i = 0; i < 5; i++)
-        {
-            takePhotoTimeSlots[tableId.ToString()] = ServerTimeUtc.AddSeconds(30 * (i + 1));
-            tableId++;
-        }
-
-        #endregion
-
         // 6. generate postcards
         var postcards =
-            await PostcardHandler.GenerateTravelPostcardData(playerFabId, takePhotoTimeSlots, profileTeam.Team);
+            await PostcardHandler.CacheTravelPostcardData(playerFabId, travelRouteData?.InTravelRewardBundle,
+                profileTeam.Team);
 
         if (postcards.Error != null)
         {

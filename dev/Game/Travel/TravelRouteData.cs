@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using cfg;
+using cfg.Travel;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
@@ -9,7 +10,7 @@ public class TravelRouteData
 {
     public List<TravelWaypoint> WayPoints { get; set; } = new();
     public CompleteTravelRewardBundle CompleteTravelRewardBundle { get; set; } = new();
-    
+
     public InTravelRewardBundle InTravelRewardBundle { get; set; } = new();
 
     public TimeSpan DurationTime { get; set; }
@@ -18,7 +19,7 @@ public class TravelRouteData
     ///  cached data during moving in map area
     /// </summary>
     public List<RewardItemRecord> RewardItemPool { get; set; } = new();
-    
+
     public string Info()
     {
         return
@@ -32,14 +33,21 @@ public class TravelWaypoint
     public EMapNodeType NodeType { get; set; }
     public string NodeId { get; set; }
 
-    public static TravelWaypoint Create(EMapNodeType nodeType, string nodeId)
+    public DateTime ArriveTime { get; set; }
+
+    public static TravelWaypoint Create(EMapNodeType nodeType, string nodeId, DateTime arriveTime)
     {
         return new TravelWaypoint()
         {
             NodeType = nodeType,
-            NodeId = nodeId
+            NodeId = nodeId,
+            ArriveTime = arriveTime
         };
     }
+
+    public CfgPath PathData => ConfigHandler.Tables.TbPath.GetOrDefault(NodeId);
+
+    public CfgNode NodeData => ConfigHandler.Tables.TbNode.GetOrDefault(NodeId);
 }
 
 public class RewardItemRecord
@@ -60,7 +68,19 @@ public class RewardItemRecord
 /// </summary>
 public class InTravelRewardBundle
 {
-    public List<PostcardInfo> Postcards { get; set; }
+    public List<PostcardRewardTimePair> PostcardRewardTimePairs { get; set; } = new();
+}
+
+public class PostcardRewardTimePair
+{
+    public DateTime CreateTime { get; set; }
+    public string PostcardTableId { get; set; }
+
+    public PostcardRewardTimePair(DateTime createTime, string postcardTableId)
+    {
+        CreateTime = createTime;
+        PostcardTableId = postcardTableId;
+    }
 }
 
 public class CompleteTravelRewardBundle
