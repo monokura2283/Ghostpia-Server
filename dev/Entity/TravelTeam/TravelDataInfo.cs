@@ -94,32 +94,36 @@ namespace dev.Entity.TeamBuff
         {
             if (teamPets == null) return this;
 
-            var petElements = teamPets.Select(pet => pet.PetData.ElementType).ToList();
+            var petElements = teamPets.Select(pet => pet.NullablePetData.ElementType).ToList();
             logger?.LogInformation($"TravelDataInfo.Build: petElements count: {petElements.Count}");
 
             // get team buffs
             PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(petElements);
             logger?.LogInformation($"TravelDataInfo.Build: PetTeamBuffs count: {PetTeamBuffs.Count}");
 
-            // teamPets.ForEach(pet =>
-            // {
-            //     logger?.LogInformation($"get ability : {pet.PetGameId}");
-            //     logger?.LogInformation($"get ability : {pet.PetData}");
-            //     logger?.LogInformation($"get ability : {pet.BondLevel}"); 
-            //     logger?.LogInformation($"--------------------------------");
-            //     var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.PetData, pet.BondLevel);
-            //     if (ability == null) return;
-            //     PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
-            //     PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
-            // });
-            
+            teamPets.ForEach(pet =>
+            {
+                logger?.LogInformation($"get ability : {pet.PetGameId}");
+                logger?.LogInformation($"get ability : {pet.NullablePetData}");
+                logger?.LogInformation($"get ability : {pet.BondLevel}");
+                logger?.LogInformation($"--------------------------------");
+              
+                logger?.LogInformation(
+                    $"GetPetCurrentAbilities: petData: {pet.NullablePetData?.PetId}, currentBoundLevel: {pet.BondLevel} ｜ {pet.PetGameId}");
+
+                 var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.NullablePetData, pet.BondLevel, logger);
+                if (ability == null) return;
+                PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
+                PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
+            });
+
             logger?.LogInformation($"TravelDataInfo.Build: PetTeamAbilities count: {PetTeamAbilities.Count}");
 
             // build team pet total stamina 
             TeamPetTotalStamina = teamPets.Sum(player =>
             {
                 var stamina = 0;
-                player.PetData?.UnlockStaminaList?.TryGetValue(player.BondLevel, out stamina);
+                player.NullablePetData?.UnlockStaminaList?.TryGetValue(player.BondLevel, out stamina);
                 return stamina;
             });
 
@@ -172,7 +176,7 @@ namespace dev.Entity.TeamBuff
         {
             // 计算队伍属性Buff所影响的体力加成倍数
             var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
-                .Sum(buff => buff.BuffValue);
+                                                   .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
             return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * totalStaminaModifier;
         }

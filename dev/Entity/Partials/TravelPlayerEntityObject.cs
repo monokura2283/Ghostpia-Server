@@ -5,5 +5,8 @@ namespace Uholumin.Models;
 
 public partial class TravelPlayerEntityObject
 {
-    [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetDataTableId);
+    /// <summary>
+    ///  can be null
+    /// </summary>
+    [JsonIgnore] public cfg.CfgPet NullablePetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetDataTableId);
 }

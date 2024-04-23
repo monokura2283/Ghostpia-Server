@@ -15,18 +15,18 @@ public class PetAbilityHandler
     }
 
     public static Dictionary<string, CfgPetAbility> GetPetCurrentAbilities(cfg.CfgPet petData, int currentBoundLevel,
-        ILogger logger = null)
+                                                                           ILogger logger = null)
     {
-        logger?.LogInformation(
-            $"GetPetCurrentAbilities: petData: {petData.PetId}, currentBoundLevel: {currentBoundLevel}");
         if (petData == null) return null;
         if (currentBoundLevel < 1) return null;
 
-        var abilities = petData.UnlockAbilityIdList?
-            .Where(ability => ability.Key <= currentBoundLevel)
-            .ToDictionary(ability => ability.Value,
-                ability => ConfigHandler.Tables.TbPetAbility.GetOrDefault(ability.Value));
+        var abilities = petData.UnlockAbilityIdList
+                               .Where(ability => ability.Key <= currentBoundLevel).ToList();
+        logger?.LogInformation(
+            $"GetPetCurrentAbilities: petData: {petData.PetId}, currentBoundLevel: {currentBoundLevel}, abilities count: {abilities.Count}");
+        var dict = abilities.ToDictionary(ab => ab.Value ?? string.Empty,
+                                          ab => ConfigHandler.Tables.TbPetAbility.GetOrDefault(ab.Value));
 
-        return abilities;
+        return dict;
     }
 }
