@@ -103,6 +103,10 @@ namespace dev.Entity.TeamBuff
 
             // teamPets.ForEach(pet =>
             // {
+            //     logger?.LogInformation($"get ability : {pet.PetGameId}");
+            //     logger?.LogInformation($"get ability : {pet.PetData}");
+            //     logger?.LogInformation($"get ability : {pet.BondLevel}"); 
+            //     logger?.LogInformation($"--------------------------------");
             //     var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.PetData, pet.BondLevel);
             //     if (ability == null) return;
             //     PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
