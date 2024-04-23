@@ -33,15 +33,17 @@ public class TravelUtil
     {
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
-        var travelTeamData = teamData.GenerateTravelDataInfo();
-        log?.LogInformation($"finish generating suitcase -> {travelTeamData.SuitcaseItemAmount.Count}");
+        log?.LogInformation($"start create travel data-> ");
+        var travelTeamData = teamData.GenerateTravelDataInfo(log);
+        log?.LogInformation($"finish travel data -> {travelTeamData.SuitcaseItemAmount.Count}");
 
         /* ----------- start of simulate travel to get waypoints --------------- */
 
         // 1. get total Stamina 
         var totalStamina = travelTeamData.GetTravelTotalStamina();
 
-        log?.LogInformation($"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
+        log?.LogInformation(
+            $"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
         // 2. simulate travel to get waypoints
         MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, travelTeamData,
             log);

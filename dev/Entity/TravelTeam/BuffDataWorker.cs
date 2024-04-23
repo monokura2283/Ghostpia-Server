@@ -10,7 +10,7 @@ public class BuffDataWorker
     public static BuffDataWorker Create(List<PetTeamBuff> buffs)
     {
         var worker = new BuffDataWorker();
-
+        if (buffs == null) return worker;
         foreach (var buff in buffs)
         {
             worker.BuffParameters[buff.ElementBuffType] += buff.BuffValue;

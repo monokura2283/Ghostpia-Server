@@ -13,6 +13,7 @@ using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Uholumin.Ghostmon.Map;
+using Uholumin.Ghostmon.Pet;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
@@ -23,6 +24,7 @@ public class TestHandler
 {
     private const string TestFunctionName = "TestTable";
     private const string TestMapDataLoader = "TestMapLoader";
+    private const string TestLoadPets = "TestLoadPets";
 
     #region Send Global Mail Trigger
 
@@ -71,6 +73,22 @@ public class TestHandler
                 await req.ReadAsStringAsync());
         var mapData = MapLoader.GetTravelMap("Area_001", log);
         return mapData;
+    }
+
+    [FunctionName(TestLoadPets)]
+    public static async Task<dynamic> TestTestLoadPetsTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log, ExecutionContext executionContext)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+
+        
+        // PetModule.LockWalletPetsAsync()
+        
+        return new OkResult();
     }
 
 

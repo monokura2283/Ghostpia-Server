@@ -156,14 +156,15 @@ public class PetModule : BaseAzureModule
             return ErrorHandler.DataTableNotFound<AzfUsePetItemResult>();
         }
 
-        var  levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(request.ProfileId, EGhsEntityType.Pet,
+        var levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(request.ProfileId,
+            EGhsEntityType.Pet,
             pet.PetGameId, petItemData.BondIncrease);
 
         if (levelInfo.Error != null)
         {
             return ErrorHandler.ThrowError<AzfUsePetItemResult>(levelInfo.Error);
         }
-        
+
         log?.LogInformation($"Pet Item Used Successfully. {pet.ToClientObject().PetBond}");
 
         return new AzfExecuteResult<AzfUsePetItemResult>()
@@ -187,7 +188,7 @@ public class PetModule : BaseAzureModule
     /// <param name="log"></param>
     /// <returns></returns>
     public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
-        string playFabId, ILogger log =null)
+        string playFabId, ILogger log = null)
     {
         log?.LogInformation("Get All Pets From User");
         var executeResult =
@@ -300,6 +301,7 @@ public class PetModule : BaseAzureModule
                     PetTableId = walletPet.PetTableId,
                     BoundWalletPetId = walletPet.PetWalletId,
                     Bound = 0,
+                    CurrentBoundLevel = 1,
                     IsInTeam = false
                 });
             }
@@ -340,9 +342,17 @@ public class PetModule : BaseAzureModule
         var entityToken = context.TitleAuthenticationContext.EntityToken;
         var entityKey = entityProfile.Entity;
         var titleId = context.TitleAuthenticationContext.Id;
+        var walletPetData = await LockWalletPetsAsync(request.ProfileId, request.WalletPetId, request.Locked, log);
+        return walletPetData.Result; // return updated wallet pet data
+    }
 
+
+    public static async Task<AzfExecuteResult<WalletPetDataInfo>> LockWalletPetsAsync(string profileId,
+        string walletPetId, bool isLocked,
+        ILogger log)
+    {
         // get wallet pets from fab server
-        var walletPetData = await GetWalletPetsDataFromUser(request.ProfileId, log);
+        var walletPetData = await GetWalletPetsDataFromUser(profileId, log);
 
         if (walletPetData.Error != null)
         {
@@ -351,25 +361,25 @@ public class PetModule : BaseAzureModule
 
         var walletPetDic = walletPetData.Result?.WalletPets?.ToDictionary(k => k.PetWalletId, v => v);
 
-        if (walletPetDic == null || !walletPetDic.TryGetValue(request.WalletPetId, out var updatePet))
+        if (walletPetDic == null || !walletPetDic.TryGetValue(walletPetId, out var updatePet))
         {
             return ErrorHandler.PetNotFound<WalletPetDataInfo>();
         }
         //todo add other conditions for lock and unlock
 
-        updatePet.IsLockedInGame = request.Locked;
-        walletPetDic[request.WalletPetId] = updatePet;
+        updatePet.IsLockedInGame = isLocked;
+        walletPetDic[walletPetId] = updatePet;
         walletPetData.Result.WalletPets = walletPetDic.Values.ToList();
-        var updateOperation = await PetModule.SetWalletPetsAsync(request.ProfileId, walletPetData.Result, log);
+        var updateOperation = await PetModule.SetWalletPetsAsync(profileId, walletPetData.Result, log);
 
         if (updateOperation.Error != null)
         {
             return ErrorHandler.ThrowError<WalletPetDataInfo>(updateOperation.Error);
         }
 
-        await UpdateWalletToGamePets(request.ProfileId, walletPetData.Result, log);
+        await UpdateWalletToGamePets(profileId, walletPetData.Result, log);
 
-        return walletPetData.Result; // return updated wallet pet data
+        return walletPetData;
     }
 
     #endregion

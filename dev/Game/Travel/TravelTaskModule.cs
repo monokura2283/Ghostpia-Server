@@ -34,6 +34,8 @@ public class TravelTaskModule : BaseAzureModule
         var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
 
+        log.LogInformation($"Start Travel : {entityProfile.Entity.Id}");
+
         var newTeamResult = await StartTravelAsync(request.ProfileId, true, log);
 
         if (newTeamResult.Error != null)
@@ -87,8 +89,8 @@ public class TravelTaskModule : BaseAzureModule
         });
 
         log.LogDebug($"[{request.ProfileId}] Ready To Execute Travel Task - Use Real Route");
-
         var newTeamResult = await StartTravelAsync(request.ProfileId, true, log);
+       
         if (newTeamResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfTravelResult>(newTeamResult.Error.NetworkErrorCode,
@@ -100,6 +102,105 @@ public class TravelTaskModule : BaseAzureModule
             Team = newTeamResult.Result
         };
     }
+
+
+    /// <summary>
+    ///  Start the travel for the team, also write the reward to the user
+    /// </summary>
+    /// <param name="playerFabId"></param>
+    /// <param name="isUseRealRoute"></param>
+    /// <returns></returns>
+    private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
+        bool isUseRealRoute,
+        ILogger log)
+    {
+        var executedResult = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
+
+        if (executedResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error);
+        }
+
+        log?.LogInformation($"Start Travel for {playerFabId}");
+        //  1. get team data
+        var profileTeam = executedResult.Result;
+        // 2. check if the team can travel
+        var result = IfTravelTeamCanTravel(profileTeam);
+        log?.LogInformation($"Check Travel Team Can Travel: {result}");
+        // if the data is not valid
+        if (result != NetworkErrorCode.None)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
+        }
+
+        // 3. Start the travel and update the team data
+        var teamData = profileTeam.Team;
+        TravelRouteData travelRouteData = null;
+        log?.LogInformation($"Start generate travel route for {playerFabId}");
+        // get travel route data
+        if (isUseRealRoute)
+        {
+            var mapData = MapLoader.GetTravelMap();
+            travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, log);
+            // print route data
+            log?.LogInformation($"Route Data: {travelRouteData?.Info()}");
+
+            if (travelRouteData != null)
+            {
+                teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
+                teamData.LastBeginTravelTime = ServerTimeUtc;
+                teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
+            }
+        }
+        else
+        {
+            teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
+            teamData.LastBeginTravelTime = ServerTimeUtc;
+            teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
+            profileTeam.Team = teamData;
+        }
+
+        log?.LogInformation($"Start generate reward for {playerFabId}");
+
+        //4. generate reward and cache 
+        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
+            travelRouteData?.CompleteTravelRewardBundle,
+            profileTeam.Team,
+            teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
+
+        log?.LogInformation($"reward data item count {rewardData?.RewardItems.Count}");
+
+        // write profile entity data - update status
+        var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);
+
+        if (updateResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error);
+        }
+
+        // 5.  write cache reward to player data
+        await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
+
+        // 6. generate postcards
+        var postcards =
+            await PostcardHandler.CacheTravelPostcardData(playerFabId, travelRouteData?.InTravelRewardBundle,
+                profileTeam.Team);
+
+        if (postcards.Error != null)
+        {
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error);
+        }
+
+        return new AzfExecuteResult<TravelTeamEntityObject>()
+        {
+            Result = teamData
+        };
+    }
+
+    #endregion
+
+
+    #region claim travel reward
 
     [FunctionName(AFunctions.ClaimTravelMethod)]
     public static async Task<dynamic> ClaimTravelTrigger(
@@ -214,96 +315,6 @@ public class TravelTaskModule : BaseAzureModule
 
     #endregion
 
-    /// <summary>
-    ///  Start the travel for the team, also write the reward to the user
-    /// </summary>
-    /// <param name="playerFabId"></param>
-    /// <param name="isUseRealRoute"></param>
-    /// <returns></returns>
-    private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
-        bool isUseRealRoute,
-        ILogger log)
-    {
-        var executedResult = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
-
-        if (executedResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error);
-        }
-
-        //  1. get team data
-        var profileTeam = executedResult.Result;
-        // 2. check if the team can travel
-        var result = IfTravelTeamCanTravel(profileTeam);
-        // if the data is not valid
-        if (result != NetworkErrorCode.None)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
-        }
-
-        // 3. Start the travel and update the team data
-        var teamData = profileTeam.Team;
-        TravelRouteData travelRouteData = null;
-
-        // get travel route data
-        if (isUseRealRoute)
-        {
-            var mapData = MapLoader.GetTravelMap();
-            travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, log);
-            // print route data
-            log?.LogInformation($"Route Data: {travelRouteData?.Info()}");
-
-            if (travelRouteData != null)
-            {
-                teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
-                teamData.LastBeginTravelTime = ServerTimeUtc;
-                teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
-            }
-        }
-        else
-        {
-            teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
-            teamData.LastBeginTravelTime = ServerTimeUtc;
-            teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
-            profileTeam.Team = teamData;
-        }
-
-        log?.LogInformation($"Start generate reward for {playerFabId}");
-
-        //4. generate reward and cache 
-        var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
-            travelRouteData?.CompleteTravelRewardBundle,
-            profileTeam.Team,
-            teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
-
-        log?.LogInformation($"reward data item count {rewardData?.RewardItems.Count}");
-
-        // write profile entity data - update status
-        var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);
-
-        if (updateResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(updateResult.Error);
-        }
-
-        // 5.  write cache reward to player data
-        await PlayerDataHandler.CacheTravelRewardDataAsync(playerFabId, rewardData);
-
-        // 6. generate postcards
-        var postcards =
-            await PostcardHandler.CacheTravelPostcardData(playerFabId, travelRouteData?.InTravelRewardBundle,
-                profileTeam.Team);
-
-        if (postcards.Error != null)
-        {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(postcards.Error);
-        }
-
-        return new AzfExecuteResult<TravelTeamEntityObject>()
-        {
-            Result = teamData
-        };
-    }
 
     #region internal checks
 

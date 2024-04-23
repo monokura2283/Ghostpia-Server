@@ -5,6 +5,7 @@ using cfg.Pet;
 using cfg.Travel;
 using dev.Game.Pet;
 using dev.Utils;
+using Microsoft.Extensions.Logging;
 using Uholumin.Ghostmon;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Models;
@@ -52,8 +53,11 @@ namespace dev.Entity.TeamBuff
 
         #endregion
 
-        public TravelDataInfo Build(List<TravelItemObject> travelItems)
+        public TravelDataInfo Build(List<TravelItemObject> travelItems, ILogger logger)
         {
+            if (travelItems == null) return this;
+
+            logger?.LogInformation($"TravelDataInfo.Build: travelItems count: {travelItems.Count}");
             for (int i = 0; i < travelItems.Count; i++)
             {
                 var item = travelItems[i];
@@ -63,6 +67,9 @@ namespace dev.Entity.TeamBuff
                 // get suitcase item amount
                 SuitcaseItemAmount.TryAdd(tableData.TravelItemId, 0);
                 SuitcaseItemAmount[tableData.TravelItemId] += item.Amount;
+
+                logger?.LogInformation(
+                    $"TravelDataInfo.Build: SuitcaseItemAmount: {SuitcaseItemAmount[tableData.TravelItemId]}");
 
                 // get speed data
                 var speedBaseModifiers = tableData.GetSpeedModifier();
@@ -74,6 +81,8 @@ namespace dev.Entity.TeamBuff
                     SuitcaseSpeedModifier[key] += totalValue;
                 }
 
+                logger?.LogInformation($"TravelDataInfo.Build: SuitcaseSpeedModifier: {SuitcaseSpeedModifier.Count}");
+
                 // get stamina data
                 TotalSuitcaseAddedStamina += tableData.StaminaModifier * item.Amount;
             }
@@ -81,19 +90,26 @@ namespace dev.Entity.TeamBuff
             return this;
         }
 
-        public TravelDataInfo Build(List<TravelPlayerEntityObject> teamPets)
+        public TravelDataInfo Build(List<TravelPlayerEntityObject> teamPets, ILogger logger)
         {
+            if (teamPets == null) return this;
+
             var petElements = teamPets.Select(pet => pet.PetData.ElementType).ToList();
+            logger?.LogInformation($"TravelDataInfo.Build: petElements count: {petElements.Count}");
+
             // get team buffs
             PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(petElements);
+            logger?.LogInformation($"TravelDataInfo.Build: PetTeamBuffs count: {PetTeamBuffs.Count}");
 
-            teamPets.ForEach(pet =>
-            {
-                var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.PetData, pet.BondLevel);
-                if (ability == null) return;
-                PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
-                PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
-            });
+            // teamPets.ForEach(pet =>
+            // {
+            //     var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.PetData, pet.BondLevel);
+            //     if (ability == null) return;
+            //     PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
+            //     PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
+            // });
+            
+            logger?.LogInformation($"TravelDataInfo.Build: PetTeamAbilities count: {PetTeamAbilities.Count}");
 
             // build team pet total stamina 
             TeamPetTotalStamina = teamPets.Sum(player =>
@@ -102,6 +118,8 @@ namespace dev.Entity.TeamBuff
                 player.PetData?.UnlockStaminaList?.TryGetValue(player.BondLevel, out stamina);
                 return stamina;
             });
+
+            logger?.LogInformation($"TravelDataInfo.Build: TeamPetTotalStamina: {TeamPetTotalStamina}");
 
             // build team pet total outside bond modifier
             TeamPetTotalOutsideBondModifier = PetTeamAbilities.Sum(petAbilities =>
@@ -112,6 +130,9 @@ namespace dev.Entity.TeamBuff
 
                 return outsideBondModifier;
             });
+
+            logger?.LogInformation(
+                $"TravelDataInfo.Build: TeamPetTotalOutsideBondModifier: {TeamPetTotalOutsideBondModifier}");
 
             // build team pet coin modifiers
             foreach (var ability in PetTeamAbilities)
@@ -128,7 +149,9 @@ namespace dev.Entity.TeamBuff
                     }
                 }
             }
-            
+
+            logger?.LogInformation($"Start Create Buff Data Worker -->");
+
             // data worker
             _buffDataWorker = BuffDataWorker.Create(PetTeamBuffs);
 

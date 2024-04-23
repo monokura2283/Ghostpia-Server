@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using cfg;
 using dev.Interface;
+using dev.Utils;
 using Newtonsoft.Json;
 using Uholumin.Models;
 
@@ -39,6 +40,18 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// </summary>
     public int CurrentBoundLevel;
 
+    public static PetServerEntity CreateDefault(string petTableId, string boundWalletPetId)
+    {
+        return new PetServerEntity
+        { 
+            PetTableId = petTableId,
+            BoundWalletPetId = boundWalletPetId,
+            Bound = 0,
+            CurrentBoundLevel = 1,
+            IsInTeam = false,
+            PetGameId = ProfileNameHelper.GenerateNewGuid()
+        };
+    }
 
     //-- used in server
     public string WalletAddress;
@@ -76,7 +89,6 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
         return abilities;
     }
 
-    
 
     [JsonIgnore] public cfg.CfgPet PetData => ConfigHandler.Tables.TbPet.GetOrDefault(PetTableId);
     [JsonIgnore] public int Rarity => PetData?.Rarity ?? -1;
