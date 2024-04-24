@@ -10,7 +10,6 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
-using PlayFab.ProfilesModels;
 using Uholumin.Ghostmon.Map;
 using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
@@ -34,9 +33,7 @@ public class TravelTaskModule : BaseAzureModule
         var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
 
-        log.LogInformation($"Start Travel : {entityProfile.Entity.Id}");
-
-        var newTeamResult = await StartTravelAsync(request.ProfileId, true, log);
+        var newTeamResult = await StartTravelAsync(request.ProfileId, log);
 
         if (newTeamResult.Error != null)
         {
@@ -89,8 +86,8 @@ public class TravelTaskModule : BaseAzureModule
         });
 
         log.LogDebug($"[{request.ProfileId}] Ready To Execute Travel Task - Use Real Route");
-        var newTeamResult = await StartTravelAsync(request.ProfileId, true, log);
-       
+        var newTeamResult = await StartTravelAsync(request.ProfileId, log);
+
         if (newTeamResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfTravelResult>(newTeamResult.Error.NetworkErrorCode,
@@ -111,8 +108,7 @@ public class TravelTaskModule : BaseAzureModule
     /// <param name="isUseRealRoute"></param>
     /// <returns></returns>
     private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
-        bool isUseRealRoute,
-        ILogger log)
+        ILogger log = null)
     {
         var executedResult = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
 
@@ -121,12 +117,13 @@ public class TravelTaskModule : BaseAzureModule
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error);
         }
 
-        log?.LogInformation($"Start Travel for {playerFabId}");
+        log?.LogInformation($"Start Travel ----> {playerFabId}");
         //  1. get team data
         var profileTeam = executedResult.Result;
         // 2. check if the team can travel
         var result = IfTravelTeamCanTravel(profileTeam);
-        log?.LogInformation($"Check Travel Team Can Travel: {result}");
+        // log?.LogInformation($"Check Travel Team Can Travel: {result}");
+
         // if the data is not valid
         if (result != NetworkErrorCode.None)
         {
@@ -137,38 +134,26 @@ public class TravelTaskModule : BaseAzureModule
         var teamData = profileTeam.Team;
         TravelRouteData travelRouteData = null;
         log?.LogInformation($"Start generate travel route for {playerFabId}");
-        // get travel route data
-        if (isUseRealRoute)
-        {
-            var mapData = MapLoader.GetTravelMap();
-            travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, log);
-            // print route data
-            log?.LogInformation($"Route Data: {travelRouteData?.Info()}");
 
-            if (travelRouteData != null)
-            {
-                teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
-                teamData.LastBeginTravelTime = ServerTimeUtc;
-                teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
-            }
-        }
-        else
+        var mapData = MapLoader.GetTravelMap();
+        travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, log);
+        // print route data
+        log?.LogInformation($"---------------- Route Data: {travelRouteData?.Info()} -------------");
+        travelRouteData?.SaveToPlayerDataDevLog(playerFabId);
+        if (travelRouteData != null)
         {
             teamData.ETeamTravelStatus = ETeamTravelStatus.Traveling;
             teamData.LastBeginTravelTime = ServerTimeUtc;
-            teamData.CompleteTravelTime = ServerTimeUtc.AddMinutes(3); // todo replace with real travel time
-            profileTeam.Team = teamData;
+            teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
         }
 
-        log?.LogInformation($"Start generate reward for {playerFabId}");
+        profileTeam.Team = teamData;
 
         //4. generate reward and cache 
         var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
             travelRouteData?.CompleteTravelRewardBundle,
             profileTeam.Team,
             teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
-
-        log?.LogInformation($"reward data item count {rewardData?.RewardItems.Count}");
 
         // write profile entity data - update status
         var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);
@@ -220,11 +205,9 @@ public class TravelTaskModule : BaseAzureModule
             request.ProfileId,
             PlayerDataConstants.TravelTeamInternalDataKey);
 
-
         if (executedResult.Error != null)
         {
-            return ErrorHandler.ThrowError<AzfGrantRewardResult>(executedResult.Error.NetworkErrorCode,
-                executedResult.Error.Message);
+            return ErrorHandler.ThrowError<AzfGrantRewardResult>(executedResult.Error);
         }
 
         //  1. get team data, update the team data (status)
@@ -241,16 +224,13 @@ public class TravelTaskModule : BaseAzureModule
         }
 
         var rewardData = travelRewardResult.Result;
-        log.LogInformation($"Get title reward data: {rewardData != null}");
+
         if (rewardData != null)
         {
-            var name = rewardData.RewardId;
-            // get the last _ as the travel event id
-            var travelEndTimeStamp = name.Split('_').Last();
-            // convert to datetime
-            var travelEndTime = DateTime.Parse(travelEndTimeStamp);
+            var travelEndTime = rewardData.ExploredEndTime;
             var isWaitToReward = ServerTimeUtc > travelEndTime && rewardData.ClaimStatus == ClaimStatus.Unrewarded;
-            log.LogInformation($" reward data is WaitToClaim: {isWaitToReward}");
+
+            log?.LogInformation($" completReward is WaitToClaim: {isWaitToReward}");
 
             if (isWaitToReward)
             {
@@ -276,8 +256,8 @@ public class TravelTaskModule : BaseAzureModule
                     RewardItems = rewardData.RewardItems,
                     CurrencyPacks = rewardData.CurrencyPacks
                 };
-                log.LogInformation(
-                    $" grant reward to player {rewardData.RewardId} | {toClaimRewardBundle.RewardItems.Count}");
+                log?.LogInformation(
+                    $" grant reward to player {rewardData.RewardId} | items: {toClaimRewardBundle.RewardItems.Count} | currency: {toClaimRewardBundle.CurrencyPacks.Count}");
 
                 var claimReward = await RewardHandler.GrantRewardToProfileAsync(toClaimRewardBundle, request.ProfileId,
                     entityProfile.Entity, log);

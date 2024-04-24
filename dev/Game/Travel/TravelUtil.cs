@@ -33,7 +33,6 @@ public class TravelUtil
     {
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
-        log?.LogInformation($"start create travel data-> ");
         var travelTeamData = teamData.GenerateTravelDataInfo(log);
         log?.LogInformation($"finish travel data -> {travelTeamData.SuitcaseItemAmount.Count}");
 

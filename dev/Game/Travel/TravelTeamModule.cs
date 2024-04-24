@@ -85,6 +85,7 @@ public class TravelTeamModule : BaseAzureModule
         var newTeamPlayers = request.TeamPlayers.ToDictionary(p => p.PetGameId, p => p);
         var petPlayerDataInfo = allPetsResult.Result;
 
+        // update user pet in team status
         for (int i = 0; i < petPlayerDataInfo.Pets.Count; i++)
         {
             var isInTeam = newTeamPlayers.ContainsKey(petPlayerDataInfo.Pets[i].PetGameId);
@@ -105,9 +106,11 @@ public class TravelTeamModule : BaseAzureModule
                 teamData.Error.Message);
         }
 
+        //TODO  - consume travel items if needed 
+
         // write data
         teamData.Result.TeamPlayers = request.TeamPlayers;
-
+        teamData.Result.TravelItems = request.TravelItems;
 
         var result = await SetTeamPlayerDataAsync(request.ProfileId, teamData.Result);
 

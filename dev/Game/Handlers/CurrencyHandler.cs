@@ -1,5 +1,6 @@
 ﻿using System.Threading.Tasks;
 using dev.Utils;
+using Microsoft.Extensions.Logging;
 using PlayFab.EconomyModels;
 using Uholumin.Models;
 using EntityKey = PlayFab.ProfilesModels.EntityKey;
@@ -20,21 +21,25 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
-            EGameFabResType currencyType, int amount)
+            EGameFabResType currencyType, int amount,ILogger logger)
         {
-            
-            await EconomicHandler.OperateInventoryItemByFriendlyId(
-                new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
+            var op = await EconomicHandler.OperateInventoryItemByFriendlyId(
+                new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
-                                                           new InventoryItemReference
-                                                           {
-                                                               AlternateId =
-                                                                   EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
-                                                           }, amount), null);
-        
-            return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                                                                           StaticsConstants.GetStatisticName(
-                                                                               currencyType), amount);
+                    new InventoryItemReference
+                    {
+                        AlternateId =
+                            EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
+                    }, amount), null);
+
+            logger?.LogInformation( $"AddCurrencyAsync: {op.Result}");
+         
+            if (op.Error != null)
+            {
+                ErrorHandler.ThrowError<AzfUpdateStatisticResult>(op.Error);
+            }
+
+            return new AzfExecuteResult<AzfUpdateStatisticResult>();
         }
 
         /// <summary>
@@ -50,16 +55,16 @@ namespace Uholumin.Ghostmon
             EGameFabResType currencyType, int amount)
         {
             await EconomicHandler.OperateInventoryItemByFriendlyId(
-                new PlayFab.EconomyModels.EntityKey() {Id = entityKey.Id, Type = entityKey.Type},
+                new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
                 EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-                                                           new InventoryItemReference()
-                                                           {
-                                                               AlternateId =
-                                                                   EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
-                                                           }, amount), null);
+                    new InventoryItemReference()
+                    {
+                        AlternateId =
+                            EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
+                    }, amount), null);
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                                                                           StaticsConstants.GetStatisticName(
-                                                                               currencyType), amount);
+                StaticsConstants.GetStatisticName(
+                    currencyType), amount);
         }
 
 
@@ -77,8 +82,8 @@ namespace Uholumin.Ghostmon
             if (currencyType == EGameFabResType.GameSpiritualPower)
             {
                 return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
-                                                                               StaticsConstants.GetStatisticName(
-                                                                                   currencyType), amount);
+                    StaticsConstants.GetStatisticName(
+                        currencyType), amount);
             }
 
             // other types do not need to be updated

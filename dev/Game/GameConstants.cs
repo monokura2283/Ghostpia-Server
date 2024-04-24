@@ -70,6 +70,9 @@ namespace Uholumin.Ghostmon
         public const string TravelRewardInternalDataKey = "TravelRewardDataInfo";
         public const string TravelTeamInternalDataKey = "TravelTeamDataInfo";
         public const string HouseInternalDataKey = "HouseDataInfo";
+        
+        public const string DevLogTravelRouteDataKey  = "Dev_TravelRouteDataInfo";
+
     }
 
     public class EconomicSystemConstants

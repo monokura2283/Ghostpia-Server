@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Uholumin.Ghostmon.Travel;
 using Uholumin.Models;
 
 namespace dev.Entity.Reward
@@ -17,20 +18,37 @@ namespace dev.Entity.Reward
         /// <param name="rewardId"></param>
         /// <param name="exploredStartTime"></param>
         /// <param name="exploredEndTime"></param>
-        /// <param name="rewardItems"></param>
+        /// <param name="completeTravelRewardBundle"></param>
         /// <param name="claimStatus"></param>
         /// <returns></returns>
         public static TravelRewardUserEntityDataObject Build(string rewardId, DateTime exploredStartTime,
-            DateTime exploredEndTime,
-            List<RewardResDataObject> rewardItems, ClaimStatus claimStatus = ClaimStatus.Unrewarded)
+            DateTime exploredEndTime, CompleteTravelRewardBundle completeTravelRewardBundle,
+            ClaimStatus claimStatus = ClaimStatus.Unrewarded)
         {
+           
+            
+
             return new TravelRewardUserEntityDataObject()
             {
                 RewardId = rewardId,
                 ClaimStatus = claimStatus,
-                RewardItems = rewardItems,
+                RewardItems = completeTravelRewardBundle?.RewardItems,
                 ExploredStartTime = exploredStartTime,
-                ExploredEndTime = exploredEndTime
+                ExploredEndTime = exploredEndTime,
+                CurrencyPacks = new List<CurrencyPackObject>()
+                {
+                    new()
+                    {
+                        CurrencyType = EGameFabResType.GhostCoin,
+                        Amount = completeTravelRewardBundle?.GhostCoin ?? 1
+                    },
+                    new()
+                    {
+                        CurrencyType = EGameFabResType.GameSpiritualPower,
+                        Amount = completeTravelRewardBundle?.GameSpiritualPower ?? 1
+                    }
+                },
+              
             };
         }
     }

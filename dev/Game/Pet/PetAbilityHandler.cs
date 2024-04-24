@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using cfg;
+using dev.Utils;
 using Microsoft.Extensions.Logging;
 using Uholumin.Ghostmon;
 
@@ -18,31 +19,31 @@ public class PetAbilityHandler
         ILogger logger = null)
     {
         if (petData == null) return null;
-        if (currentBoundLevel < 1) return null;
+        var unlockAbId = petData?.UnlockAbilityIdList.GetValueOrDefault(currentBoundLevel);
+        if (unlockAbId.IsNullOrEmpty()) return null;
+        var unlockData = ConfigHandler.Tables.TbPetUnlockAbility.GetOrDefault(unlockAbId);
+        if (unlockData == null) return null;
 
-        var abilities = petData.UnlockAbilityIdList
-            .Where(ability => ability.Key <= currentBoundLevel).ToList();
-        logger?.LogInformation(
-            $"GetPetCurrentAbilities: petData: {petData.PetId}, currentBoundLevel: {currentBoundLevel}, abilities count: {abilities.Count}");
 
+        logger?.LogDebug(
+            $"GetPetCurrentAbilities: petData: {petData.PetId}, Level: {currentBoundLevel}, ab: {unlockAbId}");
         var dict = new Dictionary<string, CfgPetAbility>();
-        foreach (var ability in abilities)
+
+        unlockData.AbilityIdList.ForEach(id =>
         {
-            logger?.LogInformation(
-                $"GetPetCurrentAbilities: petData: {petData.PetId} | ability: {ability.Key} - {ability.Value}");
-            var ab = ConfigHandler.Tables.TbPetAbility.GetOrDefault(ability.Value);
-            if (ab == null)
+            var abilityData = ConfigHandler.Tables.TbPetAbility.GetOrDefault(id);
+            if (abilityData == null)
             {
-                logger?.LogInformation(
-                    $"GetPetCurrentAbilities: petData: {petData.PetId} | ability: {ability.Key} - {ability.Value} not found");
-                continue;
+                logger?.LogWarning(
+                    $"GetPetCurrentAbilities: petData: {petData.PetId} | ability: {id} not found");
+                return;
             }
 
-            dict[ability.Value] = ab;
-        }
+            // logger?.LogDebug(
+            //     $"GetPetCurrentAbilities: petData: {petData.PetId} | ability: {id} - {abilityData}");
 
-        logger?.LogInformation($"Finish GetPetCurrentAbilities: petData: {petData.PetId} | dict count: {dict.Count}");
-
+            dict[abilityData.AbilityId] = abilityData;
+        });
         return dict;
     }
 }

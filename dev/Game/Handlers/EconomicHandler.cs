@@ -238,7 +238,7 @@ public class EconomicHandler : BaseAzureModule
     /// <param name="operation">use GenerateInventoryOperation(OperationType operationType, InventoryItemReference itemReference, int amount = 0)</param>
     /// <returns></returns>
     public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> OperateInventoryItemByFriendlyId(
-        EntityKey entityKey, InventoryOperation operation, ILogger log)
+        EntityKey entityKey, InventoryOperation operation, ILogger log = null)
     {
         var request = new ExecuteInventoryOperationsRequest()
         {

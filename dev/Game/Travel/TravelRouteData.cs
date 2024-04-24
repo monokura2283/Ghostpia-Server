@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using cfg;
-using cfg.Travel;
 using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Travel;
@@ -20,9 +19,16 @@ public class TravelRouteData
 
     public string Info()
     {
-        return
-            $"WayPoints: {WayPoints.Count} | RewardItemPool: {RewardItemPool.Count} | " +
-            $"Reward Coin: {CompleteTravelRewardBundle.GhostCoin} | duration : {DurationTime} ";
+        return $"WayPoints: {WayPoints.Count} | DurationTime: {DurationTime.TotalMinutes} | " +
+               $"CompleteTravelRewardBundle: {CompleteTravelRewardBundle} | InTravelRewardBundle: {InTravelRewardBundle}";
+    }
+
+    public async void SaveToPlayerDataDevLog(string playerFabId)
+    {
+        await PlayerDataHandler.UpdateUserInternalDataAsync(playerFabId, new Dictionary<string, object>()
+        {
+            { PlayerDataConstants.DevLogTravelRouteDataKey, this }
+        });
     }
 }
 
@@ -104,9 +110,38 @@ public class CompleteTravelRewardBundle
     /// </summary>
     public List<RewardResDataObject> RewardItems = new();
 
+    /// <summary>
+    ///  bond reward data
+    /// </summary>
+    public List<BondRewardDataObject> BondRewardData;
+
     public override string ToString()
     {
         return
             $"GhostCoin: {GhostCoin} | SSPower: {GameSpiritualPower} | BondValue:{AddBoundValue} | RewardItems: {RewardItems.Count}";
+    }
+
+
+    public void UpdateBoundRewardData(List<string> teamPetGameIds)
+    {
+        if (AddBoundValue <= 0) return;
+
+        if (BondRewardData == null)
+        {
+            BondRewardData = new List<BondRewardDataObject>();
+        }
+
+        foreach (var petGameId in teamPetGameIds)
+        {
+            var bondRewardData = BondRewardData.Find(x => x.PetGameId == petGameId);
+            if (bondRewardData == null)
+            {
+                BondRewardData.Add(new BondRewardDataObject()
+                {
+                    PetGameId = petGameId,
+                    BondValue = (int)AddBoundValue
+                });
+            }
+        }
     }
 }

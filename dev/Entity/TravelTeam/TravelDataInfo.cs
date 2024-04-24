@@ -171,7 +171,7 @@ namespace dev.Entity.TeamBuff
             var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
                 .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
-            return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * totalStaminaModifier;
+            return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * (1 + totalStaminaModifier);
         }
 
         #endregion

@@ -18,7 +18,7 @@ namespace Uholumin.Ghostmon;
 public class PlayerDataHandler : BaseAzureModule
 {
     public const string ProfileNotificationUpdate = "CBSNotificationUpdate";
-
+   
     [FunctionName(AFunctions.UpdatePlayerDataMethod)]
     public static async Task<dynamic> UpdateUserDataTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]

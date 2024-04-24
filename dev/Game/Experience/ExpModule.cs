@@ -97,7 +97,7 @@ public class ExpModule : BaseAzureModule
                         return ErrorHandler.ThrowError<TAzfAddExpResult>(setResult.Error);
                     }
 
-                    // if unlock a new level, assign new level reward ( currently no data)
+                    // if unlock a new level, assign new level reward ( currently no special logic for pet)
                     if (reachNewLevel)
                     {
                         // var rewardedObjectResult =

@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity.Reward;
 using Microsoft.Extensions.Logging;
 using PlayFab.EconomyModels;
-using UhoLumin.Core.Shared.FluentExtension.CSharp;
+using Uholumin.Ghostmon.Experience;
 using Uholumin.Ghostmon.Travel;
 using Uholumin.Models;
 
@@ -66,35 +65,52 @@ public class RewardHandler : BaseAzureModule
                 new()
                 {
                     CurrencyType = EGameFabResType.GhostCoin,
-                    Amount = 1000
+                    Amount = 10000
                 }
             },
             RewardItems = new List<RewardResDataObject>()
             {
                 new()
                 {
-                    ResTableId = "100001",
-                    ERewardItemType = ERewardItemType.FurnitureItem,
-                    Amount = 1
-                },
-                new RewardResDataObject()
-                {
                     ResTableId = "100004",
                     ERewardItemType = ERewardItemType.FurnitureItem,
-                    Amount = 1
+                    Amount = 5
                 },
-                new RewardResDataObject()
+                new()
+                {
+                    ResTableId = "100002",
+                    ERewardItemType = ERewardItemType.FurnitureItem,
+                    Amount = 3
+                },
+                new()
                 {
                     ResTableId = "100002",
                     ERewardItemType = ERewardItemType.TravelItem,
+                    Amount = 10
+                },
+                new()
+                {
+                    ResTableId = "200002",
+                    ERewardItemType = ERewardItemType.TravelItem,
+                    Amount = 10
+                },
+                new()
+                {
+                    ResTableId = "400001",
+                    ERewardItemType = ERewardItemType.TravelItem,
+                    Amount = 10
+                },
+                new()
+                {
+                    ResTableId = "800001",
+                    ERewardItemType = ERewardItemType.TravelItem,
                     Amount = 1
                 },
-
-                new RewardResDataObject()
+                new()
                 {
                     ResTableId = "100003",
                     ERewardItemType = ERewardItemType.PetItem,
-                    Amount = 1
+                    Amount = 10
                 },
             }
         }, profileId, entityKey, log);
@@ -109,6 +125,7 @@ public class RewardHandler : BaseAzureModule
 
     /// <summary>
     ///  Grant reward to the profile, update the inventory, currency, exp, etc
+    ///  [important] The amount must be positive
     /// </summary>
     /// <param name="rewardObject"></param>
     /// <param name="profileId"></param>
@@ -123,57 +140,95 @@ public class RewardHandler : BaseAzureModule
         {
             #region items
 
+            log?.LogInformation($"start grant items");
+
             // grant items
             var rewardItems = rewardObject?.RewardItems;
             if (rewardItems is { Count: > 0 })
             {
                 foreach (var rItem in rewardItems)
                 {
-                    // log?.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
+                    log?.LogInformation($"grant to reward: {rItem.ERewardItemType}_{rItem.ResTableId}");
 
-                    var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
-                        new InventoryItemReference()
-                        {
-                            AlternateId = new AlternateId()
-                            {
-                                Type = EconomicSystemConstants
-                                    .FriendlyId,
-                                Value =
-                                    $"{rItem.ERewardItemType}_{rItem.ResTableId}"
-                            }
-                        }, rItem.Amount);
-
-                    var grantResult = await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
+                    if (rItem.Amount > 0)
                     {
-                        Id = entityKey.Id, Type = entityKey.Type
-                    }, operation, log);
+                        var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Add,
+                            new InventoryItemReference()
+                            {
+                                AlternateId = new AlternateId()
+                                {
+                                    Type = EconomicSystemConstants
+                                        .FriendlyId,
+                                    Value =
+                                        $"{rItem.ERewardItemType}_{rItem.ResTableId}"
+                                }
+                            }, rItem.Amount);
+
+                        var grantResult = await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
+                        {
+                            Id = entityKey.Id, Type = entityKey.Type
+                        }, operation, log);
+                    }
                 }
             }
+
+            log?.LogInformation($"finish grant items");
 
             #endregion
 
             #region currencies
 
-            var currencies = rewardObject?.CurrencyPacks;
+            var currencies = rewardObject?.CurrencyPacks ?? new List<CurrencyPackObject>();
+
             if (currencies is { Count: > 0 })
             {
                 foreach (var currency in currencies)
                 {
-                    // log?.LogInformation($"grant currency: {currency.CurrencyType}");
+                    log?.LogInformation($"grant currency: {currency.CurrencyType}");
 
-                    var val = currency.Amount;
-                    await CurrencyHandler.AddCurrencyAsync(profileId,
-                        entityKey, currency.CurrencyType
-                        , val);
+                    if (currency.Amount > 0)
+                    {
+                        await CurrencyHandler.AddCurrencyAsync(profileId,
+                            entityKey, currency.CurrencyType
+                            , currency.Amount, log);
+                    }
+                }
+            }
+
+            log?.LogInformation($"finish grant currency");
+
+            #endregion
+
+            #region pet bond value
+
+            var bondRewards = rewardObject?.BondRewardData ?? new List<BondRewardDataObject>();
+
+            if (bondRewards is { Count: > 0 })
+            {
+                foreach (var bondReward in bondRewards)
+                {
+                    log?.LogInformation($"grant bond value: {bondReward.PetGameId}");
+
+                    if (bondReward.BondValue > 0)
+                    {
+                        var levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(profileId,
+                            EGhsEntityType.Pet,
+                            bondReward.PetGameId, (int)bondReward.BondValue);
+
+                        if (levelInfo.Error != null)
+                        {
+                            return ErrorHandler.ThrowError<AzfUsePetItemResult>(levelInfo.Error);
+                        }
+                    }
                 }
             }
 
             #endregion
 
 
-            // grant exp
-            // var hasExp = rewardObject.AddExpirience;
-            // var expVal = rewardObject.ExpirienceValue;
+            // // grant exp
+            // var hasExp = rewardObject.AddExperience;
+            // var expVal = rewardObject.ExperienceValue;
             // if (hasExp && expVal > 0)
             // {
             //     var addExpResult = await ProfileExpModule.AddExpirienceToPlayerAsync(profileId, expVal);
@@ -216,16 +271,17 @@ public class RewardHandler : BaseAzureModule
     ///  check the travel item, furniture, pet, post card and generate the reward data
     /// </summary>
     /// <param name="profileId"></param>
-    /// <param name="travelRewardId"></param>
+    /// <param name="bundle"></param>
     /// <param name="travelTeamEntity"></param>
     /// <param name="beginTime"></param>
     /// <param name="endTime"></param>
+    /// <param name="log"></param>
     /// <returns></returns>
     public static TravelRewardUserEntityDataObject GenerateTravelRewardData(string profileId,
         CompleteTravelRewardBundle bundle,
         TravelTeamEntityObject travelTeamEntity,
         DateTime beginTime, DateTime endTime,
-        ILogger log)
+        ILogger log = null)
     {
         // if the bundle is null, then return empty data
         if (bundle == null)
@@ -234,71 +290,8 @@ public class RewardHandler : BaseAzureModule
         }
 
         var rewardGameId = $"{profileId}_{beginTime}_{endTime}";
-        log.LogInformation("Build Reward Object" + rewardGameId);
-        return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, bundle?.RewardItems,
-            ClaimStatus.Unrewarded);
-
-
-        // generate reward item data 
-        // var totalPercent = rewardDataRow.ResItemPercentage.Sum();
-        // var targetPick = _random.Next(0, (int)totalPercent * 100);
-    }
-
-    #endregion
-
-    #region create reward item data
-
-    /// <summary>
-    ///  reward item type + reward item table id + reward item amount
-    /// </summary>
-    /// <param name="tableId"></param>
-    /// <param name="requiredTableId"></param>
-    /// <param name="toolbox"></param>
-    /// <param name="chances"></param>
-    /// <param name="amount"></param>
-    /// <param name="rType"></param>
-    /// <returns></returns>
-    private static RewardResDataObject CreateRewardRes(string tableId, string requiredTableId,
-        Dictionary<string, TravelItemObject> toolbox, float chances,
-        int amount, int rType)
-    {
-        // if the item is not in the toolbox, then return null
-        if (!requiredTableId.IsNullOrEmpty())
-        {
-            if (!toolbox.ContainsKey(requiredTableId))
-            {
-                return null;
-            }
-        }
-
-        // if the reward type is not valid, then return null
-        if (rType is > (int)ERewardItemType.RewardPet or < 0)
-        {
-            return null;
-        }
-
-        // Define your percentage range (e.g., 20% to 40%)
-        var minPercentage = 0.000;
-        var maxPercentage = 1;
-
-        // Generate a random number between 0 and 1
-        var randomValue = _random.NextDouble();
-        var randomNumber = minPercentage + (randomValue * (maxPercentage - minPercentage));
-
-        // todo use real condition
-        // if (randomNumber > chances) 
-        // {
-        //     return null;
-        // }
-
-        var rewardResData = new RewardResDataObject()
-        {
-            ResTableId = tableId,
-            ERewardItemType = (ERewardItemType)rType,
-            Amount = amount
-        };
-
-        return rewardResData;
+        log?.LogInformation("Build Reward Object" + rewardGameId);
+        return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, bundle, ClaimStatus.Unrewarded);
     }
 
     #endregion
