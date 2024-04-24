@@ -103,18 +103,11 @@ namespace dev.Entity.TeamBuff
 
             teamPets.ForEach(pet =>
             {
-                logger?.LogInformation($"get ability : {pet.PetGameId}");
-                logger?.LogInformation($"get ability : {pet.NullablePetData}");
-                logger?.LogInformation($"get ability : {pet.BondLevel}");
-                logger?.LogInformation($"--------------------------------");
-              
-                logger?.LogInformation(
-                    $"GetPetCurrentAbilities: petData: {pet.NullablePetData?.PetId}, currentBoundLevel: {pet.BondLevel} ｜ {pet.PetGameId}");
-
-                 var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.NullablePetData, pet.BondLevel, logger);
+                var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.NullablePetData, pet.BondLevel, logger);
+                logger.LogInformation($"TravelDataInfo.Build: pet.PetGameId: {pet.PetGameId}");
                 if (ability == null) return;
-                PetTeamAbilities[pet.PetGameId] ??= new List<CfgPetAbility>();
-                PetTeamAbilities[pet.PetGameId] = ability.Values.ToList();
+                PetTeamAbilities[pet.PetGameId] = ability.Values.Where(v => v != null).ToList();
+                logger.LogInformation($"Finish adding to teamAbiDict: {ability.Count}");
             });
 
             logger?.LogInformation($"TravelDataInfo.Build: PetTeamAbilities count: {PetTeamAbilities.Count}");
@@ -176,7 +169,7 @@ namespace dev.Entity.TeamBuff
         {
             // 计算队伍属性Buff所影响的体力加成倍数
             var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
-                                                   .Sum(buff => buff.BuffValue);
+                .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
             return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * totalStaminaModifier;
         }
