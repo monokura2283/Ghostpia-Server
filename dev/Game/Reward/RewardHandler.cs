@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity.Reward;
 using Microsoft.Extensions.Logging;
@@ -289,6 +290,7 @@ public class RewardHandler : BaseAzureModule
             return new TravelRewardUserEntityDataObject();
         }
 
+        bundle.UpdateBoundRewardData(travelTeamEntity.TeamPlayers.Select(p => p.PetGameId).ToList());
         var rewardGameId = $"{profileId}_{beginTime}_{endTime}";
         log?.LogInformation("Build Reward Object" + rewardGameId);
         return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, bundle, ClaimStatus.Unrewarded);

@@ -147,14 +147,14 @@ public class TravelTaskModule : BaseAzureModule
             teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
         }
 
-        profileTeam.Team = teamData;
-
+      
         //4. generate reward and cache 
         var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
             travelRouteData?.CompleteTravelRewardBundle,
             profileTeam.Team,
             teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
-
+        
+        profileTeam.Team = teamData;
         // write profile entity data - update status
         var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);
 
