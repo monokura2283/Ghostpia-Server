@@ -28,7 +28,8 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
         CoinProbabilityModifier = _buf.GetProperty("CoinProbabilityModifier").GetSingle();
         { var __json0 = _buf.GetProperty("TeamSpeedModifier"); TeamSpeedModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamSpeedModifier.Add(_k0, _v0); }   }
         { var __json0 = _buf.GetProperty("TeamChoiceBiasModifier"); TeamChoiceBiasModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamChoiceBiasModifier.Add(_k0, _v0); }   }
-        { var __json0 = _buf.GetProperty("TeamCoinModifier"); TeamCoinModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamCoinModifier.Add(_k0, _v0); }   }
+        AbilityDescription = _buf.GetProperty("AbilityDescription").GetString();
+        AbilityArtName = _buf.GetProperty("AbilityArtName").GetString();
     }
 
     public static CfgPetAbility DeserializeCfgPetAbility(JsonElement _buf)
@@ -72,15 +73,20 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
     /// </summary>
     public readonly System.Collections.Generic.Dictionary<Travel.ETerrainType, float> TeamChoiceBiasModifier;
     /// <summary>
-    /// 能力对旅行获得金币的影响
+    /// 能力描述
     /// </summary>
-    public readonly System.Collections.Generic.Dictionary<Travel.ETerrainType, float> TeamCoinModifier;
+    public readonly string AbilityDescription;
+    /// <summary>
+    /// 能力图标资源名
+    /// </summary>
+    public readonly string AbilityArtName;
    
     public const int __ID__ = 1757170287;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
         
         
         
@@ -109,7 +115,8 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
         + "CoinProbabilityModifier:" + CoinProbabilityModifier + ","
         + "TeamSpeedModifier:" + Luban.StringUtil.CollectionToString(TeamSpeedModifier) + ","
         + "TeamChoiceBiasModifier:" + Luban.StringUtil.CollectionToString(TeamChoiceBiasModifier) + ","
-        + "TeamCoinModifier:" + Luban.StringUtil.CollectionToString(TeamCoinModifier) + ","
+        + "AbilityDescription:" + AbilityDescription + ","
+        + "AbilityArtName:" + AbilityArtName + ","
         + "}";
     }
 }

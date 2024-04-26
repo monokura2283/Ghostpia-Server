@@ -2,43 +2,47 @@
   {
     "TravelItemId": "100001",
     "TravelItemName": "biscuits",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 100,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "100002",
     "TravelItemName": "fruit pie",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 260,
     "StaminaModifier": 150,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "100003",
     "TravelItemName": "sandwitch",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 400,
     "StaminaModifier": 250,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "100004",
     "TravelItemName": "bento box",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 550,
     "StaminaModifier": 300,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200001",
     "TravelItemName": "Lifebuoy",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -47,12 +51,13 @@
         1,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200002",
     "TravelItemName": "Trekking Poles",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -61,12 +66,13 @@
         2,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200003",
     "TravelItemName": "Lamp",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -75,12 +81,13 @@
         3,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200004",
     "TravelItemName": "Compass",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -89,12 +96,13 @@
         4,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200005",
     "TravelItemName": "Fan",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -103,12 +111,13 @@
         5,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200006",
     "TravelItemName": "Skateboard",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -121,12 +130,13 @@
         7,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "200007",
     "TravelItemName": "Snowboard",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -135,12 +145,13 @@
         8,
         0.2
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "300001",
     "TravelItemName": "Bus Ticket",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 300,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -149,78 +160,107 @@
         9,
         10
       ]
-    ]
+    ],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "400001",
     "TravelItemName": "Map To 100014",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100014,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        1,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "400002",
     "TravelItemName": "Map To 100018",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100018,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        2,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "400003",
     "TravelItemName": "Map To 100020",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100020,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        3,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "400004",
     "TravelItemName": "Map To 100026",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 1500,
     "StaminaModifier": 0,
     "DestinationId": 100026,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        4,
+        0.2
+      ]
+    ]
   },
   {
     "TravelItemId": "800001",
     "TravelItemName": "Fishing Rod",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 300,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "800002",
     "TravelItemName": "Guitar",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 400,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "800003",
     "TravelItemName": "Binoculars",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 350,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   },
   {
     "TravelItemId": "800004",
     "TravelItemName": "Sunglasses",
-    "Description": "",
+    "Description": "Travel Item",
     "Price": 420,
     "StaminaModifier": 0,
     "DestinationId": 0,
-    "TeamSpeedModifier": []
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": []
   }
 ]

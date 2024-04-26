@@ -24,6 +24,7 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
         StaminaModifier = _buf.GetProperty("StaminaModifier").GetInt32();
         DestinationId = _buf.GetProperty("DestinationId").GetInt32();
         { var __json0 = _buf.GetProperty("TeamSpeedModifier"); TeamSpeedModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamSpeedModifier.Add(_k0, _v0); }   }
+        { var __json0 = _buf.GetProperty("TeamChoiceBiasModifier"); TeamChoiceBiasModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamChoiceBiasModifier.Add(_k0, _v0); }   }
     }
 
     public static CfgTravelItem DeserializeCfgTravelItem(JsonElement _buf)
@@ -59,12 +60,17 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
     /// 对不同地貌中旅行速度的影响
     /// </summary>
     public readonly System.Collections.Generic.Dictionary<Travel.ETerrainType, float> TeamSpeedModifier;
+    /// <summary>
+    /// 各地形Bias影响的列
+    /// </summary>
+    public readonly System.Collections.Generic.Dictionary<Travel.ETerrainType, float> TeamChoiceBiasModifier;
    
     public const int __ID__ = 76066993;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
         
         
         
@@ -84,6 +90,7 @@ public sealed partial class CfgTravelItem : Luban.BeanBase
         + "StaminaModifier:" + StaminaModifier + ","
         + "DestinationId:" + DestinationId + ","
         + "TeamSpeedModifier:" + Luban.StringUtil.CollectionToString(TeamSpeedModifier) + ","
+        + "TeamChoiceBiasModifier:" + Luban.StringUtil.CollectionToString(TeamChoiceBiasModifier) + ","
         + "}";
     }
 }

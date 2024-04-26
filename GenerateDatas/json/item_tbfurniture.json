@@ -2,7 +2,7 @@
   {
     "FurnitureId": "100001",
     "FurnitureName": "Chair",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 800,
     "Width": 2,
     "Depth": 2,
@@ -12,7 +12,7 @@
   {
     "FurnitureId": "100002",
     "FurnitureName": "TV bench",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1200,
     "Width": 4,
     "Depth": 2,
@@ -22,7 +22,7 @@
   {
     "FurnitureId": "100003",
     "FurnitureName": "Bookshelf",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1500,
     "Width": 3,
     "Depth": 2,
@@ -32,7 +32,7 @@
   {
     "FurnitureId": "100004",
     "FurnitureName": "Table",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 2600,
     "Width": 4,
     "Depth": 4,
@@ -42,7 +42,7 @@
   {
     "FurnitureId": "100005",
     "FurnitureName": "Bed",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 3000,
     "Width": 4,
     "Depth": 5,
@@ -52,7 +52,7 @@
   {
     "FurnitureId": "100006",
     "FurnitureName": "Audio",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 1,
     "Depth": 1,
@@ -62,7 +62,7 @@
   {
     "FurnitureId": "100007",
     "FurnitureName": "Bedside table",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 1,
     "Depth": 1,
@@ -72,7 +72,7 @@
   {
     "FurnitureId": "100008",
     "FurnitureName": "Bookcase",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
@@ -82,7 +82,7 @@
   {
     "FurnitureId": "100009",
     "FurnitureName": "Clothes",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 3,
     "Depth": 1,
@@ -92,7 +92,7 @@
   {
     "FurnitureId": "100010",
     "FurnitureName": "Cushion",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
@@ -102,7 +102,7 @@
   {
     "FurnitureId": "100011",
     "FurnitureName": "Fridge",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 3,
@@ -112,7 +112,7 @@
   {
     "FurnitureId": "100012",
     "FurnitureName": "Hand shank",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
@@ -122,7 +122,7 @@
   {
     "FurnitureId": "100013",
     "FurnitureName": "Mirror",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 1,
     "Depth": 1,
@@ -132,7 +132,7 @@
   {
     "FurnitureId": "100014",
     "FurnitureName": "Skateboarding",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 3,
     "Depth": 2,
@@ -142,7 +142,7 @@
   {
     "FurnitureId": "100015",
     "FurnitureName": "Sofa side table",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 1,
@@ -152,7 +152,7 @@
   {
     "FurnitureId": "100016",
     "FurnitureName": "Sofa",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 3,
     "Depth": 2,
@@ -162,7 +162,7 @@
   {
     "FurnitureId": "100017",
     "FurnitureName": "Plants",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 1000,
     "Width": 2,
     "Depth": 2,
@@ -172,10 +172,10 @@
   {
     "FurnitureId": "200001",
     "FurnitureName": "Food hub",
-    "Description": "",
+    "Description": "Furniture",
     "Price": 0,
-    "Width": 1,
-    "Depth": 1,
+    "Width": 4,
+    "Depth": 3,
     "IsTableTopItem": false,
     "IsHavePetSlots": false
   }

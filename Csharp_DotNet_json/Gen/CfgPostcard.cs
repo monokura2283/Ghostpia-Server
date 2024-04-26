@@ -33,6 +33,9 @@ public sealed partial class CfgPostcard : Luban.BeanBase
     /// 物品id
     /// </summary>
     public readonly string PostcardId;
+    /// <summary>
+    /// Rank
+    /// </summary>
     public readonly int Rank;
     /// <summary>
     /// 相框

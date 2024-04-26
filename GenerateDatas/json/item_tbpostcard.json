@@ -1,23 +1,37 @@
 [
   {
     "PostcardId": "300001",
-    "Rank": 0,
+    "Rank": 1,
     "Frame": "CommonFrame",
     "Photo": "Eiffel Tower",
     "PostcardInfo": "I see the eiffel tower!"
   },
   {
     "PostcardId": "300002",
-    "Rank": 0,
+    "Rank": 1,
     "Frame": "CommonFrame",
     "Photo": "Monet's Gardens",
     "PostcardInfo": "I see the monet's gardens!"
   },
   {
     "PostcardId": "300003",
-    "Rank": 0,
+    "Rank": 1,
+    "Frame": "CommonFrame",
+    "Photo": "Monet's Gardens",
+    "PostcardInfo": "I see the monet's gardens! Happy!"
+  },
+  {
+    "PostcardId": "400001",
+    "Rank": 2,
     "Frame": "CommonFrame",
     "Photo": "Snow on Mount Fuji",
     "PostcardInfo": "I see the snow on mount fuji!"
+  },
+  {
+    "PostcardId": "400002",
+    "Rank": 2,
+    "Frame": "CommonFrame",
+    "Photo": "Snow on Mount Fuji",
+    "PostcardInfo": "I see the snow on mount fuji! Happy!"
   }
 ]

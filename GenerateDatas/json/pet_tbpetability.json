@@ -16,12 +16,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        0,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Plain",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101002",
@@ -40,12 +36,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        1,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Lake",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101003",
@@ -64,12 +56,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        2,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Mountain",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101004",
@@ -88,12 +76,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        3,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Cave",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101005",
@@ -112,12 +96,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        4,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Forest",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101006",
@@ -136,12 +116,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        5,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Desert",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101007",
@@ -160,12 +136,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        6,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to City",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101008",
@@ -184,12 +156,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        7,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Ruin",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101009",
@@ -208,12 +176,8 @@
         0.5
       ]
     ],
-    "TeamCoinModifier": [
-      [
-        8,
-        1
-      ]
-    ]
+    "AbilityDescription": "Love to go to Snowfield",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "101010",
@@ -232,7 +196,8 @@
         -0.5
       ]
     ],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Mysterious",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102001",
@@ -251,7 +216,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Plain",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102002",
@@ -270,7 +236,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Lake",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102003",
@@ -289,7 +256,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Mountain",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102004",
@@ -308,7 +276,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Cave",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102005",
@@ -327,7 +296,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Forest",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102006",
@@ -346,7 +316,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Desert",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102007",
@@ -365,7 +336,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the City",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102008",
@@ -384,7 +356,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Ruin",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "102009",
@@ -403,7 +376,8 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Slow moving in the Snowfiel",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "103001",
@@ -417,7 +391,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Lazy",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "103002",
@@ -431,7 +406,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Energetic",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "104001",
@@ -445,7 +421,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Outdoor Creature",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "104002",
@@ -459,7 +436,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Indoor Creature",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "105001",
@@ -473,7 +451,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Photographer",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "106001",
@@ -487,7 +466,8 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Hoarder",
+    "AbilityArtName": ""
   },
   {
     "AbilityId": "107001",
@@ -501,6 +481,7 @@
     "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": []
+    "AbilityDescription": "Miser",
+    "AbilityArtName": ""
   }
 ]

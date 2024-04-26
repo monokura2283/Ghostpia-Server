@@ -246,5 +246,290 @@
       "100015"
     ],
     "Description": "增加宠物获取几率，同时减少对应属性的宠物几率：PetProbabilityModifier+0.1，WaterTypeProbabilityWeight = 0.5"
+  },
+  {
+    "TeamTypeBuffId": "100016",
+    "BuffName": "Flame Wind",
+    "RequiedTypeList": [
+      0,
+      1
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100017",
+    "BuffName": "Magic Ghost Wave",
+    "RequiedTypeList": [
+      4,
+      5,
+      3,
+      1
+    ],
+    "TeamBuffType": [
+      "100002"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100018",
+    "BuffName": "Ghost Fire Thunder",
+    "RequiedTypeList": [
+      5,
+      0,
+      2
+    ],
+    "TeamBuffType": [
+      "100003"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100019",
+    "BuffName": "Swift Wind Thunder Magic Water",
+    "RequiedTypeList": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "TeamBuffType": [
+      "100004"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100020",
+    "BuffName": "Thunder Ghost Magic Fire",
+    "RequiedTypeList": [
+      2,
+      5,
+      4,
+      0
+    ],
+    "TeamBuffType": [
+      "100005"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100021",
+    "BuffName": "Ghost Water Fire Magic",
+    "RequiedTypeList": [
+      5,
+      3,
+      0,
+      4
+    ],
+    "TeamBuffType": [
+      "100006"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100022",
+    "BuffName": "Swift Wind Water Ghost",
+    "RequiedTypeList": [
+      1,
+      3,
+      5
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100023",
+    "BuffName": "Thunder Fire Swift Wind Magic",
+    "RequiedTypeList": [
+      2,
+      0,
+      1,
+      4
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100008"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100024",
+    "BuffName": "Water Illusion Ghost Flame",
+    "RequiedTypeList": [
+      3,
+      4,
+      5,
+      0
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100009"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100025",
+    "BuffName": "Fire Thunder Water Illusion Swift Wind Magic",
+    "RequiedTypeList": [
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100010"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100026",
+    "BuffName": "Ghost Fire Magic Thunder",
+    "RequiedTypeList": [
+      5,
+      0,
+      4,
+      2
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100011"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100027",
+    "BuffName": "Flame Illusion Thunder Water",
+    "RequiedTypeList": [
+      0,
+      4,
+      2,
+      3
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100012"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100028",
+    "BuffName": "Thunder Magic Illusion Ghost Water",
+    "RequiedTypeList": [
+      2,
+      4,
+      5,
+      3
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100013"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100029",
+    "BuffName": "Water Wind Illusion Ghost",
+    "RequiedTypeList": [
+      3,
+      1,
+      4,
+      5
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100014"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100030",
+    "BuffName": "Ghost Fire Magic Thunder",
+    "RequiedTypeList": [
+      1,
+      2,
+      5,
+      0
+    ],
+    "TeamBuffType": [
+      "100007",
+      "100015"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100031",
+    "BuffName": "Water Ghost Thunder Fire",
+    "RequiedTypeList": [
+      4,
+      0,
+      5,
+      2
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100032",
+    "BuffName": "Wind Illusion Ghost Water Thunder",
+    "RequiedTypeList": [
+      3,
+      5,
+      2,
+      0
+    ],
+    "TeamBuffType": [
+      "100002"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100033",
+    "BuffName": "Ghost Water Wind Magic",
+    "RequiedTypeList": [
+      1,
+      4,
+      5,
+      3
+    ],
+    "TeamBuffType": [
+      "100003"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100034",
+    "BuffName": "Flame Illusion Wind Water",
+    "RequiedTypeList": [
+      0,
+      4,
+      1,
+      3
+    ],
+    "TeamBuffType": [
+      "100001"
+    ],
+    "Description": ""
+  },
+  {
+    "TeamTypeBuffId": "100035",
+    "BuffName": "Ghost Water Wind Thunder",
+    "RequiedTypeList": [
+      5,
+      3,
+      1,
+      2
+    ],
+    "TeamBuffType": [
+      "100002"
+    ],
+    "Description": ""
   }
 ]
