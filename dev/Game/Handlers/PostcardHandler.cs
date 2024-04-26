@@ -120,49 +120,6 @@ public class PostcardHandler : BaseAzureModule
         return new AzfExecuteResult<UpdateUserDataResult>();
     }
 
-    private static PostcardEntityObject AssignPostcardsByTableCondition(TbTravelPostcard rewardPcTable, string tableId,
-        DateTime dateTime, TravelTeamEntityObject travelTeam,
-        HashSet<string> inTeamTravelItems)
-    {
-        var pcDataRw = rewardPcTable.Get(tableId);
-        if (pcDataRw == null) return null;
-
-        // prepare data
-        var count = pcDataRw.PostcardId.Count;
-        var postcardIds = pcDataRw.PostcardId;
-        var totalPercent = pcDataRw.Percentage.Sum();
-        // random pick a card
-        var targetPick = _random.Next(0, (int)totalPercent * 100);
-
-        // check targetPick is in which range 
-        var ranges = new List<float>();
-        float current = 0;
-        for (int i = 0; i < postcardIds.Count; i++)
-        {
-            var percentage = pcDataRw.Percentage[i];
-            current += percentage * 100;
-            ranges.Add(current);
-        }
-
-        var index = ranges.FindIndex(a => a >= targetPick);
-        index = Math.Clamp(index, 0, count - 1);
-
-        var postcardTableId = pcDataRw.PostcardId[index];
-
-        // check required travel item
-        var requiredInfo = pcDataRw.RequiedTravelItemId[index];
-
-        return CreatePostcard(travelTeam, dateTime, postcardTableId);
-
-        if (requiredInfo.IsNullOrEmpty() /*|| inTeamTravelItems.Contains(requiredInfo)*/) // todo use real condition 
-        {
-            return CreatePostcard(travelTeam, dateTime, postcardTableId);
-        }
-
-        return null;
-    }
-
-
     public static PostcardEntityObject CreatePostcard(TravelTeamEntityObject travelTeam,
         DateTime dateTime, string postcardTableId)
     {

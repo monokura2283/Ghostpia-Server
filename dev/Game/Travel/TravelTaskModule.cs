@@ -10,6 +10,7 @@ using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using PlayFab.ProfilesModels;
 using Uholumin.Ghostmon.Map;
 using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
@@ -32,61 +33,12 @@ public class TravelTaskModule : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfStartTravelRequest>();
         var entityProfile = context.CallerEntityProfile;
-
-        var newTeamResult = await StartTravelAsync(request.ProfileId, log);
-
-        if (newTeamResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfTravelResult>(newTeamResult.Error.NetworkErrorCode,
-                newTeamResult.Error.Message);
-        }
-
-        return new AzfTravelResult()
-        {
-            Team = newTeamResult.Result
-        };
-    }
+        var entityToken = context.TitleAuthenticationContext.EntityToken;
+        var entityKey = entityProfile.Entity;
+        var titleId = context.TitleAuthenticationContext.Id;
 
 
-    [FunctionName("NewTravel")]
-    public static async Task<dynamic> NewTravelTrigger(
-        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
-        HttpRequest req,
-        ILogger log)
-    {
-        var context =
-            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
-                await req.ReadAsStringAsync());
-        var request = context.GetRequest<AzfProfileIdRequest>();
-
-        // write pets to team
-        await TravelTeamModule.SetTeamPlayerDataAsync(request.ProfileId, new TravelTeamEntityObject()
-        {
-            TeamPlayers = new List<TravelPlayerEntityObject>()
-            {
-                new()
-                {
-                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
-                    PetDataTableId = "100001",
-                    TeamSlotIndex = 0
-                },
-                new()
-                {
-                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
-                    PetDataTableId = "100002",
-                    TeamSlotIndex = 1
-                },
-                new()
-                {
-                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
-                    PetDataTableId = "100003",
-                    TeamSlotIndex = 2
-                },
-            }
-        });
-
-        log.LogDebug($"[{request.ProfileId}] Ready To Execute Travel Task - Use Real Route");
-        var newTeamResult = await StartTravelAsync(request.ProfileId, log);
+        var newTeamResult = await StartTravelAsync(request.ProfileId, entityKey, log);
 
         if (newTeamResult.Error != null)
         {
@@ -105,33 +57,57 @@ public class TravelTaskModule : BaseAzureModule
     ///  Start the travel for the team, also write the reward to the user
     /// </summary>
     /// <param name="playerFabId"></param>
+    /// <param name="entityKey"></param>
+    /// <param name="log"></param>
     /// <param name="isUseRealRoute"></param>
     /// <returns></returns>
     private static async Task<AzfExecuteResult<TravelTeamEntityObject>> StartTravelAsync(string playerFabId,
+        EntityKey entityKey,
         ILogger log = null)
     {
-        var executedResult = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
+        var profileTeamDataInfoAsync = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
 
-        if (executedResult.Error != null)
+        if (profileTeamDataInfoAsync.Error != null)
         {
-            return ErrorHandler.ThrowError<TravelTeamEntityObject>(executedResult.Error);
+            return ErrorHandler.ThrowError<TravelTeamEntityObject>(profileTeamDataInfoAsync.Error);
         }
 
         log?.LogInformation($"Start Travel ----> {playerFabId}");
         //  1. get team data
-        var profileTeam = executedResult.Result;
+        var profileTeam = profileTeamDataInfoAsync.Result;
         // 2. check if the team can travel
         var result = IfTravelTeamCanTravel(profileTeam);
         // log?.LogInformation($"Check Travel Team Can Travel: {result}");
 
-        // if the data is not valid
+        // 2.1 if the data is not valid
         if (result != NetworkErrorCode.None)
         {
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(result);
         }
 
-        // 3. Start the travel and update the team data
+        // 2.2 try to use the items
         var teamData = profileTeam.Team;
+        var items = teamData?.TravelItems;
+        if (items is { Count: > 0 })
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                var item = items[i];
+                log?.LogInformation($"Consume Item: {item.FriendlyId}");
+                var executeRes = await EconomicHandler.AddOrConsumeItemAsync(entityKey.Id, entityKey.Type,
+                    item.FriendlyId,
+                    EconomicHandler.OperationType.Subtract, 1, log);
+                // return error if has error
+                if (executeRes.Error != null)
+                {
+                    return ErrorHandler.ThrowError<TravelTeamEntityObject>(executeRes.Error.NetworkErrorCode,
+                        executeRes.Error.Message);
+                }
+            }
+        }
+
+
+        // 3. Start the travel and update the team data
         TravelRouteData travelRouteData = null;
         log?.LogInformation($"Start generate travel route for {playerFabId}");
 
@@ -147,15 +123,16 @@ public class TravelTaskModule : BaseAzureModule
             teamData.CompleteTravelTime = ServerTimeUtc + (travelRouteData.DurationTime / 600);
         }
 
-      
+
         //4. generate reward and cache 
         var rewardData = RewardHandler.GenerateTravelRewardData(playerFabId,
             travelRouteData?.CompleteTravelRewardBundle,
             profileTeam.Team,
             teamData.LastBeginTravelTime, teamData.CompleteTravelTime, log);
-        
-        profileTeam.Team = teamData;
+
+
         // write profile entity data - update status
+        profileTeam.Team = teamData;
         var updateResult = await TravelTeamModule.SetProfileTeamDataInfoAsync(playerFabId, profileTeam);
 
         if (updateResult.Error != null)
@@ -339,6 +316,63 @@ public class TravelTaskModule : BaseAzureModule
 
 
         return NetworkErrorCode.None;
+    }
+
+    #endregion
+
+
+    #region dev only
+
+    [FunctionName("NewTravel")]
+    public static async Task<dynamic> NewTravelTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfProfileIdRequest>();
+
+        // write pets to team
+        await TravelTeamModule.SetTeamPlayerDataAsync(request.ProfileId, new TravelTeamEntityObject()
+        {
+            TeamPlayers = new List<TravelPlayerEntityObject>()
+            {
+                new()
+                {
+                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
+                    PetDataTableId = "100001",
+                    TeamSlotIndex = 0
+                },
+                new()
+                {
+                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
+                    PetDataTableId = "100002",
+                    TeamSlotIndex = 1
+                },
+                new()
+                {
+                    PetGameId = ProfileNameHelper.GenerateNewGuid(),
+                    PetDataTableId = "100003",
+                    TeamSlotIndex = 2
+                },
+            }
+        });
+
+        log.LogDebug($"[{request.ProfileId}] Ready To Execute Travel Task - Use Real Route");
+        var newTeamResult = await StartTravelAsync(request.ProfileId, null, log);
+
+        if (newTeamResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfTravelResult>(newTeamResult.Error.NetworkErrorCode,
+                newTeamResult.Error.Message);
+        }
+
+        return new AzfTravelResult()
+        {
+            Team = newTeamResult.Result
+        };
     }
 
     #endregion

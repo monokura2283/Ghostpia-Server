@@ -59,7 +59,9 @@ public class TravelTeamModule : BaseAzureModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfUpdateTeamDataRequest>();
+        
         // get all user pets
+       
         var allPetsResult = await PetModule.GetAllPetsFromUser(request.ProfileId, log);
         if (allPetsResult.Error != null)
         {
@@ -72,13 +74,12 @@ public class TravelTeamModule : BaseAzureModule
         }
 
         var pets = allPetsResult.Result.Pets;
-        var allPetsGameIdDict = pets.ToDictionary(pet => pet.PetGameId, pet => pet);
-        var allPetsTableIdDict = pets.ToDictionary(pet => pet.PetTableId, pet => pet);
 
         // if not valid request
-        if (!CheckTeamDataRequest(request, allPetsGameIdDict, allPetsTableIdDict))
+        var resCode = CheckTeamDataRequest(request, pets);
+        if (resCode != NetworkErrorCode.None)
         {
-            return ErrorHandler.InvalidRequest<AzfGetTravelTeamResult>();
+            return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(resCode);
         }
 
         // prepare team data 
@@ -105,8 +106,6 @@ public class TravelTeamModule : BaseAzureModule
             return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(teamData.Error.NetworkErrorCode,
                 teamData.Error.Message);
         }
-
-        //TODO  - consume travel items if needed 
 
         // write data
         teamData.Result.TeamPlayers = request.TeamPlayers;
@@ -220,30 +219,37 @@ public class TravelTeamModule : BaseAzureModule
 
     #endregion
 
-    /// <summary>
-    ///  todo  - add more conditions
-    /// </summary>
-    /// <param name="request"></param>
-    /// <param name="allPetsGameIdDict"></param>
-    /// <param name="allPetsTableIdDict"></param>
-    /// <returns></returns>
-    private static bool CheckTeamDataRequest(AzfUpdateTeamDataRequest request,
-        Dictionary<string, PetServerEntity> allPetsGameIdDict, Dictionary<string, PetServerEntity> allPetsTableIdDict)
+
+    private static NetworkErrorCode CheckTeamDataRequest(AzfUpdateTeamDataRequest request,
+        List<PetServerEntity> pets)
     {
+        var allPetsGameIdDict = pets.ToDictionary(pet => pet.PetGameId, pet => pet);
+        var allPetsTableIdDict = pets.ToDictionary(pet => pet.PetTableId, pet => pet);
+
         // of the team player list is null
-        if (request?.TeamPlayers == null) return false;
+        if (request?.TeamPlayers == null) return NetworkErrorCode.InValidRequestData;
+
+        var teamMembers = request.TeamPlayers;
         // if the team member is greater than the max size
-        if (request.TeamPlayers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE) return false;
+        if (teamMembers.Count > GameConstants.TRAVEL_TEAM_MAX_SIZE) return NetworkErrorCode.TeamMemberOutOfMax;
+
+        if (teamMembers.Count < GameConstants.TRAVEL_TEAM_TASK_MIN_SIZE)
+            return NetworkErrorCode.TravelTeamCountNotEnough;
+
+        if (request.TravelItems is { Count: > GameConstants.SUITCASE_MAX_SIZE })
+        {
+            return NetworkErrorCode.SuitcaseOutOfMax;
+        }
 
         var teamPlayers = request.TeamPlayers;
 
         for (int i = 0; i < teamPlayers.Count; i++)
         {
             var teamPlayer = teamPlayers[i];
-            if (teamPlayer == null) return false;
-            if (!allPetsGameIdDict.ContainsKey(teamPlayer.PetGameId)) return false;
+            if (teamPlayer == null) return NetworkErrorCode.InValidRequestData;
+            if (!allPetsGameIdDict.ContainsKey(teamPlayer.PetGameId)) return NetworkErrorCode.PetNotFound;
         }
 
-        return true;
+        return NetworkErrorCode.None;
     }
 }

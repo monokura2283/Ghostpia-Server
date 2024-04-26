@@ -9,6 +9,7 @@ namespace dev.Entity
     public class ProfileTeamDataInfo
     {
         public TravelTeamEntityObject Team { get; set; }
+     
 
         /// <summary>
         ///  Build ProfileServerEntityData

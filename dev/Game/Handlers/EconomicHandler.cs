@@ -98,6 +98,40 @@ public class EconomicHandler : BaseAzureModule
     #endregion
 
 
+    #region basic modify operation
+
+    public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> AddOrConsumeItemAsync(
+        string entityKeyId, string entityType, string friendlyId, OperationType operationType, int amount,
+        ILogger logger)
+    {
+        if (amount <= 0) return new AzfExecuteResult<ExecuteInventoryOperationsResponse>();
+
+        // consume item
+        var operation = GenerateInventoryOperation(operationType,
+            new InventoryItemReference()
+            {
+                AlternateId = EconomicSystemConstants.GetAlternateId(friendlyId)
+            },
+            amount);
+
+        // execute the operation
+        var operationResult = await OperateInventoryItemByFriendlyId(new EntityKey()
+        {
+            Id = entityKeyId,
+            Type = entityType
+        }, operation, logger);
+
+        if (operationResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<ExecuteInventoryOperationsResponse>(operationResult.Error);
+        }
+
+        return new AzfExecuteResult<ExecuteInventoryOperationsResponse>();
+    }
+
+    #endregion
+
+
     #region economic inventory
 
     /// <summary>
@@ -150,6 +184,12 @@ public class EconomicHandler : BaseAzureModule
     }
 
 
+    /// <summary>
+    ///  get user inventory items
+    /// </summary>
+    /// <param name="entityType"></param>
+    /// <param name="entityKeyId"></param>
+    /// <returns></returns>
     public static async Task<AzfExecuteResult<List<InventoryItemObject>>> GetAllUserInventoryItemAsync(
         string entityType,
         string entityKeyId)
@@ -185,7 +225,8 @@ public class EconomicHandler : BaseAzureModule
     {
         var request = new GetInventoryItemsRequest()
         {
-            Entity = new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type }
+            Count = 50,
+            Entity = new EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
         };
 
         var api = await PFabEconomyInstanceApi();
@@ -195,6 +236,7 @@ public class EconomicHandler : BaseAzureModule
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
 
+        // get item details
 
         for (var index = 0; index < inventoryItemsResponse.Result.Items.Count; index++)
         {

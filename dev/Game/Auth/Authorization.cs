@@ -151,26 +151,10 @@ namespace Uholumin.Ghostmon
 
             #endregion
 
-            #region currency
-
-            log.LogInformation($"Get currency packs -- {request.ProfileId}");
-            // get currency of the user
-            var currencyResult =
-                await EconomicHandler.GetCurrencyPacks(
-                    PlayFabHelper.SwitchNameSpace<EntityKey, PlayFab.EconomyModels.EntityKey>(entityKey), log);
-
-            if (currencyResult.Error != null)
-            {
-                return ErrorHandler.ThrowError(currencyResult.Error);
-            }
-
-            #endregion
-
             var result = new AzfPostLoginResult()
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                CurrencyPacks = currencyResult?.Result,
                 Pets = petResult.Result,
                 HouseData = houseResult.Result,
                 TravelTeamEntityObject = teamResult.Result,
@@ -215,7 +199,8 @@ namespace Uholumin.Ghostmon
 
             // write money tree data
             await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.MoneyTreeInternalDataInfo, new MoneyTreeDataInfo()));
+                PlayerDataUtil.CreatePlayerDataObject(PlayerDataConstants.MoneyTreeInternalDataInfo,
+                    new MoneyTreeDataInfo()));
 
             return new OkResult();
         }

@@ -61,9 +61,9 @@ namespace dev.Entity.TeamBuff
             for (int i = 0; i < travelItems.Count; i++)
             {
                 var item = travelItems[i];
-                var tableData = ConfigHandler.Tables.TbTravelItem.GetOrDefault(item.TableId);
+                var tableId = EconomicUtil.GetTableId(item.FriendlyId);
+                var tableData = ConfigHandler.Tables.TbTravelItem.GetOrDefault(tableId);
                 if (tableData == null) continue;
-
                 // get suitcase item amount
                 SuitcaseItemAmount.TryAdd(tableData.TravelItemId, 0);
                 SuitcaseItemAmount[tableData.TravelItemId] += item.Amount;
