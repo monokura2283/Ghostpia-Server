@@ -27,8 +27,6 @@ public class PostcardHandler : BaseAzureModule
         _random = new Random();
     }
 
-    public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
-
 
     [FunctionName(AFunctions.TryClaimPostcardMethod)]
     public static async Task<dynamic> PostCardTrigger(
@@ -148,7 +146,7 @@ public class PostcardHandler : BaseAzureModule
         var returnList = new List<PostcardEntityObject>();
         var getAllCachedPostcards =
             await PlayerDataHandler.GetUserInternalDataByKey<List<PostcardEntityObject>>(
-                playFabId, ToClaimPostcardDataKey);
+                playFabId, PlayerDataConstants.ToClaimPostcardDataKey);
 
         if (getAllCachedPostcards.Error != null)
         {
@@ -182,6 +180,7 @@ public class PostcardHandler : BaseAzureModule
             log?.LogInformation($" to claim postcard count: {returnList.Count} ");
             if (returnList.Count > 0)
             {
+                // update storage table
                 var res = await TableProfileHelper.UpdateProfileDataAsync(playFabId, returnList, log);
                 log?.LogInformation($" table operation status : {res.Result.Status} ");
             }
@@ -212,7 +211,7 @@ public class PostcardHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                {ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject)}
+                {PlayerDataConstants.ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject)}
             },
         });
 
@@ -223,7 +222,6 @@ public class PostcardHandler : BaseAzureModule
                 Result = taskResult.Result
             };
     }
-
 
     public static string SelectPostcardByWeight(string postcardId)
     {
