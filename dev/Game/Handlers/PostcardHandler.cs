@@ -46,7 +46,7 @@ public class PostcardHandler : BaseAzureModule
         if (postcards.Error != null)
         {
             return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
-                postcards.Error.Message);
+                                                                    postcards.Error.Message);
         }
 
         return new AzfClaimPostcardsResult()
@@ -101,10 +101,11 @@ public class PostcardHandler : BaseAzureModule
         if (inTravelReward?.PostcardRewardTimePairs == null || inTravelReward.PostcardRewardTimePairs.Count == 0)
             return new AzfExecuteResult<UpdateUserDataResult>();
 
-      
+
         var newPostcardList = inTravelReward.PostcardRewardTimePairs
-            .Select(element => CreatePostcard(teamEntityObject, element.CreateTime, element.PostcardTableId))
-            .Where(postCard => postCard != null).ToList();
+                                            .Select(element => CreatePostcard(
+                                                        teamEntityObject, element.CreateTime, element.PostcardTableId))
+                                            .Where(postCard => postCard != null).ToList();
 
         // write new postcard data to player data
         if (newPostcardList.Count > 0)
@@ -118,7 +119,7 @@ public class PostcardHandler : BaseAzureModule
     }
 
     public static PostcardEntityObject CreatePostcard(TravelTeamEntityObject travelTeam,
-        DateTime dateTime, string postcardTableId)
+                                                      DateTime dateTime, string postcardTableId)
     {
         if (travelTeam == null || postcardTableId.IsNullOrEmpty())
         {
@@ -146,55 +147,46 @@ public class PostcardHandler : BaseAzureModule
     {
         var returnList = new List<PostcardEntityObject>();
         var getAllCachedPostcards =
-            await PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { ToClaimPostcardDataKey });
+            await PlayerDataHandler.GetUserInternalDataByKey<List<PostcardEntityObject>>(
+                playFabId, ToClaimPostcardDataKey);
 
-        // try get cached postcard data from dictionary
-        var containsClaimData = getAllCachedPostcards.TryGetValue(ToClaimPostcardDataKey, out var cachedPostcardData);
-        if (containsClaimData)
+        if (getAllCachedPostcards.Error != null)
         {
-            var postcardList = JsonConvert.DeserializeObject<List<PostcardEntityObject>>(cachedPostcardData.Value);
+            return ErrorHandler.ThrowError<List<PostcardEntityObject>>(getAllCachedPostcards.Error.NetworkErrorCode,
+                                                                       getAllCachedPostcards.Error.Message);
+        }
 
-            if (postcardList != null)
+        var postcardList = getAllCachedPostcards.Result;
+
+        if (postcardList != null)
+        {
+            // for each postcard in the list, find all postcards that are ready to claim
+
+            for (int i = 0; i < postcardList.Count; i++)
             {
-                // for each postcard in the list, find all postcards that are ready to claim
-
-                for (int i = 0; i < postcardList.Count; i++)
+                if (postcardList[i].IsReadyToClaim(ServerTimeUtc))
                 {
-                    if (postcardList[i].IsReadyToClaim(ServerTimeUtc))
-                    {
-                        postcardList[i].IsClaimed = true;
-                        // add to return list
-                        returnList.Add(postcardList[i]);
-                    }
+                    postcardList[i].IsClaimed = true;
+                    // add to return list
+                    returnList.Add(postcardList[i]);
                 }
-
-                // remove all the postcards that are claimed
-                postcardList.RemoveAll(p => p.IsClaimed);
-                // update cached postcard data in player data
-                await CacheTravelPostcardDataAsync(playFabId, postcardList);
-
-                #region DevLogs
-
-                // var nextUnclaimedData = postcardList.FirstOrDefault();
-                // if (nextUnclaimedData != null)
-                // {
-                //     await DevHandler.UpdateDebuggerLog(playFabId, DevHandler.EContent.NextPostcardClaimTime,
-                //         $"Unclaimed Postcard:{nextUnclaimedData.TakeShotTime}");
-                // }
-
-                #endregion
-
-                #region write data table
-
-                log.LogInformation($" to claim postcard count: {returnList.Count} ");
-                if (returnList.Count > 0)
-                {
-                    var res = await TableProfileHelper.UpdateProfileDataAsync(playFabId, returnList, log);
-                    log.LogInformation($" table operation status : {res.Result.Status} ");
-                }
-
-                #endregion
             }
+
+            // remove all the postcards that are claimed
+            postcardList.RemoveAll(p => p.IsClaimed);
+            // update cached postcard data in player data
+            await CacheTravelPostcardDataAsync(playFabId, postcardList);
+
+            #region write data table
+
+            log?.LogInformation($" to claim postcard count: {returnList.Count} ");
+            if (returnList.Count > 0)
+            {
+                var res = await TableProfileHelper.UpdateProfileDataAsync(playFabId, returnList, log);
+                log?.LogInformation($" table operation status : {res.Result.Status} ");
+            }
+
+            #endregion
         }
 
         return new AzfExecuteResult<List<PostcardEntityObject>>()
@@ -220,7 +212,7 @@ public class PostcardHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                { ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject) }
+                {ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject)}
             },
         });
 

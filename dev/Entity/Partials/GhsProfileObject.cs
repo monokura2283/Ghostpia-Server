@@ -11,6 +11,7 @@ public partial class GhsProfileObject
     public string ProfileId;
     public string DisplayName;
     public PostcardInfo PostcardInfo;
+    public InventoryInfo InventoryInfo;
 
     /// <summary>
     /// Convert TableEntity to GhsProfileObject 
@@ -56,3 +57,19 @@ public class PostcardInfo
         UserPostcards = cards;
     }
 }
+
+
+public class InventoryInfo
+{
+    public Dictionary<string, InventoryItemObject> UserInventory;
+
+    public InventoryInfo()
+    {
+        UserInventory = new Dictionary<string, InventoryItemObject>();
+    }
+
+    public InventoryInfo(Dictionary<string, InventoryItemObject> items)
+    {
+        UserInventory = items;
+    }
+} 
