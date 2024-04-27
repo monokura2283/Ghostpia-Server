@@ -100,6 +100,16 @@ public class EconomicHandler : BaseAzureModule
 
     #region basic modify operation
 
+    /// <summary>
+    ///  support add or subtract item
+    /// </summary>
+    /// <param name="entityKeyId"></param>
+    /// <param name="entityType"></param>
+    /// <param name="friendlyId"></param>
+    /// <param name="operationType"></param>
+    /// <param name="amount">if smaller than 0, will ignore</param>
+    /// <param name="logger"></param>
+    /// <returns></returns>
     public static async Task<AzfExecuteResult<ExecuteInventoryOperationsResponse>> AddOrConsumeItemAsync(
         string entityKeyId, string entityType, string friendlyId, OperationType operationType, int amount,
         ILogger logger)

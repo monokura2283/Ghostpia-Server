@@ -120,45 +120,61 @@ public class PetModule : BaseAzureModule
             return ErrorHandler.PetNotFound<AzfUsePetItemResult>();
         }
 
-        #endregion
-
-        // --- use item
-
-        // consume item
-        var operation = EconomicHandler.GenerateInventoryOperation(EconomicHandler.OperationType.Subtract,
-            new InventoryItemReference()
-            {
-                AlternateId =
-                    EconomicSystemConstants.GetAlternateId(
-                        request.ItemFriendlyId)
-            }, request.Amount);
-
-        // execute the operation
-        var operationResult =
-            await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
-            {
-                Id = entityProfile.Entity.Id,
-                Type = entityProfile.Entity.Type
-            }, operation, log);
-
-        if (operationResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<AzfUsePetItemResult>(operationResult.Error);
-        }
-
-        // add item function to pet
-
-        var tableId = request.ItemFriendlyId.Split("_")[1];
-        var petItemData = ConfigHandler.Tables.TbPetItem.GetOrDefault(tableId);
-
+        var itemTableId = EconomicUtil.GetTableId(request.ItemFriendlyId);
+        var petItemData = ConfigHandler.Tables.TbPetItem.GetOrDefault(itemTableId);
         if (petItemData == null)
         {
             return ErrorHandler.DataTableNotFound<AzfUsePetItemResult>();
         }
 
+        // consume item
+        var operation = await EconomicHandler.AddOrConsumeItemAsync(entityProfile.Entity.Id, entityProfile.Entity.Type,
+                                                                    request.ItemFriendlyId,
+                                                                    EconomicHandler.OperationType.Subtract,
+                                                                    request.Amount, log);
+
+        if (operation.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(operation.Error);
+        }
+        
+        // calculate inhome bond modifier
+        var inHomeModifier = 0f;
+
+        if (!pet.IsInTeam)
+        {
+            if (pet.PetData!=null && pet.PetData.UnlockAbilityIdList.TryGetValue(pet.CurrentBoundLevel, out var unlockId))
+            {
+                var unlockData = ConfigHandler.Tables.TbPetUnlockAbility.GetOrDefault(unlockId);
+                if (unlockData != null)
+                {
+                    var abilityIdList = unlockData.AbilityIdList;
+
+                    inHomeModifier = abilityIdList.Sum(abilityId =>
+                    {
+                        var ability = ConfigHandler.Tables.TbPetAbility.GetOrDefault(abilityId);
+                        if (ability != null)
+                        {
+                            return ability.InsideBondModifier;
+                        }
+
+                        return 0;
+                    });
+                }
+            }
+        }
+        
+        var totalBondVal = (petItemData.BondIncrease * request.Amount) * (1 + inHomeModifier);
+
         var levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(request.ProfileId,
             EGhsEntityType.Pet,
-            pet.PetGameId, petItemData.BondIncrease);
+            pet.PetGameId, (int) totalBondVal);
+
+        #endregion
+
+       
+        // add item function to pet
+
 
         if (levelInfo.Error != null)
         {
@@ -198,7 +214,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+                                                              executeResult.Error.Message);
         }
 
         return executeResult;
@@ -217,7 +233,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<List<PetEntityObject>>(executeResult.Error.NetworkErrorCode,
-                executeResult.Error.Message);
+                                                                  executeResult.Error.Message);
         }
 
         var pets = executeResult.Result?.Pets;
@@ -395,10 +411,10 @@ public class PetModule : BaseAzureModule
         string profileId, PetPlayerDataInfo dataInfoObject)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-            PlayerDataUtil.CreatePlayerDataObject(
-                PlayerDataConstants
-                    .UserPetsInternalDataInfo,
-                dataInfoObject));
+                                                                             PlayerDataUtil.CreatePlayerDataObject(
+                                                                                 PlayerDataConstants
+                                                                                     .UserPetsInternalDataInfo,
+                                                                                 dataInfoObject));
         return executeRes;
     }
 
@@ -406,9 +422,10 @@ public class PetModule : BaseAzureModule
         string profileId, WalletPetDataInfo dataInfoObject, ILogger logger)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-            PlayerDataUtil.CreatePlayerDataObject(
-                PlayerDataConstants.WalletPetsInternalDataInfo,
-                dataInfoObject));
+                                                                             PlayerDataUtil.CreatePlayerDataObject(
+                                                                                 PlayerDataConstants
+                                                                                     .WalletPetsInternalDataInfo,
+                                                                                 dataInfoObject));
         return executeRes;
     }
 }

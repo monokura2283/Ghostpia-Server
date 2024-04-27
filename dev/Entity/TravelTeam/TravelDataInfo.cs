@@ -55,10 +55,8 @@ namespace dev.Entity.TeamBuff
 
         #region dev
 
-        
-
         #endregion
-        
+
 
         public TravelDataInfo Build(List<TravelItemObject> travelItems, ILogger logger)
         {
@@ -142,21 +140,23 @@ namespace dev.Entity.TeamBuff
             logger?.LogInformation(
                 $"TravelDataInfo.Build: TeamPetTotalOutsideBondModifier: {TeamPetTotalOutsideBondModifier}");
 
-            // build team pet coin modifiers
-            foreach (var ability in PetTeamAbilities)
-            {
-                foreach (var data in ability.Value)
-                {
-                    foreach (var coinModifier in data.TeamCoinModifier)
-                    {
-                        if (coinModifier.Value > 0)
-                        {
-                            PetTeamCoinModifiers.TryAdd(coinModifier.Key, 0);
-                            PetTeamCoinModifiers[coinModifier.Key] += coinModifier.Value;
-                        }
-                    }
-                }
-            }
+            // build team pet coin modifiers //todo add back
+
+
+            // foreach (var ability in PetTeamAbilities)
+            // {
+            //     foreach (var data in ability.Value)
+            //     {
+            //         foreach (var coinModifier in data.)
+            //         {
+            //             if (coinModifier.Value > 0)
+            //             {
+            //                 PetTeamCoinModifiers.TryAdd(coinModifier.Key, 0);
+            //                 PetTeamCoinModifiers[coinModifier.Key] += coinModifier.Value;
+            //             }
+            //         }
+            //     }
+            // }
 
             logger?.LogInformation($"Start Create Buff Data Worker -->");
 
@@ -176,7 +176,7 @@ namespace dev.Entity.TeamBuff
         {
             // 计算队伍属性Buff所影响的体力加成倍数
             var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
-                .Sum(buff => buff.BuffValue);
+                                                   .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
             return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * (1 + totalStaminaModifier);
         }
@@ -188,11 +188,16 @@ namespace dev.Entity.TeamBuff
             return TeamPetTotalOutsideBondModifier;
         }
 
+        /// <summary>
+        ///  Get coin modifiers ( 1 + coinModifier value)
+        /// </summary>
+        /// <param name="eTerrainType"></param>
+        /// <returns></returns>
         public float GetTravelTotalCoinModifiers(cfg.Travel.ETerrainType eTerrainType)
         {
             if (PetTeamCoinModifiers.TryGetValue(eTerrainType, out var coinModifier))
             {
-                return coinModifier;
+                return coinModifier + 1;
             }
 
             return 1;

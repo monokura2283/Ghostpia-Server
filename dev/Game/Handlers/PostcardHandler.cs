@@ -101,10 +101,7 @@ public class PostcardHandler : BaseAzureModule
         if (inTravelReward?.PostcardRewardTimePairs == null || inTravelReward.PostcardRewardTimePairs.Count == 0)
             return new AzfExecuteResult<UpdateUserDataResult>();
 
-        // get cached postcard data from player data
-        var getAllCachedPostcards =
-            PlayerDataHandler.GetUserInternalDataByKeys(playFabId, new List<string> { ToClaimPostcardDataKey });
-
+      
         var newPostcardList = inTravelReward.PostcardRewardTimePairs
             .Select(element => CreatePostcard(teamEntityObject, element.CreateTime, element.PostcardTableId))
             .Where(postCard => postCard != null).ToList();
