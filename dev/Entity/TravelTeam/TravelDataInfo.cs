@@ -90,6 +90,12 @@ namespace dev.Entity.TeamBuff
 
                 // get stamina data
                 TotalSuitcaseAddedStamina += tableData.StaminaModifier * item.Amount;
+                
+                // process map item
+                
+                // process postcard item
+             
+                
             }
 
             return this;

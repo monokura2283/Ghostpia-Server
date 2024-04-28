@@ -133,6 +133,6 @@ namespace Uholumin.Ghostmon
 
     public class DataTableConstants
     {
-        public const int SSR_POSTCARD_PREFIX = 4;
+        public const string SSR_POSTCARD_PREFIX = "4";
     }
 }

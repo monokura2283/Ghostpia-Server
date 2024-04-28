@@ -66,8 +66,22 @@ public class PostcardHandler : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfProfileIdRequest>();
 
-        log.LogInformation("get postcards...");
-        var profileObject = await TableProfileHelper.GetProfileDetailAsync(request.ProfileId, log);
+        var usrPostcards = await GetUserPostcardsAsync(request.ProfileId, log);
+        return new AzfGetUserPostcardsResult()
+        {
+            ProfileId = request.ProfileId,
+            UserPostcards = usrPostcards
+        };
+    }
+
+    #endregion
+
+
+    public static async Task<Dictionary<string, PostcardEntityObject>> GetUserPostcardsAsync(
+        string playFabId, ILogger logger)
+    {
+        // logger?.LogInformation("get postcards...");
+        var profileObject = await TableProfileHelper.GetProfileDetailAsync(playFabId, logger);
 
         if (profileObject.Error != null)
         {
@@ -75,14 +89,9 @@ public class PostcardHandler : BaseAzureModule
             profileObject.Result.PostcardInfo = new PostcardInfo();
         }
 
-        return new AzfGetUserPostcardsResult()
-        {
-            ProfileId = request.ProfileId,
-            UserPostcards = profileObject.Result.PostcardInfo.UserPostcards
-        };
+        return profileObject.Result.PostcardInfo.UserPostcards;
     }
 
-    #endregion
 
     /// <summary>
     ///  cache travel postcard data to player data 
@@ -223,20 +232,38 @@ public class PostcardHandler : BaseAzureModule
             };
     }
 
-    public static string SelectPostcardByWeight(string postcardId)
+    public static string SelectPostcardByWeight(string travelPostcardId,
+                                                Dictionary<string, PostcardEntityObject> userPostcards)
     {
-        var postcardTable = ConfigHandler.Tables.TbTravelPostcard;
-        var postcardData = postcardTable.GetOrDefault(postcardId);
+        var travelPostcardTable = ConfigHandler.Tables.TbTravelPostcard;
+        var postcardData = travelPostcardTable.GetOrDefault(travelPostcardId);
         if (postcardData == null) return null;
 
+        // filer out the postcards that are already in the user's postcard list when the postcard is 4-star
+
+        var postcardPoolIndex = new List<int>(); 
+        
+        for (int i = 0; i < postcardData.PostcardId.Count; i++)
+        {
+            if (  postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)  && userPostcards.ContainsKey(postcardData.PostcardId[i]))
+            {
+                continue;
+            }
+            postcardPoolIndex.Add(i);
+        }
+        
+        
         // create a accumulative list of the percentage
         var accumulativeList = new List<float>();
         var total = 0f;
-        foreach (var percentage in postcardData.Percentage)
+
+        for (int i = 0; i < postcardPoolIndex.Count; i++)
         {
-            total += percentage;
+            var index = postcardPoolIndex[i];
+            total += postcardData.Percentage[index];
             accumulativeList.Add(total);
         }
+        
 
         // get a random number between 0 and 100
         var random = _random.NextDouble() * 100;
@@ -245,7 +272,8 @@ public class PostcardHandler : BaseAzureModule
         {
             if (random <= accumulativeList[i])
             {
-                return postcardData.PostcardId[i];
+                var postcardIdIndex = postcardPoolIndex[i];
+                return postcardData.PostcardId[postcardIdIndex];
             }
         }
 

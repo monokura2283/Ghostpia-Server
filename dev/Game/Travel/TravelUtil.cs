@@ -25,10 +25,13 @@ public class TravelUtil
     /// </summary>
     /// <param name="map"></param>
     /// <param name="teamData"></param>
+    /// <param name="beginTripDateTime"></param>
+    /// <param name="userPostcards"></param>
     /// <param name="log"></param>
     /// <returns></returns>
     public static TravelRouteData GenerateTravelRoute(TravelMapDataModel map, TravelTeamEntityObject teamData,
                                                       DateTime beginTripDateTime,
+                                                      Dictionary<string, PostcardEntityObject> userPostcards,
                                                       ILogger log)
     {
         if (teamData == null || map == null) return null;
@@ -57,7 +60,7 @@ public class TravelUtil
 
 
         //4. generate in travel rewards
-        GenerateInTravelPostcards(routeData, travelTeamData.SuitcaseItemAmount, log);
+        GenerateInTravelPostcards(routeData, travelTeamData.SuitcaseItemAmount, userPostcards, log);
 
         return routeData;
     }
@@ -182,7 +185,7 @@ public class TravelUtil
     /// <summary>
     /// 每次旅行 +25 * OutsideBondModifier。
     /// </summary>
-    /// <param name="pathData"></param>
+    /// <param name="travelTeamData"></param>
     /// <returns></returns>
     private static float CalculateBond(TravelDataInfo travelTeamData)
     {
@@ -344,15 +347,18 @@ public class TravelUtil
     /// </summary>
     /// <param name="routeData"></param>
     /// <param name="suitcaseItemAmount"></param>
+    /// <param name="userPostcards"></param>
     /// <param name="log"></param>
     private static void GenerateInTravelPostcards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+                                                  Dictionary<string, PostcardEntityObject> userPostcards,
                                                   ILogger log)
     {
         log?.LogInformation($"Start Pick Postcards");
 
+        var postcardTable = ConfigHandler.Tables.TbTravelPostcard;
         // 获取路径点数
         var pathCount = routeData.WayPoints.Count(wp => wp.NodeType == EMapNodeType.PathNode);
-
+        
         // 查找需要选择的路径数量
         var pathCountToPathsToSelectMap = GameConstants.PathCountToPathsToSelectMap;
         var numberOfPathsToSelect =
@@ -376,7 +382,8 @@ public class TravelUtil
             // 添加对应的奖励
             if (waypoint.PathData == null) continue;
 
-            var selectedId = PostcardHandler.SelectPostcardByWeight(waypoint.PathData.PostcardRewardIdList.First());
+            var rewardId = waypoint.PathData.PostcardRewardIdList.First();
+            var selectedId = PostcardHandler.SelectPostcardByWeight(rewardId,userPostcards);
             // if has a postcard reward, then add to the in travel reward bundle
             if (selectedId.IsNullOrEmpty()) continue;
             var pair = new PostcardRewardRecord(waypoint.ArriveTime, selectedId);
@@ -390,16 +397,7 @@ public class TravelUtil
     #endregion
 
     #region helper
-
-    public static string SelectPathByWeight(string postcardId)
-    {
-        var postcardTable = ConfigHandler.Tables.TbTravelPostcard;
-        var postcardData = postcardTable.GetOrDefault(postcardId);
-        if (postcardData == null) return null;
-
-
-        return null;
-    }
+    
 
 
     /// <summary>
