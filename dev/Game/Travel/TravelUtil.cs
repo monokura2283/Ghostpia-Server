@@ -441,6 +441,11 @@ public class TravelUtil
                 where pathCount >= kvp.Key
                 select kvp.Value).FirstOrDefault();
 
+        if (travelDataInfo.SpecialPhotoItems.Any())
+        {
+            //TODO -> Priority Postcard
+        }
+
         // 根据需要选择的路径数量随机选取路径事件
         var selectedEvents = routeData.WayPoints
             .Where(wp => wp.NodeType == EMapNodeType.PathNode)
