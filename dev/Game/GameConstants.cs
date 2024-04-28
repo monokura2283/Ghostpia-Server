@@ -29,10 +29,13 @@ namespace Uholumin.Ghostmon
         public const int MAX_PET_LEVEL = 6;
 
         public const string START_AREA_ID = "100001";
+        public const string MAP_AREA_ID = "Area_001";
 
         public const float GHOST_COIN_AFTER_TRAVEL_DIVIDER = 5f;
         public const float SPP_AFTER_TRAVEL_DIVIDER = 12f;
         public const float BOND_AFTER_TRAVEL_BASE = 25f;
+        
+        //
         
         public static readonly Dictionary<int, int> PathCountToPathsToSelectMap = new()
         {

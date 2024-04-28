@@ -49,10 +49,31 @@ public class TravelUtil
 
         log?.LogInformation(
             $"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
-        // 2. simulate travel to get waypoints
-        MoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData, travelTeamData,
-            log);
-        log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
+
+        var foundDefiendSubRoute = false;
+
+        if (travelTeamData.MapItems.Any())
+        {
+            var destinationAreaId = travelTeamData.MapItems.GetRandomItem();
+            var definedSubRoute = MapLoader.GetDefinedSubRoute(destinationAreaId);
+            if (definedSubRoute != null)
+            {
+                foundDefiendSubRoute = true;
+              
+                log?.LogInformation(
+                    $"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
+            }
+        }
+
+        if (!foundDefiendSubRoute) // use normal way points
+        {
+            // 2. simulate travel to get waypoints
+            ForwardMoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData,
+                travelTeamData,
+                log);
+            log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
+        }
+
         /* ----------- end of simulate travel to get waypoints --------------- */
 
         // 3. generate complete rewards
@@ -62,7 +83,7 @@ public class TravelUtil
         routeData.CompleteTravelRewardBundle.AddBoundValue += CalculateBond(travelTeamData);
 
         //4. generate in travel rewards
-        GenerateInTravelPostcards(routeData, travelTeamData.SuitcaseItemAmount, userPostcards, log);
+        GenerateInTravelPostcards(routeData, travelTeamData, userPostcards, log);
 
         return routeData;
     }
@@ -81,7 +102,8 @@ public class TravelUtil
     /// <param name="routeData"></param>
     /// <param name="travelTeamData"></param>
     /// <param name="log"></param>
-    private static void MoveNextStep(string inWhichAreaId, float stamina, DateTime beginTripDateTime, float passedTime,
+    private static void ForwardMoveNextStep(string inWhichAreaId, float stamina, DateTime beginTripDateTime,
+        float passedTime,
         TravelMapDataModel map,
         TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
@@ -101,7 +123,7 @@ public class TravelUtil
         if (areaData.RewardIdList is { Count: > 0 })
         {
             var claimTime = passedTime;
-            var rewardId = areaData.RewardIdList.FirstOrDefault();
+            var rewardId = areaData.RewardIdList.FirstOrDefault(); // 1st reward id
             var rewardData = rewardTable.GetOrDefault(rewardId);
             if (rewardData == null) return;
 
@@ -149,7 +171,8 @@ public class TravelUtil
 
 
         // start next iteration
-        MoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData, log);
+        ForwardMoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData,
+            log);
     }
 
     #endregion
@@ -347,10 +370,10 @@ public class TravelUtil
     ///  generate in travel rewards (postcards)
     /// </summary>
     /// <param name="routeData"></param>
-    /// <param name="suitcaseItemAmount"></param>
+    /// <param name="travelDataInfo"></param>
     /// <param name="userPostcards"></param>
     /// <param name="log"></param>
-    private static void GenerateInTravelPostcards(TravelRouteData routeData, Dictionary<string, int> suitcaseItemAmount,
+    private static void GenerateInTravelPostcards(TravelRouteData routeData, TravelDataInfo travelDataInfo,
         Dictionary<string, PostcardEntityObject> userPostcards,
         ILogger log)
     {
