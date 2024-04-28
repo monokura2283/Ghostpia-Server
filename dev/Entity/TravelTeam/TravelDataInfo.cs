@@ -16,7 +16,11 @@ namespace dev.Entity.TeamBuff
     public class TravelDataInfo
     {
         #region Suitcase
-
+      
+        /// <summary>
+        ///  get the suitcase speed modifiers lookup
+        /// </summary>
+        /// <returns></returns>
         public Dictionary<ETerrainType, float> SuitcaseSpeedModifier = new();
 
         /// <summary>
@@ -26,10 +30,8 @@ namespace dev.Entity.TeamBuff
 
         public float TotalSuitcaseAddedStamina;
 
-        /// <summary>
-        ///  get the suitcase speed modifiers lookup
-        /// </summary>
-        /// <returns></returns>
+        public List<string> MapItems;
+        public List<string> SpecialPhotoItems;
 
         #endregion
 
@@ -53,7 +55,16 @@ namespace dev.Entity.TeamBuff
 
         #endregion
 
-        #region dev
+        #region DEV
+
+
+        public async void SaveToPlayerDataDevLog(string playerFabId)
+        {
+            await PlayerDataHandler.UpdateUserInternalDataAsync(playerFabId, new Dictionary<string, object>()
+            {
+                { PlayerDataConstants.DevLogTravelTeamDataKey, this }
+            });
+        }
 
         #endregion
 
@@ -73,8 +84,24 @@ namespace dev.Entity.TeamBuff
                 SuitcaseItemAmount.TryAdd(tableData.TravelItemId, 0);
                 SuitcaseItemAmount[tableData.TravelItemId] += item.Amount;
 
-                logger?.LogInformation(
-                    $"TravelDataInfo.Build: SuitcaseItemAmount: {SuitcaseItemAmount[tableData.TravelItemId]}");
+                
+                // process map item
+                if (tableId.StartsWith(DataTableConstants.MAP_TRAVEL_ITEM_PREFIX))
+                {
+                    MapItems ??= new List<string>();
+                    MapItems.Add(tableId);
+                }
+                
+                // process postcard item
+                if (tableId.StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX))
+                {
+                    SpecialPhotoItems ??= new List<string>();
+                    SpecialPhotoItems.Add(tableId);
+                }
+                
+                //
+                // logger?.LogInformation(
+                //     $"TravelDataInfo.Build: SuitcaseItemAmount: {SuitcaseItemAmount[tableData.TravelItemId]}");
 
                 // get speed data
                 var speedBaseModifiers = tableData.GetSpeedModifier();
@@ -90,12 +117,7 @@ namespace dev.Entity.TeamBuff
 
                 // get stamina data
                 TotalSuitcaseAddedStamina += tableData.StaminaModifier * item.Amount;
-                
-                // process map item
-                
-                // process postcard item
-             
-                
+
             }
 
             return this;
@@ -146,23 +168,23 @@ namespace dev.Entity.TeamBuff
             logger?.LogInformation(
                 $"TravelDataInfo.Build: TeamPetTotalOutsideBondModifier: {TeamPetTotalOutsideBondModifier}");
 
-            // build team pet coin modifiers //todo add back
+            // build team pet coin modifiers
 
 
-            // foreach (var ability in PetTeamAbilities)
-            // {
-            //     foreach (var data in ability.Value)
-            //     {
-            //         foreach (var coinModifier in data.)
-            //         {
-            //             if (coinModifier.Value > 0)
-            //             {
-            //                 PetTeamCoinModifiers.TryAdd(coinModifier.Key, 0);
-            //                 PetTeamCoinModifiers[coinModifier.Key] += coinModifier.Value;
-            //             }
-            //         }
-            //     }
-            // }
+            foreach (var ability in PetTeamAbilities)
+            {
+                foreach (var data in ability.Value)
+                {
+                    foreach (var coinModifier in data.TeamCoinModifier)
+                    {
+                        if (coinModifier.Value > 0)
+                        {
+                            PetTeamCoinModifiers.TryAdd(coinModifier.Key, 0);
+                            PetTeamCoinModifiers[coinModifier.Key] += coinModifier.Value;
+                        }
+                    }
+                }
+            }
 
             logger?.LogInformation($"Start Create Buff Data Worker -->");
 
@@ -182,7 +204,7 @@ namespace dev.Entity.TeamBuff
         {
             // 计算队伍属性Buff所影响的体力加成倍数
             var totalStaminaModifier = PetTeamBuffs.Where(buff => buff.ElementBuffType == ETeamBuffType.StaminaBoost)
-                                                   .Sum(buff => buff.BuffValue);
+                .Sum(buff => buff.BuffValue);
             // 队伍体力 =（队伍成员的体力总 + 道具增加的体力）x 队伍属性Buff所影响的体力加成倍数
             return (TeamPetTotalStamina + TotalSuitcaseAddedStamina) * (1 + totalStaminaModifier);
         }
@@ -203,10 +225,10 @@ namespace dev.Entity.TeamBuff
         {
             if (PetTeamCoinModifiers.TryGetValue(eTerrainType, out var coinModifier))
             {
-                return coinModifier + 1;
+                return coinModifier;
             }
 
-            return 1;
+            return 0;
         }
     }
 }

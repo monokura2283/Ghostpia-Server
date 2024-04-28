@@ -77,6 +77,7 @@ namespace Uholumin.Ghostmon
         public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
         
         public const string DevLogTravelRouteDataKey  = "Dev_TravelRouteDataInfo";
+        public const string DevLogTravelTeamDataKey  = "Dev_TravelTeamDataInfo";
 
     }
 
@@ -87,52 +88,14 @@ namespace Uholumin.Ghostmon
         public const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
 
 
-        public static AlternateId GetCurrencyAlternateId(EGameFabResType eCurrencyType)
-        {
-            return new AlternateId()
-            {
-                Type = FriendlyId,
-                Value = GetCurrencyFriendlyName(eCurrencyType)
-            };
-        }
-
-        public static AlternateId GetAlternateId(string itemFriendlyId)
-        {
-            return new AlternateId()
-            {
-                Type = FriendlyId,
-                Value = itemFriendlyId
-            };
-        }
-
-        public static string GetCurrencyFriendlyName(EGameFabResType eCurrencyType)
-        {
-            switch (eCurrencyType)
-            {
-                case EGameFabResType.GhostCoin:
-                    return CurrencyGhostCoinFriendlyName;
-                case EGameFabResType.GameSpiritualPower:
-                    return CurrencySpiritualPowerFriendlyName;
-                default:
-                    throw new System.ArgumentOutOfRangeException(nameof(eCurrencyType), eCurrencyType, null);
-            }
-        }
-
-
-        public static EGameFabResType GetCurrencyTypeByFriendlyName(string currencyFriendlyName)
-        {
-            return currencyFriendlyName switch
-            {
-                CurrencyGhostCoinFriendlyName => EGameFabResType.GhostCoin,
-                CurrencySpiritualPowerFriendlyName => EGameFabResType.GameSpiritualPower,
-                _ => throw new System.ArgumentOutOfRangeException(nameof(currencyFriendlyName), currencyFriendlyName,
-                    null)
-            };
-        }
+     
     }
 
     public class DataTableConstants
     {
         public const string SSR_POSTCARD_PREFIX = "4";
+        public const string MAP_TRAVEL_ITEM_PREFIX = "4";
+        public const string SPHOTO_TRAVEL_ITEM_PREFIX = "8";
+        public const string BUS_TICKET_TRAVEL_ITEM_PREFIX = "3";
     }
 }

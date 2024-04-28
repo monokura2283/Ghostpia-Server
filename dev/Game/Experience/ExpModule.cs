@@ -58,7 +58,7 @@ public class ExpModule : BaseAzureModule
         switch (type)
         {
             case EGhsEntityType.Player:
-                return new AzfExecuteResult<TAzfAddExpResult>(); // todo add player section in next version 
+                return new AzfExecuteResult<TAzfAddExpResult>(); // add player section in next version 
                 break;
             case EGhsEntityType.Pet:
                 var petEntityResult = await PetModule.GetAllPetsFromUser(playFabId);
@@ -67,7 +67,7 @@ public class ExpModule : BaseAzureModule
                     return ErrorHandler.ThrowError<TAzfAddExpResult>(petEntityResult.Error);
                 }
 
-                var gamePetDict = petEntityResult.Result.GetDictionary();
+                var gamePetDict = petEntityResult.Result.GetPetDictionary();
                 if (gamePetDict.TryGetValue(gameEntityId, out var pet))
                 {
                     var prevLevel = pet.CurrentBoundLevel;

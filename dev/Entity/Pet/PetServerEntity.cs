@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using cfg;
@@ -40,16 +41,22 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
     /// </summary>
     public int CurrentBoundLevel;
 
+    /// <summary>
+    ///  last used pet time in UTC
+    /// </summary>
+    public DateTime LastUsedItemTime;
+
     public static PetServerEntity CreateDefault(string petTableId, string boundWalletPetId)
     {
         return new PetServerEntity
-        { 
+        {
             PetTableId = petTableId,
             BoundWalletPetId = boundWalletPetId,
             Bound = 0,
             CurrentBoundLevel = 1,
             IsInTeam = false,
-            PetGameId = ProfileNameHelper.GenerateNewGuid()
+            PetGameId = ProfileNameHelper.GenerateNewGuid(),
+            LastUsedItemTime = DateTime.MinValue
         };
     }
 
@@ -64,7 +71,8 @@ public class PetServerEntity : IToClientObject<PetEntityObject>
             PetTableId = PetTableId,
             IsInTeam = IsInTeam,
             PetBond = Bound,
-            BondLevel = CurrentBoundLevel
+            BondLevel = CurrentBoundLevel,
+            LastUsedItemTime = LastUsedItemTime
         };
     }
 

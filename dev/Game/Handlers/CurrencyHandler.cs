@@ -21,7 +21,7 @@ namespace Uholumin.Ghostmon
         /// <returns></returns>
         public static async Task<AzfExecuteResult<AzfUpdateStatisticResult>> AddCurrencyAsync(string profileId,
             EntityKey entityKey,
-            EGameFabResType currencyType, int amount,ILogger logger)
+            EGameFabResType currencyType, int amount, ILogger logger)
         {
             var op = await EconomicHandler.OperateInventoryItemByFriendlyId(
                 new PlayFab.EconomyModels.EntityKey() { Id = entityKey.Id, Type = entityKey.Type },
@@ -29,11 +29,11 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference
                     {
                         AlternateId =
-                            EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
+                            EconomicUtil.GetCurrencyAlternateId(currencyType)
                     }, amount), null);
 
-            logger?.LogInformation( $"AddCurrencyAsync: {op.Result}");
-         
+            logger?.LogInformation($"AddCurrencyAsync: {op.Result}");
+
             if (op.Error != null)
             {
                 ErrorHandler.ThrowError<AzfUpdateStatisticResult>(op.Error);
@@ -60,7 +60,7 @@ namespace Uholumin.Ghostmon
                     new InventoryItemReference()
                     {
                         AlternateId =
-                            EconomicSystemConstants.GetCurrencyAlternateId(currencyType)
+                            EconomicUtil.GetCurrencyAlternateId(currencyType)
                     }, amount), null);
             return await StatisticHandler.UpdateProfileStatisticValueAsync(profileId,
                 StaticsConstants.GetStatisticName(

@@ -76,4 +76,29 @@ public class ConfigHandler
         return JsonDocument.Parse(System.IO.File.ReadAllBytes(Path.Combine(jsonDirectory, file + ".json")))
             .RootElement;
     }
+
+    
+    
+
+    /// <summary>
+    ///  get travel item data row   
+    /// </summary>
+    /// <param name="itemId"></param>
+    /// <returns></returns>
+    public static CfgTravelItem GetTravelItem(string itemTableId)
+    {
+        return Tables.TbTravelItem.GetOrDefault(itemTableId);
+    }
+
+    // get furniture data row
+    public static CfgFurniture GetFurniture(string furnitureTableId)
+    {
+        return Tables.TbFurniture.GetOrDefault(furnitureTableId);
+    }
+
+    // get pet item data row
+    public static CfgPetItem GetPetItem(string petItemTableId)
+    {
+        return Tables.TbPetItem.GetOrDefault(petItemTableId);
+    }
 }

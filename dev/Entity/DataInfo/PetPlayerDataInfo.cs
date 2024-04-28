@@ -10,7 +10,7 @@ public class PetPlayerDataInfo
     ///  get pet by pet game id dictionary
     /// </summary>
     /// <returns></returns>
-    public Dictionary<string, PetServerEntity> GetDictionary()
+    public Dictionary<string, PetServerEntity> GetPetDictionary()
     {
         var dict = new Dictionary<string, PetServerEntity>();
         foreach (var pet in Pets)

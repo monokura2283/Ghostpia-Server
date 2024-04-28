@@ -113,7 +113,8 @@ public class TravelTaskModule : BaseAzureModule
 
         var mapData = MapLoader.GetTravelMap();
         var userPostcards = await PostcardHandler.GetUserPostcardsAsync(playerFabId, log);
-        travelRouteData = TravelUtil.GenerateTravelRoute(mapData, teamData, ServerTimeUtc, userPostcards, log);
+        travelRouteData =
+            TravelUtil.GenerateTravelRoute(playerFabId, mapData, teamData, ServerTimeUtc, userPostcards, log);
         // print route data
         log?.LogInformation($"---------------- Route Data: {travelRouteData?.Info()} -------------");
         travelRouteData?.SaveToPlayerDataDevLog(playerFabId);

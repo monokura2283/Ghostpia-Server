@@ -8,12 +8,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         0,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        0,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Plain",
@@ -28,12 +33,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         1,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        1,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Lake",
@@ -48,12 +58,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         2,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        2,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Mountain",
@@ -68,12 +83,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         3,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        3,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Cave",
@@ -88,12 +108,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         4,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        4,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Forest",
@@ -108,12 +133,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         5,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        5,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Desert",
@@ -128,12 +158,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         6,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        6,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to City",
@@ -148,12 +183,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         7,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        7,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Ruin",
@@ -168,12 +208,17 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         8,
         0.5
+      ]
+    ],
+    "TeamCoinModifier": [
+      [
+        8,
+        1
       ]
     ],
     "AbilityDescription": "Love to go to Snowfield",
@@ -188,7 +233,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
@@ -196,6 +240,7 @@
         -0.5
       ]
     ],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Mysterious",
     "AbilityArtName": ""
   },
@@ -208,7 +253,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         0,
@@ -216,6 +260,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Plain",
     "AbilityArtName": ""
   },
@@ -228,7 +273,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         1,
@@ -236,6 +280,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Lake",
     "AbilityArtName": ""
   },
@@ -248,7 +293,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         2,
@@ -256,6 +300,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Mountain",
     "AbilityArtName": ""
   },
@@ -268,7 +313,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         3,
@@ -276,6 +320,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Cave",
     "AbilityArtName": ""
   },
@@ -288,7 +333,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         4,
@@ -296,6 +340,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Forest",
     "AbilityArtName": ""
   },
@@ -308,7 +353,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         5,
@@ -316,6 +360,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Desert",
     "AbilityArtName": ""
   },
@@ -328,7 +373,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         6,
@@ -336,6 +380,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the City",
     "AbilityArtName": ""
   },
@@ -348,7 +393,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         7,
@@ -356,6 +400,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Ruin",
     "AbilityArtName": ""
   },
@@ -368,7 +413,6 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [
       [
         8,
@@ -376,6 +420,7 @@
       ]
     ],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Slow moving in the Snowfiel",
     "AbilityArtName": ""
   },
@@ -388,9 +433,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Lazy",
     "AbilityArtName": ""
   },
@@ -403,9 +448,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Energetic",
     "AbilityArtName": ""
   },
@@ -418,9 +463,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Outdoor Creature",
     "AbilityArtName": ""
   },
@@ -433,9 +478,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Indoor Creature",
     "AbilityArtName": ""
   },
@@ -448,9 +493,9 @@
     "PostcardProbabilityC": 0.1,
     "PostcardProbabilityR": 0.05,
     "PostcardProbabilitySR": 0.02,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Photographer",
     "AbilityArtName": ""
   },
@@ -463,9 +508,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Hoarder",
     "AbilityArtName": ""
   },
@@ -478,9 +523,9 @@
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "CoinProbabilityModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
     "AbilityDescription": "Miser",
     "AbilityArtName": ""
   }

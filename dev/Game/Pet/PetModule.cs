@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
@@ -120,6 +121,12 @@ public class PetModule : BaseAzureModule
             return ErrorHandler.PetNotFound<AzfUsePetItemResult>();
         }
 
+        // check if the last used time is today, if yes, return error.
+        if (pet.LastUsedItemTime.Date == DateTime.UtcNow.Date)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(NetworkErrorCode.HasFedFood);
+        }
+
         var itemTableId = EconomicUtil.GetTableId(request.ItemFriendlyId);
         var petItemData = ConfigHandler.Tables.TbPetItem.GetOrDefault(itemTableId);
         if (petItemData == null)
@@ -129,21 +136,22 @@ public class PetModule : BaseAzureModule
 
         // consume item
         var operation = await EconomicHandler.AddOrConsumeItemAsync(entityProfile.Entity.Id, entityProfile.Entity.Type,
-                                                                    request.ItemFriendlyId,
-                                                                    EconomicHandler.OperationType.Subtract,
-                                                                    request.Amount, log);
+            request.ItemFriendlyId,
+            EconomicHandler.OperationType.Subtract,
+            request.Amount, log);
 
         if (operation.Error != null)
         {
             return ErrorHandler.ThrowError<AzfUsePetItemResult>(operation.Error);
         }
-        
+
         // calculate inhome bond modifier
         var inHomeModifier = 0f;
 
         if (!pet.IsInTeam)
         {
-            if (pet.PetData!=null && pet.PetData.UnlockAbilityIdList.TryGetValue(pet.CurrentBoundLevel, out var unlockId))
+            if (pet.PetData != null &&
+                pet.PetData.UnlockAbilityIdList.TryGetValue(pet.CurrentBoundLevel, out var unlockId))
             {
                 var unlockData = ConfigHandler.Tables.TbPetUnlockAbility.GetOrDefault(unlockId);
                 if (unlockData != null)
@@ -163,25 +171,32 @@ public class PetModule : BaseAzureModule
                 }
             }
         }
-        
+
         var totalBondVal = (petItemData.BondIncrease * request.Amount) * (1 + inHomeModifier);
 
         var levelInfo = await ExpModule.AddExpToEntityAsync<AzfAddPetBondExpResult>(request.ProfileId,
             EGhsEntityType.Pet,
-            pet.PetGameId, (int) totalBondVal);
+            pet.PetGameId, (int)totalBondVal);
 
         #endregion
 
-       
+
         // add item function to pet
-
-
         if (levelInfo.Error != null)
         {
             return ErrorHandler.ThrowError<AzfUsePetItemResult>(levelInfo.Error);
         }
 
         log?.LogInformation($"Pet Item Used Successfully. {pet.ToClientObject().PetBond}");
+
+        // write new pets into player data
+        pet.LastUsedItemTime = DateTime.UtcNow;
+        var setPetsResult = await SetWithNewestGamePetsAsync(request.ProfileId, pet, log);
+
+        if (setPetsResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<AzfUsePetItemResult>(setPetsResult.Error);
+        }
 
         return new AzfExecuteResult<AzfUsePetItemResult>()
         {
@@ -198,29 +213,6 @@ public class PetModule : BaseAzureModule
 
 
     /// <summary>
-    ///  get pet infos from user player data
-    /// </summary>
-    /// <param name="playFabId"></param>
-    /// <param name="log"></param>
-    /// <returns></returns>
-    public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
-        string playFabId, ILogger log = null)
-    {
-        log?.LogInformation("Get All Pets From User");
-        var executeResult =
-            await PlayerDataHandler.GetUserInternalDataByKey<PetPlayerDataInfo>(playFabId,
-                PlayerDataConstants.UserPetsInternalDataInfo);
-
-        if (executeResult.Error != null)
-        {
-            return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
-                                                              executeResult.Error.Message);
-        }
-
-        return executeResult;
-    }
-
-    /// <summary>
     ///   Get all pets entity objects for client
     /// </summary>
     /// <param name="log"></param>
@@ -233,7 +225,7 @@ public class PetModule : BaseAzureModule
         if (executeResult.Error != null)
         {
             return ErrorHandler.ThrowError<List<PetEntityObject>>(executeResult.Error.NetworkErrorCode,
-                                                                  executeResult.Error.Message);
+                executeResult.Error.Message);
         }
 
         var pets = executeResult.Result?.Pets;
@@ -401,6 +393,25 @@ public class PetModule : BaseAzureModule
     #endregion
 
 
+    #region pet server
+
+    public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetWithNewestGamePetsAsync(
+        string profileId, PetServerEntity newPet, ILogger logger)
+    {
+        var allUserPets = await GetAllPetsFromUser(profileId, null);
+
+        if (allUserPets.Error != null)
+        {
+            return ErrorHandler.ThrowError<UpdateUserDataResult>(allUserPets.Error);
+        }
+
+        var petDict = allUserPets.Result.Pets.ToDictionary(k => k.PetGameId, v => v);
+        petDict[newPet.PetGameId] = newPet;
+        allUserPets.Result.Pets = petDict.Values.ToList();
+        var executeRes = await SetGamePetsAsync(profileId, allUserPets.Result);
+        return executeRes;
+    }
+
     /// <summary>
     ///  Set pet data to player internal data
     /// </summary>
@@ -411,21 +422,50 @@ public class PetModule : BaseAzureModule
         string profileId, PetPlayerDataInfo dataInfoObject)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                                                                             PlayerDataUtil.CreatePlayerDataObject(
-                                                                                 PlayerDataConstants
-                                                                                     .UserPetsInternalDataInfo,
-                                                                                 dataInfoObject));
+            PlayerDataUtil.CreatePlayerDataObject(
+                PlayerDataConstants
+                    .UserPetsInternalDataInfo,
+                dataInfoObject));
         return executeRes;
     }
+
+    /// <summary>
+    ///  get pet infos from user player data
+    /// </summary>
+    /// <param name="playFabId"></param>
+    /// <param name="log"></param>
+    /// <returns></returns>
+    public static async Task<AzfExecuteResult<PetPlayerDataInfo>> GetAllPetsFromUser(
+        string playFabId, ILogger log = null)
+    {
+        log?.LogInformation("Get All Pets From User");
+        var executeResult =
+            await PlayerDataHandler.GetUserInternalDataByKey<PetPlayerDataInfo>(playFabId,
+                PlayerDataConstants.UserPetsInternalDataInfo);
+
+        if (executeResult.Error != null)
+        {
+            return ErrorHandler.ThrowError<PetPlayerDataInfo>(executeResult.Error.NetworkErrorCode,
+                executeResult.Error.Message);
+        }
+
+        return executeResult;
+    }
+
+    #endregion
+
+    #region wallet pet
 
     public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetWalletPetsAsync(
         string profileId, WalletPetDataInfo dataInfoObject, ILogger logger)
     {
         var executeRes = await PlayerDataHandler.UpdateUserInternalDataAsync(profileId,
-                                                                             PlayerDataUtil.CreatePlayerDataObject(
-                                                                                 PlayerDataConstants
-                                                                                     .WalletPetsInternalDataInfo,
-                                                                                 dataInfoObject));
+            PlayerDataUtil.CreatePlayerDataObject(
+                PlayerDataConstants
+                    .WalletPetsInternalDataInfo,
+                dataInfoObject));
         return executeRes;
     }
+
+    #endregion
 }

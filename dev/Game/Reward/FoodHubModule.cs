@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -135,8 +136,7 @@ namespace Uholumin.Ghostmon.Reward
                 new InventoryItemReference()
                 {
                     AlternateId =
-                        EconomicSystemConstants.GetCurrencyAlternateId(
-                            EGameFabResType.GhostCoin)
+                        EconomicUtil.GetCurrencyAlternateId(EGameFabResType.GhostCoin)
                 }, toConsumeGhostCoin);
 
             // consume the food

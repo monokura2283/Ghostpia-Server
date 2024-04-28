@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using dev.Entity;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -95,6 +96,73 @@ public class EconomicHandler : BaseAzureModule
         };
     }
 
+    [FunctionName(AFunctions.SellItemMethod)]
+    public static async Task<dynamic> SellInventoryItemTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+
+        var azfRequest = context.GetRequest<AzfSellItemRequest>();
+        var entityProfile = context.CallerEntityProfile;
+
+        var friendlyName = EconomicUtil.GetCurrencyFriendlyName(EGameFabResType.GhostCoin);
+        var tableId = EconomicUtil.GetTableId(friendlyName);
+        if (tableId.IsNullOrEmpty()) return ErrorHandler.InvalidRequest<AzfSellItemResult>();
+        var resType = EconomicUtil.GetResType(friendlyName);
+        var unitPrice = 0;
+    
+        switch (resType)
+        {
+            case EGameFabResType.PetItem:
+                unitPrice = ConfigHandler.GetPetItem(tableId)?.Price ?? 0;
+                break;
+            case EGameFabResType.FurnitureItem:
+                unitPrice = ConfigHandler.GetFurniture(tableId)?.Price ?? 0;
+                break;
+            case EGameFabResType.TravelItem:
+                unitPrice = ConfigHandler.GetTravelItem(tableId)?.Price ?? 0;
+                break;
+            case EGameFabResType.None:
+            case EGameFabResType.PostCard:
+            case EGameFabResType.GhostCoin:
+            case EGameFabResType.GameSpiritualPower:
+            case EGameFabResType.PetPoolItem:
+            case EGameFabResType.GhostPet:
+                return ErrorHandler.InvalidRequest<AzfSellItemResult>();
+        }
+
+        var consumeTask = AddOrConsumeItemAsync(entityProfile.Entity.Id,
+            entityProfile.Entity.Type,
+            azfRequest.ItemFriendlyId, OperationType.Subtract, azfRequest.Amount, log);
+
+        var getMoneyTask = AddOrConsumeItemAsync(entityProfile.Entity.Id,
+            entityProfile.Entity.Type,
+            friendlyName, OperationType.Add, unitPrice * azfRequest.Amount, log);
+
+        var results = await Task.WhenAll(consumeTask, getMoneyTask);
+
+        if (results.Any(res => res.Error != null))
+        {
+            return ErrorHandler.ThrowError<AzfSellItemResult>(results.First(res => res.Error != null).Error);
+        }
+
+        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
+        if (result.Error != null)
+        {
+            return ErrorHandler.ThrowError(result.Error);
+        }
+
+        return new AzfSellItemResult()
+        {
+            IsSuccess = true,
+            Inventory = result.Result
+        };
+    }
+
     #endregion
 
 
@@ -120,7 +188,7 @@ public class EconomicHandler : BaseAzureModule
         var operation = GenerateInventoryOperation(operationType,
             new InventoryItemReference()
             {
-                AlternateId = EconomicSystemConstants.GetAlternateId(friendlyId)
+                AlternateId = EconomicUtil.GetAlternateId(friendlyId)
             },
             amount);
 
@@ -177,8 +245,8 @@ public class EconomicHandler : BaseAzureModule
                 continue;
             }
 
-            var ctype = EconomicSystemConstants.GetCurrencyTypeByFriendlyName(itemProperty.FriendlyName);
-            log.LogInformation($"Currency type: {ctype} - {itemProperty.FriendlyName}");
+            var ctype = EconomicUtil.GetCurrencyTypeByFriendlyName(itemProperty.FriendlyName);
+            log?.LogInformation($"Currency type: {ctype} - {itemProperty.FriendlyName}");
             // set currency pack
             userCurrencies.Add(new CurrencyPackObject()
             {
