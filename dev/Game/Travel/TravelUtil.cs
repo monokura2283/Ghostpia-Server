@@ -50,7 +50,7 @@ public class TravelUtil
         log?.LogInformation(
             $"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
 
-        var foundDefiendSubRoute = false;
+        var hasRoute = false;
 
         if (travelTeamData.MapItems.Any())
         {
@@ -58,14 +58,15 @@ public class TravelUtil
             var definedSubRoute = MapLoader.GetDefinedSubRoute(destinationAreaId);
             if (definedSubRoute != null)
             {
-                foundDefiendSubRoute = true;
-              
+                hasRoute = true;
+
+
                 log?.LogInformation(
                     $"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
             }
         }
 
-        if (!foundDefiendSubRoute) // use normal way points
+        if (!hasRoute) // use normal way points
         {
             // 2. simulate travel to get waypoints
             ForwardMoveNextStep(GameConstants.START_AREA_ID, totalStamina, beginTripDateTime, 0, map, routeData,
@@ -108,7 +109,62 @@ public class TravelUtil
         TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         log?.LogInformation("MoveNextStep -> " + inWhichAreaId + " | " + stamina + " | " + passedTime);
+        StepIntoArea(inWhichAreaId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData, log);
+        // find next path node in path dictionary
+        var inWhichPath = PickPath(inWhichAreaId, stamina, beginTripDateTime, passedTime, map, routeData,
+            travelTeamData,
+            log);
 
+        if (inWhichPath.IsNullOrEmpty()) return; // no path to go
+        var toWhichId = StepIntoPath(inWhichPath, stamina, beginTripDateTime, passedTime, map, routeData,
+            travelTeamData, log);
+        // start next iteration
+        ForwardMoveNextStep(toWhichId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData,
+            log);
+    }
+
+    private static void DefinedMoveNextStep(List<TravelWaypoint> definedRoute, int index, float stamina,
+        DateTime beginTripDateTime,
+        float passedTime,
+        TravelMapDataModel map,
+        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+    {
+        if (index >= definedRoute.Count) return;
+        var waypoint = definedRoute[index];
+        if (waypoint == null) return;
+
+        log?.LogInformation("Defined Move Step -> " + waypoint.NodeId + " | " + waypoint.NodeType + "|" + stamina +
+                            " | " + passedTime);
+        StepIntoArea(waypoint.NodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData, log);
+        if (index + 1 >= definedRoute.Count) return;
+        var pathWaypoint = definedRoute[index + 1];
+        StepIntoPath(pathWaypoint.NodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData, log);
+
+        DefinedMoveNextStep(definedRoute, index + 2, stamina, beginTripDateTime, passedTime, map, routeData,
+            travelTeamData, log);
+    }
+
+
+    private static string PickPath(string inWhichAreaId, float stamina, DateTime beginTripDateTime,
+        float passedTime,
+        TravelMapDataModel map,
+        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+    {
+        /* find next path node  in path dictionary */
+        map.PathDataDictionary.TryGetValue(inWhichAreaId, out var paths);
+        log?.LogInformation("find next node child count:  " + paths?.Count);
+        if (paths == null) return null;
+        var inWhichPathKey = ChoosePath(paths, log);
+        if (inWhichPathKey.IsNullOrEmpty()) return null; // no path to go
+        return inWhichPathKey;
+    }
+
+
+    private static void StepIntoArea(string inWhichAreaId, float stamina, DateTime beginTripDateTime,
+        float passedTime,
+        TravelMapDataModel map,
+        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+    {
         // add current stand area node to waypoints
         var areaTable = ConfigHandler.Tables.TbNode;
         var rewardTable = ConfigHandler.Tables.TbTravelReward;
@@ -117,7 +173,6 @@ public class TravelUtil
         // add current area node to waypoints
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId,
             GetTripDateTime(beginTripDateTime, passedTime)));
-
 
         // if the area node contains reward, then add to rewardRecords
         if (areaData.RewardIdList is { Count: > 0 })
@@ -134,17 +189,16 @@ public class TravelUtil
                 RewardData = rewardData
             });
         }
+    }
 
-        /* find next path node  in path dictionary */
-        map.PathDataDictionary.TryGetValue(inWhichAreaId, out var paths);
-        log?.LogInformation("find next node child count:  " + paths?.Count);
-        if (paths == null) return;
-        var inWhichPathKey = ChoosePath(paths, log);
-        if (inWhichPathKey.IsNullOrEmpty()) return; // no path to go
-
+    private static string StepIntoPath(string inWhichPathKey, float stamina, DateTime beginTripDateTime,
+        float passedTime,
+        TravelMapDataModel map,
+        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+    {
         var pathTable = ConfigHandler.Tables.TbPath;
         var pathData = pathTable.GetOrDefault(inWhichPathKey);
-        if (pathData == null) return; // path id not found
+        if (pathData == null) return null; // path id not found
 
         log?.LogInformation($"Try path properties: {inWhichPathKey} | {pathData.PathType} : {pathData.Length}");
 
@@ -154,7 +208,7 @@ public class TravelUtil
         var timeSpentInThePath = GetTimeSpentInThePath(pathLength, pathType);
         // TODO - now stamina is the same as time
         var staminaSpentInThePath = timeSpentInThePath;
-        if (timeSpentInThePath > stamina) return; // not enough stamina to move to next area -> End
+        if (timeSpentInThePath > stamina) return null; // not enough stamina to move to next area -> End
 
         // update team data
         stamina -= staminaSpentInThePath;
@@ -169,10 +223,7 @@ public class TravelUtil
         // update time
         routeData.DurationTime += TimeSpan.FromMinutes(passedTime); // todo use real data 
 
-
-        // start next iteration
-        ForwardMoveNextStep(pathData.EndNodeId, stamina, beginTripDateTime, passedTime, map, routeData, travelTeamData,
-            log);
+        return pathData.EndNodeId;
     }
 
     #endregion
