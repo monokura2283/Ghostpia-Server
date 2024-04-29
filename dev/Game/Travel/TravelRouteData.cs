@@ -49,10 +49,33 @@ public class TravelWaypoint
         };
     }
 
+    public static TravelWaypoint Create(EMapNodeType nodeType, string nodeId)
+    {
+        return new TravelWaypoint()
+        {
+            NodeType = nodeType,
+            NodeId = nodeId,
+        };
+    }
+    
     public CfgPath PathData => ConfigHandler.Tables.TbPath.GetOrDefault(NodeId);
 
     public CfgNode NodeData => ConfigHandler.Tables.TbNode.GetOrDefault(NodeId);
 }
+
+
+public class SearchWaypointData
+{
+    public EMapNodeType NodeType { get; set; }
+    public string NodeId { get; set; }
+    
+    
+    public CfgPath PathData => ConfigHandler.Tables.TbPath.GetOrDefault(NodeId);
+
+    public CfgNode NodeData => ConfigHandler.Tables.TbNode.GetOrDefault(NodeId);
+    public SearchWaypointData Parent { get; set; }
+}
+
 
 public class RewardItemRecord
 {

@@ -245,7 +245,8 @@ public class PostcardHandler : BaseAzureModule
         
         for (int i = 0; i < postcardData.PostcardId.Count; i++)
         {
-            if (  postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)  && userPostcards.ContainsKey(postcardData.PostcardId[i]))
+            if (  postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)
+                  && userPostcards.ContainsKey(postcardData.PostcardId[i]))
             {
                 continue;
             }

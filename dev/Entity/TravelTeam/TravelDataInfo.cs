@@ -49,6 +49,14 @@ namespace dev.Entity.TeamBuff
 
         #endregion
 
+        #region progressive properties
+        
+        public float CurrentStamina;
+        
+        public float CurrentPassedTime;
+
+        #endregion
+        
         #region worker
 
         private BuffDataWorker _buffDataWorker = null;

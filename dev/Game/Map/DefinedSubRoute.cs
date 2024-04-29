@@ -6,5 +6,10 @@ namespace Uholumin.Ghostmon.Map;
 public class DefinedSubRoute
 {
     public string DestinationNodeId { get; set; }
-    public List<TravelWaypoint> WayPoints { get; set; } = new();
+    public  List< List<SearchWaypointData>> PathsList { get; set; } = new();
+
+    public DefinedSubRoute(string destinationNodeId)
+    {
+        DestinationNodeId = destinationNodeId;
+    }
 }
