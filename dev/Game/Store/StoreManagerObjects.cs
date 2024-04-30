@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using cfg;
 using Codes.Network.Core.Shared.Defines;
 using Microsoft.Extensions.Logging;
@@ -114,4 +115,14 @@ public enum EGhostCoinStoreCategory
     PetItemStore = 0,
     FurnitureItemStore = 1,
     TravelItemStore = 2,
+}
+
+public class GameStoreUpdateDataInfo
+{
+    public DateTime LastUpdateTime;
+}
+
+public class GameFabStoreDatabase
+{
+    public List<FabStore> FabStores = new();
 }

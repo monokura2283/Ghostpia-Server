@@ -209,7 +209,7 @@ public class TravelTaskModule : BaseAzureModule
             var travelEndTime = rewardData.ExploredEndTime;
             var isWaitToReward = ServerTimeUtc > travelEndTime && rewardData.ClaimStatus == ClaimStatus.Unrewarded;
 
-            log?.LogInformation($" completReward is WaitToClaim: {isWaitToReward}");
+            log?.LogInformation($" complete Reward is WaitToClaim: {isWaitToReward}");
 
             if (isWaitToReward)
             {
@@ -229,16 +229,7 @@ public class TravelTaskModule : BaseAzureModule
                         claimResult.Error.Message);
                 }
 
-                // grant reward to player   update packs
-                var toClaimRewardBundle = new BundledRewardDataObject()
-                {
-                    RewardItems = rewardData.RewardItems,
-                    CurrencyPacks = rewardData.CurrencyPacks
-                };
-                log?.LogInformation(
-                    $" grant reward to player {rewardData.RewardId} | items: {toClaimRewardBundle.RewardItems.Count} | currency: {toClaimRewardBundle.CurrencyPacks.Count}");
-
-                var claimReward = await RewardHandler.GrantRewardToProfileAsync(toClaimRewardBundle, request.ProfileId,
+                var claimReward = await RewardHandler.GrantRewardToProfileAsync(rewardData, request.ProfileId,
                     entityProfile.Entity, log);
 
                 if (claimResult.Error != null)
@@ -251,7 +242,7 @@ public class TravelTaskModule : BaseAzureModule
                 // return the reward
                 return new AzfGrantRewardResult()
                 {
-                    OriginReward = toClaimRewardBundle
+                    OriginReward = claimReward.Result.OriginReward
                 };
             }
             else if (rewardData.ClaimStatus == ClaimStatus.Rewarded)

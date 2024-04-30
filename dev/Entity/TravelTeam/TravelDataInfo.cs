@@ -16,7 +16,7 @@ namespace dev.Entity.TeamBuff
     public class TravelDataInfo
     {
         #region Suitcase
-      
+
         /// <summary>
         ///  get the suitcase speed modifiers lookup
         /// </summary>
@@ -30,8 +30,8 @@ namespace dev.Entity.TeamBuff
 
         public float TotalSuitcaseAddedStamina;
 
-        public List<string> MapItems;
-        public List<string> SpecialPhotoItems;
+        public List<string> MapItems = new List<string>();
+        public List<string> SpecialPhotoItems = new List<string>();
 
         #endregion
 
@@ -50,13 +50,13 @@ namespace dev.Entity.TeamBuff
         #endregion
 
         #region progressive properties
-        
+
         public float CurrentStamina;
-        
+
         public float CurrentPassedTime;
 
         #endregion
-        
+
         #region worker
 
         private BuffDataWorker _buffDataWorker = null;
@@ -64,7 +64,6 @@ namespace dev.Entity.TeamBuff
         #endregion
 
         #region DEV
-
 
         public async void SaveToPlayerDataDevLog(string playerFabId)
         {
@@ -92,21 +91,21 @@ namespace dev.Entity.TeamBuff
                 SuitcaseItemAmount.TryAdd(tableData.TravelItemId, 0);
                 SuitcaseItemAmount[tableData.TravelItemId] += item.Amount;
 
-                
+
                 // process map item
                 if (tableId.StartsWith(DataTableConstants.MAP_TRAVEL_ITEM_PREFIX))
                 {
                     MapItems ??= new List<string>();
                     MapItems.Add(tableId);
                 }
-                
+
                 // process postcard item
                 if (tableId.StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX))
                 {
                     SpecialPhotoItems ??= new List<string>();
                     SpecialPhotoItems.Add(tableId);
                 }
-                
+
                 //
                 // logger?.LogInformation(
                 //     $"TravelDataInfo.Build: SuitcaseItemAmount: {SuitcaseItemAmount[tableData.TravelItemId]}");
@@ -125,7 +124,6 @@ namespace dev.Entity.TeamBuff
 
                 // get stamina data
                 TotalSuitcaseAddedStamina += tableData.StaminaModifier * item.Amount;
-
             }
 
             return this;

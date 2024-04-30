@@ -34,9 +34,9 @@ namespace Uholumin.Ghostmon
         public const float GHOST_COIN_AFTER_TRAVEL_DIVIDER = 5f;
         public const float SPP_AFTER_TRAVEL_DIVIDER = 12f;
         public const float BOND_AFTER_TRAVEL_BASE = 25f;
-        
+
         //
-        
+
         public static readonly Dictionary<int, int> PathCountToPathsToSelectMap = new()
         {
             { 5, 1 },
@@ -78,10 +78,9 @@ namespace Uholumin.Ghostmon
         public const string TravelTeamInternalDataKey = "TravelTeamDataInfo";
         public const string HouseInternalDataKey = "HouseDataInfo";
         public const string ToClaimPostcardDataKey = "ToClaimPostcardData";
-        
-        public const string DevLogTravelRouteDataKey  = "Dev_TravelRouteDataInfo";
-        public const string DevLogTravelTeamDataKey  = "Dev_TravelTeamDataInfo";
 
+        public const string DevLogTravelRouteDataKey = "Dev_TravelRouteDataInfo";
+        public const string DevLogTravelTeamDataKey = "Dev_TravelTeamDataInfo";
     }
 
     public class EconomicSystemConstants
@@ -89,9 +88,6 @@ namespace Uholumin.Ghostmon
         public const string FriendlyId = "FriendlyId";
         public const string CurrencyGhostCoinFriendlyName = "Currency_GhostCoin";
         public const string CurrencySpiritualPowerFriendlyName = "Currency_SpiritualPower";
-
-
-     
     }
 
     public class DataTableConstants
@@ -100,5 +96,12 @@ namespace Uholumin.Ghostmon
         public const string MAP_TRAVEL_ITEM_PREFIX = "4";
         public const string SPHOTO_TRAVEL_ITEM_PREFIX = "8";
         public const string BUS_TICKET_TRAVEL_ITEM_PREFIX = "3";
+    }
+
+
+    public class TitleDataConstants
+    {
+        public const string GameStoreTitleDataKey = "GameStoreData";
+        public const string GameStoreUpdateTime = "GameStoreUpdateTime";
     }
 }

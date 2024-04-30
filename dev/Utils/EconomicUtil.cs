@@ -21,6 +21,7 @@ public class EconomicUtil
     public static string GetTableId(string friendlyName)
     {
         if (friendlyName.IsNullOrEmpty()) return string.Empty;
+        friendlyName = friendlyName.Trim();
         var split = friendlyName.Split('_');
         if (split.Length == 2)
         {

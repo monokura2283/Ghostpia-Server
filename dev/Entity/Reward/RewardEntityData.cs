@@ -25,14 +25,14 @@ namespace dev.Entity.Reward
             DateTime exploredEndTime, CompleteTravelRewardBundle completeTravelRewardBundle,
             ClaimStatus claimStatus = ClaimStatus.Unrewarded)
         {
-           
-            
 
-            return new TravelRewardUserEntityDataObject()
+            return new TravelRewardUserEntityDataObject
             {
+                ExperienceValue = 0,
                 RewardId = rewardId,
                 ClaimStatus = claimStatus,
                 RewardItems = completeTravelRewardBundle?.RewardItems,
+                BondRewardData = completeTravelRewardBundle?.BondRewardData,
                 ExploredStartTime = exploredStartTime,
                 ExploredEndTime = exploredEndTime,
                 CurrencyPacks = new List<CurrencyPackObject>()
@@ -48,7 +48,8 @@ namespace dev.Entity.Reward
                         Amount = completeTravelRewardBundle?.GameSpiritualPower ?? 1
                     }
                 },
-              
+
+
             };
         }
     }

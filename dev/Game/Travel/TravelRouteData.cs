@@ -154,6 +154,8 @@ public class CompleteTravelRewardBundle
             BondRewardData = new List<BondRewardDataObject>();
         }
 
+      
+        
         foreach (var petGameId in teamPetGameIds)
         {
             var bondRewardData = BondRewardData.Find(x => x.PetGameId == petGameId);
@@ -166,5 +168,6 @@ public class CompleteTravelRewardBundle
                 });
             }
         }
+        
     }
 }

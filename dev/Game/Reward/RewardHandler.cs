@@ -124,6 +124,24 @@ public class RewardHandler : BaseAzureModule
 
     #region grant to profile
 
+    public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantRewardToProfileAsync(
+        TravelRewardUserEntityDataObject rewardObject,
+        string profileId, PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+    {
+        // grant reward to player   update packs
+        var toClaimRewardBundle = new BundledRewardDataObject()
+        {
+            RewardItems = rewardObject.RewardItems,
+            CurrencyPacks = rewardObject.CurrencyPacks,
+            BondRewardData = rewardObject.BondRewardData
+        };
+
+        log?.LogInformation(
+            $" grant reward to player {rewardObject.RewardId} | items: {toClaimRewardBundle.RewardItems.Count} | currency: {toClaimRewardBundle.CurrencyPacks.Count}");
+        return await GrantRewardToProfileAsync(toClaimRewardBundle, profileId, entityKey, log);
+    }
+
+
     /// <summary>
     ///  Grant reward to the profile, update the inventory, currency, exp, etc
     ///  [important] The amount must be positive
@@ -290,7 +308,9 @@ public class RewardHandler : BaseAzureModule
             return new TravelRewardUserEntityDataObject();
         }
 
-        bundle.UpdateBoundRewardData(travelTeamEntity.TeamPlayers.Select(p => p.PetGameId).ToList());
+        var teamPetGameIds = travelTeamEntity.TeamPlayers.Select(p => p.PetGameId).ToList();
+        log?.LogInformation($"Update Bound Reward Data {teamPetGameIds.Count} | BondValue: {bundle.AddBoundValue}");
+        bundle.UpdateBoundRewardData(teamPetGameIds);
         var rewardGameId = $"{profileId}_{beginTime}_{endTime}";
         log?.LogInformation("Build Reward Object" + rewardGameId);
         return TravelRewardUserEntityDataObject.Build(rewardGameId, beginTime, endTime, bundle, ClaimStatus.Unrewarded);

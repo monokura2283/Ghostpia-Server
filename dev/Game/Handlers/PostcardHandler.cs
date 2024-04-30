@@ -44,7 +44,7 @@ public class PostcardHandler : BaseAzureModule
         if (postcards.Error != null)
         {
             return ErrorHandler.ThrowError<AzfClaimPostcardsResult>(postcards.Error.NetworkErrorCode,
-                                                                    postcards.Error.Message);
+                postcards.Error.Message);
         }
 
         return new AzfClaimPostcardsResult()
@@ -110,9 +110,9 @@ public class PostcardHandler : BaseAzureModule
 
 
         var newPostcardList = inTravelReward.PostcardRewardTimePairs
-                                            .Select(element => CreatePostcard(
-                                                        teamEntityObject, element.CreateTime, element.PostcardTableId))
-                                            .Where(postCard => postCard != null).ToList();
+            .Select(element => CreatePostcard(
+                teamEntityObject, element.CreateTime, element.PostcardTableId))
+            .Where(postCard => postCard != null).ToList();
 
         // write new postcard data to player data
         if (newPostcardList.Count > 0)
@@ -126,7 +126,7 @@ public class PostcardHandler : BaseAzureModule
     }
 
     public static PostcardEntityObject CreatePostcard(TravelTeamEntityObject travelTeam,
-                                                      DateTime dateTime, string postcardTableId)
+        DateTime dateTime, string postcardTableId)
     {
         if (travelTeam == null || postcardTableId.IsNullOrEmpty())
         {
@@ -160,7 +160,7 @@ public class PostcardHandler : BaseAzureModule
         if (getAllCachedPostcards.Error != null)
         {
             return ErrorHandler.ThrowError<List<PostcardEntityObject>>(getAllCachedPostcards.Error.NetworkErrorCode,
-                                                                       getAllCachedPostcards.Error.Message);
+                getAllCachedPostcards.Error.Message);
         }
 
         var postcardList = getAllCachedPostcards.Result;
@@ -220,7 +220,7 @@ public class PostcardHandler : BaseAzureModule
             PlayFabId = playFabId,
             Data = new Dictionary<string, string>()
             {
-                {PlayerDataConstants.ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject)}
+                { PlayerDataConstants.ToClaimPostcardDataKey, JsonConvert.SerializeObject(dataObject) }
             },
         });
 
@@ -233,27 +233,31 @@ public class PostcardHandler : BaseAzureModule
     }
 
     public static string SelectPostcardByWeight(string travelPostcardId,
-                                                Dictionary<string, PostcardEntityObject> userPostcards)
+        Dictionary<string, PostcardEntityObject> userPostcards, ILogger log)
     {
+        log?.LogInformation($"Selecting travelPostcardId by weight for {travelPostcardId}");
+
         var travelPostcardTable = ConfigHandler.Tables.TbTravelPostcard;
         var postcardData = travelPostcardTable.GetOrDefault(travelPostcardId);
         if (postcardData == null) return null;
-
+        log?.LogInformation($"Selecting postcardData -> {postcardData.PostcardId.Count()}");
         // filer out the postcards that are already in the user's postcard list when the postcard is 4-star
 
-        var postcardPoolIndex = new List<int>(); 
-        
+        var postcardPoolIndex = new List<int>();
+
         for (int i = 0; i < postcardData.PostcardId.Count; i++)
         {
-            if (  postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)
-                  && userPostcards.ContainsKey(postcardData.PostcardId[i]))
-            {
-                continue;
-            }
+            //todo remove ssr condition 
+            // // if (postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)
+            // //     && userPostcards.ContainsKey(postcardData.PostcardId[i]))
+            // {
+            //     continue;
+            // }
+
             postcardPoolIndex.Add(i);
         }
-        
-        
+
+
         // create a accumulative list of the percentage
         var accumulativeList = new List<float>();
         var total = 0f;
@@ -264,10 +268,14 @@ public class PostcardHandler : BaseAzureModule
             total += postcardData.Percentage[index];
             accumulativeList.Add(total);
         }
-        
+
+        // print accumulative list join by ,
+        log?.LogInformation($"Selecting accumulativeList -> {string.Join(",", accumulativeList)}");
 
         // get a random number between 0 and 100
         var random = _random.NextDouble() * 100;
+
+        log?.LogInformation(($"Selecting random number -> {random}"));
         // check which range the random number falls into
         for (int i = 0; i < accumulativeList.Count; i++)
         {
@@ -277,6 +285,7 @@ public class PostcardHandler : BaseAzureModule
                 return postcardData.PostcardId[postcardIdIndex];
             }
         }
+
 
         return null;
     }

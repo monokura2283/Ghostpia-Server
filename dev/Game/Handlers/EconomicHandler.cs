@@ -108,13 +108,12 @@ public class EconomicHandler : BaseAzureModule
 
         var azfRequest = context.GetRequest<AzfSellItemRequest>();
         var entityProfile = context.CallerEntityProfile;
-
-        var friendlyName = EconomicUtil.GetCurrencyFriendlyName(EGameFabResType.GhostCoin);
-        var tableId = EconomicUtil.GetTableId(friendlyName);
+        var coinFriendlyName = EconomicUtil.GetCurrencyFriendlyName(EGameFabResType.GhostCoin);
+        var tableId = EconomicUtil.GetTableId(azfRequest.ItemFriendlyId);
         if (tableId.IsNullOrEmpty()) return ErrorHandler.InvalidRequest<AzfSellItemResult>();
-        var resType = EconomicUtil.GetResType(friendlyName);
+        var resType = EconomicUtil.GetResType(azfRequest.ItemFriendlyId);
+         log?.LogInformation( $"Sell Item: {azfRequest.ItemFriendlyId} - {resType}");
         var unitPrice = 0;
-    
         switch (resType)
         {
             case EGameFabResType.PetItem:
@@ -135,18 +134,20 @@ public class EconomicHandler : BaseAzureModule
                 return ErrorHandler.InvalidRequest<AzfSellItemResult>();
         }
 
+        log?.LogInformation( $"Sell Item: {azfRequest.ItemFriendlyId} - {unitPrice}");
         var consumeTask = AddOrConsumeItemAsync(entityProfile.Entity.Id,
             entityProfile.Entity.Type,
             azfRequest.ItemFriendlyId, OperationType.Subtract, azfRequest.Amount, log);
 
         var getMoneyTask = AddOrConsumeItemAsync(entityProfile.Entity.Id,
             entityProfile.Entity.Type,
-            friendlyName, OperationType.Add, unitPrice * azfRequest.Amount, log);
+            coinFriendlyName, OperationType.Add, unitPrice * azfRequest.Amount, log);
 
         var results = await Task.WhenAll(consumeTask, getMoneyTask);
 
         if (results.Any(res => res.Error != null))
         {
+            log?.LogError($"Sell Item error:  {results.First(res => res.Error != null).Error}");
             return ErrorHandler.ThrowError<AzfSellItemResult>(results.First(res => res.Error != null).Error);
         }
 
