@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices.ComTypes;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
@@ -47,9 +48,8 @@ public class MapLoader
     /// <summary>
     ///  key - {areaId}|{subRouteId}, value - DefinedSubRoute
     /// </summary>
-    /// <param name="id"></param>
     /// <returns></returns>
-    public static DefinedSubRoute GetDefinedSubRoute(string destinationId)
+    public static DefinedSubRoute GetDefinedSubRoute(string destinationId, ILogger logger)
     {
         var subKey = $"{GameConstants.MAP_AREA_ID}|{destinationId}";
         if (DefinedSubRoutesDictionary.TryGetValue($"{subKey}", out var subRoute))
@@ -60,6 +60,7 @@ public class MapLoader
         var map = GetTravelMap();
         var definedSubRoute = new DefinedSubRoute(subKey);
         definedSubRoute.PathsList = new List<List<SearchWaypointData>>();
+        logger?.LogInformation($"GetDefinedSubRoute - destinationId: {destinationId}");
         // try use BFS to find all paths to the area node with destinationId
         var queue = new Queue<SearchWaypointData>();
         var visited = new HashSet<string>();
@@ -71,9 +72,15 @@ public class MapLoader
             NodeType = EMapNodeType.AreaNode
         });
 
+        // logger?.LogInformation(
+        //     $"GetDefinedSubRoute - start from the start node: {queue.FirstOrDefault().NodeId} - {queue.FirstOrDefault().NodeType}");
+
         while (queue.Count > 0)
         {
             var current = queue.Dequeue();
+
+     //       logger?.LogInformation($"GetDefinedSubRoute - current: {current.NodeId} - {current.NodeType}");
+
             if (current.NodeId == destinationId && current.NodeType == EMapNodeType.AreaNode)
             {
                 // find a path
@@ -98,10 +105,20 @@ public class MapLoader
 
                 visited.Add(visitedKey);
 
+             //   logger?.LogInformation($"GetDefinedSubRoute - visitedKey: {visitedKey}");
+
                 switch (current.NodeType)
                 {
                     // if it is an area node, then the next linked node is a path node
                     case EMapNodeType.AreaNode:
+                        
+                        // if the path dictionary does not contain the current node id, then skip
+                       
+                        if (!map.PathDataDictionary.ContainsKey(current.NodeId))
+                        {
+                            break;
+                        }
+                        
                         var node = map.PathDataDictionary[current.NodeId];
                         foreach (var path in node.Values)
                         {
@@ -117,6 +134,14 @@ public class MapLoader
                         break;
                     // if it is a path node, then the next linked node is an area node
                     case EMapNodeType.PathNode:
+                   
+                        // if the area dictionary does not contain the current node id, then skip
+                       
+                        if (!map.AreaDataDictionary.ContainsKey(current.NodeId))
+                        {
+                            break;
+                        }
+                        
                         var areaNode = map.AreaDataDictionary[current.NodeId];
                         foreach (var area in areaNode.Values)
                         {
@@ -128,11 +153,21 @@ public class MapLoader
                             };
                             queue.Enqueue(areaData);
                         }
+
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();
                 }
             }
+        }
+
+
+        logger?.LogInformation($"GetDefinedSubRoute - definedSubRoute: {definedSubRoute}");
+        // print all paths
+        foreach (var path in definedSubRoute.PathsList)
+        {
+            var pathStr = string.Join(" -> ", path);
+            logger?.LogInformation($"GetDefinedSubRoute - path: {pathStr}");
         }
 
         return definedSubRoute;

@@ -2,10 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using cfg.Travel.Event;
 using dev.Server.StorageTable;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
 using Microsoft.Extensions.Logging;
@@ -248,6 +246,7 @@ public class PostcardHandler : BaseAzureModule
         for (int i = 0; i < postcardData.PostcardId.Count; i++)
         {
             //todo remove ssr condition 
+            
             // // if (postcardData.PostcardId[i].StartsWith(DataTableConstants.SSR_POSTCARD_PREFIX)
             // //     && userPostcards.ContainsKey(postcardData.PostcardId[i]))
             // {
@@ -265,14 +264,14 @@ public class PostcardHandler : BaseAzureModule
         for (int i = 0; i < postcardPoolIndex.Count; i++)
         {
             var index = postcardPoolIndex[i];
-            total += postcardData.Percentage[index];
+            total += postcardData.Percentage[index] * 100;
             accumulativeList.Add(total);
         }
 
         // print accumulative list join by ,
         log?.LogInformation($"Selecting accumulativeList -> {string.Join(",", accumulativeList)}");
 
-        // get a random number between 0 and 100
+        // get a random number between 0 and total
         var random = _random.NextDouble() * 100;
 
         log?.LogInformation(($"Selecting random number -> {random}"));
@@ -285,7 +284,6 @@ public class PostcardHandler : BaseAzureModule
                 return postcardData.PostcardId[postcardIdIndex];
             }
         }
-
 
         return null;
     }

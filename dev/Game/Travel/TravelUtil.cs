@@ -31,10 +31,10 @@ public class TravelUtil
     /// <param name="log"></param>
     /// <returns></returns>
     public static TravelRouteData GenerateTravelRoute(string playerFabId, TravelMapDataModel map,
-        TravelTeamEntityObject teamData,
-        DateTime beginTripDateTime,
-        Dictionary<string, PostcardEntityObject> userPostcards,
-        ILogger log)
+                                                      TravelTeamEntityObject teamData,
+                                                      DateTime beginTripDateTime,
+                                                      Dictionary<string, PostcardEntityObject> userPostcards,
+                                                      ILogger log)
     {
         if (teamData == null || map == null) return null;
         var routeData = new TravelRouteData();
@@ -52,15 +52,17 @@ public class TravelUtil
             $"Team Buffs: {string.Join(",", travelTeamData.PetTeamBuffs.Select(b => b.ElementBuffType))}");
 
         DefinedSubRoute definedSubRoute = null;
-        // if (travelTeamData.MapItems.Any())
-        // {
-        //     var destinationAreaId = travelTeamData.MapItems.GetRandomItem();
-        //     definedSubRoute = MapLoader.GetDefinedSubRoute(destinationAreaId);
-        // }
+        if (travelTeamData.MapItems.Any())
+        {
+            var destinationAreaId = travelTeamData.MapItems.GetRandomItem();
+            definedSubRoute = MapLoader.GetDefinedSubRoute(destinationAreaId, log);
+            log?.LogInformation($"destination area id: {destinationAreaId}");
+            log?.LogInformation($"destination paths : {definedSubRoute.PathsList.Count}");
+        }
 
         // 2. simulate travel to get waypoints
         ForwardMoveNextStep(GameConstants.START_AREA_ID, beginTripDateTime, map, definedSubRoute, routeData,
-            travelTeamData, log);
+                            travelTeamData, log);
         log?.LogInformation($"Travel waypoints: {string.Join("->", routeData.WayPoints.Select(wp => wp.NodeId))}");
 
         /* ----------- end of simulate travel to get waypoints --------------- */
@@ -90,46 +92,53 @@ public class TravelUtil
     /// <param name="routeData"></param>
     /// <param name="travelTeamData"></param>
     /// <param name="log"></param>
-    /// <param name="stamina"></param>
-    /// <param name="passedTime"></param>
     private static void ForwardMoveNextStep(string inWhichAreaId, DateTime beginTripDateTime, TravelMapDataModel map,
-        DefinedSubRoute definedSubRoute,
-        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+                                            DefinedSubRoute definedSubRoute,
+                                            TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         log?.LogInformation("MoveNextStep -> " + inWhichAreaId + " | " + travelTeamData.CurrentStamina + " | " +
                             travelTeamData.CurrentPassedTime);
         StepIntoArea(inWhichAreaId, beginTripDateTime, map, routeData, travelTeamData, log);
         // find next path node in path dictionary
         var inWhichPath = PickPath(inWhichAreaId, map, definedSubRoute, routeData,
-            travelTeamData,
-            log);
+                                   travelTeamData,
+                                   log);
 
         if (inWhichPath.IsNullOrEmpty()) return; // no path to go
         var toWhichId = StepIntoPath(inWhichPath, beginTripDateTime, map, routeData,
-            travelTeamData, log);
+                                     travelTeamData, log);
 
         if (toWhichId.IsNullOrEmpty()) return;
         // start next iteration
         ForwardMoveNextStep(toWhichId, beginTripDateTime, map, definedSubRoute, routeData, travelTeamData,
-            log);
+                            log);
     }
 
     private static string PickPath(string inWhichAreaId, TravelMapDataModel map, DefinedSubRoute definedSubRoute,
-        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+                                   TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         /* find next path node  in path dictionary */
         map.PathDataDictionary.TryGetValue(inWhichAreaId, out var paths);
-        log?.LogInformation("find next node child count:  " + paths?.Count);
         if (paths == null) return null;
-        var inWhichPathKey = ChoosePath(paths, definedSubRoute, log);
+        var inWhichPathKey = string.Empty;
+
+        if (definedSubRoute.PathsList.Count > 0)
+        {
+            inWhichPathKey = ChoosePathWithMapDestination(inWhichAreaId, paths, definedSubRoute, log);
+        }
+        else
+        {
+            inWhichPathKey = ChoosePathWithBias(paths, log);
+        }
+
         if (inWhichPathKey.IsNullOrEmpty()) return null; // no path to go
         return inWhichPathKey;
     }
 
 
     private static void StepIntoArea(string inWhichAreaId, DateTime beginTripDateTime,
-        TravelMapDataModel map,
-        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+                                     TravelMapDataModel map,
+                                     TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         // add current stand area node to waypoints
         var areaTable = ConfigHandler.Tables.TbNode;
@@ -138,11 +147,11 @@ public class TravelUtil
         if (areaData == null) return; // area id not found
         // add current area node to waypoints
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.AreaNode, inWhichAreaId,
-            GetTripDateTime(beginTripDateTime,
-                travelTeamData.CurrentPassedTime)));
+                                                      GetTripDateTime(beginTripDateTime,
+                                                                      travelTeamData.CurrentPassedTime)));
 
         // if the area node contains reward, then add to rewardRecords
-        if (areaData.RewardIdList is { Count: > 0 })
+        if (areaData.RewardIdList is {Count: > 0})
         {
             var claimTime = travelTeamData.CurrentPassedTime;
             var rewardId = areaData.RewardIdList.FirstOrDefault(); // 1st reward id
@@ -159,8 +168,8 @@ public class TravelUtil
     }
 
     private static string StepIntoPath(string inWhichPathKey, DateTime beginTripDateTime,
-        TravelMapDataModel map,
-        TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
+                                       TravelMapDataModel map,
+                                       TravelRouteData routeData, TravelDataInfo travelTeamData, ILogger log)
     {
         var pathTable = ConfigHandler.Tables.TbPath;
         var pathData = pathTable.GetOrDefault(inWhichPathKey);
@@ -169,7 +178,7 @@ public class TravelUtil
         log?.LogInformation($"Try path properties: {inWhichPathKey} | {pathData.PathType} : {pathData.Length}");
 
         // calculate properties
-        var pathType = (ETerrainType)pathData.PathType;
+        var pathType = (ETerrainType) pathData.PathType;
         var pathLength = pathData.Length;
         var timeSpentInThePath = GetTimeSpentInThePath(pathLength, pathType);
         // TODO - now stamina is the same as time
@@ -181,13 +190,13 @@ public class TravelUtil
         travelTeamData.CurrentStamina -= staminaSpentInThePath;
         travelTeamData.CurrentPassedTime += timeSpentInThePath;
         routeData.WayPoints.Add(TravelWaypoint.Create(EMapNodeType.PathNode, inWhichPathKey,
-            GetTripDateTime(beginTripDateTime,
-                travelTeamData.CurrentPassedTime)));
+                                                      GetTripDateTime(beginTripDateTime,
+                                                                      travelTeamData.CurrentPassedTime)));
 
         // update gold coin and spp 
         var goldCoin = CalculatePathGoldCoin(pathData, travelTeamData);
-        routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
-        routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
+        routeData.CompleteTravelRewardBundle.GhostCoin += (int) goldCoin;
+        routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int) CalculatePathSpp(timeSpentInThePath);
         // update time
         routeData.DurationTime += TimeSpan.FromMinutes(travelTeamData.CurrentPassedTime); // todo use real data 
 
@@ -257,28 +266,26 @@ public class TravelUtil
     /// 比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
     /// </summary>
     /// <returns></returns>
-    public static string ChoosePath(Dictionary<string, PathDataDictionary> pathDatas, DefinedSubRoute definedSubRoute,
-        ILogger logger)
+    public static string ChoosePathWithBias(Dictionary<string, PathDataDictionary> pathDatas, ILogger logger)
     {
         if (pathDatas == null || pathDatas.Count == 0) return string.Empty;
-
-        #region normal random
 
         // create a accumulative list of the percentage
         var denominator = 0.0f;
         var accumulativeList = new List<float>();
         var keys = pathDatas.Keys.ToList();
+
         foreach (var areaData in pathDatas)
         {
             var tableData = areaData.Value.PathData;
             if (tableData == null) continue;
-            if (tableData.PathType > (long)ETerrainType.BusLane)
+            if (tableData.PathType > (long) ETerrainType.BusLane)
             {
                 logger?.LogInformation($"The Path Selection's PathType is out of range: {tableData.PathType}");
                 continue;
             }
 
-            var pathType = (ETerrainType)tableData.PathType;
+            var pathType = (ETerrainType) tableData.PathType;
             var choiceBias = GetTeamChoiceBias(pathType);
             denominator += choiceBias * 100;
             accumulativeList.Add(denominator);
@@ -287,7 +294,7 @@ public class TravelUtil
         logger?.LogInformation($"The Path Selection's denominator : {denominator}");
         //比如：现在有三条路：Plain，Mountain，BusLane。则我去Plain的几率为1.5/(1.5+1+0)=60%。如分母为0，则认为继续的几率为0，直接返回。
 
-        int index = -1;
+        int index = - 1;
         // get a random number between 0 and denominator
         var random = _random.NextDouble() * denominator;
 
@@ -305,8 +312,36 @@ public class TravelUtil
 
         logger?.LogInformation($"The Path Selection's picked index: {index} | {keys[index]}");
         return keys[index];
+    }
 
-        #endregion
+    private static string ChoosePathWithMapDestination(string inWhichId,
+                                                       Dictionary<string, PathDataDictionary> pathDatas,
+                                                       DefinedSubRoute definedSubRoute, ILogger logger)
+    {
+        var paths = definedSubRoute.PathsList;
+        var linkedPathNodes = new List<string>();
+        for (int i = 0; i < paths.Count; i++)
+        {
+            var path = paths[i];
+            var index = path.FindIndex(p => p.NodeId == inWhichId && p.NodeType == EMapNodeType.AreaNode);
+            if (index >= 0 && index < path.Count - 1)
+            {
+                if (path[index + 1].NodeType == EMapNodeType.PathNode)
+                {
+                    linkedPathNodes.Add(path[index + 1].NodeId);
+                }
+            }
+        }
+
+        logger?.LogInformation($"ChoosePathWithMapDestination -> {string.Join(",", linkedPathNodes)}");
+
+        if (linkedPathNodes.Count == 0) return ChoosePathWithBias(null, logger);
+
+        // find all linked path nodes from path datas
+        var linkedPathDatas = pathDatas.Where(kv => linkedPathNodes.Contains(kv.Key))
+                                       .ToDictionary(kv => kv.Key, kv => kv.Value);
+
+        return ChoosePathWithBias(linkedPathDatas, logger);
     }
 
     #endregion
@@ -320,7 +355,7 @@ public class TravelUtil
     /// <param name="travelDataInfo"></param>
     /// <param name="log"></param>
     private static void GenerateCompleteRewardsItems(TravelRouteData routeData, TravelDataInfo travelDataInfo,
-        ILogger log)
+                                                     ILogger log)
     {
         log?.LogInformation("Generate Reward Cache Pool......");
         List<RewardItemRecord> filteredRewardItemPool = new();
@@ -381,8 +416,8 @@ public class TravelUtil
                 var rewardCount = rewardItemRecord.RewardData.ResCount[i];
                 var rewardType = rewardItemRecord.RewardData.ResType[i];
                 routeData.CompleteTravelRewardBundle.RewardItems.Add(new RewardResDataObject(
-                    (ERewardItemType)rewardType,
-                    rewardItem, rewardCount));
+                                                                         (ERewardItemType) rewardType,
+                                                                         rewardItem, rewardCount));
             }
         }
     }
@@ -399,8 +434,8 @@ public class TravelUtil
     /// <param name="userPostcards"></param>
     /// <param name="log"></param>
     private static void GenerateInTravelPostcards(TravelRouteData routeData, TravelDataInfo travelDataInfo,
-        Dictionary<string, PostcardEntityObject> userPostcards,
-        ILogger log)
+                                                  Dictionary<string, PostcardEntityObject> userPostcards,
+                                                  ILogger log)
     {
         // 获取路径点数
         var pathCount = routeData.WayPoints.Count(wp => wp.NodeType == EMapNodeType.PathNode);
@@ -409,17 +444,17 @@ public class TravelUtil
         var pathCountToPathsToSelectMap = GameConstants.PathCountToPathsToSelectMap;
         var numberOfPathsToSelect =
             (from kvp in pathCountToPathsToSelectMap.OrderByDescending(kv => kv.Key)
-                where pathCount >= kvp.Key
-                select kvp.Value).FirstOrDefault();
+             where pathCount >= kvp.Key
+             select kvp.Value).FirstOrDefault();
         log?.LogInformation($"Start Pick Postcards Count -> {numberOfPathsToSelect}");
         // 根据需要选择的路径数量随机选取路径事件
         var selectedEvents = routeData.WayPoints
-            .Where(wp => wp.NodeType == EMapNodeType.PathNode)
-            .Where(wp =>
-                wp.PathData is { PostcardRewardIdList: not null } &&
-                wp.PathData.PostcardRewardIdList.Any()).ToList();
+                                      .Where(wp => wp.NodeType == EMapNodeType.PathNode)
+                                      .Where(wp =>
+                                                 wp.PathData is {PostcardRewardIdList: not null} &&
+                                                 wp.PathData.PostcardRewardIdList.Any()).ToList();
         log?.LogInformation($"How many Path Events -> {selectedEvents.Count}");
-       
+
         var travelPostcardTable = ConfigHandler.Tables.TbTravelPostcard;
         List<TravelWaypoint> priorityPostcardWaypoints = new();
         List<TravelWaypoint> restTravelWaypoints = new();

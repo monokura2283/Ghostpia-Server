@@ -71,8 +71,8 @@ public class TestHandler
         var context =
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
-        var mapData = MapLoader.GetTravelMap("Area_001", log);
-        return mapData;
+        var definedSubRoute = MapLoader.GetDefinedSubRoute("100014", log);
+        return definedSubRoute.PathsList.Count;
     }
 
     [FunctionName(TestLoadPets)]
@@ -85,9 +85,9 @@ public class TestHandler
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
 
-        
+
         // PetModule.LockWalletPetsAsync()
-        
+
         return new OkResult();
     }
 
@@ -135,14 +135,14 @@ public class TestHandler
     #endregion
 
     public static async Task<dynamic> ReadAndDisplayFilesAsync(string fileName,
-        Microsoft.Azure.WebJobs.ExecutionContext context)
+                                                               Microsoft.Azure.WebJobs.ExecutionContext context)
     {
         char[] buffer;
 
         using (var sr = new StreamReader(fileName))
         {
-            buffer = new Char[(int)sr.BaseStream.Length];
-            await sr.ReadAsync(buffer, 0, (int)sr.BaseStream.Length);
+            buffer = new Char[(int) sr.BaseStream.Length];
+            await sr.ReadAsync(buffer, 0, (int) sr.BaseStream.Length);
         }
 
         var bufferAsString = new string(buffer);

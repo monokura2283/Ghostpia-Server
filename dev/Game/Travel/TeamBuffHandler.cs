@@ -4,44 +4,64 @@ using cfg.Pet;
 using cfg.Travel;
 using dev.Entity.TeamBuff;
 using dev.Utils;
+using Microsoft.Extensions.Logging;
 
 namespace Uholumin.Ghostmon.Travel;
 
 public class TeamBuffHandler
 {
+    #region property
+
+    private static Dictionary<string, string> _buffRuleQuickSearch = new();
+
+    public static Dictionary<string, string> BuffRuleQuickSearch
+    {
+        get
+        {
+            LoadTeamBuffRule();
+            return _buffRuleQuickSearch;
+        }
+    }
+
     private static Dictionary<string, List<EPetElementType>> _ruleDictionary = new();
 
     private static Dictionary<string, List<EPetElementType>> RuleDictionary
     {
         get
         {
-            _ruleDictionary ??= LoadTeamBuffRule();
+            LoadTeamBuffRule();
             return _ruleDictionary;
         }
     }
 
-    private static Dictionary<string, List<EPetElementType>> LoadTeamBuffRule()
+    #endregion
+
+
+    private static void LoadTeamBuffRule()
     {
         var ruleTable = ConfigHandler.Tables.TbTeamBuffRule;
 
-        var ruleDictionary = new Dictionary<string, List<EPetElementType>>();
+        _ruleDictionary = new Dictionary<string, List<EPetElementType>>();
+        _buffRuleQuickSearch = new Dictionary<string, string>();
 
         foreach (var rule in ruleTable.DataList)
         {
-            ruleDictionary[rule.TeamTypeBuffId] = rule.RequiedTypeList;
+            _ruleDictionary[rule.TeamTypeBuffId] = rule.RequiedTypeList;
+            var elements = rule.RequiedTypeList;
+            elements.Sort();
+            _buffRuleQuickSearch[string.Join(",", elements)] = rule.TeamTypeBuffId ;
         }
-
-        return ruleDictionary;
     }
 
-
-    public static List<PetTeamBuff> GetTeamBuffs(List<EPetElementType> elements)
+    public static List<PetTeamBuff> GetTeamBuffs(List<EPetElementType> elements, ILogger logger)
     {
         var ruleTable = ConfigHandler.Tables.TbTeamBuffRule;
         var buffTable = ConfigHandler.Tables.TbTeamBuff;
         var teamBuffs = new List<PetTeamBuff>();
-        var ruleId = FindMatchingKey(elements, RuleDictionary); //todo update dictionary data
-
+    
+        elements.Sort();
+        var ruleId = BuffRuleQuickSearch.TryGetValue( string.Join(",", elements), out var id) ? id : string.Empty;
+        logger?.LogInformation( $"GetTeamBuffs - ruleId: {ruleId} - elements: {string.Join(",", elements)}");
         if (ruleId.IsNullOrEmpty()) return new List<PetTeamBuff>();
         var rule = ruleTable.GetOrDefault(ruleId);
         if (rule == null) return new List<PetTeamBuff>();
@@ -59,48 +79,5 @@ public class TeamBuffHandler
         }
 
         return teamBuffs;
-    }
-
-
-    public static string FindMatchingKey(List<EPetElementType> elements,
-        Dictionary<string, List<EPetElementType>> ruleDictionary)
-    {
-        if (ruleDictionary == null)
-            return null;
-
-        foreach (var kvp in ruleDictionary)
-        {
-            if (AreListsEquivalent(kvp.Value, elements))
-            {
-                return kvp.Key;
-            }
-        }
-
-        return null; // 如果找不到匹配的键，则返回 null
-    }
-
-    private static bool AreListsEquivalent(List<EPetElementType> list1, List<EPetElementType> list2)
-    {
-        if (list1.Count != list2.Count)
-            return false;
-
-        var dict1 = new Dictionary<EPetElementType, int>();
-        var dict2 = new Dictionary<EPetElementType, int>();
-
-        foreach (var element in list1)
-        {
-            if (!dict1.ContainsKey(element))
-                dict1[element] = 0;
-            dict1[element]++;
-        }
-
-        foreach (var element in list2)
-        {
-            if (!dict2.ContainsKey(element))
-                dict2[element] = 0;
-            dict2[element]++;
-        }
-
-        return dict1.OrderBy(x => x.Key).SequenceEqual(dict2.OrderBy(x => x.Key));
     }
 }

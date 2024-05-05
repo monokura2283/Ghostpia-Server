@@ -137,16 +137,14 @@ namespace dev.Entity.TeamBuff
             logger?.LogInformation($"TravelDataInfo.Build: petElements count: {petElements.Count}");
 
             // get team buffs
-            PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(petElements);
+            PetTeamBuffs = TeamBuffHandler.GetTeamBuffs(petElements, logger);
             logger?.LogInformation($"TravelDataInfo.Build: PetTeamBuffs count: {PetTeamBuffs.Count}");
 
             teamPets.ForEach(pet =>
             {
                 var ability = PetAbilityHandler.GetPetCurrentAbilities(pet.NullablePetData, pet.BondLevel, logger);
-                logger.LogInformation($"TravelDataInfo.Build: pet.PetGameId: {pet.PetGameId}");
                 if (ability == null) return;
                 PetTeamAbilities[pet.PetGameId] = ability.Values.Where(v => v != null).ToList();
-                logger.LogInformation($"Finish adding to teamAbiDict: {ability.Count}");
             });
 
             logger?.LogInformation($"TravelDataInfo.Build: PetTeamAbilities count: {PetTeamAbilities.Count}");
@@ -192,10 +190,8 @@ namespace dev.Entity.TeamBuff
                 }
             }
 
-            logger?.LogInformation($"Start Create Buff Data Worker -->");
-
             // data worker
-            _buffDataWorker = BuffDataWorker.Create(PetTeamBuffs);
+            _buffDataWorker = BuffDataWorker.Create(PetTeamBuffs,logger);
 
             return this;
         }
