@@ -96,26 +96,26 @@ namespace Uholumin.Ghostmon
 
             #region pet
 
-            // log.LogInformation($"Get Pet -- {request.ProfileId}");
-            // pet data
-            var petResult = await PetModule.GetClientPetObjectsAsync(request.ProfileId, log);
-
-            if (petResult.Error != null)
-            {
-                return ErrorHandler.ThrowError(petResult.Error);
-            }
+            // // log.LogInformation($"Get Pet -- {request.ProfileId}");
+            // // pet data
+            // var petResult = await PetModule.GetClientPetObjectsAsync(request.ProfileId, log);
+            //
+            // if (petResult.Error != null)
+            // {
+            //     return ErrorHandler.ThrowError(petResult.Error);
+            // }
 
             #endregion
 
             #region house
 
-            // house data
-            var houseResult = await HouseModule.GetHouseClientDataAsync(entityProfile.Entity, request.ProfileId);
-
-            if (houseResult.Error != null)
-            {
-                return ErrorHandler.ThrowError(houseResult.Error);
-            }
+            // // house data
+            // var houseResult = await HouseModule.GetHouseClientDataAsync(entityProfile.Entity, request.ProfileId);
+            //
+            // if (houseResult.Error != null)
+            // {
+            //     return ErrorHandler.ThrowError(houseResult.Error);
+            // }
 
             #endregion
 
@@ -128,26 +128,26 @@ namespace Uholumin.Ghostmon
 
             #region team
 
-            log.LogInformation($"Get team data -- {request.ProfileId}");
-            // team data
-            var teamResult = await TravelTeamModule.GetTeamDataAsync(request.ProfileId);
-
-            if (teamResult.Error != null)
-            {
-                teamResult = new AzfExecuteResult<TravelTeamEntityObject>();
-            }
+            // log.LogInformation($"Get team data -- {request.ProfileId}");
+            // // team data
+            // var teamResult = await TravelTeamModule.GetTeamDataAsync(request.ProfileId);
+            //
+            // if (teamResult.Error != null)
+            // {
+            //     teamResult = new AzfExecuteResult<TravelTeamEntityObject>();
+            // }
 
             #endregion
 
             #region inventory item
 
-            var inventoryResult =
-                await EconomicHandler.GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
-
-            if (inventoryResult.Error != null)
-            {
-                return ErrorHandler.ThrowError(inventoryResult.Error);
-            }
+            // var inventoryResult =
+            //     await EconomicHandler.GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
+            //
+            // if (inventoryResult.Error != null)
+            // {
+            //     return ErrorHandler.ThrowError(inventoryResult.Error);
+            // }
 
             #endregion
 
@@ -155,20 +155,12 @@ namespace Uholumin.Ghostmon
             {
                 ProfileId = request.ProfileId,
                 DisplayName = displayName,
-                Pets = petResult.Result,
-                HouseData = houseResult.Result,
-                TravelTeamEntityObject = teamResult.Result,
                 RewardData = res.Error == null ? res.Result : null,
-                InventoryItems = inventoryResult.Result,
             };
 
             return result;
         }
-
-        #region server side
-
-        #endregion
-
+        
         #region create new account
 
         /// <summary>
