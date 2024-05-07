@@ -112,7 +112,7 @@ public class EconomicHandler : BaseAzureModule
         var tableId = EconomicUtil.GetTableId(azfRequest.ItemFriendlyId);
         if (tableId.IsNullOrEmpty()) return ErrorHandler.InvalidRequest<AzfSellItemResult>();
         var resType = EconomicUtil.GetResType(azfRequest.ItemFriendlyId);
-         log?.LogInformation( $"Sell Item: {azfRequest.ItemFriendlyId} - {resType}");
+        log?.LogInformation($"Sell Item: {azfRequest.ItemFriendlyId} - {resType}");
         var unitPrice = 0;
         switch (resType)
         {
@@ -134,7 +134,7 @@ public class EconomicHandler : BaseAzureModule
                 return ErrorHandler.InvalidRequest<AzfSellItemResult>();
         }
 
-        log?.LogInformation( $"Sell Item: {azfRequest.ItemFriendlyId} - {unitPrice}");
+        log?.LogInformation($"Sell Item: {azfRequest.ItemFriendlyId} - {unitPrice}");
         var consumeTask = AddOrConsumeItemAsync(entityProfile.Entity.Id,
             entityProfile.Entity.Type,
             azfRequest.ItemFriendlyId, OperationType.Subtract, azfRequest.Amount, log);
@@ -367,7 +367,10 @@ public class EconomicHandler : BaseAzureModule
             Operations = new List<InventoryOperation> { operation }
         };
 
+        log?.LogInformation($"Start Get Eco Api");
         var api = await PFabEconomyInstanceApi();
+        log?.LogInformation(
+            $"  Eco Api : {api.apiSettings.TitleId} - {api.apiSettings.DeveloperSecretKey}");
         var inventoryOperationResponse = await api.ExecuteInventoryOperationsAsync(request);
         if (inventoryOperationResponse.Error != null)
         {
