@@ -65,7 +65,7 @@ public class TravelTaskModule : BaseAzureModule
         EntityKey entityKey,
         ILogger log = null)
     {
-        var profileTeamDataInfoAsync = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId);
+        var profileTeamDataInfoAsync = await TravelTeamModule.GetProfileTeamDataInfoAsync(playerFabId, log);
 
         if (profileTeamDataInfoAsync.Error != null)
         {

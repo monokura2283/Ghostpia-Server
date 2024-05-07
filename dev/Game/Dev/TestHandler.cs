@@ -25,9 +25,11 @@ public class TestHandler
     private const string TestFunctionName = "TestTable";
     private const string TestMapDataLoader = "TestMapLoader";
     private const string TestLoadPets = "TestLoadPets";
+    private const string SendGlobalMail = "SendGlobalMail";
 
     #region Send Global Mail Trigger
 
+    [FunctionName(SendGlobalMail)]
     public static async Task<dynamic> SendGlobalMailTrigger(
         [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
         HttpRequest req,

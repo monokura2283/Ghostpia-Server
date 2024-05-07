@@ -28,7 +28,7 @@ namespace Uholumin.Ghostmon.House
                     await req.ReadAsStringAsync());
             var request = context.GetRequest<AzfBaseRequest>();
             var entityProfile = context.CallerEntityProfile;
-
+            log?.LogInformation($"GetHouseDataTrigger: {entityProfile.Entity.Id} - {entityProfile.Entity.Type}");
             var executeResult = await GetHouseClientDataAsync(entityProfile.Entity, request.ProfileId);
 
             if (executeResult.Error != null)
@@ -116,7 +116,7 @@ namespace Uholumin.Ghostmon.House
             };
         }
 
-        
+
         /// <summary>
         ///  set house data in player data container 
         /// </summary>
@@ -124,7 +124,6 @@ namespace Uholumin.Ghostmon.House
         /// <param name="data"></param>
         /// <param name="permission"></param>
         /// <returns></returns>
-
         public static async Task<AzfExecuteResult<UpdateUserDataResult>> SetHouseDataAsync(string playFabId,
             HouseServerDataInfo data,
             UserDataPermission permission = UserDataPermission.Public)

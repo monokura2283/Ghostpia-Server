@@ -33,7 +33,7 @@ public class TravelTeamModule : BaseAzureModule
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfProfileIdRequest>();
         var entityProfile = context.CallerEntityProfile;
-        var executedResult = await GetTeamDataAsync(request.ProfileId);
+        var executedResult = await GetTeamDataAsync(request.ProfileId, log);
         if (executedResult.Error != null)
         {
             return ErrorHandler.ThrowError<AzfGetTravelTeamResult>(executedResult.Error.NetworkErrorCode,
@@ -59,9 +59,9 @@ public class TravelTeamModule : BaseAzureModule
             JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
                 await req.ReadAsStringAsync());
         var request = context.GetRequest<AzfUpdateTeamDataRequest>();
-        
+
         // get all user pets
-       
+
         var allPetsResult = await PetModule.GetAllPetsFromUser(request.ProfileId, log);
         if (allPetsResult.Error != null)
         {
@@ -99,7 +99,7 @@ public class TravelTeamModule : BaseAzureModule
         #region team data object
 
         // team data
-        var teamData = await GetTeamDataAsync(request.ProfileId);
+        var teamData = await GetTeamDataAsync(request.ProfileId, log);
 
         if (teamData.Error != null)
         {
@@ -137,13 +137,16 @@ public class TravelTeamModule : BaseAzureModule
     ///  get profile team data info
     /// </summary>
     /// <param name="playFabId"></param>
+    /// <param name="log"></param>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<ProfileTeamDataInfo>> GetProfileTeamDataInfoAsync(
-        string playFabId)
+    public static async Task<AzfExecuteResult<ProfileTeamDataInfo>> GetProfileTeamDataInfoAsync(string playFabId,
+        ILogger log)
     {
         var profileEntityData =
             await PlayerDataHandler.GetUserInternalDataByKey<ProfileTeamDataInfo>(playFabId,
                 PlayerDataConstants.TravelTeamInternalDataKey);
+
+        log?.LogInformation($"Get profile team data for {playFabId}");
 
         if (profileEntityData.Error != null)
         {
@@ -153,12 +156,15 @@ public class TravelTeamModule : BaseAzureModule
         // update team status by utc time
         var teamResult = profileEntityData.Result?.Team ?? new TravelTeamEntityObject();
 
+        log?.LogInformation($"Team status {teamResult.ETeamTravelStatus}");
+
         if (teamResult.ETeamTravelStatus == ETeamTravelStatus.Traveling)
         {
             if (ServerTimeUtc > teamResult.CompleteTravelTime)
             {
                 teamResult.ETeamTravelStatus = ETeamTravelStatus.Arrived;
                 profileEntityData.Result ??= ProfileTeamDataInfo.Build(teamResult);
+                log?.LogInformation($"Write Team data {teamResult.ETeamTravelStatus}");
                 await SetProfileTeamDataInfoAsync(playFabId, profileEntityData.Result);
             }
         }
@@ -173,10 +179,10 @@ public class TravelTeamModule : BaseAzureModule
     ///  get team entity data
     /// </summary>
     /// <returns></returns>
-    public static async Task<AzfExecuteResult<TravelTeamEntityObject>> GetTeamDataAsync(
-        string playFabId)
+    public static async Task<AzfExecuteResult<TravelTeamEntityObject>> GetTeamDataAsync(string playFabId, ILogger log)
     {
-        var profileEntityData = await GetProfileTeamDataInfoAsync(playFabId);
+        log?.LogInformation($"Get team data for {playFabId}");
+        var profileEntityData = await GetProfileTeamDataInfoAsync(playFabId, log);
         if (profileEntityData.Error != null)
         {
             return ErrorHandler.ThrowError<TravelTeamEntityObject>(profileEntityData.Error);

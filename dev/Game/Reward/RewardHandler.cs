@@ -182,11 +182,17 @@ public class RewardHandler : BaseAzureModule
                                         $"{rItem.ERewardItemType}_{rItem.ResTableId}"
                                 }
                             }, rItem.Amount);
+                        
 
                         var grantResult = await EconomicHandler.OperateInventoryItemByFriendlyId(new EntityKey()
                         {
                             Id = entityKey.Id, Type = entityKey.Type
                         }, operation, log);
+                      
+                        if (grantResult.Error != null)
+                        {
+                            return ErrorHandler.ThrowError<AzfGrantRewardResult>(grantResult.Error);
+                        }
                     }
                 }
             }
