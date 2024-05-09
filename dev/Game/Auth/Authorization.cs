@@ -18,7 +18,6 @@ using Uholumin.Ghostmon.Travel;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 using EntityKey = PlayFab.ProfilesModels.EntityKey;
-
 namespace Uholumin.Ghostmon
 {
     /// <summary>
