@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Entity;
+using dev.Utils;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -16,6 +18,50 @@ namespace Uholumin.Ghostmon.Dev;
 public class DevHandler
 {
     #region dev triggers
+
+    [FunctionName(AFunctions.GetCachedDataMethod)]
+    public static async Task<dynamic> GetCachesDataTrigger(
+        [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
+        HttpRequest req,
+        ILogger log)
+    {
+        var context =
+            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(
+                await req.ReadAsStringAsync());
+        var request = context.GetRequest<AzfPlayerCachesDataRequest>();
+        var entityProfile = context.CallerEntityProfile;
+        var playerDataKey = string.Empty;
+        switch (request.Key)
+        {
+            case ECachedDataKey.TravelDataInfo:
+                playerDataKey = PlayerDataConstants.DevLogTravelTeamDataKey;
+                break;
+            case ECachedDataKey.RouteDataInfo:
+                playerDataKey = PlayerDataConstants.DevLogTravelRouteDataKey;
+                break;
+        }
+
+        var cachedData = string.Empty;
+        
+        if (!playerDataKey.IsNullOrEmpty())
+        {
+            var res = await PlayerDataHandler.GetUserInternalDataByKeys(request.ProfileId, new List<string>()
+            {
+                playerDataKey
+            });
+
+            if (res.TryGetValue(playerDataKey, out var value))
+            {
+                cachedData = value.Value;
+            }
+        }
+
+        return new AzfGetCachesResult()
+        {
+            JsonContent = cachedData
+        };
+    }
+
 
     [FunctionName(AFunctions.GmGrantPetMethod)]
     public static async Task<dynamic> SetPetDataTrigger(
@@ -106,5 +152,4 @@ public class DevHandler
     }
 
     #endregion
-  
 }
