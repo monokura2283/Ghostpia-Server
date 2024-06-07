@@ -22,6 +22,8 @@ public sealed partial class CfgPetItem : Luban.BeanBase
         Description = _buf.GetProperty("Description").GetString();
         Price = _buf.GetProperty("Price").GetInt32();
         BondIncrease = _buf.GetProperty("BondIncrease").GetInt32();
+        ItemAssetName = _buf.GetProperty("ItemAssetName").GetString();
+        DescriptionCN = _buf.GetProperty("DescriptionCN").GetString();
     }
 
     public static CfgPetItem DeserializeCfgPetItem(JsonElement _buf)
@@ -49,12 +51,22 @@ public sealed partial class CfgPetItem : Luban.BeanBase
     /// 增加的羁绊值
     /// </summary>
     public readonly int BondIncrease;
+    /// <summary>
+    /// 物品素材的名字（用于索引图片素材）
+    /// </summary>
+    public readonly string ItemAssetName;
+    /// <summary>
+    /// 描述
+    /// </summary>
+    public readonly string DescriptionCN;
    
     public const int __ID__ = 149386222;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
         
         
         
@@ -70,6 +82,8 @@ public sealed partial class CfgPetItem : Luban.BeanBase
         + "Description:" + Description + ","
         + "Price:" + Price + ","
         + "BondIncrease:" + BondIncrease + ","
+        + "ItemAssetName:" + ItemAssetName + ","
+        + "DescriptionCN:" + DescriptionCN + ","
         + "}";
     }
 }

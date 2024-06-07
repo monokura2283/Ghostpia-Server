@@ -1,0 +1,26 @@
+[
+  {
+    "TypeName": "Fire",
+    "TypeProbabilityWeight": 1
+  },
+  {
+    "TypeName": "Wind",
+    "TypeProbabilityWeight": 1
+  },
+  {
+    "TypeName": "Thunder",
+    "TypeProbabilityWeight": 1
+  },
+  {
+    "TypeName": "Water",
+    "TypeProbabilityWeight": 1
+  },
+  {
+    "TypeName": "Magic",
+    "TypeProbabilityWeight": 1
+  },
+  {
+    "TypeName": "Ghost",
+    "TypeProbabilityWeight": 1
+  }
+]

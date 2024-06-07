@@ -20,6 +20,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         PetId = _buf.GetProperty("PetId").GetString();
         PetName = _buf.GetProperty("PetName").GetString();
         Rarity = _buf.GetProperty("Rarity").GetInt32();
+        IsOg = _buf.GetProperty("IsOg").GetBoolean();
         ElementType = (Pet.EPetElementType)_buf.GetProperty("ElementType").GetInt32();
         InitialStamina = _buf.GetProperty("InitialStamina").GetInt32();
         { var __json0 = _buf.GetProperty("BornAbilityIdList"); BornAbilityIdList = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  BornAbilityIdList.Add(__v0); }   }
@@ -45,6 +46,10 @@ public sealed partial class CfgPet : Luban.BeanBase
     /// 稀有度
     /// </summary>
     public readonly int Rarity;
+    /// <summary>
+    /// 是否是OG宠物
+    /// </summary>
+    public readonly bool IsOg;
     /// <summary>
     /// 宠物属性
     /// </summary>
@@ -84,6 +89,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         
         
         
+        
     }
 
     public override string ToString()
@@ -92,6 +98,7 @@ public sealed partial class CfgPet : Luban.BeanBase
         + "PetId:" + PetId + ","
         + "PetName:" + PetName + ","
         + "Rarity:" + Rarity + ","
+        + "IsOg:" + IsOg + ","
         + "ElementType:" + ElementType + ","
         + "InitialStamina:" + InitialStamina + ","
         + "BornAbilityIdList:" + Luban.StringUtil.CollectionToString(BornAbilityIdList) + ","

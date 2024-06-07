@@ -24,10 +24,14 @@ public partial class Tables
     public Travel.Event.TbTravelReward TbTravelReward {get; }
     public Travel.TbTeamBuff TbTeamBuff {get; }
     public Travel.TbTeamBuffRule TbTeamBuffRule {get; }
+    public Travel.TbTravelRewardGetPetCount TbTravelRewardGetPetCount {get; }
     public Pet.TbPet TbPet {get; }
     public Pet.TbPetAbility TbPetAbility {get; }
     public Pet.TbPetBondLevel TbPetBondLevel {get; }
     public Pet.TbPetUnlockAbility TbPetUnlockAbility {get; }
+    public Pet.TbPetPool TbPetPool {get; }
+    public Pet.TbPetRarityProbability TbPetRarityProbability {get; }
+    public Pet.TbPetTypeProbability TbPetTypeProbability {get; }
     public Store.TbStore TbStore {get; }
     public Store.TbStoreItem TbStoreItem {get; }
 
@@ -43,10 +47,14 @@ public partial class Tables
         TbTravelReward = new Travel.Event.TbTravelReward(loader("travel_event_tbtravelreward"));
         TbTeamBuff = new Travel.TbTeamBuff(loader("travel_tbteambuff"));
         TbTeamBuffRule = new Travel.TbTeamBuffRule(loader("travel_tbteambuffrule"));
+        TbTravelRewardGetPetCount = new Travel.TbTravelRewardGetPetCount(loader("travel_tbtravelrewardgetpetcount"));
         TbPet = new Pet.TbPet(loader("pet_tbpet"));
         TbPetAbility = new Pet.TbPetAbility(loader("pet_tbpetability"));
         TbPetBondLevel = new Pet.TbPetBondLevel(loader("pet_tbpetbondlevel"));
         TbPetUnlockAbility = new Pet.TbPetUnlockAbility(loader("pet_tbpetunlockability"));
+        TbPetPool = new Pet.TbPetPool(loader("pet_tbpetpool"));
+        TbPetRarityProbability = new Pet.TbPetRarityProbability(loader("pet_tbpetrarityprobability"));
+        TbPetTypeProbability = new Pet.TbPetTypeProbability(loader("pet_tbpettypeprobability"));
         TbStore = new Store.TbStore(loader("store_tbstore"));
         TbStoreItem = new Store.TbStoreItem(loader("store_tbstoreitem"));
         ResolveRef();
@@ -64,10 +72,14 @@ public partial class Tables
         TbTravelReward.ResolveRef(this);
         TbTeamBuff.ResolveRef(this);
         TbTeamBuffRule.ResolveRef(this);
+        TbTravelRewardGetPetCount.ResolveRef(this);
         TbPet.ResolveRef(this);
         TbPetAbility.ResolveRef(this);
         TbPetBondLevel.ResolveRef(this);
         TbPetUnlockAbility.ResolveRef(this);
+        TbPetPool.ResolveRef(this);
+        TbPetRarityProbability.ResolveRef(this);
+        TbPetTypeProbability.ResolveRef(this);
         TbStore.ResolveRef(this);
         TbStoreItem.ResolveRef(this);
     }

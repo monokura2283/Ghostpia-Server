@@ -1,532 +1,2039 @@
 [
   {
-    "AbilityId": "101001",
-    "AbilityName": "Plain Lover",
+    "AbilityId": "100101",
+    "AbilityName": "Windrush",
     "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        0,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Plain speedup (small)",
+    "AbilityArtName": "100101_Windrush",
+    "AbilityNameZH": "风驰"
+  },
+  {
+    "AbilityId": "100102",
+    "AbilityName": "Swiftstride",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        0,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Plain speed up (medium)",
+    "AbilityArtName": "100102_Swiftstride",
+    "AbilityNameZH": "疾行"
+  },
+  {
+    "AbilityId": "100103",
+    "AbilityName": "Breezegale",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        0,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Plain speed up (large)",
+    "AbilityArtName": "100103_Breezegale",
+    "AbilityNameZH": "迅疾"
+  },
+  {
+    "AbilityId": "100201",
+    "AbilityName": "Ripple",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        1,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake boost (small)",
+    "AbilityArtName": "100201_Ripple",
+    "AbilityNameZH": "涟漪"
+  },
+  {
+    "AbilityId": "100202",
+    "AbilityName": "Currentsurge",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        1,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake boost (medium)",
+    "AbilityArtName": "100202_Currentsurge",
+    "AbilityNameZH": "涛流"
+  },
+  {
+    "AbilityId": "100203",
+    "AbilityName": "Waveglide",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        1,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake boost (large)",
+    "AbilityArtName": "100203_Waveglide",
+    "AbilityNameZH": "流波"
+  },
+  {
+    "AbilityId": "100301",
+    "AbilityName": "Cliffleap",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        2,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain boost (small)",
+    "AbilityArtName": "100301_Cliffleap",
+    "AbilityNameZH": "崖跃"
+  },
+  {
+    "AbilityId": "100302",
+    "AbilityName": "Peakclimb",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        2,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain boost (medium)",
+    "AbilityArtName": "100302_Peakclimb",
+    "AbilityNameZH": "峰攀"
+  },
+  {
+    "AbilityId": "100303",
+    "AbilityName": "Summitwind",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        2,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain speed (large)",
+    "AbilityArtName": "100303_Summitwind",
+    "AbilityNameZH": "山风"
+  },
+  {
+    "AbilityId": "100401",
+    "AbilityName": "Mystic Hollow",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        3,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave boost (small)",
+    "AbilityArtName": "100401_MysticHollow",
+    "AbilityNameZH": "玄洞"
+  },
+  {
+    "AbilityId": "100402",
+    "AbilityName": "Deep Shade",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        3,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave boost (medium)",
+    "AbilityArtName": "100402_DeepShade",
+    "AbilityNameZH": "深幽"
+  },
+  {
+    "AbilityId": "100403",
+    "AbilityName": "Cavernpierce",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        3,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave boost (large)",
+    "AbilityArtName": "100403_Cavernpierce",
+    "AbilityNameZH": "洞穿"
+  },
+  {
+    "AbilityId": "100501",
+    "AbilityName": "Woodtrail",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        4,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest boost (small)",
+    "AbilityArtName": "100501_Woodtrail",
+    "AbilityNameZH": "林踪"
+  },
+  {
+    "AbilityId": "100502",
+    "AbilityName": "Treeshade",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        4,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest boost (medium)",
+    "AbilityArtName": "100502_Treeshade",
+    "AbilityNameZH": "树影"
+  },
+  {
+    "AbilityId": "100503",
+    "AbilityName": "Forestsea",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        4,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest boost (large)",
+    "AbilityArtName": "100503_Forestsea",
+    "AbilityNameZH": "林海"
+  },
+  {
+    "AbilityId": "100601",
+    "AbilityName": "Sandslip",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        5,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert boost (small)",
+    "AbilityArtName": "100601_Sandslip",
+    "AbilityNameZH": "流沙"
+  },
+  {
+    "AbilityId": "100602",
+    "AbilityName": "Desertwind",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        5,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert boost (medium)",
+    "AbilityArtName": "100602_Desertwind",
+    "AbilityNameZH": "沙风"
+  },
+  {
+    "AbilityId": "100603",
+    "AbilityName": "Mirage",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        5,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert speed (large)",
+    "AbilityArtName": "100603_Mirage",
+    "AbilityNameZH": "幻沙"
+  },
+  {
+    "AbilityId": "100701",
+    "AbilityName": "Alleyjump",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        6,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City speed (small)",
+    "AbilityArtName": "100701_Alleyjump",
+    "AbilityNameZH": "巷跃"
+  },
+  {
+    "AbilityId": "100702",
+    "AbilityName": "Streetrun",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        6,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City boost (medium)",
+    "AbilityArtName": "100702_Streetrun",
+    "AbilityNameZH": "街驰"
+  },
+  {
+    "AbilityId": "100703",
+    "AbilityName": "Citystride",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        6,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City boost (large)",
+    "AbilityArtName": "100703_Citystride",
+    "AbilityNameZH": "城跃"
+  },
+  {
+    "AbilityId": "100801",
+    "AbilityName": "Antiquity",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        7,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin speed (small)",
+    "AbilityArtName": "100801_Antiquity",
+    "AbilityNameZH": "古迹"
+  },
+  {
+    "AbilityId": "100802",
+    "AbilityName": "Ruin",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        7,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin boost (medium)",
+    "AbilityArtName": "100802_Ruin",
+    "AbilityNameZH": "废墟"
+  },
+  {
+    "AbilityId": "100803",
+    "AbilityName": "Relic",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        7,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin speed (large)",
+    "AbilityArtName": "100803_Relic",
+    "AbilityNameZH": "遗迹"
+  },
+  {
+    "AbilityId": "100901",
+    "AbilityName": "Snowshadow",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.2
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield boost (small)",
+    "AbilityArtName": "100901_Snowshadow",
+    "AbilityNameZH": "雪影"
+  },
+  {
+    "AbilityId": "100902",
+    "AbilityName": "Glacier",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.4
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield boost (medium)",
+    "AbilityArtName": "100902_Glacier",
+    "AbilityNameZH": "冰川"
+  },
+  {
+    "AbilityId": "100903",
+    "AbilityName": "Icebound",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.6
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield boost (large)",
+    "AbilityArtName": "100903_Icebound",
+    "AbilityNameZH": "冰雪"
+  },
+  {
+    "AbilityId": "101101",
+    "AbilityName": "Wild Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [
       [
         0,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        0,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Plain",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101002",
-    "AbilityName": "Lake Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        1,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        1,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Lake",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101003",
-    "AbilityName": "Mountain Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        2,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        2,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Mountain",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101004",
-    "AbilityName": "Cave Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        3,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        3,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Cave",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101005",
-    "AbilityName": "Forest Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        4,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        4,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Forest",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101006",
-    "AbilityName": "Desert Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        5,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        5,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Desert",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101007",
-    "AbilityName": "City Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        6,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        6,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to City",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101008",
-    "AbilityName": "Ruin Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        7,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        7,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Ruin",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101009",
-    "AbilityName": "Snowfield Lover",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        8,
-        0.5
-      ]
-    ],
-    "TeamCoinModifier": [
-      [
-        8,
-        1
-      ]
-    ],
-    "AbilityDescription": "Love to go to Snowfield",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "101010",
-    "AbilityName": "Mysterious",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [
-      [
-        6,
-        -0.5
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Mysterious",
-    "AbilityArtName": ""
+    "AbilityDescription": "Plain preference (small)",
+    "AbilityArtName": "101101_WildCharm",
+    "AbilityNameZH": "野趣"
+  },
+  {
+    "AbilityId": "101102",
+    "AbilityName": "Grasslands",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        0,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Plain preference (medium)",
+    "AbilityArtName": "101102_Grasslands",
+    "AbilityNameZH": "草原"
+  },
+  {
+    "AbilityId": "101103",
+    "AbilityName": "Pasture",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        0,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Plain preference (large)",
+    "AbilityArtName": "101103_Pasture",
+    "AbilityNameZH": "牧野"
+  },
+  {
+    "AbilityId": "101201",
+    "AbilityName": "Water Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        1,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake preference (small)",
+    "AbilityArtName": "101201_WaterCharm",
+    "AbilityNameZH": "水趣"
+  },
+  {
+    "AbilityId": "101202",
+    "AbilityName": "Lakebed",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        1,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake preference (medium)",
+    "AbilityArtName": "101202_Lakebed",
+    "AbilityNameZH": "湖泊"
+  },
+  {
+    "AbilityId": "101203",
+    "AbilityName": "Fisher’s Song",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        1,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Lake preference (large)",
+    "AbilityArtName": "101203_FishersSong",
+    "AbilityNameZH": "渔歌"
+  },
+  {
+    "AbilityId": "101301",
+    "AbilityName": "Gorge Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        2,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain preference (small)",
+    "AbilityArtName": "101301_GorgeCharm",
+    "AbilityNameZH": "峡趣"
+  },
+  {
+    "AbilityId": "101302",
+    "AbilityName": "Mountain Path",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        2,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain preference (medium)",
+    "AbilityArtName": "101302_MountainPath",
+    "AbilityNameZH": "山径"
+  },
+  {
+    "AbilityId": "101303",
+    "AbilityName": "Craggy Peaks",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        2,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Mountain preference (large)",
+    "AbilityArtName": "101303_CraggyPeaks",
+    "AbilityNameZH": "峻岭"
+  },
+  {
+    "AbilityId": "101401",
+    "AbilityName": "Gloom Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        3,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave preference (small)",
+    "AbilityArtName": "101401_GloomCharm",
+    "AbilityNameZH": "幽趣"
+  },
+  {
+    "AbilityId": "101402",
+    "AbilityName": "Dark Grotto",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        3,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave preference (medium)",
+    "AbilityArtName": "101402_DarkGrotto",
+    "AbilityNameZH": "暗穴"
+  },
+  {
+    "AbilityId": "101403",
+    "AbilityName": "Mystic Cavern",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        3,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Cave preference (Large)",
+    "AbilityArtName": "101403_MysticCavern",
+    "AbilityNameZH": "神洞"
+  },
+  {
+    "AbilityId": "101501",
+    "AbilityName": "Woodsy Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        4,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest preference (small)",
+    "AbilityArtName": "101501_WoodsyCharm",
+    "AbilityNameZH": "林趣"
+  },
+  {
+    "AbilityId": "101502",
+    "AbilityName": "Forest Path",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        4,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest preference (medium)",
+    "AbilityArtName": "101502_ForestPath",
+    "AbilityNameZH": "森径"
+  },
+  {
+    "AbilityId": "101503",
+    "AbilityName": "Dense Woods",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        4,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Forest preference (Large)",
+    "AbilityArtName": "101503_DenseWoods",
+    "AbilityNameZH": "密林"
+  },
+  {
+    "AbilityId": "101601",
+    "AbilityName": "Dune Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        5,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert preference (small)",
+    "AbilityArtName": "101601_DuneCharm",
+    "AbilityNameZH": "沙趣"
+  },
+  {
+    "AbilityId": "101602",
+    "AbilityName": "Desert Breeze",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        5,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert preference (Medium)",
+    "AbilityArtName": "101602_DesertBreeze",
+    "AbilityNameZH": "漠风"
+  },
+  {
+    "AbilityId": "101603",
+    "AbilityName": "Wasteland",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        5,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Desert preference (Large)",
+    "AbilityArtName": "101603_Wasteland",
+    "AbilityNameZH": "荒漠"
+  },
+  {
+    "AbilityId": "101701",
+    "AbilityName": "Urban Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        6,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City preference (small)",
+    "AbilityArtName": "101701_UrbanCharm",
+    "AbilityNameZH": "城趣"
+  },
+  {
+    "AbilityId": "101702",
+    "AbilityName": "Bustling Market",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        6,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City preference (medium)",
+    "AbilityArtName": "101702_BustlingMarket",
+    "AbilityNameZH": "繁市"
+  },
+  {
+    "AbilityId": "101703",
+    "AbilityName": "Metropolis",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        6,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "City preference (Large)",
+    "AbilityArtName": "101703_Metropolis",
+    "AbilityNameZH": "都市"
+  },
+  {
+    "AbilityId": "101801",
+    "AbilityName": "Ancient Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        7,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin preference (small)",
+    "AbilityArtName": "101801_AncientCharm",
+    "AbilityNameZH": "古趣"
+  },
+  {
+    "AbilityId": "101802",
+    "AbilityName": "Relic",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        7,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin preference (medium)",
+    "AbilityArtName": "101802_Relic",
+    "AbilityNameZH": "遗迹"
+  },
+  {
+    "AbilityId": "101803",
+    "AbilityName": "Crumbled Wall",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        7,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Ruin preference (large)",
+    "AbilityArtName": "101803_CrumbledWall",
+    "AbilityNameZH": "断垣"
+  },
+  {
+    "AbilityId": "101901",
+    "AbilityName": "Ice Charm",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        8,
+        0.2
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield preference (small)",
+    "AbilityArtName": "101901_IceCharm",
+    "AbilityNameZH": "冰趣"
+  },
+  {
+    "AbilityId": "101902",
+    "AbilityName": "Snowfield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        8,
+        0.4
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield Preferred (Medium)",
+    "AbilityArtName": "101902_Snowfield",
+    "AbilityNameZH": "雪原"
+  },
+  {
+    "AbilityId": "101903",
+    "AbilityName": "Glacier Path",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [
+      [
+        8,
+        0.6
+      ]
+    ],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Snowfield preference (Large)",
+    "AbilityArtName": "101903_GlacierPath",
+    "AbilityNameZH": "冰川"
   },
   {
     "AbilityId": "102001",
-    "AbilityName": "Plain Native",
+    "AbilityName": "Journey Friend",
     "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
+    "OutsideBondModifier": 0.1,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        0,
-        0.5
-      ]
-    ],
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Plain",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increase in bond while traveling (small)",
+    "AbilityArtName": "102001_JourneyFriend",
+    "AbilityNameZH": "游伴"
   },
   {
     "AbilityId": "102002",
-    "AbilityName": "Lake Native",
+    "AbilityName": "Pathmate",
     "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
+    "OutsideBondModifier": 0.2,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        1,
-        0.5
-      ]
-    ],
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Lake",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increase in bond while traveling (medium)",
+    "AbilityArtName": "102002_Pathmate",
+    "AbilityNameZH": "行友"
   },
   {
     "AbilityId": "102003",
-    "AbilityName": "Mountain Native",
+    "AbilityName": "Expedition Ally",
     "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
+    "OutsideBondModifier": 0.3,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        2,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Mountain",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102004",
-    "AbilityName": "Cave Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        3,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Cave",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102005",
-    "AbilityName": "Forest Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        4,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Forest",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102006",
-    "AbilityName": "Desert Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        5,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Desert",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102007",
-    "AbilityName": "City Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        6,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the City",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102008",
-    "AbilityName": "Ruin Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        7,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Ruin",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "102009",
-    "AbilityName": "Snowfiel Native",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [
-      [
-        8,
-        0.5
-      ]
-    ],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Slow moving in the Snowfiel",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "103001",
-    "AbilityName": "Lazy",
-    "ReturnProbabilityModifier": 0.08,
-    "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Lazy",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increase in bond while traveling (large)",
+    "AbilityArtName": "102003_ExpeditionAlly",
+    "AbilityNameZH": "旅知"
   },
   {
-    "AbilityId": "103002",
-    "AbilityName": "Energetic",
-    "ReturnProbabilityModifier": -0.08,
+    "AbilityId": "102101",
+    "AbilityName": "Gift Sentiment",
+    "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
-    "InsideBondModifier": 0,
+    "InsideBondModifier": 0.1,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Energetic",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increase in bond while giving gift(small)",
+    "AbilityArtName": "102101_GiftSentiment",
+    "AbilityNameZH": "礼情"
   },
   {
-    "AbilityId": "104001",
-    "AbilityName": "Outdoor Creature",
+    "AbilityId": "102102",
+    "AbilityName": "Gift Affinity",
     "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": 0.2,
-    "InsideBondModifier": -0.2,
-    "PostcardProbabilityC": 0,
-    "PostcardProbabilityR": 0,
-    "PostcardProbabilitySR": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Outdoor Creature",
-    "AbilityArtName": ""
-  },
-  {
-    "AbilityId": "104002",
-    "AbilityName": "Indoor Creature",
-    "ReturnProbabilityModifier": 0,
-    "OutsideBondModifier": -0.2,
+    "OutsideBondModifier": 0,
     "InsideBondModifier": 0.2,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Indoor Creature",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increase in bond while giving gift(Medium)",
+    "AbilityArtName": "102102_GiftAffinity",
+    "AbilityNameZH": "礼谊"
   },
   {
-    "AbilityId": "105001",
-    "AbilityName": "Photographer",
+    "AbilityId": "102103",
+    "AbilityName": "Gift Trust",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0.3,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increase in bond while giving gift(large)",
+    "AbilityArtName": "102103_GiftTrust",
+    "AbilityNameZH": "礼信"
+  },
+  {
+    "AbilityId": "103001",
+    "AbilityName": "Simple Stamp",
     "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0.1,
     "PostcardProbabilityR": 0.05,
     "PostcardProbabilitySR": 0.02,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Photographer",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increased chance of getting a regular postcard (small)",
+    "AbilityArtName": "103001_SimpleStamp",
+    "AbilityNameZH": "简邮"
   },
   {
-    "AbilityId": "106001",
-    "AbilityName": "Hoarder",
+    "AbilityId": "103002",
+    "AbilityName": "Wanderers Stamp",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0.2,
+    "PostcardProbabilityR": 0.05,
+    "PostcardProbabilitySR": 0.02,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of getting a regular postcard (medium)",
+    "AbilityArtName": "103002_WanderersStamp",
+    "AbilityNameZH": "游邮"
+  },
+  {
+    "AbilityId": "103003",
+    "AbilityName": "Travelers Stamp",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0.3,
+    "PostcardProbabilityR": 0.05,
+    "PostcardProbabilitySR": 0.02,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of getting a regular postcard (large)",
+    "AbilityArtName": "103003_TravelersStamp",
+    "AbilityNameZH": "通邮"
+  },
+  {
+    "AbilityId": "103101",
+    "AbilityName": "Collectible Stamp",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0.1,
+    "PostcardProbabilityR": 0.05,
+    "PostcardProbabilitySR": 0.02,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of getting a rare postcard (small)",
+    "AbilityArtName": "103101_CollectibleStamp",
+    "AbilityNameZH": "珍邮"
+  },
+  {
+    "AbilityId": "103102",
+    "AbilityName": "Elegant Stamp",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0.1,
+    "PostcardProbabilityR": 0.05,
+    "PostcardProbabilitySR": 0.03,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of getting a rare postcard (medium)",
+    "AbilityArtName": "103102_ElegantStamp",
+    "AbilityNameZH": "雅邮"
+  },
+  {
+    "AbilityId": "103103",
+    "AbilityName": "Treasure Stamp",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0.1,
+    "PostcardProbabilityR": 0.05,
+    "PostcardProbabilitySR": 0.04,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of getting a rare postcard (large)",
+    "AbilityArtName": "103103_TreasureStamp",
+    "AbilityNameZH": "珍藏"
+  },
+  {
+    "AbilityId": "104101",
+    "AbilityName": "Wild Yield",
     "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
-    "TeamCoinModifier": [],
-    "AbilityDescription": "Hoarder",
-    "AbilityArtName": ""
+    "TeamCoinModifier": [
+      [
+        0,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Plain(Small)",
+    "AbilityArtName": "104101_WildYield",
+    "AbilityNameZH": "野盈"
   },
   {
-    "AbilityId": "107001",
-    "AbilityName": "Miser",
+    "AbilityId": "104102",
+    "AbilityName": "Plain Harvest",
     "ReturnProbabilityModifier": 0,
     "OutsideBondModifier": 0,
     "InsideBondModifier": 0,
     "PostcardProbabilityC": 0,
     "PostcardProbabilityR": 0,
     "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        0,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Plain(Medium)",
+    "AbilityArtName": "104102_PlainHarvest",
+    "AbilityNameZH": "平收"
+  },
+  {
+    "AbilityId": "104103",
+    "AbilityName": "Meadow Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        0,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Plain(Large)",
+    "AbilityArtName": "104103_MeadowFortune",
+    "AbilityNameZH": "原财"
+  },
+  {
+    "AbilityId": "104201",
+    "AbilityName": "Stream Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        1,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Lake(Small)",
+    "AbilityArtName": "104201_StreamYield",
+    "AbilityNameZH": "流盈"
+  },
+  {
+    "AbilityId": "104202",
+    "AbilityName": "Lake Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        1,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Lake(Medium)",
+    "AbilityArtName": "104202_LakeHarvest",
+    "AbilityNameZH": "湖收"
+  },
+  {
+    "AbilityId": "104203",
+    "AbilityName": "Water Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        1,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Lake(Large)",
+    "AbilityArtName": "104203_WaterFortune",
+    "AbilityNameZH": "水财"
+  },
+  {
+    "AbilityId": "104301",
+    "AbilityName": "Rock Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        2,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Mountain(Small)",
+    "AbilityArtName": "104301_RockYield",
+    "AbilityNameZH": "岩盈"
+  },
+  {
+    "AbilityId": "104302",
+    "AbilityName": "Mountain Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        2,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Mountain(Medium)",
+    "AbilityArtName": "104302_MountainHarvest",
+    "AbilityNameZH": "山收"
+  },
+  {
+    "AbilityId": "104303",
+    "AbilityName": "Peak Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        2,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Mountain(Large)",
+    "AbilityArtName": "104303_PeakFortune",
+    "AbilityNameZH": "峰财"
+  },
+  {
+    "AbilityId": "104401",
+    "AbilityName": "Shade Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        3,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Cave(Small)",
+    "AbilityArtName": "104401_ShadeYield",
+    "AbilityNameZH": "幽盈"
+  },
+  {
+    "AbilityId": "104402",
+    "AbilityName": "Dark Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        3,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Cave(Medium)",
+    "AbilityArtName": "104402_DarkHarvest",
+    "AbilityNameZH": "暗收"
+  },
+  {
+    "AbilityId": "104403",
+    "AbilityName": "Cave Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        3,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Cave(Large)",
+    "AbilityArtName": "104403_CaveFortune",
+    "AbilityNameZH": "岩财"
+  },
+  {
+    "AbilityId": "104501",
+    "AbilityName": "Grove Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        4,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Forest(Small)",
+    "AbilityArtName": "104501_GroveYield",
+    "AbilityNameZH": "林盈"
+  },
+  {
+    "AbilityId": "104502",
+    "AbilityName": "Forest Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        4,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Forest(Medium)",
+    "AbilityArtName": "104502_ForestHarvest",
+    "AbilityNameZH": "森收"
+  },
+  {
+    "AbilityId": "104503",
+    "AbilityName": "Woodland Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        4,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Forest(Large)",
+    "AbilityArtName": "104503_WoodlandFortune",
+    "AbilityNameZH": "林财"
+  },
+  {
+    "AbilityId": "104601",
+    "AbilityName": "Sand Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        5,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Desert(Small)",
+    "AbilityArtName": "104601_SandYield",
+    "AbilityNameZH": "沙盈"
+  },
+  {
+    "AbilityId": "104602",
+    "AbilityName": "Desert Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        5,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Desert(Medium)",
+    "AbilityArtName": "104602_DesertHarvest",
+    "AbilityNameZH": "漠收"
+  },
+  {
+    "AbilityId": "104603",
+    "AbilityName": "Dune Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        5,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Desert(Large)",
+    "AbilityArtName": "104603_DuneFortune",
+    "AbilityNameZH": "荒财"
+  },
+  {
+    "AbilityId": "104701",
+    "AbilityName": "Street Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        6,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at City(Small)",
+    "AbilityArtName": "104701_StreetYield",
+    "AbilityNameZH": "街盈"
+  },
+  {
+    "AbilityId": "104702",
+    "AbilityName": "Market Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        6,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at City(Medium)",
+    "AbilityArtName": "104702_MarketHarvest",
+    "AbilityNameZH": "市收"
+  },
+  {
+    "AbilityId": "104703",
+    "AbilityName": "Urban Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        6,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at City(Large)",
+    "AbilityArtName": "104703_UrbanFortune",
+    "AbilityNameZH": "城财"
+  },
+  {
+    "AbilityId": "104801",
+    "AbilityName": "Relic Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        7,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Ruin(Small)",
+    "AbilityArtName": "104801_RelicYield",
+    "AbilityNameZH": "遗盈"
+  },
+  {
+    "AbilityId": "104802",
+    "AbilityName": "Ruin Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        7,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Ruin(Medium)",
+    "AbilityArtName": "104802_RuinHarvest",
+    "AbilityNameZH": "芜收"
+  },
+  {
+    "AbilityId": "104803",
+    "AbilityName": "Ancient Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        7,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Ruin(Large)",
+    "AbilityArtName": "104803_AncientFortune",
+    "AbilityNameZH": "古财"
+  },
+  {
+    "AbilityId": "104901",
+    "AbilityName": "Frost Yield",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        8,
+        0.2
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Snowfield(Small)",
+    "AbilityArtName": "104901_FrostYield",
+    "AbilityNameZH": "冰盈"
+  },
+  {
+    "AbilityId": "104902",
+    "AbilityName": "Snow Harvest",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        8,
+        0.4
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Snowfield(Medium)",
+    "AbilityArtName": "104902_SnowHarvest",
+    "AbilityNameZH": "雪收"
+  },
+  {
+    "AbilityId": "104903",
+    "AbilityName": "Icy Fortune",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [
+      [
+        8,
+        0.6
+      ]
+    ],
+    "AbilityDescription": "Gold plus at Snowfield(Large)",
+    "AbilityArtName": "104903_IcyFortune",
+    "AbilityNameZH": "冰财"
+  },
+  {
+    "AbilityId": "105001",
+    "AbilityName": "Craftsmanship",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0.1,
     "TeamSpeedModifier": [],
     "TeamChoiceBiasModifier": [],
     "TeamCoinModifier": [],
-    "AbilityDescription": "Miser",
-    "AbilityArtName": ""
+    "AbilityDescription": "Increased chance of obtaining props (small)",
+    "AbilityArtName": "105001_Craftsmanship",
+    "AbilityNameZH": "工巧"
+  },
+  {
+    "AbilityId": "105002",
+    "AbilityName": "Artisan",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0.2,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of obtaining props (medium)",
+    "AbilityArtName": "105002_Artisan",
+    "AbilityNameZH": "术匠"
+  },
+  {
+    "AbilityId": "105003",
+    "AbilityName": "Master Artisan",
+    "ReturnProbabilityModifier": 0,
+    "OutsideBondModifier": 0,
+    "InsideBondModifier": 0,
+    "PostcardProbabilityC": 0,
+    "PostcardProbabilityR": 0,
+    "PostcardProbabilitySR": 0,
+    "ItemRewardModifier": 0.3,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "TeamCoinModifier": [],
+    "AbilityDescription": "Increased chance of obtaining props (large)",
+    "AbilityArtName": "105003_MasterArtisan",
+    "AbilityNameZH": "神匠"
   }
 ]

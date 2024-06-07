@@ -1,23 +1,29 @@
 [
   {
     "PetItemId": "100001",
-    "ItemName": "Small Pet Gift",
-    "Description": "Pet Item",
+    "ItemName": "Medium Outa Gift",
+    "Description": "Includes OUTA's favorite snacks. Sorry, we start at medium and do not offer small gift bags.",
     "Price": 150,
-    "BondIncrease": 5
+    "BondIncrease": 5,
+    "ItemAssetName": "100001_MediumOutaGift",
+    "DescriptionCN": "包含OUTA最爱的小零食。不好意思，我们中号起步，不提供小礼包。"
   },
   {
     "PetItemId": "100002",
-    "ItemName": "Midian Pet Gift",
-    "Description": "Pet Item",
+    "ItemName": "Large Outa Gift",
+    "Description": "Fortune Woof, Fortune Woof, Luck Woof. Contains OUTA's favorite snacks and toys.",
     "Price": 300,
-    "BondIncrease": 10
+    "BondIncrease": 10,
+    "ItemAssetName": "100002_LargeOutaGift",
+    "DescriptionCN": "财汪，福汪，运道汪。包含OUTA喜爱的零食和玩具。"
   },
   {
     "PetItemId": "100003",
-    "ItemName": "Large Pet Gift",
-    "Description": "Pet Item",
+    "ItemName": "Mega Outa Gift",
+    "Description": "The ultimate gift package that can't be beat, a gift that every OUTA can't resist.",
     "Price": 600,
-    "BondIncrease": 20
+    "BondIncrease": 20,
+    "ItemAssetName": "100003_MegaOutaGift",
+    "DescriptionCN": "不可多得的终极大礼包，每一只OUTA都无法拒绝的送礼佳品。"
   }
 ]

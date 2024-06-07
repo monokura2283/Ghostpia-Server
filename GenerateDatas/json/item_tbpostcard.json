@@ -2,36 +2,865 @@
   {
     "PostcardId": "300001",
     "Rank": 1,
-    "Frame": "CommonFrame",
-    "Photo": "Eiffel Tower",
-    "PostcardInfo": "I see the eiffel tower!"
+    "Frame": "C",
+    "Photo": "300001_C_CanolasEmbrace",
+    "PostcardInfo": "Wind trees? I don't have, but I do have canola blossoms",
+    "PostcardInfoCN": "我没有风铃木，但我有油菜花"
   },
   {
     "PostcardId": "300002",
     "Rank": 1,
-    "Frame": "CommonFrame",
-    "Photo": "Monet's Gardens",
-    "PostcardInfo": "I see the monet's gardens!"
+    "Frame": "C",
+    "Photo": "300002_C_WheatWhispers",
+    "PostcardInfo": "Let me listen to the sound of wind through the wheat",
+    "PostcardInfoCN": "替你听一下风吹麦浪的声音"
   },
   {
     "PostcardId": "300003",
     "Rank": 1,
-    "Frame": "CommonFrame",
-    "Photo": "Monet's Gardens",
-    "PostcardInfo": "I see the monet's gardens! Happy!"
+    "Frame": "C",
+    "Photo": "300003_C_PetiteBlossom",
+    "PostcardInfo": "I planted a flower here, hoping to see a sea of blooms next spring",
+    "PostcardInfoCN": "我在这里种了一朵小花，希望下个春天能看到一片花海"
+  },
+  {
+    "PostcardId": "300004",
+    "Rank": 2,
+    "Frame": "C",
+    "Photo": "300004_C_SolitudeTree",
+    "PostcardInfo": "A tree stands quietly",
+    "PostcardInfoCN": "一棵树静静地站立着"
+  },
+  {
+    "PostcardId": "300005",
+    "Rank": 2,
+    "Frame": "C",
+    "Photo": "300005_C_FrogsongLake",
+    "PostcardInfo": "Tadpoles still have tails when they first become frogs",
+    "PostcardInfoCN": "蝌蚪刚刚变成青蛙的时候还有尾巴"
+  },
+  {
+    "PostcardId": "300006",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300006_C_MirrorLake",
+    "PostcardInfo": "The reflection of the willow is prettier than the willow itself",
+    "PostcardInfoCN": "柳树的倒影比柳树好看"
+  },
+  {
+    "PostcardId": "300007",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300007_C_PlainsWhisper",
+    "PostcardInfo": "The plain stretches for miles, barren and windswept",
+    "PostcardInfoCN": "平原千里草茫茫，旷野风沙日日长"
+  },
+  {
+    "PostcardId": "300008",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300008_C_PlainsDusk",
+    "PostcardInfo": "A slanting sun paints the endless plain gold",
+    "PostcardInfoCN": "一抹斜阳，无垠平原尽染金黄"
+  },
+  {
+    "PostcardId": "300009",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300009_C_SavageSilhouette",
+    "PostcardInfo": "Lil Ghost, I want to tell you, humans are wild creatures!",
+    "PostcardInfoCN": "小幽灵，我想告诉你，人类是野生的！"
+  },
+  {
+    "PostcardId": "300010",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300010_C_ShadowedGrotto",
+    "PostcardInfo": "Too dark, I'm not going in, saving it for next time with you",
+    "PostcardInfoCN": "很黑，不敢进，留着下次跟你一起去"
+  },
+  {
+    "PostcardId": "300011",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300011_C_ElderScrolls",
+    "PostcardInfo": "#$%……&%$, can't understand what they're saying",
+    "PostcardInfoCN": "『#￥%……&%￥』，看不懂他们说了些什么"
+  },
+  {
+    "PostcardId": "300012",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300012_C_DinoRealm",
+    "PostcardInfo": "If you'd come 200 million years ago, you'd have found dinosaurs here",
+    "PostcardInfoCN": "如果两亿年前来，可以在这里遇到恐龙"
+  },
+  {
+    "PostcardId": "300013",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300013_C_LightningTree",
+    "PostcardInfo": "Almost took shelter from the rain here",
+    "PostcardInfoCN": "差点在这里躲了雨"
+  },
+  {
+    "PostcardId": "300014",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300014_C_BrookShadows",
+    "PostcardInfo": "Every ray of light is an ambassador of summer's passion",
+    "PostcardInfoCN": "每一束光线都是夏日热情的使者"
+  },
+  {
+    "PostcardId": "300015",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300015_C_VernalWoods",
+    "PostcardInfo": "A spring will come, hopping and skipping towards you",
+    "PostcardInfoCN": "会有一个春天，蹦蹦跳跳的朝你走来"
+  },
+  {
+    "PostcardId": "300016",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300016_C_EmeraldExpanse",
+    "PostcardInfo": "No flowers in bloom, only green flowing",
+    "PostcardInfoCN": "没有繁花，唯有绿意流淌"
+  },
+  {
+    "PostcardId": "300017",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300017_C_NookMart",
+    "PostcardInfo": "This brand of soda tastes great",
+    "PostcardInfoCN": "这个牌子的汽水很好喝"
+  },
+  {
+    "PostcardId": "300018",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300018_C_CycleRide",
+    "PostcardInfo": "The last three kilometers of joy were thanks to the rickshaw",
+    "PostcardInfoCN": "最后三公里的快乐是摩的给的"
   },
   {
     "PostcardId": "400001",
-    "Rank": 2,
-    "Frame": "CommonFrame",
-    "Photo": "Snow on Mount Fuji",
-    "PostcardInfo": "I see the snow on mount fuji!"
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400001_SR_MemoryShardI",
+    "PostcardInfo": "\"Birthday\"\nWishing for more joy and cake without reasons in the future.",
+    "PostcardInfoCN": "『生日』\n希望以后有更多不需要理由的快乐和蛋糕。"
   },
   {
     "PostcardId": "400002",
-    "Rank": 2,
-    "Frame": "CommonFrame",
-    "Photo": "Snow on Mount Fuji",
-    "PostcardInfo": "I see the snow on mount fuji! Happy!"
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400002_SR_MemoryShardIi",
+    "PostcardInfo": "\"Brothers-in-arms\"\nDon't be afraid, I'm wearing the same clothes as you.",
+    "PostcardInfoCN": "『与子同袍』\n别怕，我穿了跟你一样的衣服"
+  },
+  {
+    "PostcardId": "300019",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300019_C_TempleRuins",
+    "PostcardInfo": "The bell rings, ancient scriptures flutter in the wind",
+    "PostcardInfoCN": "钟声响，古老的经文在风中飘荡"
+  },
+  {
+    "PostcardId": "300020",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300020_C_MistyPeaks",
+    "PostcardInfo": "The mist hides many secrets",
+    "PostcardInfoCN": "雾里隐藏了许多秘密"
+  },
+  {
+    "PostcardId": "400003",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400003_SR_MemoryShardIii",
+    "PostcardInfo": "\"Farewell, Lil Ghost\"\nI'm transferring schools next week and prepared a gift for you. Didn't expect not to see you on the last spring trip.",
+    "PostcardInfoCN": "『再见小幽灵』\n我下周就转学了，给你准备了礼物，没想到最后一次春游没能见到你。"
+  },
+  {
+    "PostcardId": "400004",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400004_SR_MemoryShardIv",
+    "PostcardInfo": "\"Got my salary\"\nMaking money is for spending on those we love",
+    "PostcardInfoCN": "『我有工资了』\n赚了钱当然要给心爱的人花"
+  },
+  {
+    "PostcardId": "300021",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300021_C_SteedPlains",
+    "PostcardInfo": "Galloping hooves fly across the grassland",
+    "PostcardInfoCN": "马蹄飞舞草地平"
+  },
+  {
+    "PostcardId": "300022",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300022_C_AutumnExpanse",
+    "PostcardInfo": "The wind on the plains is bitter, light leaves fall first in autumn",
+    "PostcardInfoCN": "平原风自苦，轻薄叶先秋"
+  },
+  {
+    "PostcardId": "300023",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300023_C_Quietude",
+    "PostcardInfo": "Birdsong unintentionally floats by",
+    "PostcardInfoCN": "鸟声无意飞过"
+  },
+  {
+    "PostcardId": "300024",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300024_C_WildTrails",
+    "PostcardInfo": "There's no better time than now; everything is possible",
+    "PostcardInfoCN": "没有任何一个时期比现在更好，万物可期"
+  },
+  {
+    "PostcardId": "300025",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300025_C_EmeraldPath",
+    "PostcardInfo": "Touching Buddha's feet for luck in all things",
+    "PostcardInfoCN": "抱个佛脚，事事顺心"
+  },
+  {
+    "PostcardId": "300026",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300026_C_CascadeEternal",
+    "PostcardInfo": "Water does not linger in the past, its fate is to flow",
+    "PostcardInfoCN": "水不眷恋过往，流动是它惟一的宿命"
+  },
+  {
+    "PostcardId": "300027",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300027_C_DeepGrotto",
+    "PostcardInfo": "Time has no end here",
+    "PostcardInfoCN": "时间在这里没有尽头"
+  },
+  {
+    "PostcardId": "300028",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300028_C_GrottoGlow",
+    "PostcardInfo": "Knowing how it feels to walk in darkness makes you tear up when seeing light",
+    "PostcardInfoCN": "知道黑暗中前行的滋味，所以看到光的时候会热泪盈眶"
+  },
+  {
+    "PostcardId": "400005",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400005_SR_MemoryShardV",
+    "PostcardInfo": "“New Year”\nAs adults, we have the chance to be kids again",
+    "PostcardInfoCN": "『过年』\n长大的我们，有机会重新做回小孩"
+  },
+  {
+    "PostcardId": "400006",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400006_SR_MemoryShardVi",
+    "PostcardInfo": "Not all winged Creatures are born to fly",
+    "PostcardInfoCN": "『有翅膀的动物不是天生就会飞行』"
+  },
+  {
+    "PostcardId": "300029",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300029_C_OasisMirage",
+    "PostcardInfo": "A boy's dream is like an oasis in the desert",
+    "PostcardInfoCN": "少年的梦像沙漠里的绿洲"
+  },
+  {
+    "PostcardId": "300030",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300030_C_DesertStars",
+    "PostcardInfo": "Every person who's lived on Earth has a star that corresponds to them, shining in the universe",
+    "PostcardInfoCN": "每一个在地球上活过的人，在这个宇宙上都有一颗对应的星星在闪烁"
+  },
+  {
+    "PostcardId": "300031",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300031_C_CelestialDesert",
+    "PostcardInfo": "The stars you see now are how they looked millions of years ago",
+    "PostcardInfoCN": "你现在看到的星星是它几亿年前的样子"
+  },
+  {
+    "PostcardId": "300032",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300032_C_EndlessSands",
+    "PostcardInfo": "Ashes to ashes, dust to dust",
+    "PostcardInfoCN": "尘归尘，土归土"
+  },
+  {
+    "PostcardId": "300033",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300033_C_ForgottenRuins",
+    "PostcardInfo": "When will dawn come, stars fading in the breeze, geese calling across the plain",
+    "PostcardInfoCN": "何时旦，晓星欲散，风起平沙雁"
+  },
+  {
+    "PostcardId": "300034",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300034_C_LoulanEchoes",
+    "PostcardInfo": "800 years ago, someone danced here",
+    "PostcardInfoCN": "800 年前，有人在这里跳舞"
+  },
+  {
+    "PostcardId": "400007",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400007_SR_MemoryShardVii",
+    "PostcardInfo": "\"Running away from home\"\nToo scared to speak, afraid my identity would be exposed",
+    "PostcardInfoCN": "『离家出走』\n不敢说话，怕身份暴露"
+  },
+  {
+    "PostcardId": "400008",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400008_SR_MemoryShardViii",
+    "PostcardInfo": "“Only if time can be rewinded”",
+    "PostcardInfoCN": "『如果时间可以重启』"
+  },
+  {
+    "PostcardId": "300035",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300035_C_FallenSentinel",
+    "PostcardInfo": "Even some will sprout green buds",
+    "PostcardInfoCN": "有的也会发绿芽"
+  },
+  {
+    "PostcardId": "300036",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300036_C_BarrenExpanse",
+    "PostcardInfo": "There's desert on the other side of the desert, but I walked through it",
+    "PostcardInfoCN": "沙漠的另一头还是沙漠，但我走了过去。"
+  },
+  {
+    "PostcardId": "300037",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300037_C_Dune",
+    "PostcardInfo": "A thousand years of frost and wind",
+    "PostcardInfoCN": "千年的风霜"
+  },
+  {
+    "PostcardId": "300038",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300038_C_InfernoGate",
+    "PostcardInfo": "It appeared just when I thought I couldn't see anything more beautiful",
+    "PostcardInfoCN": "它出现在，我以为我不会再看到更美的景色的时候"
+  },
+  {
+    "PostcardId": "400009",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400009_SR_MemoryShardIx",
+    "PostcardInfo": "Hugging myself in the closet",
+    "PostcardInfoCN": "『抱抱藏在衣柜的自己』"
+  },
+  {
+    "PostcardId": "400010",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400010_SR_MemoryShardX",
+    "PostcardInfo": "“That Night's Starlight”\nIf we weren't there at that moment, it would have been a shame",
+    "PostcardInfoCN": "『那天的星光』\n如果不是恰好在那里，想想都觉得可惜"
+  },
+  {
+    "PostcardId": "300039",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300039_C_BloomEternal",
+    "PostcardInfo": "Nothing will be forgotten, not even a tree root, bark, branch, or a tiny leaf",
+    "PostcardInfoCN": "没有什么东西会被遗忘，哪怕只是一截树根、一块树皮、一段枝条，甚至一片小小的叶子。"
+  },
+  {
+    "PostcardId": "300040",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300040_C_MurakamiTwilight",
+    "PostcardInfo": "Everyone has their own forest; those lost remain lost, those who meet will meet again",
+    "PostcardInfoCN": "每个人都有属于自己的森林，迷失的人迷失了，相逢的人会再相逢。"
+  },
+  {
+    "PostcardId": "300041",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300041_C_TowerShadow",
+    "PostcardInfo": "Cherry blossoms are blooming; if you have time, head outdoors",
+    "PostcardInfoCN": "樱花开了，有时间就去野外看看"
+  },
+  {
+    "PostcardId": "300042",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300042_C_MonetsDream",
+    "PostcardInfo": "Both planned meetings and unexpected encounters are beautiful",
+    "PostcardInfoCN": "如约而至和不期而遇同样美丽"
+  },
+  {
+    "PostcardId": "300043",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300043_C_LabyrinthWoods",
+    "PostcardInfo": "Take a wrong step, and you can't find the way back. I thought I was walking through a forest, but I was walking through life",
+    "PostcardInfoCN": "走错一步就找不到回头路，我以为走的不是森林，是人生。"
+  },
+  {
+    "PostcardId": "300044",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300044_C_Duskwood",
+    "PostcardInfo": "From mystery to sunshine is just a step of imagination away",
+    "PostcardInfoCN": "从神秘到阳光，只差一个想象"
+  },
+  {
+    "PostcardId": "300045",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300045_C_Snowscape",
+    "PostcardInfo": "April is here, but the snow hasn't melted",
+    "PostcardInfoCN": "4月已至，积雪未化"
+  },
+  {
+    "PostcardId": "300046",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300046_C_FrostInterior",
+    "PostcardInfo": "Sweet hot chocolate, let's share it next time",
+    "PostcardInfoCN": "甜甜的热巧克力，下次想跟你一起喝"
+  },
+  {
+    "PostcardId": "300047",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300047_C_MeadowFeast",
+    "PostcardInfo": "I'm not familiar with this world",
+    "PostcardInfoCN": "我跟这个世界不熟"
+  },
+  {
+    "PostcardId": "300048",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300048_C_Untamed",
+    "PostcardInfo": "Life is a vast wilderness",
+    "PostcardInfoCN": "人生是一片旷野"
+  },
+  {
+    "PostcardId": "400011",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400011_SR_MemoryShardXi",
+    "PostcardInfo": "\"Duck swimming ring\"\nTake care of yourself to care for the world.",
+    "PostcardInfoCN": "『鸭子游泳圈』\n保护好自己，才能保护这个世界。"
+  },
+  {
+    "PostcardId": "400012",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400012_SR_MemoryShardXii",
+    "PostcardInfo": "\"Black sheep\"\nYou dropped your pencil case, do you still need it?",
+    "PostcardInfoCN": "『黑羊』\n你的铅笔盒掉了，还要吗？"
+  },
+  {
+    "PostcardId": "300049",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300049_C_NaturesBreath",
+    "PostcardInfo": "Plants and the wind can talk",
+    "PostcardInfoCN": "草木与风都会说话"
+  },
+  {
+    "PostcardId": "300050",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300050_C_LoneArbor",
+    "PostcardInfo": "Humans are like trees: the more they yearn for the sunlight, the deeper their roots reach into darkness",
+    "PostcardInfoCN": "人跟树一样，越是向往高出的阳光，它的根越要向下深入黑暗"
+  },
+  {
+    "PostcardId": "300051",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300051_C_BeyondBounds",
+    "PostcardInfo": "Welcome to the spectacle of civilized trash",
+    "PostcardInfoCN": "欢迎欣赏文明垃圾"
+  },
+  {
+    "PostcardId": "300052",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300052_C_BlossomAmidstRuins",
+    "PostcardInfo": "A small flower blooms wherever it pleases",
+    "PostcardInfoCN": "一朵小花，想在哪里开放就在哪里开放"
+  },
+  {
+    "PostcardId": "400013",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400013_SR_MemoryShardXiii",
+    "PostcardInfo": "\"Paid day off\"\nI've spent all my salary, waiting for payday",
+    "PostcardInfoCN": "『带薪日』\n工资已经花光，等待发薪的日子"
+  },
+  {
+    "PostcardId": "400014",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400014_SR_MemoryShardXiv",
+    "PostcardInfo": "\"Voluntarily working\"\nI swear, I came to work willingly.",
+    "PostcardInfoCN": "『自愿上班』\n我保证，我是自愿上班。"
+  },
+  {
+    "PostcardId": "300053",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300053_C_HighlandTrail",
+    "PostcardInfo": "Mountains high and roads far, tending only to oneself",
+    "PostcardInfoCN": "山高路远，独善其身"
+  },
+  {
+    "PostcardId": "300054",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300054_C_WildOrchard",
+    "PostcardInfo": "Wild apples are sour and astringent, yet you keep eating them",
+    "PostcardInfoCN": "野苹果又酸又涩，吃了还想吃"
+  },
+  {
+    "PostcardId": "300055",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300055_C_MorningCommute",
+    "PostcardInfo": "A life without a gap",
+    "PostcardInfoCN": "不配 gap 的人生"
+  },
+  {
+    "PostcardId": "300056",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300056_C_Homeglow",
+    "PostcardInfo": "Every day, you have a chance to pass by others",
+    "PostcardInfoCN": "每天你都有机会和别人擦身而过"
+  },
+  {
+    "PostcardId": "300057",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300057_C_Yield",
+    "PostcardInfo": "Listen to the wind, watch the clouds, just a lazybones",
+    "PostcardInfoCN": "听风、看云，是个懒骨头"
+  },
+  {
+    "PostcardId": "300058",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300058_C_EveningPlains",
+    "PostcardInfo": "Wait slowly like this for the moon to rise",
+    "PostcardInfoCN": "就这样慢慢等月亮出现吧"
+  },
+  {
+    "PostcardId": "300059",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300059_C_Glowworms",
+    "PostcardInfo": "Fireflies in the wild are like the lights of a thousand homes in the city, each light finds its place",
+    "PostcardInfoCN": "野外的萤火像城市里的万家灯火，每一个光亮都有归宿。"
+  },
+  {
+    "PostcardId": "300060",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300060_C_AbyssalBlue",
+    "PostcardInfo": "At three in the afternoon, the water here is the same color as your outlet's light",
+    "PostcardInfoCN": "下午三点，这里的水和你插座上的灯是同一种颜色"
+  },
+  {
+    "PostcardId": "300061",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300061_C_LuguMirage",
+    "PostcardInfo": "I went to see the sea of clouds, but the sea of flowers blossomed even better",
+    "PostcardInfoCN": "本来是去看云海，结果海菜花比云海绽放得还好"
+  },
+  {
+    "PostcardId": "300062",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300062_C_SorrowPond",
+    "PostcardInfo": "Cry underwater if you must; that way, no one will see",
+    "PostcardInfoCN": "想哭的时候就去水里，这样就没有人看见你哭"
+  },
+  {
+    "PostcardId": "400015",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400015_SR_MemoryShardXv",
+    "PostcardInfo": "\"Lil Ghost, go beyond that mountain\"\nParents shield us from death. Holding a boy's hand and sharing secrets, I felt I'd grown up.",
+    "PostcardInfoCN": "『小幽灵，翻过那座山』\n父母庇护我们远离死亡。拉着少年的手谈心事的时候，我觉得自己长大了。"
+  },
+  {
+    "PostcardId": "400016",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400016_SR_MemoryShardXvi",
+    "PostcardInfo": "\"Mom's never home\"",
+    "PostcardInfoCN": "『妈妈总是不在家』"
+  },
+  {
+    "PostcardId": "400017",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400017_SR_MemoryShardXvii",
+    "PostcardInfo": "\"Interest classes\"\nKids who didn't take extracurriculars don't have any interest in working now.",
+    "PostcardInfoCN": "『兴趣班』\n小时候没有上过兴趣班的孩子，现在完全没有兴趣上班。"
+  },
+  {
+    "PostcardId": "400018",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400018_SR_MemoryShardXviii",
+    "PostcardInfo": "“Happy Ghost Day\"\nThose who love you always find a reason to send you lucky money.",
+    "PostcardInfoCN": "『幽灵节快乐』\n爱你的人总能找到理由给你发红包"
+  },
+  {
+    "PostcardId": "300063",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300063_C_AlleyCat",
+    "PostcardInfo": "Don't call a free cat a \"stray\"",
+    "PostcardInfoCN": "不可以把自由的小猫称为“流浪猫”"
+  },
+  {
+    "PostcardId": "300064",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300064_C_NeonDream",
+    "PostcardInfo": "I love shiny things like winter snowflakes, city lights, and your eyes",
+    "PostcardInfoCN": "喜欢闪亮的东西，比如冬天的雪花、城市的灯，还有你的眼睛"
+  },
+  {
+    "PostcardId": "300065",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300065_C_SnowTrail",
+    "PostcardInfo": "Snow can bury you waist-deep, and the paths are made by people walking",
+    "PostcardInfoCN": "积雪能淹没半个身子，路都是人走出来的"
+  },
+  {
+    "PostcardId": "300066",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300066_C_SweetChill",
+    "PostcardInfo": "Can't bring ice cream back, so I ate it for you",
+    "PostcardInfoCN": "雪糕带不回去，替你吃掉了"
+  },
+  {
+    "PostcardId": "300067",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300067_C_FrostPath",
+    "PostcardInfo": "Make the road you once longed for into the road you've walked",
+    "PostcardInfoCN": "把曾经向往的路，变成走过的路"
+  },
+  {
+    "PostcardId": "300068",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300068_C_BrightDay",
+    "PostcardInfo": "A world already white becomes even brighter",
+    "PostcardInfoCN": "本来就雪白的世界，变得更加耀眼。"
+  },
+  {
+    "PostcardId": "300069",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300069_C_SnowfallRuins",
+    "PostcardInfo": "The snowman wants to see you, but he can't wait long",
+    "PostcardInfoCN": "雪人说想见你，但是他等不了太久。"
+  },
+  {
+    "PostcardId": "300070",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300070_C_WinterCollapse",
+    "PostcardInfo": "The roof broke, so did my heart",
+    "PostcardInfoCN": "屋顶碎了，我的心也是"
+  },
+  {
+    "PostcardId": "300071",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300071_C_CrimsonAbode",
+    "PostcardInfo": "Red houses are pretty",
+    "PostcardInfoCN": "红房子好看"
+  },
+  {
+    "PostcardId": "400019",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400019_SR_MemoryShardXix",
+    "PostcardInfo": "\"Reunion\"\nShe saw the one who sent her a necklace, I saw my youth",
+    "PostcardInfoCN": "『重逢』\n她见到的是给她寄项链的那个人，我见到的是我的青春"
+  },
+  {
+    "PostcardId": "400020",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400020_SR_MemoryShardXx",
+    "PostcardInfo": "\"Amusement park\"\nEveryone has an amusement park in their memories",
+    "PostcardInfoCN": "『游乐园』\n每个人的记忆里都有一座游乐园"
+  },
+  {
+    "PostcardId": "300072",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300072_C_GoldenSummit",
+    "PostcardInfo": "Heard that seeing the sunlit golden peaks brings luck for a whole year, want you to see it too",
+    "PostcardInfoCN": "听说看到日照金山会幸运一整年，也想给你看看"
+  },
+  {
+    "PostcardId": "300073",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300073_C_FrostCave",
+    "PostcardInfo": "Here, even breath can freeze",
+    "PostcardInfoCN": "在这里呼吸可以结冰"
+  },
+  {
+    "PostcardId": "300074",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300074_C_AzureFrost",
+    "PostcardInfo": "Under the Blue",
+    "PostcardInfoCN": "Under the Blue"
+  },
+  {
+    "PostcardId": "300075",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300075_C_LostCompanions",
+    "PostcardInfo": "Holding hands through every winter and summer",
+    "PostcardInfoCN": "牵手一起走每一个冬夏"
+  },
+  {
+    "PostcardId": "300076",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300076_C_DawnVoyage",
+    "PostcardInfo": "Pack up by the moonlight",
+    "PostcardInfoCN": "趁月色亮，收拾行装"
+  },
+  {
+    "PostcardId": "300077",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300077_C_MountainRoute",
+    "PostcardInfo": "Drivers here don't slow down around bends",
+    "PostcardInfoCN": "这里的司机过弯道时不减速"
+  },
+  {
+    "PostcardId": "300078",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300078_C_AlpinePath",
+    "PostcardInfo": "Mountains in mist, I'm at the foot of the mountain",
+    "PostcardInfoCN": "山在雾里，我在山下"
+  },
+  {
+    "PostcardId": "300079",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300079_C_UrbanTransit",
+    "PostcardInfo": "Down the one-way path, fools trouble themselves",
+    "PostcardInfoCN": "走过单行道，庸人偏自扰"
+  },
+  {
+    "PostcardId": "300080",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300080_C_CityVoyage",
+    "PostcardInfo": "Bring a bag of fireworks home",
+    "PostcardInfoCN": "提一袋烟火回家"
+  },
+  {
+    "PostcardId": "300081",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300081_C_DesertTransit",
+    "PostcardInfo": "Camel bells ring out, silence is the best harmony",
+    "PostcardInfoCN": "驼铃声声，静默是最好的和声"
+  },
+  {
+    "PostcardId": "300082",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300082_C_WestsideCounties",
+    "PostcardInfo": "Every name of the four counties west of the river has a unique meaning",
+    "PostcardInfoCN": "河西四郡的每一个命名都有独特含义"
+  },
+  {
+    "PostcardId": "300083",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300083_C_NightRide",
+    "PostcardInfo": "The last bus you catch will always be remembered",
+    "PostcardInfoCN": "赶过的末班车永远会记得"
+  },
+  {
+    "PostcardId": "300084",
+    "Rank": 1,
+    "Frame": "C",
+    "Photo": "300084_C_UrbanJourney",
+    "PostcardInfo": "How do you buy a ticket for tomorrow?",
+    "PostcardInfoCN": "怎样买票才能抵达明天？"
+  },
+  {
+    "PostcardId": "400021",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400021_SR_MemoryShardXxi",
+    "PostcardInfo": "\"Mom and Dad's Wedding\" \nWhen we have a kid, we'll call them our Lil Ghost",
+    "PostcardInfoCN": "『爸爸妈妈的婚礼』\n以后有了小孩，我们要叫他小幽灵。"
+  },
+  {
+    "PostcardId": "400022",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400022_SR_MemoryShardXxii",
+    "PostcardInfo": "\"Dragon Tamer Boy\"\nNow I can protect you, too.",
+    "PostcardInfoCN": "『驭龙少年』\n现在我也可以保护你了"
+  },
+  {
+    "PostcardId": "400023",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400023_SR_MemoryShardXxiii",
+    "PostcardInfo": "\"100 Points\"\nNo matter what your test score is, you're my perfect Lil Ghost.",
+    "PostcardInfoCN": "『100 分』\n不试卷上是多少分，你都是我的满分小幽灵"
+  },
+  {
+    "PostcardId": "400024",
+    "Rank": 1,
+    "Frame": "SR",
+    "Photo": "400024_SR_MemoryShardXxiv",
+    "PostcardInfo": "\"If it's a problem that money can solve, none of them are solvable for me...\"",
+    "PostcardInfoCN": "『只要能用钱解决的问题，我一件也解决不了』"
   }
 ]

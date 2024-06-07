@@ -3,11 +3,12 @@
     "PetId": "100001",
     "PetName": "Piggy",
     "Rarity": 1,
+    "IsOg": false,
     "ElementType": 0,
     "InitialStamina": 260,
     "BornAbilityIdList": [
       "103001",
-      "101001"
+      "101101"
     ],
     "UnlockAbilityIdList": [
       [
@@ -67,11 +68,12 @@
     "PetId": "100002",
     "PetName": "Catty",
     "Rarity": 2,
+    "IsOg": false,
     "ElementType": 1,
     "InitialStamina": 260,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101501",
+      "100501"
     ],
     "UnlockAbilityIdList": [
       [
@@ -131,11 +133,12 @@
     "PetId": "100003",
     "PetName": "Doggy",
     "Rarity": 2,
+    "IsOg": false,
     "ElementType": 2,
     "InitialStamina": 260,
     "BornAbilityIdList": [
-      "101003",
-      "102007"
+      "100301",
+      "101302"
     ],
     "UnlockAbilityIdList": [
       [
@@ -195,11 +198,12 @@
     "PetId": "100004",
     "PetName": "Unicorn",
     "Rarity": 3,
+    "IsOg": false,
     "ElementType": 4,
     "InitialStamina": 300,
     "BornAbilityIdList": [
-      "106001",
-      "105001"
+      "100603",
+      "101603"
     ],
     "UnlockAbilityIdList": [
       [
@@ -259,6 +263,7 @@
     "PetId": "100005",
     "PetName": "Chiken",
     "Rarity": 2,
+    "IsOg": false,
     "ElementType": 4,
     "InitialStamina": 260,
     "BornAbilityIdList": [
@@ -323,11 +328,12 @@
     "PetId": "100006",
     "PetName": "Frog",
     "Rarity": 2,
+    "IsOg": false,
     "ElementType": 5,
     "InitialStamina": 300,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101803",
+      "100902"
     ],
     "UnlockAbilityIdList": [
       [
@@ -387,11 +393,12 @@
     "PetId": "100007",
     "PetName": "Ghost",
     "Rarity": 2,
+    "IsOg": false,
     "ElementType": 1,
     "InitialStamina": 260,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101803",
+      "100902"
     ],
     "UnlockAbilityIdList": [
       [
@@ -451,11 +458,12 @@
     "PetId": "100008",
     "PetName": "Hamster",
     "Rarity": 3,
+    "IsOg": false,
     "ElementType": 3,
     "InitialStamina": 300,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101803",
+      "100902"
     ],
     "UnlockAbilityIdList": [
       [
@@ -515,11 +523,12 @@
     "PetId": "100009",
     "PetName": "Turtle",
     "Rarity": 3,
+    "IsOg": false,
     "ElementType": 4,
     "InitialStamina": 260,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101803",
+      "100902"
     ],
     "UnlockAbilityIdList": [
       [
@@ -579,11 +588,12 @@
     "PetId": "100010",
     "PetName": "Snake",
     "Rarity": 3,
+    "IsOg": false,
     "ElementType": 0,
     "InitialStamina": 300,
     "BornAbilityIdList": [
-      "101005",
-      "102005"
+      "101803",
+      "100902"
     ],
     "UnlockAbilityIdList": [
       [

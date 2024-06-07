@@ -1,48 +1,80 @@
 [
   {
     "TravelItemId": "100001",
-    "TravelItemName": "biscuits",
-    "Description": "Travel Item",
+    "TravelItemName": "Turbo",
+    "Description": "Increase the mass of inhaled gas per unit volume to physically boost the power of OUTA.",
     "Price": 200,
     "StaminaModifier": 100,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "100001_Turbo",
+    "DescriptionCN": "在单位体积里增加吸入气体的质量，用物理方式提升OUTA的功率。"
   },
   {
     "TravelItemId": "100002",
-    "TravelItemName": "fruit pie",
-    "Description": "Travel Item",
+    "TravelItemName": "Sea Dog Pill",
+    "Description": "The name is a bit of a bluff, but it actually contains no animal ingredients and is derived from plants.",
     "Price": 260,
     "StaminaModifier": 150,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "100002_SeaDogPill",
+    "DescriptionCN": "名字有点唬人，但其实不含动物成分，由植物萃取。"
   },
   {
     "TravelItemId": "100003",
-    "TravelItemName": "sandwitch",
-    "Description": "Travel Item",
+    "TravelItemName": "Power Pill",
+    "Description": "Produced by Ghost Drug Factory 6, one tablet tops the past five, convenient.",
     "Price": 400,
     "StaminaModifier": 250,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "100003_PowerPill",
+    "DescriptionCN": "鬼药六厂生产，一片儿顶过去的五片儿，方便。"
   },
   {
     "TravelItemId": "100004",
-    "TravelItemName": "bento box",
-    "Description": "Travel Item",
+    "TravelItemName": "Giant Strength Pill",
+    "Description": "Made from concentrated Giant Spinal Fluid, Tata Kai!",
     "Price": 550,
     "StaminaModifier": 300,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "100004_GiantStrengthPill",
+    "DescriptionCN": "由巨人脊髓液浓缩制成，塔塔开！"
+  },
+  {
+    "TravelItemId": "100005",
+    "TravelItemName": "Divine Strength Pill",
+    "Description": "One tablet goes down like a charm. The closest thing to an elixir in the continent of Ghosttopia.",
+    "Price": 700,
+    "StaminaModifier": 400,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "100005_DivineStrengthPill",
+    "DescriptionCN": "一颗下肚，如有神助。鬼托邦大陆中最接近仙丹的存在。"
+  },
+  {
+    "TravelItemId": "110001",
+    "TravelItemName": "",
+    "Description": "",
+    "Price": 0,
+    "StaminaModifier": 0,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "200001",
-    "TravelItemName": "Lifebuoy",
-    "Description": "Travel Item",
+    "TravelItemName": "Carriage",
+    "Description": "There are many wild horses living in the plains, so just sneak around the back, hook the wagon up, and use it right out of the box.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -52,12 +84,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200001_Carriage",
+    "DescriptionCN": "平原地区生活着许多野马，只要悄悄绕到背后，把马车挂上，就能直接使用。"
   },
   {
-    "TravelItemId": "200002",
-    "TravelItemName": "Trekking Poles",
-    "Description": "Travel Item",
+    "TravelItemId": "200003",
+    "TravelItemName": "Flippers",
+    "Description": "Bionic Design.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -67,12 +101,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200003_Flippers",
+    "DescriptionCN": "仿生学设计。"
   },
   {
-    "TravelItemId": "200003",
-    "TravelItemName": "Lamp",
-    "Description": "Travel Item",
+    "TravelItemId": "200005",
+    "TravelItemName": "Hiking Boots",
+    "Description": "Featuring a non-slip outsole, the high-top design also prevents breaking your foot.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -82,12 +118,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200005_HikingBoots",
+    "DescriptionCN": "采用防滑大底，高帮设计还能防止崴脚。"
   },
   {
-    "TravelItemId": "200004",
-    "TravelItemName": "Compass",
-    "Description": "Travel Item",
+    "TravelItemId": "200007",
+    "TravelItemName": "Head Lamp",
+    "Description": "Not only can it illuminate the darkness, but it also protects the brain from being knocked out by the sharp stalactites in the cave.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -97,12 +135,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200007_Head Lamp",
+    "DescriptionCN": "不仅可以照亮黑暗，还能保护脑瓜子不被洞穴中尖锐的钟乳石磕破。"
   },
   {
-    "TravelItemId": "200005",
-    "TravelItemName": "Fan",
-    "Description": "Travel Item",
+    "TravelItemId": "200009",
+    "TravelItemName": "Machete",
+    "Description": "Especially useful against tangled vines.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -112,12 +152,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200009_Machete",
+    "DescriptionCN": "对付缠绕的藤蔓尤其实用。"
   },
   {
-    "TravelItemId": "200006",
-    "TravelItemName": "Skateboard",
-    "Description": "Travel Item",
+    "TravelItemId": "200011",
+    "TravelItemName": "Stillsuit",
+    "Description": "Patented design from the planet Erax.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -131,12 +173,14 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200011_Stillsuit",
+    "DescriptionCN": "来自厄拉克斯星球的设计专利。"
   },
   {
-    "TravelItemId": "200007",
-    "TravelItemName": "Snowboard",
-    "Description": "Travel Item",
+    "TravelItemId": "200013",
+    "TravelItemName": "Scooter",
+    "Description": "Good to ride and park, a great tool for urban shuttling.",
     "Price": 200,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -146,12 +190,48 @@
         0.2
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200013_Scooter",
+    "DescriptionCN": "好骑又好停，都市穿梭的利器。"
+  },
+  {
+    "TravelItemId": "200015",
+    "TravelItemName": "Hydraulic Jaws",
+    "Description": "Utilizing the principle of hydraulics, it can break through all obstacles in the ruins.",
+    "Price": 200,
+    "StaminaModifier": 0,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [
+      [
+        7,
+        0.3
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200015_HydraulicJaws",
+    "DescriptionCN": "利用液压原理，可以破拆废墟中一切阻碍。"
+  },
+  {
+    "TravelItemId": "200017",
+    "TravelItemName": "Snowboard",
+    "Description": "Simple design often contains the most subtle principles of physics.",
+    "Price": 200,
+    "StaminaModifier": 0,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [
+      [
+        8,
+        0.3
+      ]
+    ],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "200017_Snowboard",
+    "DescriptionCN": "简单的设计往往蕴涵了最精妙的物理学原理。"
   },
   {
     "TravelItemId": "300001",
     "TravelItemName": "Bus Ticket",
-    "Description": "Travel Item",
+    "Description": "Gray Ghost Bus, passenger service throughout the continent of Ghosttopia.",
     "Price": 300,
     "StaminaModifier": 0,
     "DestinationId": 0,
@@ -161,7 +241,9 @@
         10
       ]
     ],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "",
+    "DescriptionCN": "灰鬼巴士，客运服务遍及鬼托邦大陆全境。"
   },
   {
     "TravelItemId": "400001",
@@ -176,7 +258,9 @@
         1,
         0.2
       ]
-    ]
+    ],
+    "ItemAssetName": "400001",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "400002",
@@ -191,7 +275,9 @@
         2,
         0.2
       ]
-    ]
+    ],
+    "ItemAssetName": "400002",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "400003",
@@ -206,7 +292,9 @@
         3,
         0.2
       ]
-    ]
+    ],
+    "ItemAssetName": "400003",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "400004",
@@ -221,7 +309,9 @@
         4,
         0.2
       ]
-    ]
+    ],
+    "ItemAssetName": "400004",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "800001",
@@ -231,7 +321,9 @@
     "StaminaModifier": 0,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800001",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "800002",
@@ -241,7 +333,9 @@
     "StaminaModifier": 0,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800002",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "800003",
@@ -251,7 +345,9 @@
     "StaminaModifier": 0,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800003",
+    "DescriptionCN": ""
   },
   {
     "TravelItemId": "800004",
@@ -261,6 +357,8 @@
     "StaminaModifier": 0,
     "DestinationId": 0,
     "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": []
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800004",
+    "DescriptionCN": ""
   }
 ]

@@ -47,7 +47,7 @@
   },
   {
     "StoreItemId": "1000003",
-    "DisplayName": "Lifebuoy",
+    "DisplayName": "Carriage",
     "Description": "Travel Item",
     "ItemType": 2,
     "ResItemTableId": "200001",
@@ -69,10 +69,10 @@
   },
   {
     "StoreItemId": "1000004",
-    "DisplayName": "Trekking Poles",
+    "DisplayName": "Flippers",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200002",
+    "ResItemTableId": "200003",
     "Discounts": [
       [
         "Currency_GhostCoin",
@@ -91,10 +91,10 @@
   },
   {
     "StoreItemId": "1000005",
-    "DisplayName": "Lamp",
+    "DisplayName": "Hiking Boots",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200003",
+    "ResItemTableId": "200005",
     "Discounts": [],
     "Prices": [
       [
@@ -108,10 +108,10 @@
   },
   {
     "StoreItemId": "1000006",
-    "DisplayName": "Compass",
+    "DisplayName": "Head Lamp",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200004",
+    "ResItemTableId": "200007",
     "Discounts": [],
     "Prices": [
       [
@@ -125,10 +125,10 @@
   },
   {
     "StoreItemId": "1000007",
-    "DisplayName": "Fan",
+    "DisplayName": "Machete",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200005",
+    "ResItemTableId": "200009",
     "Discounts": [],
     "Prices": [
       [
@@ -142,10 +142,10 @@
   },
   {
     "StoreItemId": "1000008",
-    "DisplayName": "Skateboard",
+    "DisplayName": "Stillsuit",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200006",
+    "ResItemTableId": "200011",
     "Discounts": [],
     "Prices": [
       [
@@ -159,10 +159,10 @@
   },
   {
     "StoreItemId": "1000009",
-    "DisplayName": "Snowboard",
+    "DisplayName": "Scooter",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200007",
+    "ResItemTableId": "200013",
     "Discounts": [],
     "Prices": [
       [

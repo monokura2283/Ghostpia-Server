@@ -14,11 +14,29 @@ namespace cfg.Pet
     public enum EPetElementType
     {
         None = -1,
+        /// <summary>
+        /// 火
+        /// </summary>
         Fire = 0,
+        /// <summary>
+        /// 风
+        /// </summary>
         Wind = 1,
+        /// <summary>
+        /// 雷
+        /// </summary>
         Thunder = 2,
+        /// <summary>
+        /// 水
+        /// </summary>
         Water = 3,
+        /// <summary>
+        /// 魔法
+        /// </summary>
         Magic = 4,
+        /// <summary>
+        /// 幽灵
+        /// </summary>
         Ghost = 5,
     }
 

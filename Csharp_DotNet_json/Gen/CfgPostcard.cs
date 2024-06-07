@@ -22,6 +22,7 @@ public sealed partial class CfgPostcard : Luban.BeanBase
         Frame = _buf.GetProperty("Frame").GetString();
         Photo = _buf.GetProperty("Photo").GetString();
         PostcardInfo = _buf.GetProperty("PostcardInfo").GetString();
+        PostcardInfoCN = _buf.GetProperty("PostcardInfoCN").GetString();
     }
 
     public static CfgPostcard DeserializeCfgPostcard(JsonElement _buf)
@@ -49,12 +50,17 @@ public sealed partial class CfgPostcard : Luban.BeanBase
     /// 明信片信息
     /// </summary>
     public readonly string PostcardInfo;
+    /// <summary>
+    /// 明信片信息(中文)
+    /// </summary>
+    public readonly string PostcardInfoCN;
    
     public const int __ID__ = 631680020;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
         
         
         
@@ -70,6 +76,7 @@ public sealed partial class CfgPostcard : Luban.BeanBase
         + "Frame:" + Frame + ","
         + "Photo:" + Photo + ","
         + "PostcardInfo:" + PostcardInfo + ","
+        + "PostcardInfoCN:" + PostcardInfoCN + ","
         + "}";
     }
 }

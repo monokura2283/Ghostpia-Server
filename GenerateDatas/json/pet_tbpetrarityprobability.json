@@ -1,0 +1,10 @@
+[
+  {
+    "Id": 1,
+    "PetGainProbabilityModifier": 0,
+    "C": 6.5,
+    "R": 1.8,
+    "SR": 0.5,
+    "UR": 0.1
+  }
+]

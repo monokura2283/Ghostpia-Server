@@ -1,0 +1,52 @@
+[
+  {
+    "Id": "1",
+    "TravelTime": 6,
+    "RaffleCount": 0,
+    "CountProbability": [
+      100
+    ]
+  },
+  {
+    "Id": "2",
+    "TravelTime": 12,
+    "RaffleCount": 1,
+    "CountProbability": [
+      91.1,
+      8.9
+    ]
+  },
+  {
+    "Id": "3",
+    "TravelTime": 24,
+    "RaffleCount": 2,
+    "CountProbability": [
+      82.9921,
+      16.2158,
+      0.7921
+    ]
+  },
+  {
+    "Id": "4",
+    "TravelTime": 36,
+    "RaffleCount": 3,
+    "CountProbability": [
+      75.6058,
+      22.1589,
+      2.1648,
+      0.0705
+    ]
+  },
+  {
+    "Id": "5",
+    "TravelTime": 99999,
+    "RaffleCount": 4,
+    "CountProbability": [
+      68.8769,
+      26.9157,
+      3.9443,
+      0.2569,
+      0.0063
+    ]
+  }
+]

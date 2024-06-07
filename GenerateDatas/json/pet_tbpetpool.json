@@ -1,0 +1,79 @@
+[
+  {
+    "PetPoolId": 100001,
+    "PetList": [
+      "100001",
+      "100002"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100002,
+    "PetList": [
+      "100001",
+      "100003"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100003,
+    "PetList": [
+      "100001",
+      "100004"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100004,
+    "PetList": [
+      "100001",
+      "100002"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100005,
+    "PetList": [
+      "100001",
+      "100003"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100006,
+    "PetList": [
+      "100001",
+      "100004"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "PetPoolId": 100007,
+    "PetList": [
+      "100002",
+      "100004"
+    ],
+    "PetRareList": [
+      0.5,
+      0.5
+    ]
+  }
+]

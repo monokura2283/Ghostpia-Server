@@ -25,11 +25,13 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
         PostcardProbabilityC = _buf.GetProperty("PostcardProbabilityC").GetSingle();
         PostcardProbabilityR = _buf.GetProperty("PostcardProbabilityR").GetSingle();
         PostcardProbabilitySR = _buf.GetProperty("PostcardProbabilitySR").GetSingle();
+        ItemRewardModifier = _buf.GetProperty("ItemRewardModifier").GetSingle();
         { var __json0 = _buf.GetProperty("TeamSpeedModifier"); TeamSpeedModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamSpeedModifier.Add(_k0, _v0); }   }
         { var __json0 = _buf.GetProperty("TeamChoiceBiasModifier"); TeamChoiceBiasModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamChoiceBiasModifier.Add(_k0, _v0); }   }
         { var __json0 = _buf.GetProperty("TeamCoinModifier"); TeamCoinModifier = new System.Collections.Generic.Dictionary<Travel.ETerrainType, float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { Travel.ETerrainType _k0;  _k0 = (Travel.ETerrainType)__e0[0].GetInt32(); float _v0;  _v0 = __e0[1].GetSingle();  TeamCoinModifier.Add(_k0, _v0); }   }
         AbilityDescription = _buf.GetProperty("AbilityDescription").GetString();
         AbilityArtName = _buf.GetProperty("AbilityArtName").GetString();
+        AbilityNameZH = _buf.GetProperty("AbilityNameZH").GetString();
     }
 
     public static CfgPetAbility DeserializeCfgPetAbility(JsonElement _buf)
@@ -64,6 +66,10 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
     public readonly float PostcardProbabilityR;
     public readonly float PostcardProbabilitySR;
     /// <summary>
+    /// 道具获取影响
+    /// </summary>
+    public readonly float ItemRewardModifier;
+    /// <summary>
     /// 能力对不同地貌中旅行速度的影响
     /// </summary>
     public readonly System.Collections.Generic.Dictionary<Travel.ETerrainType, float> TeamSpeedModifier;
@@ -83,12 +89,18 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
     /// 能力图标资源名
     /// </summary>
     public readonly string AbilityArtName;
+    /// <summary>
+    /// 属性名(简体中文)
+    /// </summary>
+    public readonly string AbilityNameZH;
    
     public const int __ID__ = 1757170287;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
+        
+        
         
         
         
@@ -115,11 +127,13 @@ public sealed partial class CfgPetAbility : Luban.BeanBase
         + "PostcardProbabilityC:" + PostcardProbabilityC + ","
         + "PostcardProbabilityR:" + PostcardProbabilityR + ","
         + "PostcardProbabilitySR:" + PostcardProbabilitySR + ","
+        + "ItemRewardModifier:" + ItemRewardModifier + ","
         + "TeamSpeedModifier:" + Luban.StringUtil.CollectionToString(TeamSpeedModifier) + ","
         + "TeamChoiceBiasModifier:" + Luban.StringUtil.CollectionToString(TeamChoiceBiasModifier) + ","
         + "TeamCoinModifier:" + Luban.StringUtil.CollectionToString(TeamCoinModifier) + ","
         + "AbilityDescription:" + AbilityDescription + ","
         + "AbilityArtName:" + AbilityArtName + ","
+        + "AbilityNameZH:" + AbilityNameZH + ","
         + "}";
     }
 }

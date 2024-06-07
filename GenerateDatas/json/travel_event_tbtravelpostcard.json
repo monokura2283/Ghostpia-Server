@@ -3,44 +3,38 @@
     "RewardId": "100001",
     "PostcardId": [
       "300001",
-      "300001",
-      "300001"
+      "300002"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      3,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "100002"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.4
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100002",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300003",
+      "300004"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
       "800001",
-      "800001"
+      "200003"
     ],
     "Percentage": [
       0.5,
@@ -48,46 +42,44 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100003",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300005",
+      "300006"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800002"
     ],
     "Percentage": [
       0.5,
       0.2
     ],
     "PostcardCount": [
-      1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      2,
+      1
+    ]
   },
   {
     "RewardId": "100004",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300007",
+      "300008"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
+      "200001",
       "800001"
     ],
     "Percentage": [
@@ -96,95 +88,91 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100005",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300009",
+      "300010"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200005",
+      "200001"
     ],
     "Percentage": [
-      0.5,
+      0.4,
       0.2
     ],
     "PostcardCount": [
-      1,
+      3,
       2
-    ],
-    "RewardGroupAmount": 2
+    ]
   },
   {
     "RewardId": "100006",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300011",
+      "300012"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "200005"
     ],
     "Percentage": [
-      0.5,
+      0.4,
       0.2
     ],
     "PostcardCount": [
-      1,
+      2,
       2
-    ],
-    "RewardGroupAmount": 2
+    ]
   },
   {
     "RewardId": "100007",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300013",
+      "300014"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800002"
     ],
     "Percentage": [
       0.5,
       0.2
     ],
     "PostcardCount": [
-      1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      2,
+      1
+    ]
   },
   {
     "RewardId": "100008",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300015",
+      "300016"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800003"
     ],
     "Percentage": [
       0.5,
@@ -192,23 +180,22 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100009",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300017",
+      "300018"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800003"
     ],
     "Percentage": [
       0.5,
@@ -216,47 +203,45 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100010",
     "PostcardId": [
-      "300001",
-      "300001"
+      "400001",
+      "400002"
     ],
     "PostcardCap": [
-      4,
-      4
+      3,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
-      0.5,
+      0.4,
       0.2
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100011",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300019",
+      "300020"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "800002",
+      "200003"
     ],
     "Percentage": [
       0.5,
@@ -264,47 +249,45 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100012",
     "PostcardId": [
-      "300001",
-      "300001"
+      "400003",
+      "400004"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800002"
     ],
     "Percentage": [
       0.5,
       0.2
     ],
     "PostcardCount": [
-      1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      2,
+      1
+    ]
   },
   {
     "RewardId": "100013",
     "PostcardId": [
-      "300001",
-      "300001"
+      "300021",
+      "300022"
     ],
     "PostcardCap": [
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001"
+      "200001",
+      "800003"
     ],
     "Percentage": [
       0.5,
@@ -312,596 +295,950 @@
     ],
     "PostcardCount": [
       1,
-      2
-    ],
-    "RewardGroupAmount": 2
+      1
+    ]
   },
   {
     "RewardId": "100014",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300023",
+      "300024"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "200001"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
-      2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      3,
+      2
+    ]
   },
   {
     "RewardId": "100015",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300025",
+      "300026"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "200005"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      2
+    ]
   },
   {
     "RewardId": "100016",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300027",
+      "300028"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "200001"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
-      2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      3,
+      2
+    ]
   },
   {
     "RewardId": "100017",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "400005",
+      "400006"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "200005"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      2
+    ]
   },
   {
     "RewardId": "100018",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300029",
+      "300030"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      3,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100019",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300031",
+      "300032"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "800002",
+      "200003"
     ],
     "Percentage": [
-      0.4,
-      0.2,
-      0.1
+      0.5,
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100020",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300033",
+      "300034"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "200001"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
-      2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      3,
+      2
+    ]
   },
   {
     "RewardId": "100021",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "400007",
+      "400008"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "200005"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      2
+    ]
   },
   {
     "RewardId": "100022",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300035",
+      "300036"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "800003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
-      2,
-      1
-    ],
-    "RewardGroupAmount": 3
+      3,
+      2
+    ]
   },
   {
     "RewardId": "100023",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300037",
+      "300038"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      3,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100024",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "400009",
+      "400010"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "800002",
+      "200003"
     ],
     "Percentage": [
-      0.4,
-      0.2,
-      0.1
+      0.5,
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100025",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300039",
+      "300040"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "200001"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100026",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300041",
+      "300042"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "800003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100027",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300043",
+      "300044"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200001",
+      "800004"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100028",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300045",
+      "300046"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "800003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100029",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "300047",
+      "300048"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "800003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
     ],
     "PostcardCount": [
-      1,
       2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
     "RewardId": "100030",
     "PostcardId": [
-      "300001",
-      "300001",
-      "300001"
+      "400011",
+      "400012"
     ],
     "PostcardCap": [
-      4,
-      4,
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "800001",
-      "800001"
+      "200005",
+      "800003"
     ],
     "Percentage": [
       0.4,
-      0.2,
-      0.1
+      0.2
+    ],
+    "PostcardCount": [
+      2,
+      1
+    ]
+  },
+  {
+    "RewardId": "100031",
+    "PostcardId": [
+      "300049",
+      "300050"
+    ],
+    "PostcardCap": [
+      2,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "100002",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
     ],
     "PostcardCount": [
       1,
-      2,
       1
-    ],
-    "RewardGroupAmount": 3
+    ]
   },
   {
-    "RewardId": "200001",
+    "RewardId": "100032",
     "PostcardId": [
-      "300001"
+      "300051",
+      "300052"
     ],
     "PostcardCap": [
-      4
+      3,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
+      0.4,
       0.5
     ],
     "PostcardCount": [
-      2
-    ],
-    "RewardGroupAmount": 1
+      1,
+      1
+    ]
   },
   {
-    "RewardId": "200002",
+    "RewardId": "100033",
     "PostcardId": [
-      "300001"
+      "400013",
+      "400014"
     ],
     "PostcardCap": [
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001"
+      "800002",
+      "200003"
     ],
     "Percentage": [
+      0.5,
+      0.2
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100034",
+    "PostcardId": [
+      "300053",
+      "300054"
+    ],
+    "PostcardCap": [
+      3,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
       0.5
     ],
     "PostcardCount": [
-      2
-    ],
-    "RewardGroupAmount": 1
+      1,
+      1
+    ]
   },
   {
-    "RewardId": "200003",
+    "RewardId": "100035",
     "PostcardId": [
-      "300001"
+      "300055",
+      "300056"
     ],
     "PostcardCap": [
-      4
+      4,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001"
+      "800002",
+      "200003"
     ],
     "Percentage": [
+      0.5,
+      0.2
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100036",
+    "PostcardId": [
+      "300057",
+      "300058"
+    ],
+    "PostcardCap": [
+      5,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
       0.5
     ],
     "PostcardCount": [
-      2
-    ],
-    "RewardGroupAmount": 1
+      1,
+      1
+    ]
   },
   {
-    "RewardId": "200004",
+    "RewardId": "100037",
     "PostcardId": [
-      "300001"
+      "300059",
+      "300060"
     ],
     "PostcardCap": [
-      4
+      2,
+      2
     ],
     "RequiedTravelItemId": [
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
+      0.4,
       0.5
     ],
     "PostcardCount": [
-      2
-    ],
-    "RewardGroupAmount": 1
+      1,
+      1
+    ]
   },
   {
-    "RewardId": "200005",
+    "RewardId": "100038",
     "PostcardId": [
-      "300001"
+      "300061",
+      "300062"
     ],
     "PostcardCap": [
-      4
+      2,
+      3
     ],
     "RequiedTravelItemId": [
-      "800001"
+      "200001",
+      "200003"
     ],
     "Percentage": [
+      0.4,
       0.5
     ],
     "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100039",
+    "PostcardId": [
+      "400015",
+      "400016"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100040",
+    "PostcardId": [
+      "400017",
+      "400018"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100041",
+    "PostcardId": [
+      "300063",
+      "300064"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100042",
+    "PostcardId": [
+      "300065",
+      "300066"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100043",
+    "PostcardId": [
+      "300067",
+      "300068"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100044",
+    "PostcardId": [
+      "300069",
+      "300070"
+    ],
+    "PostcardCap": [
+      2,
       2
     ],
-    "RewardGroupAmount": 1
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100045",
+    "PostcardId": [
+      "300071",
+      "400019"
+    ],
+    "PostcardCap": [
+      3,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100046",
+    "PostcardId": [
+      "400020",
+      "300072"
+    ],
+    "PostcardCap": [
+      2,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100047",
+    "PostcardId": [
+      "300073",
+      "300074"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100048",
+    "PostcardId": [
+      "300075",
+      "300076"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100049",
+    "PostcardId": [
+      "300077",
+      "300078"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100050",
+    "PostcardId": [
+      "300079",
+      "300080"
+    ],
+    "PostcardCap": [
+      2,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100051",
+    "PostcardId": [
+      "300081",
+      "300082"
+    ],
+    "PostcardCap": [
+      3,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100052",
+    "PostcardId": [
+      "300083",
+      "300084"
+    ],
+    "PostcardCap": [
+      2,
+      2
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100053",
+    "PostcardId": [
+      "400021",
+      "400022"
+    ],
+    "PostcardCap": [
+      2,
+      4
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
+  },
+  {
+    "RewardId": "100054",
+    "PostcardId": [
+      "400023",
+      "400024"
+    ],
+    "PostcardCap": [
+      3,
+      3
+    ],
+    "RequiedTravelItemId": [
+      "200001",
+      "200003"
+    ],
+    "Percentage": [
+      0.4,
+      0.5
+    ],
+    "PostcardCount": [
+      1,
+      1
+    ]
   }
 ]

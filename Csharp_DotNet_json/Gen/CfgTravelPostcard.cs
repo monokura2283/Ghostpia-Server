@@ -23,7 +23,6 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         { var __json0 = _buf.GetProperty("RequiedTravelItemId"); RequiedTravelItemId = new System.Collections.Generic.List<string>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { string __v0;  __v0 = __e0.GetString();  RequiedTravelItemId.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("Percentage"); Percentage = new System.Collections.Generic.List<float>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { float __v0;  __v0 = __e0.GetSingle();  Percentage.Add(__v0); }   }
         { var __json0 = _buf.GetProperty("PostcardCount"); PostcardCount = new System.Collections.Generic.List<int>(__json0.GetArrayLength()); foreach(JsonElement __e0 in __json0.EnumerateArray()) { int __v0;  __v0 = __e0.GetInt32();  PostcardCount.Add(__v0); }   }
-        RewardGroupAmount = _buf.GetProperty("RewardGroupAmount").GetInt32();
     }
 
     public static CfgTravelPostcard DeserializeCfgTravelPostcard(JsonElement _buf)
@@ -44,7 +43,7 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
     /// </summary>
     public readonly System.Collections.Generic.List<int> PostcardCap;
     /// <summary>
-    /// 每种奖励的Id
+    /// 需要的旅行物品的Id
     /// </summary>
     public readonly System.Collections.Generic.List<string> RequiedTravelItemId;
     /// <summary>
@@ -55,17 +54,12 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
     /// 每种奖励的数量
     /// </summary>
     public readonly System.Collections.Generic.List<int> PostcardCount;
-    /// <summary>
-    /// 奖励类型的数量
-    /// </summary>
-    public readonly int RewardGroupAmount;
    
     public const int __ID__ = 562887246;
     public override int GetTypeId() => __ID__;
 
     public  void ResolveRef(Tables tables)
     {
-        
         
         
         
@@ -83,7 +77,6 @@ public sealed partial class CfgTravelPostcard : Luban.BeanBase
         + "RequiedTravelItemId:" + Luban.StringUtil.CollectionToString(RequiedTravelItemId) + ","
         + "Percentage:" + Luban.StringUtil.CollectionToString(Percentage) + ","
         + "PostcardCount:" + Luban.StringUtil.CollectionToString(PostcardCount) + ","
-        + "RewardGroupAmount:" + RewardGroupAmount + ","
         + "}";
     }
 }
