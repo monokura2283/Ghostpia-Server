@@ -35,7 +35,10 @@ public static class TestModule
             ? "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response."
             : $"Hello, {name}. This HTTP triggered function executed successfully.";
 
+        // Test
+        TestConfigUpdated(log);
         await TestMidLoginRequest(log);
+        // Test
         
         return new AzfExecuteResult<AzfTestResult>()
         {
@@ -47,6 +50,15 @@ public static class TestModule
         };
     }
 
+    private static void TestConfigUpdated(ILogger log)
+    {
+        var postcardConfig = ConfigHandler.Tables.TbPostcard.GetOrDefault("300001");
+        if (postcardConfig != null)
+        {
+            log.LogInformation("RunTest1Trigger: TestConfigUpdated postcardConfig.PostcardInfoCN = " + postcardConfig.PostcardInfoCN);
+        }
+    }
+    
     private static async Task TestMidLoginRequest(ILogger log)
     {
         var client = new HttpClient();
