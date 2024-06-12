@@ -14,7 +14,7 @@ using Uholumin.Models;
 
 namespace Uholumin.Ghostmon.Test;
 
-public static class TestModule
+public static class Test1Module
 {
     [FunctionName(AFunctions.RunTest1Method)]
     public static async Task<dynamic> RunTest1Trigger(
