@@ -35,9 +35,10 @@ public static class MidAuthenticationService
 
         var requestBody = await new StreamReader(req.Body).ReadToEndAsync();
         dynamic data = JsonConvert.DeserializeObject(requestBody);
-        email ??= data?.name;
+        email ??= data?.email;
         password ??= data?.password;
 
+        //log.LogInformation("LoginMID: Test = " + email + " " + password);
         var responseMessage = await SendMidLoginRequest(email, password, log);
         log.LogInformation("LoginMID: ResponseMessage = " + responseMessage);
         return new OkObjectResult(responseMessage);
