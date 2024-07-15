@@ -360,5 +360,29 @@
     "TeamChoiceBiasModifier": [],
     "ItemAssetName": "800004",
     "DescriptionCN": ""
+  },
+  {
+    "TravelItemId": "800005",
+    "TravelItemName": "Credit Card",
+    "Description": "Travel Item",
+    "Price": 450,
+    "StaminaModifier": 0,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800003",
+    "DescriptionCN": ""
+  },
+  {
+    "TravelItemId": "800006",
+    "TravelItemName": "Flower",
+    "Description": "Travel Item",
+    "Price": 500,
+    "StaminaModifier": 0,
+    "DestinationId": 0,
+    "TeamSpeedModifier": [],
+    "TeamChoiceBiasModifier": [],
+    "ItemAssetName": "800004",
+    "DescriptionCN": ""
   }
 ]

@@ -12,7 +12,7 @@
     "TeamSpeedModifier": [
       [
         0,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -34,7 +34,7 @@
     "TeamSpeedModifier": [
       [
         0,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -56,7 +56,7 @@
     "TeamSpeedModifier": [
       [
         0,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -78,7 +78,7 @@
     "TeamSpeedModifier": [
       [
         1,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -100,7 +100,7 @@
     "TeamSpeedModifier": [
       [
         1,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -122,7 +122,7 @@
     "TeamSpeedModifier": [
       [
         1,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -144,7 +144,7 @@
     "TeamSpeedModifier": [
       [
         2,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -166,7 +166,7 @@
     "TeamSpeedModifier": [
       [
         2,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -188,7 +188,7 @@
     "TeamSpeedModifier": [
       [
         2,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -210,7 +210,7 @@
     "TeamSpeedModifier": [
       [
         3,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -232,7 +232,7 @@
     "TeamSpeedModifier": [
       [
         3,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -254,7 +254,7 @@
     "TeamSpeedModifier": [
       [
         3,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -276,7 +276,7 @@
     "TeamSpeedModifier": [
       [
         4,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -298,7 +298,7 @@
     "TeamSpeedModifier": [
       [
         4,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -320,7 +320,7 @@
     "TeamSpeedModifier": [
       [
         4,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -342,7 +342,7 @@
     "TeamSpeedModifier": [
       [
         5,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -364,7 +364,7 @@
     "TeamSpeedModifier": [
       [
         5,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -386,7 +386,7 @@
     "TeamSpeedModifier": [
       [
         5,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -408,7 +408,7 @@
     "TeamSpeedModifier": [
       [
         6,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -430,7 +430,7 @@
     "TeamSpeedModifier": [
       [
         6,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -452,7 +452,7 @@
     "TeamSpeedModifier": [
       [
         6,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -474,7 +474,7 @@
     "TeamSpeedModifier": [
       [
         7,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -496,7 +496,7 @@
     "TeamSpeedModifier": [
       [
         7,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -518,7 +518,7 @@
     "TeamSpeedModifier": [
       [
         7,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -540,7 +540,7 @@
     "TeamSpeedModifier": [
       [
         8,
-        0.2
+        0.25
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -562,7 +562,7 @@
     "TeamSpeedModifier": [
       [
         8,
-        0.4
+        0.5
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -584,7 +584,7 @@
     "TeamSpeedModifier": [
       [
         8,
-        0.6
+        0.8
       ]
     ],
     "TeamChoiceBiasModifier": [],
@@ -607,7 +607,7 @@
     "TeamChoiceBiasModifier": [
       [
         0,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -629,7 +629,7 @@
     "TeamChoiceBiasModifier": [
       [
         0,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -651,7 +651,7 @@
     "TeamChoiceBiasModifier": [
       [
         0,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -673,7 +673,7 @@
     "TeamChoiceBiasModifier": [
       [
         1,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -695,7 +695,7 @@
     "TeamChoiceBiasModifier": [
       [
         1,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -717,7 +717,7 @@
     "TeamChoiceBiasModifier": [
       [
         1,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -739,7 +739,7 @@
     "TeamChoiceBiasModifier": [
       [
         2,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -761,7 +761,7 @@
     "TeamChoiceBiasModifier": [
       [
         2,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -783,7 +783,7 @@
     "TeamChoiceBiasModifier": [
       [
         2,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -805,7 +805,7 @@
     "TeamChoiceBiasModifier": [
       [
         3,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -827,7 +827,7 @@
     "TeamChoiceBiasModifier": [
       [
         3,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -849,7 +849,7 @@
     "TeamChoiceBiasModifier": [
       [
         3,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -871,7 +871,7 @@
     "TeamChoiceBiasModifier": [
       [
         4,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -893,7 +893,7 @@
     "TeamChoiceBiasModifier": [
       [
         4,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -915,7 +915,7 @@
     "TeamChoiceBiasModifier": [
       [
         4,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -937,7 +937,7 @@
     "TeamChoiceBiasModifier": [
       [
         5,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -959,7 +959,7 @@
     "TeamChoiceBiasModifier": [
       [
         5,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -981,7 +981,7 @@
     "TeamChoiceBiasModifier": [
       [
         5,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -1003,7 +1003,7 @@
     "TeamChoiceBiasModifier": [
       [
         6,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -1025,7 +1025,7 @@
     "TeamChoiceBiasModifier": [
       [
         6,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -1047,7 +1047,7 @@
     "TeamChoiceBiasModifier": [
       [
         6,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -1069,7 +1069,7 @@
     "TeamChoiceBiasModifier": [
       [
         7,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -1091,7 +1091,7 @@
     "TeamChoiceBiasModifier": [
       [
         7,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -1113,7 +1113,7 @@
     "TeamChoiceBiasModifier": [
       [
         7,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],
@@ -1135,7 +1135,7 @@
     "TeamChoiceBiasModifier": [
       [
         8,
-        0.2
+        0.1
       ]
     ],
     "TeamCoinModifier": [],
@@ -1157,7 +1157,7 @@
     "TeamChoiceBiasModifier": [
       [
         8,
-        0.4
+        0.2
       ]
     ],
     "TeamCoinModifier": [],
@@ -1179,7 +1179,7 @@
     "TeamChoiceBiasModifier": [
       [
         8,
-        0.6
+        0.3
       ]
     ],
     "TeamCoinModifier": [],

@@ -6,16 +6,16 @@
       "300002"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "100002"
+      "0",
+      "800002"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -29,16 +29,16 @@
       "300004"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -52,19 +52,19 @@
       "300006"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800002"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -75,16 +75,16 @@
       "300008"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -98,20 +98,20 @@
       "300010"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "200001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      3,
-      2
+      1,
+      1
     ]
   },
   {
@@ -121,20 +121,20 @@
       "300012"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200005"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
-      2
+      1,
+      1
     ]
   },
   {
@@ -144,19 +144,19 @@
       "300014"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800002"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -167,16 +167,16 @@
       "300016"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -190,16 +190,16 @@
       "300018"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -213,16 +213,16 @@
       "400002"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800001",
+      "800002"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -236,16 +236,16 @@
       "300020"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800002",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -259,19 +259,19 @@
       "400004"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
+      "800001",
       "800002"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -282,16 +282,16 @@
       "300022"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -305,20 +305,20 @@
       "300024"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "200001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      3,
-      2
+      1,
+      1
     ]
   },
   {
@@ -328,20 +328,20 @@
       "300026"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200005"
+      "0",
+      "800001"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
-      2
+      1,
+      1
     ]
   },
   {
@@ -351,20 +351,20 @@
       "300028"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "200001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      3,
-      2
+      1,
+      1
     ]
   },
   {
@@ -374,20 +374,20 @@
       "400006"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200005"
+      "800002",
+      "800003"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
-      2,
-      2
+      1,
+      1
     ]
   },
   {
@@ -397,16 +397,16 @@
       "300030"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -420,16 +420,16 @@
       "300032"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800002",
-      "200003"
+      "800003",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -443,20 +443,20 @@
       "300034"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "200001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      3,
-      2
+      1,
+      1
     ]
   },
   {
@@ -466,20 +466,20 @@
       "400008"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200005"
+      "800002",
+      "800003"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
-      2,
-      2
+      1,
+      1
     ]
   },
   {
@@ -489,20 +489,20 @@
       "300036"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      3,
-      2
+      1,
+      1
     ]
   },
   {
@@ -512,16 +512,16 @@
       "300038"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "800004"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -535,16 +535,16 @@
       "400010"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800002",
-      "200003"
+      "800003",
+      "800004"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -558,16 +558,16 @@
       "300040"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "200001"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -581,19 +581,19 @@
       "300042"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -604,19 +604,19 @@
       "300044"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "800004"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -627,19 +627,19 @@
       "300046"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -650,19 +650,19 @@
       "300048"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "800003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -673,19 +673,19 @@
       "400012"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200005",
-      "800003"
+      "800003",
+      "800004"
     ],
     "Percentage": [
-      0.4,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
-      2,
+      1,
       1
     ]
   },
@@ -696,16 +696,16 @@
       "300050"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "100002",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -719,16 +719,16 @@
       "300052"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -742,16 +742,16 @@
       "400014"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800002",
-      "200003"
+      "800004",
+      "800005"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -765,16 +765,16 @@
       "300054"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -788,16 +788,16 @@
       "300056"
     ],
     "PostcardCap": [
-      4,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "800002",
-      "200003"
+      "800006",
+      "0"
     ],
     "Percentage": [
-      0.5,
-      0.2
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -811,16 +811,16 @@
       "300058"
     ],
     "PostcardCap": [
-      5,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -834,16 +834,16 @@
       "300060"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -857,16 +857,16 @@
       "300062"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -880,16 +880,16 @@
       "400016"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800004",
+      "800005"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -903,16 +903,16 @@
       "400018"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800005",
+      "800006"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -926,16 +926,16 @@
       "300064"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -949,16 +949,16 @@
       "300066"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -972,16 +972,16 @@
       "300068"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -995,16 +995,16 @@
       "300070"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "800006"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1018,16 +1018,16 @@
       "400019"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "800005"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -1041,16 +1041,16 @@
       "300072"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800005",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.16,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1064,16 +1064,16 @@
       "300074"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1087,16 +1087,16 @@
       "300076"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1110,16 +1110,16 @@
       "300078"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1133,16 +1133,16 @@
       "300080"
     ],
     "PostcardCap": [
-      2,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1156,16 +1156,16 @@
       "300082"
     ],
     "PostcardCap": [
-      3,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1179,16 +1179,16 @@
       "300084"
     ],
     "PostcardCap": [
-      2,
-      2
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "0",
+      "0"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.53,
+      0.53
     ],
     "PostcardCount": [
       1,
@@ -1202,16 +1202,16 @@
       "400022"
     ],
     "PostcardCap": [
-      2,
-      4
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800006",
+      "800001"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
@@ -1225,16 +1225,16 @@
       "400024"
     ],
     "PostcardCap": [
-      3,
-      3
+      1,
+      1
     ],
     "RequiedTravelItemId": [
-      "200001",
-      "200003"
+      "800006",
+      "800001"
     ],
     "Percentage": [
-      0.4,
-      0.5
+      0.16,
+      0.16
     ],
     "PostcardCount": [
       1,
