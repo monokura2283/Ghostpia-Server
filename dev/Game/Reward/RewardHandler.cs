@@ -73,46 +73,10 @@ public class RewardHandler : BaseAzureModule
             {
                 new()
                 {
-                    ResTableId = "100004",
-                    ERewardItemType = ERewardItemType.FurnitureItem,
-                    Amount = 5
-                },
-                new()
-                {
-                    ResTableId = "100002",
-                    ERewardItemType = ERewardItemType.FurnitureItem,
-                    Amount = 3
-                },
-                new()
-                {
-                    ResTableId = "100002",
+                    ResTableId = "100001",
                     ERewardItemType = ERewardItemType.TravelItem,
-                    Amount = 10
-                },
-                new()
-                {
-                    ResTableId = "200002",
-                    ERewardItemType = ERewardItemType.TravelItem,
-                    Amount = 10
-                },
-                new()
-                {
-                    ResTableId = "400001",
-                    ERewardItemType = ERewardItemType.TravelItem,
-                    Amount = 10
-                },
-                new()
-                {
-                    ResTableId = "800001",
-                    ERewardItemType = ERewardItemType.TravelItem,
-                    Amount = 1
-                },
-                new()
-                {
-                    ResTableId = "100003",
-                    ERewardItemType = ERewardItemType.PetItem,
-                    Amount = 10
-                },
+                    Amount = 2
+                }
             }
         }, profileId, entityKey, log);
         return result;

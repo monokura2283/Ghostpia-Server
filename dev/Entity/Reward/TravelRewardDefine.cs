@@ -10,12 +10,12 @@ namespace dev.Entity.Reward
         /// <summary>
         /// 调试模式
         /// </summary>
-        public const bool IsDebugMode = false;
+        public const bool IsDebugMode = true;
 
         /// <summary>
         /// 快速完成旅行
         /// </summary>
-        public const bool IsQuicklyComplete = false;
+        public const bool IsQuicklyComplete = true;
     
         /// <summary>
         /// 快速完成旅行的时间
