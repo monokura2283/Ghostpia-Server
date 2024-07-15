@@ -25,7 +25,13 @@ namespace dev.Entity.Reward
             DateTime exploredEndTime, CompleteTravelRewardBundle completeTravelRewardBundle,
             ClaimStatus claimStatus = ClaimStatus.Unrewarded)
         {
-
+            // 判断是否测试模式，进行快速完成旅行 Start
+            if (TravelRewardDefine.IsDebugMode && TravelRewardDefine.IsQuicklyComplete)
+            {
+                exploredEndTime = exploredStartTime + TravelRewardDefine.QuicklyCompleteTime;
+            }
+            // End
+            
             return new TravelRewardUserEntityDataObject
             {
                 ExperienceValue = 0,
@@ -48,8 +54,6 @@ namespace dev.Entity.Reward
                         Amount = completeTravelRewardBundle?.GameSpiritualPower ?? 1
                     }
                 },
-
-
             };
         }
     }
