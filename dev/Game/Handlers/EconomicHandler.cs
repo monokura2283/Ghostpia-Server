@@ -83,7 +83,7 @@ public class EconomicHandler : BaseAzureModule
         var azfRequest = context.GetRequest<AzfGetAllUserInventoryRequest>();
         var entityProfile = context.CallerEntityProfile;
 
-        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
+        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id, log);
 
         if (result.Error != null)
         {
@@ -151,7 +151,7 @@ public class EconomicHandler : BaseAzureModule
             return ErrorHandler.ThrowError<AzfSellItemResult>(results.First(res => res.Error != null).Error);
         }
 
-        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id);
+        var result = await GetAllUserInventoryItemAsync(entityProfile.Entity.Type, entityProfile.Entity.Id, log);
         if (result.Error != null)
         {
             return ErrorHandler.ThrowError(result.Error);
@@ -271,13 +271,13 @@ public class EconomicHandler : BaseAzureModule
     /// <returns></returns>
     public static async Task<AzfExecuteResult<List<InventoryItemObject>>> GetAllUserInventoryItemAsync(
         string entityType,
-        string entityKeyId)
+        string entityKeyId, ILogger log = null)
     {
         var inventoryResult = await FabInventoryItemsAsync(new PlayFab.EconomyModels.EntityKey()
         {
             Type = entityType,
             Id = entityKeyId
-        });
+        }, log);
 
         if (inventoryResult.Error != null)
         {
@@ -300,7 +300,7 @@ public class EconomicHandler : BaseAzureModule
     /// <param name="entityKey"></param>
     /// <returns></returns>
     private static async Task<AzfExecuteResult<GetInventoryItemsResponse>> FabInventoryItemsAsync(
-        EntityKey entityKey)
+        EntityKey entityKey, ILogger log = null)
     {
         var request = new GetInventoryItemsRequest()
         {
@@ -312,6 +312,7 @@ public class EconomicHandler : BaseAzureModule
         var inventoryItemsResponse = await api.GetInventoryItemsAsync(request);
         if (inventoryItemsResponse.Error != null)
         {
+            log?.LogInformation($"FabInventoryItemsAsync Error: {inventoryItemsResponse.Error.ErrorMessage}");
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryItemsResponse.Error);
         }
 
@@ -374,6 +375,7 @@ public class EconomicHandler : BaseAzureModule
         var inventoryOperationResponse = await api.ExecuteInventoryOperationsAsync(request);
         if (inventoryOperationResponse.Error != null)
         {
+            log?.LogInformation($"OperateInventoryItemByFriendlyId Error: {inventoryOperationResponse.Error.ErrorMessage}");
             return ErrorHandler.ThrowError<AzfInventoryOperationsResult>(inventoryOperationResponse.Error);
         }
 
