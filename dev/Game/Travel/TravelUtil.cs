@@ -199,7 +199,9 @@ public class TravelUtil
         var goldCoin = CalculatePathGoldCoin(pathData, travelTeamData);
         routeData.CompleteTravelRewardBundle.GhostCoin += (int)goldCoin;
         routeData.CompleteTravelRewardBundle.GameSpiritualPower += (int)CalculatePathSpp(timeSpentInThePath);
+        
         // update time
+        // 更新旅行通过这次路径的时间
         routeData.DurationTime += TimeSpan.FromMinutes(travelTeamData.CurrentPassedTime); // todo use real data 
 
         return pathData.EndNodeId;
