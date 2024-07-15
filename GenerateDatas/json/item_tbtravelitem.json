@@ -61,8 +61,8 @@
   },
   {
     "TravelItemId": "110001",
-    "TravelItemName": "",
-    "Description": "",
+    "TravelItemName": "Reduced Strength",
+    "Description": "Reduced Strength",
     "Price": 0,
     "StaminaModifier": 0,
     "DestinationId": 0,
