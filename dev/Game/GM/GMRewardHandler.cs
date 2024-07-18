@@ -40,7 +40,11 @@ public class GMRewardHandler : RewardHandler
                 }
             },
         }, profileId, profileEntity, log);
-        return result;
+        
+        return new AzfGrantRewardResult()
+        {
+            OriginReward = result.Result.OriginReward
+        };
     }
     
     #endregion
