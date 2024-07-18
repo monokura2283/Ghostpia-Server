@@ -22,7 +22,9 @@ namespace Uholumin.Ghostmon
         public const int CoinPerHour = 20;
 
         // store count
-        public const int MaxDailyFurnitureStoreCount = 6;
+        // public const int MaxDailyFurnitureStoreCount = 6;
+        // public const int MaxDailyTravelItemCount = 3;
+        public const int MaxDailyFurnitureStoreCount = 9;
         public const int MaxDailyTravelItemCount = 3;
 
         // pet count

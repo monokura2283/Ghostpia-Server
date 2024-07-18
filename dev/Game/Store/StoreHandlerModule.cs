@@ -36,6 +36,10 @@ namespace Uholumin.Ghostmon.Store
             var profileId = request.ProfileId;
 
             var isNeedUpdateGameStores = await CheckIfNeedUpdateGameStores(log);
+
+            // 强制刷新
+            //isNeedUpdateGameStores = true;
+            
             log?.LogInformation($"Check if need update game stores -> {isNeedUpdateGameStores}");
             if (isNeedUpdateGameStores)
             {
@@ -355,13 +359,13 @@ namespace Uholumin.Ghostmon.Store
                         {
                             travelItems.Add(storeItemData);
                         }
-
                         break;
                 }
             }
 
             // create store item based on rules
             // - furniture items
+            log?.LogInformation($"Furniture Item Count -> {furnitureItems.Count} ");
             var toPickItemCount = Math.Min(GameConstants.MaxDailyFurnitureStoreCount, furnitureItems.Count);
             furnitureItems.Shuffle();
             var fabShopItem = furnitureItems.GetRange(0, toPickItemCount);
@@ -372,6 +376,7 @@ namespace Uholumin.Ghostmon.Store
             });
 
             // - travel items
+            log?.LogInformation($"Travel Item Count -> {travelItems.Count} ");
             travelItems.Shuffle();
             var fabDiscount = travelItems.GetRange(0, GameConstants.MaxDailyTravelItemCount);
             fabDiscount.ForEach(shopItem =>
@@ -388,6 +393,7 @@ namespace Uholumin.Ghostmon.Store
             }
 
             // pet items
+            log?.LogInformation($"Pet Item Count -> {petItems.Count} ");
             petItems.ForEach(shopItem => fabStores[(int)EGhostCoinStoreCategory.PetItemStore]
                 .AddItems(shopItem, ItemLookupDatabase, false, log));
 
