@@ -60,18 +60,6 @@
     "DescriptionCN": "一颗下肚，如有神助。鬼托邦大陆中最接近仙丹的存在。"
   },
   {
-    "TravelItemId": "110001",
-    "TravelItemName": "Reduced Strength",
-    "Description": "Reduced Strength",
-    "Price": 0,
-    "StaminaModifier": 0,
-    "DestinationId": 0,
-    "TeamSpeedModifier": [],
-    "TeamChoiceBiasModifier": [],
-    "ItemAssetName": "",
-    "DescriptionCN": ""
-  },
-  {
     "TravelItemId": "200001",
     "TravelItemName": "Carriage",
     "Description": "There are many wild horses living in the plains, so just sneak around the back, hook the wagon up, and use it right out of the box.",

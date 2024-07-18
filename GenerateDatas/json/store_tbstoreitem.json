@@ -2,8 +2,598 @@
   {
     "StoreItemId": "1000001",
     "DisplayName": "Chair",
-    "Description": "Furniture Item",
+    "Description": "Common office supplies.",
     "ItemType": 1,
+    "ResItemTableId": "100001",
+    "Discounts": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1,
+    "ResetLimitDate": 1712768400
+  },
+  {
+    "StoreItemId": "1000002",
+    "DisplayName": "TvStand",
+    "Description": "One-piece TV stand.",
+    "ItemType": 1,
+    "ResItemTableId": "100002",
+    "Discounts": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1,
+    "ResetLimitDate": 1712854800
+  },
+  {
+    "StoreItemId": "1000003",
+    "DisplayName": "Bookshelf",
+    "Description": "Storytellers are great, Readers are unreadable.",
+    "ItemType": 1,
+    "ResItemTableId": "100003",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000004",
+    "DisplayName": "SmallBookshelf",
+    "Description": "Wall-mounted bookshelves.",
+    "ItemType": 1,
+    "ResItemTableId": "100004",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000005",
+    "DisplayName": "RoundTable",
+    "Description": "Round table for round-table interviews and guanxi.",
+    "ItemType": 1,
+    "ResItemTableId": "100005",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000006",
+    "DisplayName": "Bed",
+    "Description": "The place where dreams begin.",
+    "ItemType": 1,
+    "ResItemTableId": "100006",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000007",
+    "DisplayName": "HifiSpeaker",
+    "Description": "Sweet treble, accurate midrange, deep bass. In a word, translucent.",
+    "ItemType": 1,
+    "ResItemTableId": "100007",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        800
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000008",
+    "DisplayName": "BedsideTable",
+    "Description": "Private area.",
+    "ItemType": 1,
+    "ResItemTableId": "100008",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        600
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000009",
+    "DisplayName": "StudyTable",
+    "Description": "Why do you get sleepy when you study?",
+    "ItemType": 1,
+    "ResItemTableId": "100009",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000010",
+    "DisplayName": "CoatStand",
+    "Description": "Clothes still hang up to save the most space.",
+    "ItemType": 1,
+    "ResItemTableId": "100010",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        600
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000011",
+    "DisplayName": "Cushion",
+    "Description": "Butt Mate.",
+    "ItemType": 1,
+    "ResItemTableId": "100011",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        500
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000012",
+    "DisplayName": "Fridge",
+    "Description": "Because of the feeder, the fridge is probably full of face masks.",
+    "ItemType": 1,
+    "ResItemTableId": "100012",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000013",
+    "DisplayName": "GameController",
+    "Description": "The generously sized handle allows several OUTA's to play together.",
+    "ItemType": 1,
+    "ResItemTableId": "100013",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        800
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000014",
+    "DisplayName": "Mirror",
+    "Description": "Keeping up with daily best.",
+    "ItemType": 1,
+    "ResItemTableId": "100014",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000015",
+    "DisplayName": "Skateboard",
+    "Description": "The OUTA's haven't learned how to be boarders yet, so keep them in the house for now and be careful not to step on them.",
+    "ItemType": 1,
+    "ResItemTableId": "100015",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        700
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000016",
+    "DisplayName": "CoffeeTable",
+    "Description": "You want hand-ground coffee too?",
+    "ItemType": 1,
+    "ResItemTableId": "100016",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000017",
+    "DisplayName": "Sofa",
+    "Description": "A cozy single sofa.",
+    "ItemType": 1,
+    "ResItemTableId": "100017",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000018",
+    "DisplayName": "Plants",
+    "Description": "Common houseplants.",
+    "ItemType": 1,
+    "ResItemTableId": "100018",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000019",
+    "DisplayName": "Carpet",
+    "Description": "A large rug.",
+    "ItemType": 1,
+    "ResItemTableId": "100020",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000020",
+    "DisplayName": "RoundCarpet",
+    "Description": "A big, big rug.",
+    "ItemType": 1,
+    "ResItemTableId": "100021",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000021",
+    "DisplayName": "WGGPoster1",
+    "Description": "Little ghost memorial poster.",
+    "ItemType": 1,
+    "ResItemTableId": "100023",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000022",
+    "DisplayName": "WGGPoster2",
+    "Description": "Little Ghost Memorial Poster.",
+    "ItemType": 1,
+    "ResItemTableId": "100024",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000023",
+    "DisplayName": "MountainPoster1",
+    "Description": "Look at the mountains.",
+    "ItemType": 1,
+    "ResItemTableId": "100025",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1100
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000024",
+    "DisplayName": "WGGPoster3",
+    "Description": "Little Ghost Memorial Poster.",
+    "ItemType": 1,
+    "ResItemTableId": "100026",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000025",
+    "DisplayName": "MountainPoster2",
+    "Description": "Look at the mountain is not a mountain.",
+    "ItemType": 1,
+    "ResItemTableId": "100027",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000026",
+    "DisplayName": "AbstractPoster1",
+    "Description": "Too abstract to explain, can only feel.",
+    "ItemType": 1,
+    "ResItemTableId": "100028",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000027",
+    "DisplayName": "AbstractPoster2",
+    "Description": "Too abstract, can't explain, can only feel.",
+    "ItemType": 1,
+    "ResItemTableId": "100029",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000028",
+    "DisplayName": "AbstractPoster3",
+    "Description": "Too abstract, can't explain, can only feel.",
+    "ItemType": 1,
+    "ResItemTableId": "100030",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        900
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000029",
+    "DisplayName": "ErgoChair",
+    "Description": "The ergonomic chair is a masterpiece that significantly improves office comfort.",
+    "ItemType": 1,
+    "ResItemTableId": "100031",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        3700
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000030",
+    "DisplayName": "LoungeChair",
+    "Description": "Lounge chair designed by Mr. and Mrs. Eames in the 1950s.",
+    "ItemType": 1,
+    "ResItemTableId": "100032",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        3800
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000031",
+    "DisplayName": "RnBChair",
+    "Description": "Designed by Rietfeld in 1918, the three-dimensional masterpiece of the Dutch stylist movement, with a profound influence on Bauhaus design.",
+    "ItemType": 1,
+    "ResItemTableId": "100033",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        3500
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000032",
+    "DisplayName": "TgSofa",
+    "Description": "The world's first all-foam sofa, creating a whole new genre.",
+    "ItemType": 1,
+    "ResItemTableId": "100034",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        3200
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000033",
+    "DisplayName": "Monstera",
+    "Description": "Plants of the family Tennantaceae, adding a touch of rainforest flavor to the home environment.",
+    "ItemType": 1,
+    "ResItemTableId": "100035",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        3800
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "1000034",
+    "DisplayName": "Window",
+    "Description": "High-quality toughened glass, good light transmission and high security",
+    "ItemType": 1,
+    "ResItemTableId": "100038",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        10000
+      ]
+    ],
+    "HasQuantityLimit": true,
+    "LimitPeriodType": 1,
+    "MaxQuantity": 1
+  },
+  {
+    "StoreItemId": "2000001",
+    "DisplayName": "Turbo",
+    "Description": "Increase the mass of inhaled gas per unit volume to physically boost the power of OUTA.",
+    "ItemType": 2,
     "ResItemTableId": "100001",
     "Discounts": [
       [
@@ -14,19 +604,18 @@
     "Prices": [
       [
         "Currency_GhostCoin",
-        100
+        200
       ]
     ],
-    "HasQuantityLimit": true,
-    "LimitPeriodType": 1,
-    "MaxQuantity": 1,
-    "ResetLimitDate": 1712768400
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000002",
-    "DisplayName": "TV bench",
-    "Description": "Furniture Item",
-    "ItemType": 1,
+    "StoreItemId": "2000002",
+    "DisplayName": "Sea Dog Pill",
+    "Description": "The name is a bit of a bluff, but it actually contains no animal ingredients and is derived from plants.",
+    "ItemType": 2,
     "ResItemTableId": "100002",
     "Discounts": [
       [
@@ -37,30 +626,7 @@
     "Prices": [
       [
         "Currency_GhostCoin",
-        90
-      ]
-    ],
-    "HasQuantityLimit": true,
-    "LimitPeriodType": 2,
-    "MaxQuantity": 2,
-    "ResetLimitDate": 1712854800
-  },
-  {
-    "StoreItemId": "1000003",
-    "DisplayName": "Carriage",
-    "Description": "Travel Item",
-    "ItemType": 2,
-    "ResItemTableId": "200001",
-    "Discounts": [
-      [
-        "Currency_GhostCoin",
-        90
-      ]
-    ],
-    "Prices": [
-      [
-        "Currency_GhostCoin",
-        100
+        300
       ]
     ],
     "HasQuantityLimit": false,
@@ -68,33 +634,11 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000004",
-    "DisplayName": "Flippers",
-    "Description": "Travel Item",
+    "StoreItemId": "2000003",
+    "DisplayName": "Power Pill",
+    "Description": "Produced by Ghost Drug Factory 6, one tablet tops the past five, convenient.",
     "ItemType": 2,
-    "ResItemTableId": "200003",
-    "Discounts": [
-      [
-        "Currency_GhostCoin",
-        90
-      ]
-    ],
-    "Prices": [
-      [
-        "Currency_GhostCoin",
-        90
-      ]
-    ],
-    "HasQuantityLimit": false,
-    "LimitPeriodType": 0,
-    "MaxQuantity": 0
-  },
-  {
-    "StoreItemId": "1000005",
-    "DisplayName": "Hiking Boots",
-    "Description": "Travel Item",
-    "ItemType": 2,
-    "ResItemTableId": "200005",
+    "ResItemTableId": "100003",
     "Discounts": [],
     "Prices": [
       [
@@ -107,16 +651,16 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000006",
-    "DisplayName": "Head Lamp",
-    "Description": "Travel Item",
+    "StoreItemId": "2000004",
+    "DisplayName": "Giant Strength Pill",
+    "Description": "Made from concentrated Giant Spinal Fluid, Tata Kai!",
     "ItemType": 2,
-    "ResItemTableId": "200007",
+    "ResItemTableId": "100004",
     "Discounts": [],
     "Prices": [
       [
         "Currency_GhostCoin",
-        999
+        800
       ]
     ],
     "HasQuantityLimit": false,
@@ -124,11 +668,198 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000007",
+    "StoreItemId": "2000005",
+    "DisplayName": "Divine Strength Pill",
+    "Description": "One tablet goes down like a charm. The closest thing to an elixir in the continent of Ghosttopia.",
+    "ItemType": 2,
+    "ResItemTableId": "100005",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        1000
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000006",
+    "DisplayName": "Carriage",
+    "Description": "There are many wild horses living in the plains, so just sneak around the back, hook the wagon up, and use it right out of the box.",
+    "ItemType": 2,
+    "ResItemTableId": "200001",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000007",
+    "DisplayName": "Flippers",
+    "Description": "Bionic Design.",
+    "ItemType": 2,
+    "ResItemTableId": "200003",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000008",
+    "DisplayName": "Hiking Boots",
+    "Description": "Featuring a non-slip outsole, the high-top design also prevents breaking your foot.",
+    "ItemType": 2,
+    "ResItemTableId": "200005",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000009",
+    "DisplayName": "Head Lamp",
+    "Description": "Not only can it illuminate the darkness, but it also protects the brain from being knocked out by the sharp stalactites in the cave.",
+    "ItemType": 2,
+    "ResItemTableId": "200007",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000010",
     "DisplayName": "Machete",
-    "Description": "Travel Item",
+    "Description": "Especially useful against tangled vines.",
     "ItemType": 2,
     "ResItemTableId": "200009",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000011",
+    "DisplayName": "Stillsuit",
+    "Description": "Patented design from the planet Erax.",
+    "ItemType": 2,
+    "ResItemTableId": "200011",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000012",
+    "DisplayName": "Scooter",
+    "Description": "Good to ride and park, a great tool for urban shuttling.",
+    "ItemType": 2,
+    "ResItemTableId": "200013",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000013",
+    "DisplayName": "Hydraulic Jaws",
+    "Description": "Utilizing the principle of hydraulics, it can break through all obstacles in the ruins.",
+    "ItemType": 2,
+    "ResItemTableId": "200015",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000014",
+    "DisplayName": "Snowboard",
+    "Description": "Simple design often contains the most subtle principles of physics.",
+    "ItemType": 2,
+    "ResItemTableId": "200017",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000015",
+    "DisplayName": "Bus Ticket",
+    "Description": "Gray Ghost Bus, passenger service throughout the continent of Ghosttopia.",
+    "ItemType": 2,
+    "ResItemTableId": "300001",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        800
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000016",
+    "DisplayName": "Map To 100014",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "400001",
     "Discounts": [],
     "Prices": [
       [
@@ -141,16 +872,16 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000008",
-    "DisplayName": "Stillsuit",
+    "StoreItemId": "2000017",
+    "DisplayName": "Map To 100018",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200011",
+    "ResItemTableId": "400002",
     "Discounts": [],
     "Prices": [
       [
         "Currency_GhostCoin",
-        5000
+        2000
       ]
     ],
     "HasQuantityLimit": false,
@@ -158,16 +889,16 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000009",
-    "DisplayName": "Scooter",
+    "StoreItemId": "2000018",
+    "DisplayName": "Map To 100020",
     "Description": "Travel Item",
     "ItemType": 2,
-    "ResItemTableId": "200013",
+    "ResItemTableId": "400003",
     "Discounts": [],
     "Prices": [
       [
         "Currency_GhostCoin",
-        20000
+        2000
       ]
     ],
     "HasQuantityLimit": false,
@@ -175,9 +906,128 @@
     "MaxQuantity": 0
   },
   {
-    "StoreItemId": "1000010",
-    "DisplayName": "Small Pet Gift",
-    "Description": "Pet Item",
+    "StoreItemId": "2000019",
+    "DisplayName": "Map To 100026",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "400004",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        2000
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000020",
+    "DisplayName": "Fishing Rod",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800001",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000021",
+    "DisplayName": "Guitar",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800002",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000022",
+    "DisplayName": "Binoculars",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800003",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000023",
+    "DisplayName": "Sunglasses",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800004",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000024",
+    "DisplayName": "Credit Card",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800005",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "2000025",
+    "DisplayName": "Flower",
+    "Description": "Travel Item",
+    "ItemType": 2,
+    "ResItemTableId": "800006",
+    "Discounts": [],
+    "Prices": [
+      [
+        "Currency_GhostCoin",
+        200
+      ]
+    ],
+    "HasQuantityLimit": false,
+    "LimitPeriodType": 0,
+    "MaxQuantity": 0
+  },
+  {
+    "StoreItemId": "3000001",
+    "DisplayName": "Medium Outa Gift",
+    "Description": "Includes OUTA's favorite snacks. Sorry, we start at medium and do not offer small gift bags.",
     "ItemType": 0,
     "ResItemTableId": "100001",
     "Discounts": [],
@@ -193,9 +1043,9 @@
     "ResetLimitDate": 1712768400
   },
   {
-    "StoreItemId": "1000011",
-    "DisplayName": "Midian Pet Gift",
-    "Description": "Pet Item",
+    "StoreItemId": "3000002",
+    "DisplayName": "Large Outa Gift",
+    "Description": "Fortune Woof, Fortune Woof, Luck Woof. Contains OUTA's favorite snacks and toys.",
     "ItemType": 0,
     "ResItemTableId": "100002",
     "Discounts": [],
@@ -211,9 +1061,9 @@
     "ResetLimitDate": 1712768400
   },
   {
-    "StoreItemId": "1000012",
-    "DisplayName": "Large Pet Gift",
-    "Description": "Pet Item",
+    "StoreItemId": "3000003",
+    "DisplayName": "Mega Outa Gift",
+    "Description": "The ultimate gift package that can't be beat, a gift that every OUTA can't resist.",
     "ItemType": 0,
     "ResItemTableId": "100003",
     "Discounts": [],
