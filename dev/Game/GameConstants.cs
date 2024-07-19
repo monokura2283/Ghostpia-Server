@@ -24,7 +24,7 @@ namespace Uholumin.Ghostmon
         // store count
         // public const int MaxDailyFurnitureStoreCount = 6;
         // public const int MaxDailyTravelItemCount = 3;
-        public const int MaxDailyFurnitureStoreCount = 9;
+        public const int MaxDailyFurnitureStoreCount = 99;
         public const int MaxDailyTravelItemCount = 3;
 
         // pet count
