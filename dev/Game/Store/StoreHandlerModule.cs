@@ -37,8 +37,8 @@ namespace Uholumin.Ghostmon.Store
 
             var isNeedUpdateGameStores = await CheckIfNeedUpdateGameStores(log);
 
-            // 设置为强制刷新
-            //isNeedUpdateGameStores = true;
+            // 设置刷新逻辑
+            isNeedUpdateGameStores = false;
             
             log?.LogInformation($"Check if need update game stores -> {isNeedUpdateGameStores}");
             if (isNeedUpdateGameStores)
