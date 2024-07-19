@@ -37,7 +37,7 @@ namespace Uholumin.Ghostmon.Store
 
             var isNeedUpdateGameStores = await CheckIfNeedUpdateGameStores(log);
 
-            // 强制刷新
+            // 设置为强制刷新
             //isNeedUpdateGameStores = true;
             
             log?.LogInformation($"Check if need update game stores -> {isNeedUpdateGameStores}");
@@ -116,6 +116,7 @@ namespace Uholumin.Ghostmon.Store
 
             fabStores.ForEach(fabStore =>
             {
+                log.LogInformation($"GetPlayFabStoresAsync: Get Store Id {fabStore.StoreFabId}");
                 StoreObject newStoreObject = new StoreObject
                 {
                     StoreType = 0,
@@ -164,7 +165,7 @@ namespace Uholumin.Ghostmon.Store
         {
             var requestDate = ServerTimeUtc;
             // get store data -> also check if store enabled under conditions
-            var storeBaseInfo = await GetStoreTitleWithProfileLimitsAsync(profileDetail, storeId, requestDate);
+            var storeBaseInfo = await GetStoreTitleWithProfileLimitsAsync(profileDetail, storeId, requestDate, log);
             if (storeBaseInfo.Error != null)
             {
                 return ErrorHandler.ThrowError<StoreObject>(storeBaseInfo.Error);
@@ -179,7 +180,7 @@ namespace Uholumin.Ghostmon.Store
         }
 
         private static async Task<AzfExecuteResult<StoreObject>> GetStoreTitleWithProfileLimitsAsync(
-            GhsProfileObject profileDetail, string storeId, DateTime requestDate)
+            GhsProfileObject profileDetail, string storeId, DateTime requestDate, ILogger log = null)
         {
             var storeItemTable = ConfigHandler.Tables.TbStoreItem;
             var storeTable = ConfigHandler.Tables.TbStore;
@@ -208,7 +209,10 @@ namespace Uholumin.Ghostmon.Store
                     var newObject = StoreItemObject.Build(storeItemData);
                     if (newObject != null)
                     {
-                        newObject.StoreId = ConfigHandler.ItemLookupDatabase[$"Store_{storeId}"];
+                        var currentStoreId = ConfigHandler.ItemLookupDatabase[$"Store_{storeId}"];
+                        log?.LogInformation($"GetStoreTitleWithProfileLimitsAsync: Get Store Id {currentStoreId}");
+                        
+                        newObject.StoreId = currentStoreId;
                         storeItemObjects.Add(newObject);
                     }
                 }
@@ -403,13 +407,13 @@ namespace Uholumin.Ghostmon.Store
         }
 
 
-        protected static async Task<dynamic> AddStore(int index, GameFabStoreDatabase database, ILogger logger)
+        protected static async Task<dynamic> AddStore(int index, GameFabStoreDatabase database, ILogger log)
         {
             var fabStoresCount = database.FabStores.Count;
 
             if (index >= fabStoresCount)
             {
-                logger?.LogInformation($"Finish Updating Stores");
+                log?.LogInformation($"Finish Updating Stores");
             }
             else
             {
@@ -445,7 +449,7 @@ namespace Uholumin.Ghostmon.Store
 
                 if (itemReferences.Count > 0)
                 {
-                    logger?.LogInformation($"itemReferences count: {itemReferences.Count}");
+                    log?.LogInformation($"itemReferences count: {itemReferences.Count}");
                     // create new craft  store request
                     CreateDraftItemRequest newRequest = new()
                     {
@@ -462,12 +466,16 @@ namespace Uholumin.Ghostmon.Store
                         },
                         Publish = true,
                     };
+                    
                     var api = await PFabEconomyInstanceApi();
                     var executeResult = await api.CreateDraftItemAsync(newRequest);
+                    var executeResultJson = JsonConvert.SerializeObject(executeResult);
+                    log?.LogInformation($"AddStore: CreateDraftItemAsync {executeResultJson}");
+                    
                     if (executeResult.Error != null)
                     {
-                        logger?.LogInformation($"Error Adding {index}");
-                        logger?.LogInformation($"{executeResult.Error.GenerateErrorReport()}");
+                        log?.LogInformation($"Error Adding {index}");
+                        log?.LogInformation($"{executeResult.Error.GenerateErrorReport()}");
                     }
                     else
                     {
@@ -475,7 +483,7 @@ namespace Uholumin.Ghostmon.Store
                     }
                 }
 
-                await AddStore(index + 1, database, logger);
+                await AddStore(index + 1, database, log);
             }
 
             //     response =>
