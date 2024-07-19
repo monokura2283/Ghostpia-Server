@@ -67,10 +67,16 @@ public class RewardHandler : BaseAzureModule
                 {
                     CurrencyType = EGameFabResType.GhostCoin,
                     Amount = 10000
-                }
+                },
             },
             RewardItems = new List<RewardResDataObject>()
             {
+                new()
+                {
+                    ResTableId = "100001",
+                    ERewardItemType = ERewardItemType.PetItem,
+                    Amount = 1
+                },
                 new()
                 {
                     ResTableId = "100001",
@@ -82,6 +88,25 @@ public class RewardHandler : BaseAzureModule
         return result;
     }
 
+    public static async Task<AzfExecuteResult<AzfGrantRewardResult>> GrantLoginRewardAsync(
+        ERewardItemType rewardItemType, string resTableId,
+        string profileId, PlayFab.ProfilesModels.EntityKey entityKey, ILogger log)
+    {
+        var result = await GrantRewardToProfileAsync(new BundledRewardDataObject()
+        {
+            RewardItems = new List<RewardResDataObject>()
+            {
+                new()
+                {
+                    ResTableId = resTableId,
+                    ERewardItemType = rewardItemType,
+                    Amount = 1
+                },
+            }
+        }, profileId, entityKey, log);
+        return result;
+    }
+    
     #endregion
 
     #endregion
