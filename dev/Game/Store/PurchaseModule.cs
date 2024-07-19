@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using dev.Utils;
 using Microsoft.AspNetCore.Http;
@@ -9,6 +10,7 @@ using Newtonsoft.Json;
 using PlayFab.EconomyModels;
 using PlayFab.ProfilesModels;
 using UhoLumin.Core.Shared.FluentExtension.CSharp;
+using Uholumin.Ghostmon.Reward;
 using Uholumin.Ghostmon.Utils;
 using Uholumin.Models;
 using EntityKey = PlayFab.EconomyModels.EntityKey;
@@ -30,10 +32,24 @@ namespace Uholumin.Ghostmon.Store
             var entityKey = entityProfile.Entity;
             var titleId = context.TitleAuthenticationContext.Id;
 
-            log.LogInformation($" start PostIapProcessTrigger - {entityKey.Id}");
+            log.LogInformation($" Start PostIapProcessTrigger - {entityKey.Id}");
             var processResult = await PostPurchaseProcessAsync(request, entityProfile, log);
             if (processResult.Error != null)
             {
+                // 临时使用奖励，把购买物品放进玩家背包。
+                var resType = (ERewardItemType)Enum.Parse(typeof(ERewardItemType), request.ItemResType.ToString(), true);
+                var itemResId = request.ItemResTableId;
+                var res = await RewardHandler.GrantLoginRewardAsync(resType, itemResId, request.ProfileId, entityKey, log);
+                var result = new AzfPostLoginResult()
+                {
+                    ProfileId = request.ProfileId,
+                    DisplayName = string.Empty,
+                    RewardData = res.Error == null ? res.Result : null,
+                };
+                return result;
+                // 临时使用奖励，把购买物品放进玩家背包。
+                
+                log.LogInformation($" PostIapProcessTrigger Error - {JsonConvert.SerializeObject(processResult)}");
                 return ErrorHandler.ThrowError(processResult.Error);
             }
 
@@ -65,8 +81,14 @@ namespace Uholumin.Ghostmon.Store
                 log.LogWarning( $"Item not found - {resType} - {itemResId} - {itemFabId}");
                 return ErrorHandler.ItemNotFound<AzfPurchaseResult>();
             }
+            
+            var alternateId = new AlternateId()
+            {
+                Type = EconomicSystemConstants.FriendlyId,
+                Value = EconomicUtil.GetFriendlyName(resType.ToString(), itemResId)
+            };
 
-            log.LogInformation($"eco Api - {profileId} - {itemFabId} - {storeId} with {priceInfo.Amount}");
+            log.LogInformation($"eco Api - {profileId} - {itemFabId} - {storeId} with {alternateId.Value} {priceInfo.PriceItemId} - {priceInfo.Amount}");
             var purchaseRes = await ecoApi.PurchaseInventoryItemsAsync(new PurchaseInventoryItemsRequest
             {
                 Amount = 1,
@@ -92,6 +114,7 @@ namespace Uholumin.Ghostmon.Store
 
             if (purchaseRes.Error != null)
             {
+                log.LogWarning($"PurchaseInventoryItemsAsync Error - {JsonConvert.SerializeObject(purchaseRes)}");
                 return ErrorHandler.ThrowError<AzfPurchaseResult>(purchaseRes.Error);
             }
 
